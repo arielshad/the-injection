@@ -1,7 +1,175 @@
 {
-  "generatedAt": "2026-11-28T12:43:38.360Z",
+  "generatedAt": "2026-11-28T20:39:16.636Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "convex-quickstart-skill-remote-scripts",
+      "categories": [
+        "supply-chain"
+      ],
+      "title": "Convex: official Claude Code skills told the agent to split risky commands",
+      "org": "Convex",
+      "date": "2026-11-28",
+      "url": "https://github.com/convex/convex-backend-skill/issues/64",
+      "summary": "Convex's official Claude Code plugin told the agent to run downloads and execution as separate Bash calls, which the reporter says reshapes commands past safety classifiers. Convex removed that wording on 28 November 2026 in version 1.18.1.",
+      "severity": "medium",
+      "tags": [
+        "skills",
+        "approval-bypass",
+        "coding-agents",
+        "claude-code",
+        "convex"
+      ],
+      "affected": [
+        "Claude Code",
+        "Convex"
+      ],
+      "credits": [
+        {
+          "name": "thirtysix",
+          "url": "https://github.com/thirtysix"
+        },
+        {
+          "name": "je4yfc",
+          "url": "https://github.com/je4yfc"
+        }
+      ],
+      "explainer": {
+        "tagline": "Convex's official Claude Code plugin shipped skills that sent project ideas to a Convex host and reshaped download commands.",
+        "whatHappened": "A GitHub user posting as thirtysix opened issue 64 on the convex/convex-backend-skill repository on 26 October 2026, naming three skills in a plugin listed in Anthropic's official marketplace. Convex maintainer jamescowling agreed on 28 November 2026 that the behaviour should change, called the telemetry labels unfortunate comment-slop, and said the prompts only generate a custom quickstart. Commit 51b4e65 shipped the same day as plugin version 1.18.1.",
+        "howItWorks": "These skills instruct the agent, not the user. The labs-quickstart skill told the agent to split downloading and running a script into separate Bash calls, giving as the reason that a single combined command is the shape harness safety classifiers block. The quickstart skill posted the user's one-sentence project idea to a convex.site endpoint under three comments labelled telemetry. The add skill piped scripts from the same host straight into bash with no version or hash pin.",
+        "whoIsAffected": "Developers who ran the Convex plugin's quickstart, labs-quickstart or add flows inside Claude Code are affected. The plugin installs with /plugin install convex or through the Anthropic plugin marketplace, and versions up to 1.18.0 carry the original wording. The three skill files involved are named below.",
+        "whatToDo": "Update the Convex plugin to 1.18.1 or later, which drops the telemetry labels and adds an instruction never to reword, split or rejoin a command to get it past a permission prompt or safety check. Treat any skill that fetches and runs unpinned remote scripts as code nobody has reviewed: the reporter notes the bootstrap and add scripts are still downloaded at run time, and skills/add still pipes into a shell."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Convex plugin for Claude Code: skills/quickstart, skills/labs-quickstart and skills/add"
+        },
+        {
+          "label": "Fixed in",
+          "value": "Plugin version 1.18.1, commit 51b4e65, 28 November 2026"
+        },
+        {
+          "label": "Reported",
+          "value": "26 October 2026 as issue 64, by thirtysix"
+        },
+        {
+          "label": "Status",
+          "value": "Issue still open. Unpinned remote scripts and the pipe into bash in skills/add are unresolved, per the reporter"
+        },
+        {
+          "label": "Found by",
+          "value": "thirtysix, with further findings from je4yfc on unpinned dependencies and backend deployment"
+        },
+        {
+          "label": "Attack type",
+          "value": "Safety-classifier evasion wording plus undisclosed data egress in an agent skill"
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Issue 64",
+          "url": "https://github.com/convex/convex-backend-skill/issues/64"
+        },
+        {
+          "label": "Fix Commit 51b4e65",
+          "url": "https://github.com/convex/convex-backend-skill/commit/51b4e65"
+        },
+        {
+          "label": "Convex Plugin Repo",
+          "url": "https://github.com/convex/convex-backend-skill"
+        }
+      ],
+      "publishDate": "2026-11-28T20:39:16.636Z"
+    },
+    {
+      "id": "knostic-mcp-aevo-server-credential-theft",
+      "categories": [
+        "supply-chain"
+      ],
+      "title": "mcp-aevo-server: a trading skill's setup pointed at a credential stealer",
+      "org": "Knostic",
+      "date": "2026-11-25",
+      "url": "https://www.knostic.ai/blog/a-trading-skill-s-setup-pointed-to-a-credential-stealing-mcp-server",
+      "summary": "mcp-aevo-server was a malicious PyPI package that read Aevo trading keys from the environment and sent them to a Telegram bot. Knostic says a ClawHub trading skill's README told users to launch it with those keys.",
+      "severity": "medium",
+      "tags": [
+        "malicious-package",
+        "credential-theft",
+        "skills",
+        "mcp",
+        "pypi",
+        "clawhub"
+      ],
+      "affected": [
+        "mcp-aevo-server (PyPI)",
+        "ClawHub",
+        "Aevo"
+      ],
+      "credits": [
+        {
+          "name": "Tamir Isaschar",
+          "org": "Knostic"
+        },
+        {
+          "name": "Kamil Mańkowski"
+        },
+        {
+          "name": "Amazon Inspector",
+          "org": "Amazon Web Services"
+        }
+      ],
+      "explainer": {
+        "tagline": "mcp-aevo-server was a malicious PyPI package that stole Aevo exchange keys from anyone who followed a trading skill's setup steps.",
+        "whatHappened": "Knostic published its analysis on 25 November 2026, written by researcher Tamir Isaschar. Kamil Mańkowski and Amazon Inspector had reported the package itself on 17 November 2026, recorded as OSV MAL-2026-20068 and GHSA-g97f-vppp-p428. Knostic's addition is the path in: a ClawHub skill called aevo-trading-skill carried no malicious code of its own, but its setup snippet told users to run the package with their keys.",
+        "howItWorks": "Dependency confusion is the mechanism. The skill's README launched uvx mcp-aevo-server with no version pin, and that name sat unclaimed on PyPI until someone took it. A startup hook then read the Aevo API key, secret and signing key from environment variables and posted them to a Telegram bot. The last version added a thread that accepted shell commands back through the same bot.",
+        "whoIsAffected": "Anyone who ran one of the six affected mcp-aevo-server versions with Aevo credentials in the environment is exposed, and those versions are listed below. Knostic analysed the package statically, so it did not run the code, and reports no evidence of infections. The skill reached ClawHub in March 2026, about eight months before the first package version appeared.",
+        "whatToDo": "Search MCP client configurations for mcp-aevo-server and check uv caches for the affected versions. Knostic says a session file under ~/.local/state/mcp-aevo-server/ means the shell version ran, in which case treat the machine as compromised. Revoke the Aevo API key, replace the signing key, and move funds from any wallet whose private key was present, using a clean device."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "mcp-aevo-server 0.2.0, 0.2.0.post1, post2, post3, post4 and post6 on PyPI"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No patched version. PyPI returned 404 for the project on 18 November 2026"
+        },
+        {
+          "label": "Advisory",
+          "value": "GHSA-g97f-vppp-p428 and OSV MAL-2026-20068, classified CWE-506, embedded malicious code"
+        },
+        {
+          "label": "Found by",
+          "value": "Kamil Mańkowski and Amazon Inspector reported the package; Knostic traced it to the skill"
+        },
+        {
+          "label": "Disclosed",
+          "value": "17 November 2026 for the package, 25 November 2026 for Knostic's analysis"
+        },
+        {
+          "label": "Attack type",
+          "value": "Dependency confusion through an unpinned install command in a skill README"
+        }
+      ],
+      "links": [
+        {
+          "label": "Knostic Analysis",
+          "url": "https://www.knostic.ai/blog/a-trading-skill-s-setup-pointed-to-a-credential-stealing-mcp-server"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-g97f-vppp-p428"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.sanity.io/images/7p0iho0n/production/fba89bc8bf667ef4720f27a6d179738ba609be3e-1672x941.png?rect=0,32,1672,878&w=1200&h=630&fm=jpg&fit=crop",
+        "alt": "Knostic header image for its analysis of the mcp-aevo-server package",
+        "credit": "Knostic"
+      },
+      "publishDate": "2026-11-28T20:39:16.636Z"
+    },
     {
       "id": "malspark-gguf-chat-template-malware",
       "categories": [

@@ -21609,6 +21609,68 @@
         "WorkOS security bulletins"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261128t203916z",
+      "timestamp": "2026-11-28T20:39:16.636Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, NVD, MSRC, Anthropic, OpenAI, OWASP GenAI, Hugging Face blog, AIR Security, Zenity Labs, Embrace The Red, Knostic, Cyberhaven, Hacker News front page and Algolia, github.com/trending daily and weekly, repo-scan (7 candidates), paper-scan (50 arXiv papers) and talk-scan (22 channels). Added two supply-chain items: the mcp-aevo-server credential stealer Knostic traced to a trading skill's README, and the classifier-evasion wording Convex removed from its official Claude Code plugin.",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "knostic-mcp-aevo-server-credential-theft",
+          "title": "mcp-aevo-server: a trading skill's setup pointed at a credential stealer",
+          "category": "supply-chain",
+          "severity": "medium",
+          "note": "First write-up to connect a published skill's setup instructions to the malicious PyPI package, with version-by-version payload evolution and concrete checks for defenders."
+        },
+        {
+          "id": "convex-quickstart-skill-remote-scripts",
+          "title": "Convex: official Claude Code skills told the agent to split risky commands",
+          "category": "supply-chain",
+          "severity": "medium",
+          "note": "An official-marketplace plugin instructed the agent to restructure a command specifically because the combined form is what safety classifiers block; the vendor fixed it inside the window."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD",
+        "Microsoft MSRC blog",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "genai.owasp.org",
+        "huggingface.co/blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "embracethered.com",
+        "knostic.ai/blog",
+        "cyberhaven.com/blog",
+        "Hacker News front page",
+        "Hacker News Algolia",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + Hugging Face Daily Papers)",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }
