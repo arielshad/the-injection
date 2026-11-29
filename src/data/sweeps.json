@@ -21824,6 +21824,78 @@
         "adversa.ai (discovery only)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261129t182642z",
+      "timestamp": "2026-11-29T18:26:42.275Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (mcp, agent, llm, skill and claude queries), the MCP reference servers advisories, Anthropic news and Safeguards, OpenAI news, Wiz, Zenity Labs, AIR Security, Embrace The Red, Simon Willison, Knostic, Check Point Research, ReversingLabs, JFrog, Mindgard, Trail of Bits, Lakera, HiddenLayer, Google Threat Intelligence, UK AISI, OWASP GenAI, the Hugging Face blog and prompt-injection model listings, Hacker News front page and Show HN, github.com/trending daily and weekly, repo-scan (13 queries, 6 candidates), paper-scan (42 arXiv candidates, 1 with two scanned signals) and talk-scan (25 videos). One item qualified: the four high-severity advisories Vstorm published on 26 November for Pydantic Deep Agents, covering its DeepResearch app and the CLI's project-local MCP configuration. Left out on date grounds: the TrojanMaxxing VLM backdoor paper, which reached the Hacker News front page at 80 points but has an arXiv v1 of 20 November; Anthropic's Anvil automated red-teaming post (12 November); the GTIG AI Threat Tracker (16 November); Knostic's mcp-doctor infostealer write-up (20 November); the MCP Python and TypeScript SDK OAuth advisories (28 and 30 September); NCC Group's agent sandbox analysis (6 October); the Snyk agentic development supply chain report (23 June); and the Cathedral testing of Anthropic's business systems (late October). Left out on the bar: the remaining VulnCheck MCP CVEs of 27 November (bigcommerce-api-mcp, mcp-video-analyzer, Wazuh-MCP-Server, WhoDB, bagel-mcp, pdf-reader-mcp), which name no finder, and the AI Engine WordPress plugin upload flaw (CVE-2026-131589), also with no named finder; JFrog's AI-assisted libheif CVE post of 24 November, which names neither the model nor a disclosure timeline; the C3H recommender hijacking paper, which clears two scanned signals but attacks no named product; and the new prompt-injection guard models on Hugging Face, all from unknown orgs below the download and like bar. The Black Hat recording of Rein Security's 'Bye Bye AI' shopping assistant research went up today at 714 views, below the conference bar, and the underlying research was published on 31 August. gguf-radar, now at 380 stars, is already linked from the existing Malspark GGUF item, and the Secure MCP Server advisory GHSA-5j23-2pf6-3cg8 and the SiYuan AI XSS advisory both deduped against existing items. SecurityWeek, the Google security blog, r/netsec and cve.org returned 403, a bot wall or no content to scripts.",
+      "counts": {
+        "added": 1,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "vstorm-pydantic-deep-advisory-wave",
+          "title": "Pydantic Deep Agents: four flaws in the research app and the CLI's MCP trust",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "Four maintainer-published advisories inside the window, with named reporters, a shipped fix and a CLI MCP trust flaw that is on the AI dev security beat."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "modelcontextprotocol/servers advisories",
+        "vstorm-co/pydantic-deepagents advisories",
+        "anthropic.com/news",
+        "safeguards.anthropic.com",
+        "openai.com/news",
+        "wiz.io/blog",
+        "labs.zenity.io",
+        "air.security/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "knostic.ai/blog",
+        "research.checkpoint.com",
+        "reversinglabs.com/blog",
+        "jfrog.com/blog",
+        "mindgard.ai/blog",
+        "blog.trailofbits.com",
+        "lakera.ai/blog",
+        "hiddenlayer.com",
+        "cloud.google.com/blog/topics/threat-intelligence",
+        "aisi.gov.uk",
+        "genai.owasp.org",
+        "huggingface.co/blog",
+        "huggingface.co/models prompt-injection",
+        "Hacker News front page and Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan",
+        "talk-scan",
+        "vulncheck.com/advisories",
+        "arxiv.org",
+        "nccgroup.com/research-blog",
+        "cursor.com/changelog",
+        "bleepingcomputer.com",
+        "thehackernews.com"
+      ],
+      "windowDays": 7
     }
   ]
 }

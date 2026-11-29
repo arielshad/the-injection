@@ -1,7 +1,123 @@
 {
-  "generatedAt": "2026-11-29T09:38:57.841Z",
+  "generatedAt": "2026-11-29T18:26:42.275Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "vstorm-pydantic-deep-advisory-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Pydantic Deep Agents: four flaws in the research app and the CLI's MCP trust",
+      "org": "Vstorm",
+      "date": "2026-11-26",
+      "url": "https://github.com/vstorm-co/pydantic-deepagents/releases/tag/0.4.0",
+      "summary": "Pydantic Deep Agents 0.4.0 fixes four high-severity flaws: the bundled DeepResearch app answered unauthenticated callers, and the CLI loaded MCP servers from whatever project it started in. Vstorm published all four on 26 November 2026.",
+      "severity": "medium",
+      "tags": [
+        "mcp",
+        "coding-agents",
+        "agent-security",
+        "pydantic-deep"
+      ],
+      "affected": [
+        "Pydantic Deep Agents",
+        "pydantic-deep (PyPI)"
+      ],
+      "cve": "CVE-2026-137953",
+      "credits": [
+        {
+          "name": "Shmulik Cohen",
+          "org": "Apiiro",
+          "url": "https://github.com/shmulc8"
+        },
+        {
+          "name": "barnessomer",
+          "url": "https://github.com/barnessomer"
+        }
+      ],
+      "explainer": {
+        "tagline": "Four advisories in Pydantic Deep Agents expose its research web app to unauthenticated callers and trust a project's own MCP config.",
+        "whatHappened": "Vstorm published four high-severity advisories for Pydantic Deep Agents on 26 November 2026 and fixed all of them in release 0.4.0. Shmulik Cohen, an AI security researcher at Apiiro, reported two of them, and barnessomer reported a third. The project is an MIT-licensed terminal coding agent and Python framework built on Pydantic AI, and it is not an official Pydantic release.",
+        "howItWorks": "Three of the four flaws sit in DeepResearch, the reference research app the project ships. Its HTTP routes and /ws/chat WebSocket needed no authentication, so anyone who could reach the server could read session data and drive the agent. Its session delete took a client-supplied session id and used it to choose a directory, so a crafted id reached data outside that session, and its PDF export rendered report text with resource loading on, turning untrusted content into server-side requests. The fourth flaw is in the CLI: with the MCP extra installed it read MCP server declarations from the current project, so starting a turn in an untrusted repository could launch a server process that the repository chose.",
+        "whoIsAffected": "Versions 0.2.18 up to 0.4.0 of the pydantic-deep PyPI package carry the three DeepResearch flaws, and the MCP trust flaw starts at 0.3.23. Only deployments that bind DeepResearch to a reachable interface are exposed to the network flaws, because the app listens on loopback by default. The CLI flaw needs the MCP extra installed and an untrusted project directory.",
+        "whatToDo": "Upgrade to Pydantic Deep 0.4.0 or later, which ships DeepResearch 0.2.0, and set DEEPRESEARCH_PASSWORD before starting the app. After upgrading, re-add trusted MCP servers through /mcp and sign in again to OAuth providers, because 0.4.0 moves MCP settings to the user configuration directory and leaves Claude Code imports disabled until enabled."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "pydantic-deep 0.2.18 to 0.4.0 for the three DeepResearch flaws; 0.3.23 to 0.4.0 for the CLI MCP trust flaw"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.4.0, released 26 November 2026, bundling DeepResearch 0.2.0. Release 0.4.2 is current and needs Python 3.11 or later"
+        },
+        {
+          "label": "Advisories",
+          "value": "GHSA-26gv-pq4g-6m85 missing authentication, GHSA-f4p6-c493-769c PDF export SSRF, GHSA-rvg3-33vq-2fr6 session delete, GHSA-37q2-27w2-3w63 CLI MCP trust"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-137953 on the missing-authentication flaw only. The other three advisories list no known CVE"
+        },
+        {
+          "label": "Severity",
+          "value": "Vstorm rates all four High, with CVSS 3.1 base scores of 7.5 on the authentication flaw and 8.6 on the PDF export. The GitHub Advisory Database carries VulnCheck's CVSS 4.0 score of 8.8 for CVE-2026-137953"
+        },
+        {
+          "label": "Found by",
+          "value": "Shmulik Cohen of Apiiro reported the authentication and PDF export flaws, barnessomer reported the session delete flaw, and the CLI MCP advisory names no reporter"
+        },
+        {
+          "label": "Disclosed",
+          "value": "26 November 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which versions of Pydantic Deep Agents are affected?",
+          "a": "Pydantic Deep Agents carries the three DeepResearch flaws in pydantic-deep 0.2.18 up to 0.4.0, and the CLI MCP trust flaw from 0.3.23 up to 0.4.0. Vstorm fixed all four in 0.4.0 on 26 November 2026, which bundles DeepResearch 0.2.0. Release 0.4.2 is the current version and requires Python 3.11 or later."
+        },
+        {
+          "q": "Is Pydantic Deep Agents an official Pydantic project?",
+          "a": "Pydantic Deep Agents is published by Vstorm, an applied agentic AI consultancy, not by the Pydantic team. The project is built on Pydantic AI and carries a Powered by Pydantic AI badge in its README, but the advisories and the repository belong to the vstorm-co organization. Pydantic AI and the Pydantic AI Harness are separate projects with their own advisories."
+        },
+        {
+          "q": "Was my DeepResearch deployment reachable by an unauthenticated attacker?",
+          "a": "DeepResearch listens on loopback by default, so only deployments an operator bound to a reachable interface answered unauthenticated callers. Operators who exposed the app should treat session data, event logs and workspace files as readable by anyone who could reach the port, rotate credentials those sessions held, and set DEEPRESEARCH_PASSWORD after upgrading to 0.4.0."
+        },
+        {
+          "q": "How does the CLI MCP trust flaw compare to the mcp-server-git config flaws?",
+          "a": "The CLI flaw let a project directory choose which MCP server processes started when an agent turn began, so opening an untrusted repository could run a server the repository picked. The mcp-server-git advisories instead ran programs named by a repository's own git config inside one MCP server. Both turn repository-controlled configuration into process execution, and 0.4.0 moves MCP settings out of the project."
+        }
+      ],
+      "links": [
+        {
+          "label": "Release 0.4.0",
+          "url": "https://github.com/vstorm-co/pydantic-deepagents/releases/tag/0.4.0"
+        },
+        {
+          "label": "No Auth Advisory",
+          "url": "https://github.com/vstorm-co/pydantic-deepagents/security/advisories/GHSA-26gv-pq4g-6m85"
+        },
+        {
+          "label": "PDF Export SSRF",
+          "url": "https://github.com/vstorm-co/pydantic-deepagents/security/advisories/GHSA-f4p6-c493-769c"
+        },
+        {
+          "label": "Session Delete Flaw",
+          "url": "https://github.com/vstorm-co/pydantic-deepagents/security/advisories/GHSA-rvg3-33vq-2fr6"
+        },
+        {
+          "label": "CLI MCP Trust",
+          "url": "https://github.com/vstorm-co/pydantic-deepagents/security/advisories/GHSA-37q2-27w2-3w63"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-w4rc-p5x5-w926"
+        }
+      ],
+      "publishDate": "2026-11-29T18:26:42.275Z"
+    },
     {
       "id": "browser-use-securitywatchdog-url-bypasses",
       "categories": [
