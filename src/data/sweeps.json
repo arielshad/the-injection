@@ -21984,6 +21984,63 @@
         "bleepingcomputer.com"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261130t082456z",
+      "timestamp": "2026-11-30T08:24:56.452Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories, Anthropic news and safeguards, OpenAI, Unit 42, Check Point, Wiz, Zenity Labs, HiddenLayer, Socket, ReversingLabs, Lakera, Trail of Bits, Invariant Labs, VulnCheck, Embrace The Red, Simon Willison, OWASP GenAI, UK AISI, Hugging Face blog and guard models, Hacker News (front, newest, Show HN), GitHub trending daily and weekly, repo-scan (13 queries, 6 candidates), paper-scan (61 arXiv candidates in window) and talk-scan (25 videos); no new item met the bar. Nearest misses: gguf-radar is the scanner from the Malspark GGUF write-up already in the feed and its repo and releases are already linked there; ruflo CVE-2026-59726 was disclosed 1 July 2026 and only reached the GitHub Advisory Database on 24 November; the DeepSeek Harness session-log and wallet-theft reports trace only to X posts that return HTTP 402 and to crypto press, with no citable primary source; the arXiv paper TrojanMaxxing reached the HN front page but its v1 is 20 November, outside the window; and the Black Hat talk Bye Bye AI, uploaded 29 November, has 5,215 views and speakers not on the Sources list, so it misses the talk signal. r/netsec, security.googleblog.com and the JFrog security-research index did not load for this run and are left out of sourcesChecked.",
+      "counts": {
+        "added": 0,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "anthropic.com/news",
+        "safeguards.anthropic.com",
+        "openai.com/index",
+        "unit42.paloaltonetworks.com",
+        "research.checkpoint.com",
+        "wiz.io/blog",
+        "labs.zenity.io",
+        "hiddenlayer.com research",
+        "socket.dev/blog",
+        "reversinglabs.com/blog",
+        "lakera.ai/blog",
+        "blog.trailofbits.com",
+        "invariantlabs.ai/blog",
+        "vulncheck.com/blog",
+        "air.security/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "genai.owasp.org",
+        "aisi.gov.uk/research",
+        "huggingface.co/blog",
+        "huggingface.co/models (prompt-injection, newest)",
+        "Hacker News front page, newest and Show HN",
+        "github.com/trending (daily and weekly)",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv cs.CR plus Hugging Face Daily Papers)",
+        "talk-scan.ts",
+        "msrc.microsoft.com/blog"
+      ],
+      "windowDays": 7
     }
   ]
 }
