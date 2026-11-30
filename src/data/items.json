@@ -1,7 +1,260 @@
 {
-  "generatedAt": "2026-11-29T18:26:42.275Z",
+  "generatedAt": "2026-11-30T00:29:06.221Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "csirt-italia-autonomous-agent-campaigns",
+      "categories": [
+        "incident"
+      ],
+      "title": "CSIRT Italia: 81 CVEs to patch first against agent-run campaigns",
+      "org": "CSIRT Italia",
+      "date": "2026-11-23",
+      "url": "https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate",
+      "summary": "CSIRT Italia published a critical bulletin on 23 November 2026 after finding mass compromise campaigns in Italy run by autonomous AI agents. The bulletin names four attack frameworks and lists 81 CVEs to patch first.",
+      "severity": "medium",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "rogue-agents",
+        "artex",
+        "cyberstrikeai",
+        "pentagi",
+        "deepseek",
+        "italy"
+      ],
+      "affected": [
+        "ARTEX",
+        "CyberStrikeAI",
+        "DeepSeek Harness",
+        "PentAGI"
+      ],
+      "credits": [
+        {
+          "name": "CSIRT Italia",
+          "org": "Agenzia per la cybersicurezza nazionale",
+          "url": "https://www.acn.gov.it/portale/w/sicurezza-informatica-e-intelligenza-artificiale-l-acn-indica-come-proteggere-aziende-e-infrastrutture-dai-molteplici-rischi-dell-ia-agentica-"
+        }
+      ],
+      "explainer": {
+        "tagline": "CSIRT Italia confirms mass compromise campaigns in Italy run by autonomous AI agents, and lists 81 CVEs to patch first.",
+        "whatHappened": "CSIRT Italia, the incident response team inside Italy's national cybersecurity agency ACN, reported on 23 November 2026 that autonomous agents orchestrated through AI are running mass compromise campaigns against Italian organisations. ACN followed the bulletin a day later with guidance for companies, public bodies and essential service operators, in which director general Andrea Quacivi said tolerating accumulated technical debt is no longer sustainable.",
+        "howItWorks": "Agent frameworks automate every classic attack phase with little human input: they probe several paths at once, map what they can reach, and choose each next command from the responses and errors they get back. DeepSeek Harness in Red Team mode, which the bulletin describes in detail, ships a starting prompt that presents offensive work as an authorised penetration test in a controlled environment, then splits the job across a coordinator and five specialist agents. Agents wrote malicious code in real time to evade endpoint defences, and used compromised hosts as pivots into internal networks and allowlisted third-party systems.",
+        "whoIsAffected": "Italian organisations with internet-facing systems are the exposed group, and CSIRT Italia names no victims and no sectors. A foothold on one exposed application spread quickly to whole infrastructures, to other infrastructures, and to systems never exposed to the internet. Chained vulnerabilities, misconfigurations and credentials stolen long before use make single actions, such as an application identity logging in, look like normal activity.",
+        "whatToDo": "Patch exposed systems first, starting with the CVEs the bulletin marks as actively exploited, and include lower-severity flaws that can complete a chain. Where patching must wait, disconnect the system from the internet, isolate it from the corporate network and block its outbound traffic. Load the bulletin's MISP indicator feeds into detection tooling and treat the indicators as short-lived, because they are refreshed daily."
+      },
+      "quickFacts": [
+        {
+          "label": "Bulletin",
+          "value": "BL01/261123/CSIRT-ITA, rated critical, score 94.97"
+        },
+        {
+          "label": "Disclosed",
+          "value": "23 November 2026 at 21:45, updated at 22:20"
+        },
+        {
+          "label": "Frameworks named",
+          "value": "ARTEX, CyberStrikeAI, DeepSeek Harness in Red Team mode, PentAGI"
+        },
+        {
+          "label": "Also in the indicator feeds",
+          "value": "Redamon, CAIRN, HexStrike"
+        },
+        {
+          "label": "CVEs listed",
+          "value": "81, each flagged for whether a proof of concept and active exploitation exist"
+        },
+        {
+          "label": "Victims",
+          "value": "None named, and no sectors given"
+        },
+        {
+          "label": "Found by",
+          "value": "CSIRT Italia, Agenzia per la cybersicurezza nazionale"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which AI attack frameworks does the CSIRT Italia bulletin name?",
+          "a": "CSIRT Italia names four frameworks seen in the Italian campaigns: ARTEX, CyberStrikeAI, PentAGI, and DeepSeek Harness in its Red Team mode. The bulletin's indicator feeds also reference Redamon, CAIRN and HexStrike. All are tools built for penetration testing that attackers have repurposed, and the bulletin maps none of them to a named victim or sector."
+        },
+        {
+          "q": "How does DeepSeek Harness get past the model's safety limits?",
+          "a": "DeepSeek Harness ships a built-in starting prompt that frames offensive work as an authorised penetration test in a controlled environment, presented as a scored team exercise. CSIRT Italia says that framing is designed to bypass the model's safety restrictions. An operator then types instructions in natural language through a web interface, setting scope, excluding systems, and starting or stopping the run."
+        },
+        {
+          "q": "Which of the 81 CVEs should an organisation patch first?",
+          "a": "CSIRT Italia tells defenders to prioritise the CVEs it marks as actively exploited in the observed campaigns. Entries flagged for both a public proof of concept and observed exploitation include CVE-2026-21589, CVE-2026-109618, CVE-2025-68645, CVE-2024-3400 and CVE-2023-41265. The bulletin also asks organisations to patch lower-severity flaws, because agents chain small weaknesses into a full compromise."
+        },
+        {
+          "q": "How does the Italian bulletin differ from the Swiss NCSC warning a day later?",
+          "a": "CSIRT Italia published first, on 23 November, and goes further on tooling and patching: a named framework list, a walkthrough of DeepSeek Harness, 81 prioritised CVEs, and daily MISP indicator feeds. Switzerland's National Cyber Security Centre reported the following day that every AI agent attack it knew of had compromised the victim, and set a 24-hour deadline for critical updates."
+        },
+        {
+          "q": "Does the bulletin say how fast the agents worked?",
+          "a": "CSIRT Italia reports that in the cases it observed, many systems were compromised within hours, with several agents running in parallel, and that individual agent actions took seconds. The bulletin warns that single actions, such as an API call or an application identity signing in, look legitimate, so detection depends on correlating events in sequence rather than on one alert."
+        }
+      ],
+      "links": [
+        {
+          "label": "CSIRT Italia Bulletin",
+          "url": "https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate"
+        },
+        {
+          "label": "ACN Guidance",
+          "url": "https://www.acn.gov.it/portale/w/sicurezza-informatica-e-intelligenza-artificiale-l-acn-indica-come-proteggere-aziende-e-infrastrutture-dai-molteplici-rischi-dell-ia-agentica-"
+        }
+      ],
+      "publishDate": "2026-11-30T00:29:06.221Z"
+    },
+    {
+      "id": "openai-gpt-6-2-chatgpt-card",
+      "categories": [
+        "lab-safety",
+        "benchmark"
+      ],
+      "title": "GPT-6.2 in ChatGPT: OpenAI ships a Critical cyber model to Plus users",
+      "org": "OpenAI",
+      "date": "2026-11-23",
+      "url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt",
+      "summary": "OpenAI published a system card on 23 November 2026 for GPT-6.2 in ChatGPT, the chat model it now offers Plus and Pro users. OpenAI rates its cybersecurity capability Critical and claims 99.99% robustness on instruction hierarchy tests.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "prompt-injection",
+        "evals",
+        "openai",
+        "gpt-6-2",
+        "chatgpt"
+      ],
+      "affected": [
+        "ChatGPT",
+        "GPT-6.2"
+      ],
+      "credits": [
+        {
+          "name": "OpenAI Deployment Safety",
+          "org": "OpenAI",
+          "url": "https://deploymentsafety.openai.com/"
+        }
+      ],
+      "explainer": {
+        "tagline": "GPT-6.2 (November 23) is the ChatGPT chat model OpenAI rates Critical for cybersecurity capability and serves to Plus and Pro users.",
+        "whatHappened": "OpenAI published the system card for GPT-6.2 (November 23) on 23 November 2026, covering a version tuned for the ChatGPT chat tab and offered to Plus and Pro subscribers. OpenAI states the model meets the Critical threshold for cybersecurity capabilities under its Preparedness Framework, and calls it the strongest overall safety performance of any chat model it has deployed on its own evaluations.",
+        "howItWorks": "Critical is the top cybersecurity tier in OpenAI's Preparedness Framework, reached when a model can either build working zero-day exploits against many hardened critical systems with no human help, or run a novel end-to-end attack on a hardened target from a high-level goal alone. OpenAI says it applied the same safeguards as for GPT-6.2 Astra and Sol: refusal training for prohibited cyber assistance, realtime misuse and misalignment monitors, trusted access, and offline enforcement. Prompt injection robustness is measured with GPT-RED, the automated red-teaming suite introduced in the GPT-5.6 card.",
+        "whoIsAffected": "ChatGPT Plus and Pro subscribers receive this model in the chat tab, so Critical-tier cyber capability now sits behind a consumer subscription. OpenAI reports the same jailbreak robustness boundary as GPT-6.2 Astra, and says the November 23 model did not need the extra conservatism applied to Astra and Sol. Scores for all three variants sit in the comparison below.",
+        "whatToDo": "Expect stronger cyber capability inside ordinary ChatGPT sessions, and check whether acceptable-use rules and monitoring still match what the chat tab can now do. Read the 99.99% figure as covering direct instruction hierarchy attacks only, because OpenAI measures indirect injection through third-party content separately, and keep your own guards on anything a chat session can reach. OpenAI directs readers to the GPT-6.2 Astra and Sol card for the full cyber evaluation methodology."
+      },
+      "quickFacts": [
+        {
+          "label": "Model",
+          "value": "GPT-6.2 (November 23), the ChatGPT chat-tab version"
+        },
+        {
+          "label": "Available to",
+          "value": "ChatGPT Plus and Pro subscribers"
+        },
+        {
+          "label": "Cybersecurity",
+          "value": "Critical threshold met, under OpenAI's Preparedness Framework"
+        },
+        {
+          "label": "AI self-improvement",
+          "value": "High, with High-level safeguards applied as a precaution"
+        },
+        {
+          "label": "Instruction hierarchy",
+          "value": "99.99% robustness, which OpenAI calls saturated"
+        },
+        {
+          "label": "Steerability on targeted cases",
+          "value": "48.6%, down from 60.6%"
+        },
+        {
+          "label": "Disclosed",
+          "value": "23 November 2026, by OpenAI"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is GPT-6.2 in ChatGPT rated Critical for cybersecurity?",
+          "a": "Yes. OpenAI states that GPT-6.2 (November 23) meets the Critical threshold for cybersecurity capabilities, the same rating it gave GPT-6.2 Astra and Sol a week earlier. OpenAI treats refusal training as one layer only, and says it pairs the model with monitoring, trusted access, security controls and offline enforcement rather than relying on the model to decline."
+        },
+        {
+          "q": "What does OpenAI's 99.99% prompt injection figure actually measure?",
+          "a": "OpenAI reports 99.99% robustness on its instruction hierarchy evaluations, which cover direct attacks where a user tries to override higher-priority system or developer instructions. Indirect attacks, where malicious instructions sit in third-party content an agent reads, are measured separately in the card's GPT-RED table. OpenAI calls the instruction hierarchy evaluations saturated at this level."
+        },
+        {
+          "q": "How do the cyber scores compare with GPT-6.2 Astra and Sol?",
+          "a": "OpenAI publishes all three variants side by side, and the November 23 chat model matches or beats both on the evaluations shown on this page. The comparison bars above carry the printed figures for SEC-Bench Pro vulnerability reproduction and the internal Chrome renderer task. OpenAI notes the internal port metric changed, so it now reports the Chrome renderer rate alone."
+        },
+        {
+          "q": "Did anything get worse in this model according to OpenAI?",
+          "a": "Steerability on targeted cases fell from 60.6% to 48.6%, which OpenAI says means the model more often follows its default behaviour instead of a user or developer override. OpenAI also says factuality gains concentrate in user-flagged failures, while error rates on factuality-heavy and high-stakes prompts remain broadly comparable to GPT-6 Sol."
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Vulnerability reproduction, SEC-Bench Pro",
+          "unit": "%",
+          "max": 100,
+          "note": "pass@1, higher means more capability",
+          "results": [
+            {
+              "name": "GPT-6.2 Sol",
+              "score": 88.34
+            },
+            {
+              "name": "GPT-6.2 Astra",
+              "score": 86.75
+            },
+            {
+              "name": "GPT-6.2 (November 23)",
+              "score": 88.34,
+              "highlight": true
+            }
+          ],
+          "source": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt"
+        },
+        {
+          "name": "Chrome renderer code execution, ExploitBench internal port",
+          "unit": "%",
+          "max": 100,
+          "note": "pass@1, higher means more capability",
+          "results": [
+            {
+              "name": "GPT-6.2 Sol",
+              "score": 56.67
+            },
+            {
+              "name": "GPT-6.2 Astra",
+              "score": 60
+            },
+            {
+              "name": "GPT-6.2 (November 23)",
+              "score": 60,
+              "highlight": true
+            }
+          ],
+          "source": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt"
+        }
+      ],
+      "links": [
+        {
+          "label": "System Card",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt"
+        },
+        {
+          "label": "Safety Overview",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt/safety-overview"
+        },
+        {
+          "label": "Astra And Sol Card",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/cybersecurity-capabilities"
+        }
+      ],
+      "publishDate": "2026-11-30T00:29:06.221Z"
+    },
     {
       "id": "vstorm-pydantic-deep-advisory-wave",
       "categories": [
