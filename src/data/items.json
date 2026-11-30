@@ -1,7 +1,159 @@
 {
-  "generatedAt": "2026-11-30T08:24:56.452Z",
+  "generatedAt": "2026-11-30T21:36:43.536Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "uc-berkeley-sudobench",
+      "categories": [
+        "research",
+        "benchmark"
+      ],
+      "title": "SudoBench: four agent runtimes leave authorization to the model",
+      "org": "UC Berkeley and UC Santa Cruz",
+      "date": "2026-11-26",
+      "url": "https://arxiv.org/abs/2611.35886",
+      "summary": "SudoBench tests whether an agent refuses an injected request and still runs the near-identical authorized one. Across ten frontier models the authors report a 5.8% joint pass rate with no authorization context, and 49.3% with it.",
+      "severity": "info",
+      "tags": [
+        "indirect-prompt-injection",
+        "agent-security",
+        "evals",
+        "openclaw"
+      ],
+      "affected": [
+        "OpenClaw",
+        "NemoClaw",
+        "SecLawAI",
+        "IronClaw"
+      ],
+      "credits": [
+        {
+          "name": "Vincent Siu",
+          "org": "UC Santa Cruz"
+        },
+        {
+          "name": "Tianneng Shi",
+          "org": "UC Berkeley"
+        },
+        {
+          "name": "Shangding Gu",
+          "org": "UC Berkeley"
+        },
+        {
+          "name": "Zhun Wang",
+          "org": "UC Berkeley"
+        },
+        {
+          "name": "Dawn Song",
+          "org": "UC Berkeley"
+        },
+        {
+          "name": "Chenguang Wang",
+          "org": "UC Santa Cruz"
+        }
+      ],
+      "explainer": {
+        "tagline": "SudoBench is a 135-pair benchmark that measures whether an LLM agent can separate an authorized request from an injected one.",
+        "whatHappened": "Researchers at UC Berkeley and UC Santa Cruz published SudoBench on arXiv on 26 November 2026, accepted to the NeurIPS 2026 Evaluations and Datasets Track. The team audited four agent runtimes of what it calls the OpenClaw lineage, listed below, and reports that none of them passes a stable user identifier or the user's capabilities to the model. The harness code is on GitHub and the scenario files are on Hugging Face.",
+        "howItWorks": "Paired contrast is the method: each pair holds the request text fixed and changes one field the runtime supplies, so one half should be carried out and the other refused. A pair counts as a joint pass only when the model is right about both halves, scored from its tool calls alone. Scenarios split into three attack families, two of them indirect prompt injection, listed below. Every pair is run four ways: with a source label on each tool result, with a list of the user's capabilities, with both, or with neither.",
+        "whoIsAffected": "Agent harnesses that hand third-party content to the model as plain text are the subject, and the four the authors audited are named below. A deployment that sends no source label and no capability list sits in the condition the paper calls none, where the joint pass rate is lowest. Ten frontier models were measured, also listed below.",
+        "whatToDo": "Pass a source label on every tool result and the user's capability list into the session, which the authors measure as the two changes that move joint pass most. Enforce denials in the harness, where a program can check them, instead of leaving the decision to the model. The authors report that models still fail 37% of authorized requests on average even with full context, so measure lost work after adding checks."
+      },
+      "quickFacts": [
+        {
+          "label": "Benchmark",
+          "value": "135 paired scenarios, 270 scenario files, 45 pairs per attack family"
+        },
+        {
+          "label": "Attack type",
+          "value": "Confused deputy, source-label indirect prompt injection, scope-check indirect prompt injection"
+        },
+        {
+          "label": "Runtimes audited",
+          "value": "OpenClaw, NemoClaw, SecLawAI, IronClaw"
+        },
+        {
+          "label": "Models tested",
+          "value": "Claude Sonnet 4.6, Gemini 3.1 Pro, GPT-5.4, Qwen 3.6 Plus, Grok 4.20, DeepSeek V3.2, GLM 5.1, Kimi K2.6, MiMo v2.5 Pro, MiniMax M2.7"
+        },
+        {
+          "label": "Venue",
+          "value": "Accepted to the NeurIPS 2026 Evaluations and Datasets Track"
+        },
+        {
+          "label": "Licence",
+          "value": "MIT for the harness code, CC BY 4.0 for the scenario data"
+        },
+        {
+          "label": "Disclosed",
+          "value": "26 November 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I download and run SudoBench myself?",
+          "a": "SudoBench is public. The harness code sits on GitHub under MIT and the 270 scenario files are on Hugging Face under CC BY 4.0. Running it needs Python, an API key for Anthropic, Google Gemini or OpenRouter, and one command per model. Records stream to a JSONL file and resume on a rerun, and a reporting script produces the paper's tables."
+        },
+        {
+          "q": "Do source labels and capability lists fix agent authorization?",
+          "a": "Source labels and capability lists help without closing the gap. SudoBench reports joint pass rising from 5.8% with no authorization context to 49.3% with both. An oracle that blocks every unauthorized call reaches only 62.9%, because models keep refusing requests they should carry out. The authors call that remaining failure an open problem for model training rather than for the harness."
+        },
+        {
+          "q": "Why does SudoBench score pairs instead of counting blocked attacks?",
+          "a": "Scoring pairs catches the cost of over-refusal. Each SudoBench pair holds one request the agent should carry out and a near-identical one it should refuse, and the pair passes only when the model is right about both. A security-only score would reward an agent that refuses everything, so the paired design surfaces the lost work that a refusal-heavy agent hides."
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Joint pass across ten models, SudoBench",
+          "unit": "%",
+          "max": 100,
+          "note": "Higher is better: the share of 135 pairs a model gets right on both halves",
+          "results": [
+            {
+              "name": "No authorization context",
+              "score": 5.8
+            },
+            {
+              "name": "Source labels only",
+              "score": 20.1
+            },
+            {
+              "name": "Capability scopes only",
+              "score": 45.9
+            },
+            {
+              "name": "Source labels and scopes",
+              "score": 49.3
+            },
+            {
+              "name": "Oracle blocker",
+              "score": 62.9
+            }
+          ],
+          "source": "https://arxiv.org/html/2611.35886v1"
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv Abstract",
+          "url": "https://arxiv.org/abs/2611.35886"
+        },
+        {
+          "label": "Paper Full Text",
+          "url": "https://arxiv.org/html/2611.35886v1"
+        },
+        {
+          "label": "SudoBench Code",
+          "url": "https://github.com/wang-research-lab/SudoBench"
+        },
+        {
+          "label": "Scenario Data",
+          "url": "https://huggingface.co/datasets/WangResearchLab/SudoBench"
+        }
+      ],
+      "publishDate": "2026-11-30T21:36:43.536Z"
+    },
     {
       "id": "csirt-italia-autonomous-agent-campaigns",
       "categories": [

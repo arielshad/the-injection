@@ -22041,6 +22041,75 @@
         "msrc.microsoft.com/blog"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261130t213643z",
+      "timestamp": "2026-11-30T21:36:43.536Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, ZDI, Anthropic, OpenAI, Microsoft, AIR, Zenity, Wiz, Unit 42, Socket, JFrog, ReversingLabs, Check Point, NCC Group, Trail of Bits, Simon Willison, OWASP GenAI, UK AISI, NIST CAISI, CISA, Hacker News front page and Show HN, github.com/trending, repo-scan (13 queries, 7 candidates), paper-scan (51 papers in the window) and talk-scan (16 videos); one paper met the bar. Left out on purpose: the 27 and 30 November GitHub Advisory Database batch of MCP server CVEs is back-fill of upstream advisories first published in August, September and on 15 November, so the original disclosure sits outside the window; gguf-radar is already covered by the Malspark GGUF item, which links the repo; TrojanMaxxing reached the HN front page but its arXiv v1 is 20 November; the Black Hat talk on a retailer's AI shopping assistant uploaded on 29 November has 9,639 views and no second signal; Microsoft's 29 November ARTEX post is a Perception product pitch with numbers from a simulated tenant; the agent-zero, OpenAgents and JPMorgan MCP advisories name no researcher. Google's security blog returned a bot wall, protectai.com/blog returned 404 and koi.security now redirects to Palo Alto, so none of the three is claimed below.",
+      "counts": {
+        "added": 1,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "uc-berkeley-sudobench",
+          "title": "SudoBench: four agent runtimes leave authorization to the model",
+          "category": "research",
+          "severity": "info",
+          "note": "Two checked paper signals: code and data released at links that load, and acceptance at the NeurIPS 2026 Evaluations and Datasets Track; it also names four real agent runtimes it audited."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "Zero Day Initiative published advisories",
+        "NVD and VulnCheck advisory references",
+        "CISA alerts and KEV catalog",
+        "anthropic.com/news",
+        "OpenAI safety and alignment posts",
+        "Microsoft Security Blog",
+        "AIR Security blog",
+        "Zenity Labs",
+        "Wiz blog",
+        "Unit 42",
+        "Socket blog",
+        "JFrog Security Research",
+        "ReversingLabs blog",
+        "Check Point Research",
+        "NCC Group research blog",
+        "Trail of Bits blog",
+        "Lakera blog",
+        "Invariant Labs blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "arXiv cs.CR and cs.AI (paper-scan)",
+        "Hugging Face Daily Papers (paper-scan)",
+        "huggingface.co/blog",
+        "huggingface.co/models prompt-injection search",
+        "repo-scan.json",
+        "github.com/trending",
+        "talk-scan.ts (22 YouTube channels)",
+        "Hacker News front page and Show HN",
+        "OWASP GenAI Security Project resources",
+        "UK AI Security Institute",
+        "NIST CAISI"
+      ],
+      "windowDays": 7
     }
   ]
 }
