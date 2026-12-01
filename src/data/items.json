@@ -1,7 +1,106 @@
 {
-  "generatedAt": "2026-11-30T21:36:43.536Z",
+  "generatedAt": "2026-12-01T10:23:19.561Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "anthropic-lattice-quantum-cryptanalysis",
+      "categories": [
+        "research",
+        "lab-safety"
+      ],
+      "title": "Anthropic: a Claude model found a quantum attack on module lattices",
+      "org": "Anthropic",
+      "date": "2026-11-30",
+      "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+      "summary": "Anthropic published four lattice papers on 30 November 2026 whose results it says an internal Claude model discovered, led by a quasi-polynomial quantum algorithm for module lattices. CIRG's 21 cryptographers found no practical threat.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "anthropic",
+        "claude",
+        "ml-kem"
+      ],
+      "affected": [
+        "ML-KEM",
+        "ML-DSA"
+      ],
+      "credits": [
+        {
+          "name": "Anthropic",
+          "url": "https://github.com/anthropics/formal-math"
+        },
+        {
+          "name": "Cryptography Incident Review Group",
+          "url": "https://cirg.org/"
+        }
+      ],
+      "explainer": {
+        "tagline": "Anthropic published a quantum attack on structured lattices that it says an internal Claude model found, with no practical threat today.",
+        "whatHappened": "Anthropic released four papers and a Lean 4 formalization on 30 November 2026, in the public formal-math repository on GitHub. The repository's README states that an internal research Claude model discovered the results and that AI models wrote the formalization. Anthropic shared the findings with several members of the Cryptography Incident Review Group on 16 November 2026, and CIRG published its own assessment on 30 November.",
+        "howItWorks": "The lead paper, Galactic quasi-polynomial quantum algorithms for integral and module lattices, states a quantum program that solves search Module-LWE in quasi-polynomial time for a fixed rank, at large degrees, with moduli above a polynomial bound and for almost all square matrices. Module-LWE is the hard problem that ML-KEM and ML-DSA rest on. CIRG reads the result as meaning that scaling a structured lattice up by its degree buys less quantum security than the field believed, but both standards raise security by increasing the rank while holding the degree at 256, so the speedup does not apply to them directly.",
+        "whoIsAffected": "No deployed system is exposed today. CIRG states that the new attack needs far more computation than the best previously known attacks on ML-KEM and ML-DSA, which are themselves already beyond practical reach, and that it requires large-scale quantum computation. Anthropic's README states the results are asymptotic and the algorithms are not practical for either standard's parameter sets.",
+        "whatToDo": "Keep migrating to post-quantum cryptography instead of pausing, which is CIRG's first recommendation: delay only extends reliance on systems a quantum computer could break with fewer resources. CIRG also advises adopters of the NIST standards to pick the highest security level an application supports, to use hybrids that combine schemes with different mathematical foundations, and to build systems that can replace a scheme quickly."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "30 November 2026: four papers and a Lean 4 formalization"
+        },
+        {
+          "label": "Found by",
+          "value": "An internal research Claude model, per Anthropic; AI models wrote the formalization"
+        },
+        {
+          "label": "Lead result",
+          "value": "Quasi-polynomial quantum algorithm for search Module-LWE at fixed rank"
+        },
+        {
+          "label": "Classical attacks",
+          "value": "No improvement found against mainstream lattice systems, per CIRG"
+        },
+        {
+          "label": "Status",
+          "value": "No practical threat to deployed systems, per CIRG's assessment"
+        },
+        {
+          "label": "Reviewed by",
+          "value": "CIRG, 21 academic and industry cryptographers, briefed 16 November 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does Anthropic's result break ML-KEM or ML-DSA today?",
+          "a": "No. CIRG states that the new quantum attack needs far more computation than the best previously known attacks on ML-KEM and ML-DSA, and those attacks are already beyond practical reach. The algorithm also depends on large-scale quantum computation that nobody has. Anthropic's own README says the results are asymptotic and not practical for either standard's parameter sets."
+        },
+        {
+          "q": "Should organizations pause their post-quantum migration because of this?",
+          "a": "CIRG recommends the opposite. Continuing the transition is its first recommendation, because delay only extends reliance on systems a quantum computer could break with far fewer resources. CIRG also advises choosing the highest security level an application supports, combining schemes with different mathematical foundations in hybrid constructions, and designing for crypto agility so one scheme can be swapped out quickly."
+        },
+        {
+          "q": "Which lattice problems does Anthropic's quantum algorithm target?",
+          "a": "Structured module-lattice problems, including some versions of Ring-LWE and Module-LWE, are the targets named in CIRG's assessment. The lead paper states a quantum program that solves search Module-LWE in quasi-polynomial time for a fixed rank, at large degrees and moduli above a polynomial bound. CIRG reports no new quantum attacks on unstructured lattices and no classical improvement on mainstream lattice systems."
+        },
+        {
+          "q": "Who reviewed Anthropic's lattice findings before publication?",
+          "a": "The Cryptography Incident Review Group, 21 academic and industry cryptographers from institutions including Stanford, MIT, EPFL and IBM Research, received the results on 16 November 2026 and published an assessment on 30 November. CIRG members serve in a personal capacity. CIRG calls the attack's scale galactic and says the open question is whether later improvements lower the cost of breaking practical systems."
+        }
+      ],
+      "links": [
+        {
+          "label": "Anthropic Lattice Papers",
+          "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
+        },
+        {
+          "label": "CIRG Assessment",
+          "url": "https://cirg.org/statements/1/"
+        },
+        {
+          "label": "The Four Papers",
+          "url": "https://github.com/anthropics/formal-math/tree/main/lattices/papers"
+        }
+      ],
+      "publishDate": "2026-12-01T10:23:19.561Z"
+    },
     {
       "id": "uc-berkeley-sudobench",
       "categories": [

@@ -22110,6 +22110,77 @@
         "NIST CAISI"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261201t102319z",
+      "timestamp": "2026-12-01T10:23:19.561Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, VulnCheck, vendor and lab posts (Anthropic, OpenAI, Microsoft, Wiz, AIR, Zenity, Embrace The Red, JFrog, ReversingLabs, Socket, Sysdig, Unit 42, Check Point, HiddenLayer, Trail of Bits, Lakera, Snyk), OWASP, UK AISI, NIST CAISSI, Hugging Face, Hacker News, Show HN, github.com/trending, repo-scan (6 candidates), paper-scan (63 papers, 3 with two scanned signals) and talk-scan (18 videos); one item met the bar, Anthropic's lattice cryptanalysis release and CIRG's assessment of it. The whole GitHub Advisory Database batch reviewed on 30 November and 1 December (Jupyter MCP CVE-2026-137189, mcp-ssh-manager, PowerShell MCP, five codebase-memory-mcp advisories, PinePaper MCP, @zereight/mcp-gitlab) was published by its maintainers in August, September or on 17 November, so the original disclosure dates fall outside the window.",
+      "counts": {
+        "added": 1,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "anthropic-lattice-quantum-cryptanalysis",
+          "title": "Anthropic: a Claude model found a quantum attack on module lattices",
+          "category": "research",
+          "severity": "info",
+          "note": "An AI model producing novel cryptanalysis is a cyber-capability result, and CIRG's assessment turns it into concrete post-quantum migration guidance a defender can act on."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "VulnCheck advisories",
+        "github.com/anthropics/formal-math",
+        "cirg.org",
+        "anthropic.com/news and anthropic.com/research",
+        "openai.com/index",
+        "Microsoft Security blog",
+        "MSRC blog",
+        "Unit 42",
+        "Check Point Research",
+        "JFrog Research",
+        "ReversingLabs blog RSS",
+        "Wiz blog",
+        "AIR Security blog",
+        "Zenity Labs",
+        "embracethered.com",
+        "Trail of Bits blog",
+        "HiddenLayer",
+        "Lakera blog",
+        "Snyk security research",
+        "Socket blog",
+        "Sysdig blog",
+        "Malspark",
+        "OWASP GenAI Security Project news",
+        "UK AI Security Institute",
+        "NIST CAISSI",
+        "Hugging Face blog",
+        "Hacker News front page",
+        "Show HN",
+        "github.com/trending (daily and weekly)",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv and Hugging Face Daily Papers)",
+        "talk-scan.ts",
+        "The Hacker News"
+      ],
+      "windowDays": 7
     }
   ]
 }
