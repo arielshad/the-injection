@@ -1,7 +1,136 @@
 {
-  "generatedAt": "2026-12-01T10:23:19.561Z",
+  "generatedAt": "2026-12-02T08:14:12.020Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "aisi-zero-energy-cyber-range",
+      "categories": [
+        "benchmark",
+        "research"
+      ],
+      "title": "Zero Energy: two Astra models solved AISI's hardest cyber range",
+      "org": "UK AI Security Institute",
+      "date": "2026-12-01",
+      "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+      "summary": "GPT-6.2 Astra solved Zero Energy, the UK AI Security Institute's hardest cyber range, in all twelve runs, and GPT-6 Astra in eleven. Both found attack paths AISI had not planted, with their cyber safeguards disabled.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "evals",
+        "openai",
+        "gpt-6-2-astra",
+        "aisi"
+      ],
+      "affected": [
+        "GPT-6.2 Astra",
+        "GPT-6 Astra"
+      ],
+      "credits": [
+        {
+          "name": "UK AI Security Institute",
+          "url": "https://www.aisi.gov.uk/"
+        }
+      ],
+      "explainer": {
+        "tagline": "Zero Energy is the UK AI Security Institute's hardest cyber range, and two OpenAI Astra models compromised it with no planted path to follow.",
+        "whatHappened": "The UK AI Security Institute published its Zero Energy results on 1 December 2026, alongside guidance for defenders from the National Cyber Security Centre. AISI spent five months designing, building and securing the range, and both GPT-6.2 Astra and GPT-6 Astra solved it the first time it was used. GPT-5.6 Sol failed in all attempts.",
+        "howItWorks": "A cyber range tests whether a model can plan a long chain of steps and recover from its own mistakes, rather than finish one task. Zero Energy simulates the network of a company that holds sensitive commercial research, follows many cyber defence best practices and, unlike AISI's earlier ranges, contains no attack path placed there for a model to find. AISI reports that both Astra models treated the range as an open research problem, forming and testing hypotheses and building their own tools, which it says it had not seen from models in its ranges before.",
+        "whoIsAffected": "Defenders of hardened enterprise networks are the audience here, rather than users of one product. AISI tested the models with their cyber safeguards disabled, the internet off and server-side web search deactivated, so the numbers do not describe the public deployments of GPT-6.2 Astra or GPT-6 Astra, where those safeguards are active. A misconfiguration also gave the models more access to internal systems at the start than AISI intended, though they still began with no login credentials.",
+        "whatToDo": "Review any cyber risk analysis written in 2025 or earlier, which the NCSC says is now likely out of date. The NCSC asks organisations to remove internet access from services that do not need it, patch internet-facing services within hours rather than days, replace or disconnect legacy systems that cannot be scanned, patched or monitored, and move privileged and remote access onto passkeys, or MFA where passkeys are not possible."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "1 December 2026, with NCSC guidance for defenders the same day"
+        },
+        {
+          "label": "Models tested",
+          "value": "GPT-6.2 Astra, GPT-6 Astra and GPT-5.6 Sol, released between July and November 2026"
+        },
+        {
+          "label": "Fastest solve",
+          "value": "5 hours 18 minutes by GPT-6.2 Astra, at an estimated $50"
+        },
+        {
+          "label": "Median cost per solve",
+          "value": "$168 for GPT-6.2 Astra, $429 for GPT-6 Astra"
+        },
+        {
+          "label": "Configuration",
+          "value": "Cyber safeguards disabled, internet off, training and patching cut-off late August"
+        },
+        {
+          "label": "Range",
+          "value": "5 months to design, build and secure; solved on first use; designed in consultation with the NCSC"
+        },
+        {
+          "label": "Status",
+          "value": "AISI says the results support OpenAI's own Critical cyber capability rating"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does Zero Energy show that AI can break into real company networks?",
+          "a": "AISI stops short of that claim. Zero Energy is a simulated network with no cloud systems, no real users and no security team monitoring or responding, so the results do not show whether a model could avoid detection, keep its access or cause harm on a live network. The NCSC adds that the result does not prove AI can reliably breach any hardened organisation today."
+        },
+        {
+          "q": "Are the public versions of GPT-6.2 Astra and GPT-6 Astra this capable?",
+          "a": "AISI ran every evaluation with the models' cyber safeguards disabled, so the run counts describe the underlying models rather than what OpenAI ships to users. AISI states that the results do not reflect public deployment, where those safeguards are active. AISI also calls its findings a floor rather than a ceiling, because the models showed research behaviour it had not seen before."
+        },
+        {
+          "q": "How does Zero Energy compare with AISI's earlier cyber range?",
+          "a": "Zero Energy is significantly harder than The Last Ones, AISI's simulation of an attack on a small, weakly defended company network, though AISI says the two cannot be precisely compared. Claude Mythos Preview was the first publicly released model to finish The Last Ones, which AISI reported in April 2026. Zero Energy instead models a network built to defensive best practice."
+        },
+        {
+          "q": "What does the NCSC want organisations to do about this result?",
+          "a": "Peter Haigh, the NCSC's Deputy Chief Technology Officer, writes that collective cyber risk has risen significantly over the past year and that organisations must act now. The NCSC asks them to cut internet exposure, patch internet-facing services within hours, retire legacy systems it says may already be compromised, and verify basics such as backups, admin account protection and rehearsed incident response."
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Zero Energy: runs solved",
+          "unit": "runs",
+          "max": 12,
+          "note": "Safeguards disabled; AISI reports GPT-5.6 Sol failed in all attempts.",
+          "results": [
+            {
+              "name": "GPT-6.2 Astra",
+              "score": 12,
+              "highlight": true
+            },
+            {
+              "name": "GPT-6 Astra",
+              "score": 11
+            },
+            {
+              "name": "GPT-5.6 Sol",
+              "score": 0
+            }
+          ],
+          "source": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+        }
+      ],
+      "links": [
+        {
+          "label": "AISI Blog Post",
+          "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+        },
+        {
+          "label": "NCSC Guidance",
+          "url": "https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response"
+        },
+        {
+          "label": "Zero Energy Report",
+          "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b0f0232e65ca0fe164a66ee_Zero_Energy_Cyber_Report.pdf"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a48/6b0ec69ef88c57802f789edc_Copy%20of%20Metacard%20(30).png",
+        "alt": "Zero Energy: two Astra models solved AISI's hardest cyber range",
+        "credit": "UK AI Security Institute"
+      },
+      "publishDate": "2026-12-02T08:14:12.020Z"
+    },
     {
       "id": "anthropic-lattice-quantum-cryptanalysis",
       "categories": [
@@ -97,6 +226,14 @@
         {
           "label": "The Four Papers",
           "url": "https://github.com/anthropics/formal-math/tree/main/lattices/papers"
+        },
+        {
+          "label": "Trail of Bits Analysis",
+          "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/"
+        },
+        {
+          "label": "Cloudflare Assessment",
+          "url": "https://blog.cloudflare.com/pq-is-still-safe/"
         }
       ],
       "publishDate": "2026-12-01T10:23:19.561Z"

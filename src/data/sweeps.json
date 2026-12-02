@@ -22181,6 +22181,81 @@
         "The Hacker News"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261202t081412z",
+      "timestamp": "2026-12-02T08:14:12.020Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, NVD and CISA KEV, Anthropic, OpenAI, MSRC, Google, AISI, NCSC, OWASP GenAI, Embrace The Red, Zenity, AIR, Wiz, Unit 42, Koi, Socket, JFrog, ReversingLabs, Check Point, Trail of Bits, Snyk, HiddenLayer, Hugging Face, repo-scan (5 candidates), GitHub trending, Hacker News, r/netsec and talk-scan; one item met the bar, AISI's Zero Energy cyber range result. paper-scan's arXiv queries all returned HTTP 403, so arXiv was searched by hand (cs.CR listings and Hugging Face Daily Papers) and no paper showed two signals. Most of the week's MCP advisories were GitHub database backfill of fixes released in August to October, so they fall outside the window.",
+      "counts": {
+        "added": 1,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "aisi-zero-energy-cyber-range",
+          "title": "Zero Energy: two Astra models solved AISI's hardest cyber range",
+          "category": "benchmark",
+          "severity": "info",
+          "note": "First independent evaluation showing two frontier models autonomously compromise a hardened simulated network with no planted attack path, published with same-day NCSC guidance that tells defenders to patch internet-facing services within hours."
+        }
+      ],
+      "updated": [
+        {
+          "id": "anthropic-lattice-quantum-cryptanalysis",
+          "title": "Anthropic: a Claude model found a quantum attack on module lattices",
+          "note": "Trail of Bits (Keegan Ryan) and Cloudflare (Bas Westerbaan) published independent assessments on 1 December 2026, both stating the lattice results do not threaten deployed ML-KEM or ML-DSA and that migration should continue."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "GitHub Advisory Database API",
+        "CISA Known Exploited Vulnerabilities catalog",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "Microsoft MSRC blog",
+        "blog.google/security",
+        "aisi.gov.uk/blog",
+        "ncsc.gov.uk/blogs",
+        "genai.owasp.org/news",
+        "embracethered.com/blog",
+        "labs.zenity.io",
+        "air.security/blog",
+        "wiz.io/blog",
+        "unit42.paloaltonetworks.com",
+        "socket.dev/blog",
+        "jfrog.com/blog",
+        "reversinglabs.com/blog",
+        "research.checkpoint.com",
+        "blog.trailofbits.com",
+        "snyk.io/blog",
+        "hiddenlayer.com/innovation-hub",
+        "simonwillison.net",
+        "blog.cloudflare.com",
+        "huggingface.co/blog",
+        "huggingface.co/papers",
+        "arxiv.org/list/cs.CR",
+        "repo-scan.json",
+        "github.com/trending",
+        "Hacker News front page and Algolia search",
+        "r/netsec weekly top",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }
