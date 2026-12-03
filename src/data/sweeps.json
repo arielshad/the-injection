@@ -22256,6 +22256,91 @@
         "talk-scan.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261203t103343z",
+      "timestamp": "2026-12-03T10:33:43.644Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Swept vendor and lab posts, GitHub Security Advisories, NVD, VulnCheck, Unit 42, Wiz, Trail of Bits, Socket, ReversingLabs, JFrog, Check Point, Zenity, Embrace The Red, Simon Willison, AISI, OWASP GenAI, Hugging Face, Hacker News front page and Show HN, GitHub trending, repo-scan (4 candidates), paper-scan (63 papers, 2 with two scanned signals) and talk-scan (30 videos). Added four items: a new argument-injection CVE in gemini-mcp-tool with no fix, Unit 42's analysis of the Neural Override RAT, the Black Hat USA 2026 recording of Rein Security's AI shopping assistant attack, and AISI's monitorability measurements.",
+      "counts": {
+        "added": 4,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "gemini-mcp-tool-model-argument-injection",
+          "title": "gemini-mcp-tool: the model parameter smuggles Gemini CLI flags",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A new CVE published inside the window against an MCP server with 2.3k GitHub stars that users install into Claude Code and Claude Desktop, with an official CVSS from the CNA, a named finder, and no patched release."
+        },
+        {
+          "id": "unit42-neural-override-rat",
+          "title": "Neural Override: a Telegram RAT asks an LLM for its next attack step",
+          "category": "research",
+          "severity": "info",
+          "note": "First analysis of a malware family whose control loop queries a model for its next action and rewrites its own source with model output, with named Unit 42 authors and network and persistence indicators a defender can hunt today."
+        },
+        {
+          "id": "rein-security-bye-bye-ai-talk",
+          "title": "Bye Bye AI: a shopping assistant's search box led to code execution",
+          "category": "talk",
+          "severity": "medium",
+          "note": "Conference talk recording published inside the window with original research: a working chain from indirect prompt injection through an intent classifier bypass to code execution in a production retail assistant, 25,939 views when talk-scan read the channel."
+        },
+        {
+          "id": "aisi-monitorability-trends",
+          "title": "Monitorability Trends: AISI finds agents better at evading monitors",
+          "category": "research",
+          "severity": "info",
+          "note": "Measured results from a government institute on agents evading action-only monitors and operating without visible reasoning, with printed percentages for two current models and a stated comparison against earlier ones."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD",
+        "VulnCheck advisories",
+        "unit42.paloaltonetworks.com",
+        "aisi.gov.uk",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "msrc.microsoft.com/blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "wiz.io/blog",
+        "blog.trailofbits.com",
+        "socket.dev/blog",
+        "reversinglabs.com/blog",
+        "jfrog.com/blog",
+        "research.checkpoint.com",
+        "hiddenlayer.com/research",
+        "embracethered.com",
+        "simonwillison.net",
+        "genai.owasp.org/news",
+        "huggingface.co/blog",
+        "Hacker News front page and Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts",
+        "talk-scan.ts",
+        "Black Hat YouTube channel"
+      ],
+      "windowDays": 7
     }
   ]
 }
