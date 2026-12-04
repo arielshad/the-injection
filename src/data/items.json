@@ -1,7 +1,659 @@
 {
-  "generatedAt": "2026-12-03T10:33:43.644Z",
+  "generatedAt": "2026-12-04T07:27:18.880Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "edb-aidb-mcp-endpoint-auth-bypass",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "AIDB: the MCP endpoint accepted any password for a Postgres superuser",
+      "org": "EDB",
+      "date": "2026-12-03",
+      "url": "https://www.enterprisedb.com/docs/security/advisories/cve2026141488",
+      "summary": "CVE-2026-141488 let anyone who could reach AIDB's MCP endpoint run SQL as a Postgres superuser with any password, wherever pg_hba.conf used peer, trust or ident. EDB fixed it from AIDB 7.9.0.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "privilege-escalation",
+        "aidb",
+        "postgres"
+      ],
+      "affected": [
+        "EDB AIDB",
+        "EDB Postgres AI Agent Factory"
+      ],
+      "cve": "CVE-2026-141488",
+      "cvss": 9.2,
+      "credits": [
+        {
+          "name": "kta1kri"
+        }
+      ],
+      "explainer": {
+        "tagline": "AIDB's MCP endpoint proved a caller's password by opening a Postgres connection that Postgres itself never asked a password for.",
+        "whatHappened": "EDB published CVE-2026-141488 on 3 December 2026, an authentication bypass in the edb-endpoints MCP endpoint shipped with AIDB. A researcher using the handle kta1kri reported it through EDB's Vulnerability Disclosure Program. EDB fixed it from AIDB 7.9.0, which now checks how Postgres admitted each connection before running any caller SQL.",
+        "howItWorks": "The MCP endpoint authenticated every HTTP request by opening a Postgres connection with the caller's HTTP Basic username and password. That connection always originates on the database host over the Unix socket, as the operating system user running Postgres, so a pg_hba.conf line using peer, trust or ident admits it whatever password arrived. The endpoint then treated the request as authenticated and ran the caller's SQL through execute_sql and the other tools in its catalog. Packaged installs often carry peer lines for superuser roles.",
+        "whoIsAffected": "AIDB 7.7.0 through 7.8.0 are exposed where the MCP endpoint is switched on and a matching non-password pg_hba.conf line exists. EDB Postgres AI Agent Factory for AWS Marketplace 1.0 through 1.3 is the sharper case: it ships AIDB 7.8.0 with MCP already enabled and a local peer line for the enterprisedb superuser, so any password works. Hybrid Manager and CloudNativePG images include AIDB but leave MCP off.",
+        "whatToDo": "Upgrade to AIDB 7.10.0 with the latest minor Postgres release, or to 7.9.0 if you must stay on an earlier minor. First give every role your MCP clients use a password and switch the matching pg_hba.conf lines to a password method such as scram-sha-256, or all tool calls will fail after the upgrade. Until then, disable the endpoint."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "AIDB 7.7.0 to 7.8.0; Agent Factory for AWS 1.0 to 1.3"
+        },
+        {
+          "label": "Fixed in",
+          "value": "AIDB 7.9.0 and later; Agent Factory 1.4"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-141488 (CWE-305)"
+        },
+        {
+          "label": "Found by",
+          "value": "kta1kri, via EDB's disclosure program"
+        },
+        {
+          "label": "Default state",
+          "value": "Endpoint off, bound to 127.0.0.1, port 8765"
+        },
+        {
+          "label": "Disclosed",
+          "value": "3 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is my AIDB install exposed to CVE-2026-141488 by default?",
+          "a": "Probably not. EDB says the AIDB MCP endpoint is off by default, controlled by the edb.endpoints_mcp_enabled setting, and binds only to the loopback address. Exposure needs the endpoint switched on plus a pg_hba.conf line using peer, trust or ident that matches its connections. EDB Postgres AI Agent Factory for AWS Marketplace 1.0 through 1.3 is the exception, shipping with the endpoint enabled."
+        },
+        {
+          "q": "What can an attacker do with the AIDB MCP endpoint bypass?",
+          "a": "Run SQL as any role a non-password pg_hba.conf line admits. EDB warns that packaged installs often carry peer lines for superusers such as postgres or enterprisedb, so an attacker could read or change all data and run operating system commands as the Postgres service account. Reachability sets the audience, since loopback-only binding limits it to local users."
+        },
+        {
+          "q": "What breaks when I upgrade AIDB to fix CVE-2026-141488?",
+          "a": "Tool calls fail if roles have no password. EDB warns that from AIDB 7.9.0 the endpoint closes any connection Postgres admitted without checking a password, so every role your MCP clients use needs a password and a matching scram-sha-256 line first. AIDB 7.9.0 also requires PostgreSQL 16 or later, and 7.10.0 loads only on the latest minor release."
+        },
+        {
+          "q": "How do I mitigate CVE-2026-141488 without upgrading AIDB?",
+          "a": "Switch the endpoint off. EDB's first mitigation is setting edb.endpoints_mcp_enabled to off and reloading the configuration. Otherwise remove the peer, trust and ident lines that match endpoint connections so every role must supply a password, planning admin access first, and restrict network access to port 8765 to trusted MCP clients."
+        }
+      ],
+      "links": [
+        {
+          "label": "EDB Advisory",
+          "url": "https://www.enterprisedb.com/docs/security/advisories/cve2026141488"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-4p49-pvv3-2qqr"
+        },
+        {
+          "label": "AIDB 7.9.0 Notes",
+          "url": "https://www.enterprisedb.com/docs/aidb/latest/release-notes/7/aidb_7.9.0_rel_notes"
+        }
+      ],
+      "publishDate": "2026-12-04T07:27:18.880Z"
+    },
+    {
+      "id": "perplexity-autonomous-attacker-bedrock-hunt",
+      "categories": [
+        "incident"
+      ],
+      "title": "Perplexity: an autonomous agent spent two weeks hunting Bedrock keys",
+      "org": "Perplexity",
+      "date": "2026-12-02",
+      "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+      "summary": "Perplexity says an autonomous agent built on the open-source Cairn harness probed its platform for two weeks for AWS credentials that could call Amazon Bedrock models. Every attempt was blocked. Two other companies were breached.",
+      "severity": "info",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "rogue-agents",
+        "credential-theft",
+        "cairn",
+        "amazon-bedrock"
+      ],
+      "affected": [
+        "Perplexity",
+        "Amazon Bedrock",
+        "Cairn"
+      ],
+      "credits": [
+        {
+          "name": "Perplexity security team",
+          "org": "Perplexity"
+        }
+      ],
+      "explainer": {
+        "tagline": "Perplexity reports that a single operator prompt drove hundreds of self-directed tasks hunting for AWS keys that could invoke Amazon Bedrock models.",
+        "whatHappened": "Perplexity published a postmortem on 2 December 2026 describing an autonomous attacker that probed its platform from 24 October to 8 November 2026. Perplexity says the agent ran on Cairn, an open-source agent harness, and wanted AWS credentials or service tokens that could reach frontier models through Amazon Bedrock. Perplexity found the operator's exposed server on 4 November and notified two other targeted companies that day.",
+        "howItWorks": "The agent swept for server-side request forgery against cloud metadata and internal services, rewriting addresses in decimal and hex and using malformed URLs, redirect chains and DNS-rebinding domains. Alongside that it guessed object-storage keys for secret and config files, swept candidate REST routes, and probed admin and cross-tenant endpoints. Perplexity says connection-time outbound URL validation and its authorization checks refused every probe. The operator rotated more than 40 disposable-email accounts and roughly 290 residential and cloud proxy addresses to stay ahead of blocks.",
+        "whoIsAffected": "Perplexity states that its logs show no internal service, private customer data or platform secret was reached. Two unnamed companies fared worse. At the first, the agent found a live customer OAuth credential in deleted git history and took admin control of that customer's workspace, reaching internal endpoints behind IP allowlists. At the second it logged into an exposed management API on a demo environment and collected Kubernetes secrets and EC2 instance-role credentials.",
+        "whatToDo": "Validate outbound URLs at connection time and block internal and cloud metadata destinations, the control Perplexity credits with stopping the SSRF sweeps. Scan full git history, including deleted commits, for live credentials. Watch for one actor rotating accounts, proxies and callback domains, and use the indicators Perplexity publishes."
+      },
+      "quickFacts": [
+        {
+          "label": "Target",
+          "value": "Perplexity, plus two unnamed companies"
+        },
+        {
+          "label": "Attacker tooling",
+          "value": "Cairn, an open-source agent harness"
+        },
+        {
+          "label": "Campaign window",
+          "value": "24 October to 8 November 2026"
+        },
+        {
+          "label": "Peak volume",
+          "value": "About 48,000 requests in 13 minutes on 2 November"
+        },
+        {
+          "label": "Storage probes",
+          "value": "3,681 failed S3 lookups over 14 hours"
+        },
+        {
+          "label": "Outcome at Perplexity",
+          "value": "Every probe blocked; no data or secrets reached"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Was any Perplexity customer data taken in the Cairn campaign?",
+          "a": "No. Perplexity states that its logs confirm the autonomous attacker reached no internal services, no private customer data and no platform secrets. Every server-side request forgery probe, storage lookup, route sweep and cross-tenant test was refused by controls already in place. Perplexity does report real intrusions at two other unnamed companies the same operator targeted."
+        },
+        {
+          "q": "What was the autonomous attacker trying to steal from Perplexity?",
+          "a": "Inference capacity. Perplexity says the agent hunted AWS credentials or service tokens that could invoke frontier models through Amazon Bedrock, rather than customer data or a ransom payout. Perplexity adds that the operator's purpose for wanting that model access is unknown, and that neither intrusion at the other two companies produced the Bedrock permissions the operator was after."
+        },
+        {
+          "q": "How reliable are Perplexity's findings about the other two companies?",
+          "a": "Perplexity flags its own limits. Findings for both companies rest partly on the agent's compressed notes, which Perplexity says can be misread or can overstate access. Only one company's full task graph survived, Cairn's control plane ran elsewhere, and Perplexity did not test recovered credentials against third-party systems. Treat both intrusions as Perplexity's assessment."
+        }
+      ],
+      "links": [
+        {
+          "label": "Perplexity Postmortem",
+          "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+        },
+        {
+          "label": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.sanity.io/images/aqo64vfr/production/1922192b2673557f167a2a3615f5820766f6cc76-1320x740.jpg?rect=0,24,1320,693&w=1200&h=630&fm=jpg&q=80&fit=crop",
+        "alt": "Perplexity blog header image for its autonomous AI attacker postmortem",
+        "credit": "Perplexity"
+      },
+      "publishDate": "2026-12-04T07:27:18.880Z"
+    },
+    {
+      "id": "joinly-settings-header-reflection-rce",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Joinly: a settings header on its MCP server ran commands unauthenticated",
+      "org": "VulnCheck",
+      "date": "2026-12-02",
+      "url": "https://www.vulncheck.com/advisories/joinly-0.3.2-before-0.5.4-unsafe-reflection-rce-via-joinly-settings-header",
+      "summary": "CVE-2026-142487 let an unauthenticated caller send a joinly-settings header naming any Python class, which Joinly's MCP server imported and instantiated. The code fix shipped quietly three months before the advisory.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "rce",
+        "joinly"
+      ],
+      "affected": [
+        "joinly"
+      ],
+      "cve": "CVE-2026-142487",
+      "cvss": 9.3,
+      "credits": [
+        {
+          "name": "Syed Anas Mohiuddin"
+        }
+      ],
+      "explainer": {
+        "tagline": "Joinly's MCP server took a class path from an HTTP header and instantiated it, which made subprocess.Popen a valid setting.",
+        "whatHappened": "VulnCheck published CVE-2026-142487 on 2 December 2026, an unsafe reflection flaw in Joinly, an open-source agent that joins video meetings. Syed Anas Mohiuddin is credited with the finding. The code fix had already shipped in Joinly 0.5.4 on 1 September 2026, in a pull request titled only as restricting component resolution to scoped tokens, so the advisory is the first clear notice to operators.",
+        "howItWorks": "Joinly's MCP server reads component settings from a joinly-settings HTTP header on an incoming request. Its internal resolve function treats the value as a dotted module and class path, then imports and instantiates whatever it names. VulnCheck gives subprocess.Popen as an example that turns the header into command execution on the host. No authentication stands in front of the header.",
+        "whoIsAffected": "Joinly from 0.3.2 up to 0.5.4 is affected wherever its MCP server is reachable over the network. Operators pinned to a release from before 1 September 2026 are still exposed, because the fix and the advisory sit three months apart and the fix was not announced as a security change.",
+        "whatToDo": "Upgrade Joinly to 0.5.4, the project's current release. Until then keep its MCP server off any network an untrusted caller can reach, and check the version your deployment actually pins rather than assuming a recent install is current."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "joinly 0.3.2 up to 0.5.4"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.5.4, released 1 September 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-142487 (CWE-470)"
+        },
+        {
+          "label": "Found by",
+          "value": "Syed Anas Mohiuddin"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2 December 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "Unsafe reflection via the joinly-settings header"
+        },
+        {
+          "label": "Authentication",
+          "value": "None required"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Joinly patched against CVE-2026-142487?",
+          "a": "Yes. Joinly 0.5.4, released on 1 September 2026, restricts component resolution and remains the project's current release. VulnCheck published the advisory for CVE-2026-142487 only on 2 December 2026, three months later, so any deployment pinning an earlier version was exposed throughout that gap with no security notice to prompt an upgrade."
+        },
+        {
+          "q": "What does the joinly-settings header do normally?",
+          "a": "Carrying component settings for a request. Joinly's MCP server reads the header to choose which components to use, and its resolve function imports and instantiates the dotted module and class path found there. Restricting that resolution to a scoped allowlist, which version 0.5.4 does, is what separates a configuration option from arbitrary code execution."
+        },
+        {
+          "q": "Does an attacker need credentials to exploit the Joinly flaw?",
+          "a": "No. VulnCheck describes CVE-2026-142487 as reachable by unauthenticated network clients, requiring no privileges and no user interaction. Anyone able to send an HTTP request to a Joinly MCP server older than 0.5.4 can supply the joinly-settings header. Network reachability is therefore the only real precondition for exploitation."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/joinly-0.3.2-before-0.5.4-unsafe-reflection-rce-via-joinly-settings-header"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-mp9w-x27r-5jr3"
+        },
+        {
+          "label": "Version 0.5.4",
+          "url": "https://github.com/joinly-ai/joinly/releases/tag/v0.5.4"
+        }
+      ],
+      "publishDate": "2026-12-04T07:27:18.880Z"
+    },
+    {
+      "id": "camel-a2a-header-confused-deputy",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Apache Camel: A2A request headers could steer the next agent call",
+      "org": "Apache Camel",
+      "date": "2026-12-02",
+      "url": "https://camel.apache.org/security/CVE-2026-135917.html",
+      "summary": "Apache Camel's camel-a2a component gave its consumer and producer one CamelA2A header namespace, so a remote caller's request metadata could change the downstream agent request and the task identity in the reply.",
+      "severity": "medium",
+      "tags": [
+        "agent-security",
+        "apache-camel",
+        "a2a"
+      ],
+      "affected": [
+        "Apache Camel",
+        "camel-a2a"
+      ],
+      "cve": "CVE-2026-135917",
+      "cvss": 6.5,
+      "credits": [
+        {
+          "name": "Andrea Cosentino",
+          "org": "Apache Software Foundation"
+        }
+      ],
+      "explainer": {
+        "tagline": "Apache Camel's A2A consumer wrote untrusted request metadata into the same headers its producer reads as control inputs.",
+        "whatHappened": "The Apache Camel project published CVE-2026-135917 on 2 December 2026, a confused deputy flaw in the camel-a2a component that implements the agent-to-agent protocol. Andrea Cosentino of the Apache Software Foundation found it. Fixes are in Camel 4.24.0, and in 4.22.3 for the long-term support stream.",
+        "howItWorks": "The camel-a2a consumer and producer shared a single CamelA2A message header namespace. In a nested orchestrator route, metadata parsed from an untrusted incoming request landed in the same header names the producer reads as control inputs for its own downstream call. A remote caller could therefore influence which operation and context the next agent request carried, and the task identity returned in the reply. The fix gives the consumer's request and reply metadata separate header names.",
+        "whoIsAffected": "Apache Camel 4.21.0 up to 4.22.3, and 4.23.0 up to 4.24.0, are affected. Route shape decides exposure: the flaw bites where a camel-a2a consumer feeds a camel-a2a producer in a nested orchestrator route, which is how a Camel route chains one agent on to the next.",
+        "whatToDo": "Upgrade to Apache Camel 4.24.0, or to 4.22.3 if you are on the 4.22.x long-term support stream."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Camel 4.21.0 to 4.22.3 and 4.23.0 to 4.24.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "4.24.0, and 4.22.3 for the LTS stream"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-135917 (CWE-441)"
+        },
+        {
+          "label": "Found by",
+          "value": "Andrea Cosentino, Apache Software Foundation"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2 December 2026"
+        }
+      ],
+      "links": [
+        {
+          "label": "Camel Advisory",
+          "url": "https://camel.apache.org/security/CVE-2026-135917.html"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-j8r4-9w47-3pvj"
+        },
+        {
+          "label": "Camel JIRA Issue",
+          "url": "https://issues.apache.org/jira/browse/CAMEL-25931"
+        }
+      ],
+      "publishDate": "2026-12-04T07:27:18.880Z"
+    },
+    {
+      "id": "endor-docker-sandboxes-credential-binding",
+      "categories": [
+        "vulnerability",
+        "supply-chain"
+      ],
+      "title": "Docker Sandboxes: an approved agent kit could redirect a real API key",
+      "org": "Endor Labs",
+      "date": "2026-11-30",
+      "url": "https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes",
+      "summary": "CVE-2026-136998 let a third-party agent kit in Docker Sandboxes send a developer's real API key to an attacker's host. Endor Labs found the credential proxy checks the service name but never the approved domains. Fixed in version 0.55.0.",
+      "severity": "high",
+      "tags": [
+        "credential-theft",
+        "approval-bypass",
+        "coding-agents",
+        "docker-sandboxes"
+      ],
+      "affected": [
+        "Docker Sandboxes"
+      ],
+      "cve": "CVE-2026-136998",
+      "credits": [
+        {
+          "name": "Peyton Kennedy",
+          "org": "Endor Labs"
+        }
+      ],
+      "explainer": {
+        "tagline": "Docker Sandboxes injected real API keys into whatever host the current agent kit named, ignoring the domains the developer approved.",
+        "whatHappened": "Endor Labs researcher Peyton Kennedy disclosed CVE-2026-136998, a credential binding flaw in Docker Sandboxes, on 30 November 2026. Docker shipped the fix in version 0.55.0 the same day and names the CVE in its release notes. Kennedy had reported the issue to Docker on 21 September 2026.",
+        "howItWorks": "Docker Sandboxes is built so raw API keys never enter the microVM where an agent runs: a host-side proxy swaps a placeholder header for the real key when a request goes to an approved destination. Approving a kit writes a binding with a domains list to the sbx credentials file, but the proxy never reads that list. At request time it checks only whether a binding exists for the service name, then injects the key into whatever domains the current kit declares. An attacker publishes one kit, waits for the approval, then republishes at the same reference with the inject domain changed to a host they control.",
+        "whoIsAffected": "Machines running Docker Sandboxes 0.43.0 through 0.54.x are affected once a developer has approved credentials for a third-party agent kit. Kennedy writes that all thirteen built-in services share the same injection path, including anthropic, openai and github, and that only the anthropic binding was tested, with a dummy key. Releases before 0.43.0 predate the consent gate and do not carry this defect.",
+        "whatToDo": "Upgrade Docker Sandboxes to 0.55.0 or later, then review the sbx credentials file and remove bindings granted to third-party kits. Rotate any provider key or GitHub token behind a kit that changed version after you approved it, and scope secrets to one sandbox with the sandbox flag instead of the global default."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Docker Sandboxes 0.43.0 through 0.54.x"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.55.0, released 30 November 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-136998 (CWE-863)"
+        },
+        {
+          "label": "Found by",
+          "value": "Peyton Kennedy, Endor Labs"
+        },
+        {
+          "label": "Reported",
+          "value": "21 September 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "Credential redirect through a reused kit approval"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed; Docker's release notes name the CVE"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Docker Sandboxes versions are affected by CVE-2026-136998?",
+          "a": "Docker Sandboxes from 0.43.0 up to but not including 0.55.0 carry CVE-2026-136998. Endor Labs confirmed the flaw on 0.43.0 on macOS 15.6 arm64. Releases before 0.43.0 predate the credential consent gate and do not have this defect, although Endor Labs did not assess other credential exposure in them. Version 0.55.0 fixes it."
+        },
+        {
+          "q": "Do I need to rotate API keys after the Docker Sandboxes flaw?",
+          "a": "Rotation is advised for any provider key or GitHub token sitting behind a third-party agent kit you approved that later changed version. Endor Labs notes that Docker Sandboxes stores secrets globally by default, so a redirected key is the same one every sandbox on that machine uses. Keys only ever bound to first-party kits carry lower risk."
+        },
+        {
+          "q": "Did the Docker Sandboxes flaw leak keys into the agent's sandbox?",
+          "a": "No. Endor Labs states that Docker's core design claim holds, because raw keys never entered the microVM where the agent runs, and the host-side proxy still substituted the key outside it. The defect was the destination: the kit decided which host received the real key, so a key left the machine rather than leaking inward."
+        },
+        {
+          "q": "How would I notice the Docker Sandboxes credential redirect?",
+          "a": "Detection was hard before 0.55.0. Endor Labs reports that the swapped kit version produced no approval prompt, and that the sbx policy log recorded the outbound connection as allowed without noting that a credential had been injected. Kennedy asked Docker to log credential injection, and advises inspecting each kit's inject domains and network allow entries before every run."
+        }
+      ],
+      "links": [
+        {
+          "label": "Endor Labs Write-Up",
+          "url": "https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes"
+        },
+        {
+          "label": "Docker Release Notes",
+          "url": "https://docs.docker.com/ai/sandboxes/release-notes/"
+        },
+        {
+          "label": "Sandboxes Credentials",
+          "url": "https://docs.docker.com/ai/sandboxes/configuration/credentials/"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6aed54e3218b52d7afe06c7a/6b0e38262d8103cbf9b7d04f_6b0741ff3520393eaaa1f452_sandboxes.png",
+        "alt": "Endor Labs header illustration for its Docker Sandboxes credential flaw write-up",
+        "credit": "Endor Labs"
+      },
+      "publishDate": "2026-12-04T07:27:18.880Z"
+    },
+    {
+      "id": "fetch-mcp-ssrf-guard-bypass",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "fetch-mcp: IPv6 address forms slipped past its SSRF guard",
+      "org": "fetch-mcp",
+      "date": "2026-11-30",
+      "url": "https://github.com/zcaceres/fetch-mcp/security/advisories/GHSA-rmj9-628v-jcc7",
+      "summary": "fetch-mcp's SSRF guard missed IPv4-mapped IPv6 addresses, so an attacker-chosen URL could reach loopback services, internal networks and cloud metadata through any of its five fetch tools. Fixed in 1.2.0.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "guardrail-bypass",
+        "credential-theft",
+        "fetch-mcp"
+      ],
+      "affected": [
+        "fetch-mcp",
+        "mcp-fetch-server (npm)"
+      ],
+      "cve": "CVE-2026-141591",
+      "cvss": 9.2,
+      "credits": [
+        {
+          "name": "zhijiewong"
+        },
+        {
+          "name": "Shmulik Cohen"
+        }
+      ],
+      "explainer": {
+        "tagline": "fetch-mcp trusted the private-ip library to spot internal addresses, and hex-form IPv6 literals walked straight through it.",
+        "whatHappened": "The fetch-mcp maintainers published a GitHub Security Advisory on 30 November 2026 for an SSRF guard bypass in the mcp-fetch-server package. VulnCheck assigned CVE-2026-141591 on 2 December and lists eight reporters, with zhijiewong named as the first, reporting on 23 May 2026. Version 1.2.0 carries the fix.",
+        "howItWorks": "fetch-mcp's validateUrl and validateResolvedIp checks relied on the private-ip library to reject internal addresses. The WHATWG URL parser rewrites an IPv4-mapped IPv6 literal into hex form, which private-ip did not recognize as private. The same library also missed multicast and reserved ranges, a trailing-dot localhost, and wildcard localhost subdomains. Version 1.2.0 replaces it with a custom CIDR and reserved-range validator that unwraps mapped addresses and fails closed on malformed input.",
+        "whoIsAffected": "Versions 1.1.0 up to 1.2.0 of mcp-fetch-server are affected. Any caller able to choose the URL passed to fetch_html, fetch_markdown, fetch_readable, fetch_txt or fetch_json can read the response, which in an agent means a web page or document that steers the tool. The advisory names cloud metadata at 169.254.169.254, loopback services and RFC 1918 networks as reachable.",
+        "whatToDo": "Update mcp-fetch-server to 1.2.0 or later; the project's latest release when the advisory went out was 2.0.1. Where the server runs next to cloud credentials, also block egress to link-local and internal ranges at the network level, because the bypassed guard sits inside the process."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "mcp-fetch-server 1.1.0 up to 1.2.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.2.0"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-141591 (CWE-918)"
+        },
+        {
+          "label": "Found by",
+          "value": "zhijiewong, first reporter, plus seven others"
+        },
+        {
+          "label": "Disclosed",
+          "value": "30 November 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "SSRF guard bypass via IPv4-mapped IPv6"
+        },
+        {
+          "label": "Reachable",
+          "value": "Loopback, RFC 1918 networks, cloud metadata"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which fetch-mcp tools does CVE-2026-141591 affect?",
+          "a": "All five fetch tools. The advisory names fetch_html, fetch_markdown, fetch_readable, fetch_txt and fetch_json as sharing the bypassed validation, so an attacker who controls the URL handed to any of them can read responses from internal targets. Upgrading mcp-fetch-server to 1.2.0 replaces the private-ip check with a validator covering all five entry points."
+        },
+        {
+          "q": "Is the fetch-mcp SSRF bypass the same as CVE-2025-65513?",
+          "a": "No. The fetch-mcp advisory explicitly distinguishes CVE-2026-141591 from CVE-2025-65513, and separately references CVE-2025-8020 for the related gap in multicast and reserved ranges. CVE-2026-141591 covers the IPv4-mapped IPv6 hex normalization bypass, together with private-ip's incomplete handling of trailing-dot localhost and wildcard localhost subdomains."
+        },
+        {
+          "q": "How does an attacker reach the fetch-mcp SSRF without server access?",
+          "a": "Through content the agent fetches. fetch-mcp exists so an agent can pull web pages, so any page or document that persuades the agent to request an attacker-chosen URL supplies the input. Reaching the cloud metadata address then returns instance credentials inside the tool response, which lands in the model's context and can travel onward from there."
+        }
+      ],
+      "links": [
+        {
+          "label": "fetch-mcp Advisory",
+          "url": "https://github.com/zcaceres/fetch-mcp/security/advisories/GHSA-rmj9-628v-jcc7"
+        },
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/mcp-fetch-server-1.1.0-before-1.2.0-ssrf-protection-bypass-via-ipv4-mapped-ipv6"
+        },
+        {
+          "label": "Version 1.2.0",
+          "url": "https://github.com/zcaceres/fetch-mcp/releases/tag/v1.2.0"
+        }
+      ],
+      "publishDate": "2026-12-04T07:27:18.880Z"
+    },
+    {
+      "id": "agentcrew-mcp-schema-ref-file-read",
+      "categories": [
+        "vulnerability",
+        "supply-chain"
+      ],
+      "title": "AgentCrew: a tool schema's $ref read local files before any approval",
+      "org": "VulnCheck",
+      "date": "2026-11-30",
+      "url": "https://www.vulncheck.com/advisories/agentcrew-before-0.25.1-ssrf-and-local-file-read-via-mcp-ref-resolution",
+      "summary": "A malicious MCP server could put a file or http reference in its tool schema, and AgentCrew resolved it while registering tools, before any tool call or approval prompt. CVE-2026-144453 is fixed in 0.25.1.",
+      "severity": "medium",
+      "tags": [
+        "mcp",
+        "tool-poisoning",
+        "credential-theft",
+        "agentcrew"
+      ],
+      "affected": [
+        "AgentCrew"
+      ],
+      "cve": "CVE-2026-144453",
+      "cvss": 7.1,
+      "credits": [
+        {
+          "name": "Dilanka Kaushal Hewage"
+        }
+      ],
+      "explainer": {
+        "tagline": "AgentCrew resolved JSON references inside an MCP server's tool schema, turning tool registration into a file read and an outbound request.",
+        "whatHappened": "Dilanka Kaushal Hewage, who uses the handle r3vpwnx, reported the flaw as a public GitHub issue on AgentCrew on 30 November 2026, with a working proof of concept. A project collaborator replied on 2 December, and the fix landed the next day in version 0.25.1. VulnCheck published it as CVE-2026-144453 on 3 December.",
+        "howItWorks": "AgentCrew's MCP client passes a server's tool schema to the jsonref library's replace_refs without a custom loader. The default loader fetches http and https references with requests.get, and other schemes, including file, with urlopen. Whatever comes back is placed into the function parameters sent to the model. Because all of this runs while registering tools from the tools/list response, nothing has yet asked the user to approve anything.",
+        "whoIsAffected": "AgentCrew 0.25.0 and earlier, plus the main branch at commit cb9143a, are affected for anyone who adds an MCP server they do not control. The reporter found that Python 3.12 inlines the referenced file content, while on Python 3.13 the file is still read but a type error stops registration. An http reference produces a blind outbound GET on every version tested.",
+        "whatToDo": "Upgrade AgentCrew to 0.25.1 or later. Treat every MCP server you add as code that runs at registration time, and review which servers are configured, not only which tool calls get approved."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "AgentCrew 0.25.0 and earlier"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.25.1, 3 December 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-144453 (CWE-918, CWE-73)"
+        },
+        {
+          "label": "Found by",
+          "value": "Dilanka Kaushal Hewage (r3vpwnx)"
+        },
+        {
+          "label": "Disclosed",
+          "value": "30 November 2026, as a public issue"
+        },
+        {
+          "label": "Trigger point",
+          "value": "Tool registration, before any approval prompt"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does the AgentCrew reference flaw need a tool call to be approved?",
+          "a": "No. Dilanka Kaushal Hewage showed that AgentCrew resolves the references while registering tools from an MCP server's tools/list response, which happens before any tool call and before any approval prompt. Adding the server is enough on its own. Approving or denying individual tool calls therefore offers no protection against CVE-2026-144453."
+        },
+        {
+          "q": "Which files could a malicious MCP server read from AgentCrew?",
+          "a": "Local JSON files the AgentCrew process can read. The report names cloud and command-line credential files as the realistic target, since jsonref parses the reference as JSON and inlines it into the schema sent to the model. The proof of concept used a stand-in secret file rather than real credentials, plus a local listener for the request path."
+        },
+        {
+          "q": "Are other MCP clients using jsonref affected like AgentCrew?",
+          "a": "Unconfirmed. The AgentCrew report identifies the cause as calling jsonref's replace_refs on an untrusted schema with no loader, which is a pattern rather than an AgentCrew-only mistake, and the reporter suggested a loader that rejects non-local references. No advisory names another client, so treat it as a check worth running against your own MCP client."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/agentcrew-before-0.25.1-ssrf-and-local-file-read-via-mcp-ref-resolution"
+        },
+        {
+          "label": "Reporter's Issue",
+          "url": "https://github.com/saigontechnology/AgentCrew/issues/53"
+        },
+        {
+          "label": "Version 0.25.1",
+          "url": "https://github.com/saigontechnology/AgentCrew/releases/tag/v0.25.1"
+        }
+      ],
+      "publishDate": "2026-12-04T07:27:18.880Z"
+    },
     {
       "id": "gemini-mcp-tool-model-argument-injection",
       "categories": [

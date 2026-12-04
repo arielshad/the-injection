@@ -22341,6 +22341,108 @@
         "Black Hat YouTube channel"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261204t072718z",
+      "timestamp": "2026-12-04T07:27:18.880Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, VulnCheck, NVD, EDB, Docker, Endor Labs, Perplexity, Anthropic, OpenAI, AISI, MSRC, Embrace The Red, Simon Willison, AIR, Zenity, Wiz, Hugging Face, OWASP, Hacker News, github.com/trending, repo-scan (4 candidates), paper-scan (66 papers, 1 with two signals) and talk-scan. Added seven items: the Docker Sandboxes credential binding flaw, Perplexity's autonomous attacker postmortem, and five disclosed flaws in MCP servers and agent runtimes.",
+      "counts": {
+        "added": 7,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "endor-docker-sandboxes-credential-binding",
+          "title": "Docker Sandboxes: an approved agent kit could redirect a real API key",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Named researcher, full mechanism write-up, vendor fix shipped and the CVE named in Docker's own release notes; the strongest AI dev security disclosure in the window."
+        },
+        {
+          "id": "perplexity-autonomous-attacker-bedrock-hunt",
+          "title": "Perplexity: an autonomous agent spent two weeks hunting Bedrock keys",
+          "category": "incident",
+          "severity": "info",
+          "note": "First-party postmortem of an autonomous agent campaign with published figures, indicators and explicit caveats, plus two confirmed intrusions elsewhere."
+        },
+        {
+          "id": "edb-aidb-mcp-endpoint-auth-bypass",
+          "title": "AIDB: the MCP endpoint accepted any password for a Postgres superuser",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Vendor advisory with a named reporter and a shipped-enabled AWS Marketplace configuration where any password admits a Postgres superuser."
+        },
+        {
+          "id": "fetch-mcp-ssrf-guard-bypass",
+          "title": "fetch-mcp: IPv6 address forms slipped past its SSRF guard",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Maintainer advisory plus a CNA record for an 835-star MCP server, with cloud metadata reachable through all five fetch tools."
+        },
+        {
+          "id": "agentcrew-mcp-schema-ref-file-read",
+          "title": "AgentCrew: a tool schema's $ref read local files before any approval",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "The mechanism is the news: an MCP server's tool schema resolved references at registration, before any approval prompt, and the pattern is not AgentCrew-specific."
+        },
+        {
+          "id": "joinly-settings-header-reflection-rce",
+          "title": "Joinly: a settings header on its MCP server ran commands unauthenticated",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Unauthenticated code execution in a reachable MCP server, with the public advisory arriving three months after a silent fix."
+        },
+        {
+          "id": "camel-a2a-header-confused-deputy",
+          "title": "Apache Camel: A2A request headers could steer the next agent call",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A header namespace collision in an agent-to-agent component, found and credited by an Apache committer, with fixes in both active streams."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "supply-chain",
+        "incident",
+        "attack",
+        "research",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "VulnCheck advisories",
+        "endorlabs.com",
+        "docs.docker.com",
+        "enterprisedb.com security advisories",
+        "camel.apache.org/security",
+        "perplexity.ai/hub/blog",
+        "anthropic.com/news",
+        "openai.com/index",
+        "aisi.gov.uk/blog",
+        "msrc.microsoft.com/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "air.security/blog",
+        "wiz.io/blog",
+        "zenity.io/blog",
+        "huggingface.co/blog",
+        "genai.owasp.org/news",
+        "Hacker News (Algolia, prompt injection and AI security)",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + HF Daily Papers)",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }
