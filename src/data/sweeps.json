@@ -22539,6 +22539,90 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261204t230538z",
+      "timestamp": "2026-12-04T23:05:38.750Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Searched repo-scan (5 candidates), paper-scan (57 papers in window), talk-scan (36 videos across 22 channels), GitHub trending, Hacker News, PortSwigger, Apiiro, Knostic, Checkmarx, Equixly, Hugging Face, arXiv, the CodeQL changelog and the week's dated category searches. Added five items: the attestation prompt injections aimed at AI testing agents, two papers, an AI pentest platform and UT Austin's verified-policy harness work. Left out as older than the window: Apiiro's MIOU malicious MCP server campaign (26 November), Knostic's @guicai777/mcp-doctor package (20 November), Checkmarx's SkillSpector bypass (11 November), the Hugging Face 2 GiB scanner gap (GitHub issue opened 2 October) and CodeQL 2.27.5 (19 November). Left out as already covered: gguf-radar, which is already linked from the Malspark GGUF item. Apiiro's 1 December Go trojan post returned only navigation chrome to a fetch, so it was dropped rather than cited unread.",
+      "counts": {
+        "added": 5,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "portswigger-target-attestation-injection",
+          "title": "PortSwigger: a bounty target prompt-injected the tester's AI agent",
+          "category": "attack",
+          "severity": "medium",
+          "note": "First-hand disclosure by a recognized researcher of a new pattern, remote content prompt-injecting the AI agent that reads it, corroborated by a second report against a major cloud vendor's CLI and a vendor statement."
+        },
+        {
+          "id": "shanghai-ai-lab-agentdog2",
+          "title": "AgentDoG2: open guard models that judge a finished agent run",
+          "category": "research",
+          "severity": "info",
+          "note": "Paper bar met twice: 111 Hugging Face Daily Papers upvotes and openly released Apache 2.0 weights a defender can self-host as an agent safety judge."
+        },
+        {
+          "id": "selfguard-multimodal-jailbreak-detection",
+          "title": "SelfGuard: a jailbreak detector trained only on benign data",
+          "category": "research",
+          "severity": "info",
+          "note": "Paper bar met twice: accepted at NeurIPS 2026 and code released under MIT, with printed detection numbers against nine other detectors."
+        },
+        {
+          "id": "ut-austin-ext-verified-agent-policies",
+          "title": "ext: UT Austin verifies the policies an agent writes for itself",
+          "category": "research",
+          "severity": "info",
+          "note": "Measured finding that every agent-written spending guard in the Exo harness passed review and failed enforcement, from a named university team, on the Hacker News front page."
+        },
+        {
+          "id": "capture0x-redwitness",
+          "title": "redwitness: an open AI pentest platform that replays its findings",
+          "category": "tool",
+          "severity": "info",
+          "note": "Repo bar met twice: over 100 stars and a maintainer with linkable earlier security work, with real install and usage steps, an AGPL license and its own engine rather than a wrapper."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "repo-scan.json (5 candidates)",
+        "paper-scan.ts (57 candidates, arXiv + Hugging Face Daily Papers)",
+        "talk-scan.ts (36 videos, 22 channels)",
+        "github.com/trending (weekly)",
+        "Hacker News front page",
+        "PortSwigger Research",
+        "V2EX",
+        "Sina (Weibo repost of the Alibaba Cloud statement)",
+        "Equixly",
+        "Aviatrix Threat Research Center",
+        "The Hacker News",
+        "Knostic",
+        "Checkmarx Zero",
+        "Apiiro blog",
+        "huggingface/hub-docs issues",
+        "Hugging Face (AI45Research models, papers)",
+        "arXiv cs.CR and cs.AI",
+        "codeql.github.com changelog",
+        "GitHub (gh-repo-meta on gguf-radar, redwitness, SelfGuard, Claude-BugHunter, heretic)"
+      ],
+      "windowDays": 7
     }
   ]
 }
