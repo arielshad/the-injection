@@ -22443,6 +22443,102 @@
         "talk-scan.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261204t161050z",
+      "timestamp": "2026-12-04T16:10:50.848Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (two pages of MCP and agent results, 27 November to 4 December), VulnCheck, NVD, AWS and IBM bulletins, Anthropic, OpenAI, UK AISI, CAISI, CISA, Canada's Cyber Centre, OWASP GenAI, MSRC, Google GTIG, Unit 42, Wiz, AIR, Zenity, HiddenLayer, Trail of Bits, Check Point, NCC, Lakera, Invariant, ReversingLabs, JFrog, Socket, Snyk, Hugging Face, Hacker News, GitHub trending, repo-scan (4 candidates), paper-scan (60 papers) and talk-scan. Added four items: an unpatched project-config command execution flaw in claw-code, CISA's first alert on agentic offensive frameworks, a LangBot MCP sandbox escape and an AWS HealthOmics MCP linter hijack.",
+      "counts": {
+        "added": 4,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "fluid-attacks-claw-code-project-mcp-config",
+          "title": "claw-code: a repo's own config starts MCP servers before any prompt",
+          "category": "vulnerability",
+          "severity": "critical",
+          "note": "Unpatched command execution in a very widely used coding agent, triggered by one normal action, with a named researcher and a vendor timeline."
+        },
+        {
+          "id": "cisa-agentic-offensive-frameworks-alert",
+          "title": "CISA: agentic attack frameworks hit US federal and state networks",
+          "category": "incident",
+          "severity": "medium",
+          "note": "First CISA alert on agentic offensive frameworks, and the first US government confirmation of incidents at federal and SLTT bodies; distinct from the Swiss NCSC and CSIRT Italia items already in the feed."
+        },
+        {
+          "id": "langbot-mcp-stdio-symlink-escape",
+          "title": "LangBot: symlinks in MCP staging let sandboxed code touch host files",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A CNA-published sandbox escape in a 19k-star agent platform, with the fix commit and release identifiable."
+        },
+        {
+          "id": "aws-healthomics-mcp-linter-search-path",
+          "title": "AWS HealthOmics MCP Server: a workflow bundle could hijack its linter",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "Official AWS bulletin with a named reporter, a fixed version and three concrete workarounds."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "VulnCheck advisories",
+        "NVD",
+        "AWS security bulletins",
+        "IBM security bulletins",
+        "fluidattacks.com advisories",
+        "cisa.gov alerts",
+        "cyber.gc.ca",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "aisi.gov.uk",
+        "nist.gov/caisi",
+        "genai.owasp.org",
+        "microsoft.com/msrc/blog",
+        "cloud.google.com threat intelligence",
+        "unit42.paloaltonetworks.com",
+        "wiz.io/blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "hiddenlayer.com research",
+        "blog.trailofbits.com",
+        "research.checkpoint.com",
+        "nccgroup.com research blog",
+        "lakera.ai/blog",
+        "invariantlabs.ai/blog",
+        "reversinglabs.com/blog",
+        "jfrog.com/blog",
+        "socket.dev/blog",
+        "snyk.io/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "huggingface.co/models prompt-injection search",
+        "Hacker News front page and Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan (arXiv and HF Daily Papers)",
+        "talk-scan"
+      ],
+      "windowDays": 7
     }
   ]
 }

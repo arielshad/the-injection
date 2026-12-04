@@ -1,7 +1,362 @@
 {
-  "generatedAt": "2026-12-04T07:27:18.880Z",
+  "generatedAt": "2026-12-04T16:10:50.848Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "langbot-mcp-stdio-symlink-escape",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "LangBot: symlinks in MCP staging let sandboxed code touch host files",
+      "org": "VulnCheck",
+      "date": "2026-12-04",
+      "url": "https://www.vulncheck.com/advisories/langbot-through-4.11.9-symlink-following-via-mcp-stdio-workspace-staging",
+      "summary": "LangBot 4.11.9 and earlier stage MCP stdio workspaces on the host without resolving symlinks, so code inside the Box sandbox can make the host delete or overwrite files outside it with LangBot's service privileges.",
+      "severity": "medium",
+      "cve": "CVE-2026-144586",
+      "cvss": 7.2,
+      "tags": [
+        "mcp",
+        "sandbox-escape",
+        "agent-security",
+        "langbot"
+      ],
+      "affected": [
+        "LangBot"
+      ],
+      "credits": [
+        {
+          "name": "Zachariah Mithani",
+          "org": "AploSec"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-144586 is a sandbox escape in LangBot: a symlink planted inside the sandbox redirects the host's own file operations.",
+        "whatHappened": "VulnCheck published the advisory and assigned CVE-2026-144586 on 4 December 2026, crediting Zachariah Mithani of AploSec. LangBot 4.11.9 and every earlier version are in scope. VulnCheck scores the flaw 7.2 on CVSS 4.0 and 8.2 on CVSS 3.1, and classifies it as CWE-59, improper link resolution before file access.",
+        "howItWorks": "Symlink following is the mechanism. LangBot stages an MCP stdio workspace by copying and clearing directories on the host, and VulnCheck reports that code running inside the Box sandbox can replace the .mcp, process or workspace path components with symlinks. The host's rmtree and copytree calls then follow those links, so they delete or overwrite arbitrary host paths with LangBot's service privileges.",
+        "whoIsAffected": "Self-hosted LangBot deployments on 4.11.9 or earlier are affected, per VulnCheck. The exposed group is narrower than the version range suggests: an attacker needs code execution inside the Box sandbox first, which in practice means an untrusted plugin, agent or model-driven tool call already runs there.",
+        "whatToDo": "Upgrade past 4.11.9. VulnCheck states no fixed version and cites pull request 3284, merged into master on 30 November 2026, which moves the Box subsystem to a network-only design and removes the host-mount and local-mount configuration options. LangBot released v4.12.0 on 4 December 2026, whose notes list stronger workspace isolation. Until you upgrade, treat anything that can run code in the Box sandbox as able to write to the host."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "LangBot 4.11.9 and earlier"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-144586, CVSS 4.0 base score 7.2, published by VulnCheck"
+        },
+        {
+          "label": "Fix",
+          "value": "No fixed version stated; pull request 3284 merged 30 November 2026, v4.12.0 released 4 December 2026"
+        },
+        {
+          "label": "Found by",
+          "value": "Zachariah Mithani, AploSec"
+        },
+        {
+          "label": "Disclosed",
+          "value": "4 December 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "Symlink following during MCP stdio workspace staging"
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/langbot-through-4.11.9-symlink-following-via-mcp-stdio-workspace-staging"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-3h45-7r83-fvc4"
+        },
+        {
+          "label": "LangBot PR 3284",
+          "url": "https://github.com/langbot-app/LangBot/pull/3284"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_LangBot+through+4.11.9+Symlink+Following+via+MCP+stdio+Workspace+Staging,date_2026-12-04,headline_Advisories,cves_CVE-2026-144586,props_eyJhZmZlY3RpbmciOlsiTGFuZ0JvdCA8PSA0LjExLjkiXX0,severity_HIGH,cvss_7.2,p_Ii9hZHZpc29yaWVzL2xhbmdib3QtdGhyb3VnaC00LjExLjktc3ltbGluay1mb2xsb3dpbmctdmlhLW1jcC1zdGRpby13b3Jrc3BhY2Utc3RhZ2luZyI,s_9a5WmPCD_cBjYHfQ.png",
+        "alt": "VulnCheck advisory card for CVE-2026-144586 in LangBot",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-04T16:10:50.848Z"
+    },
+    {
+      "id": "aws-healthomics-mcp-linter-search-path",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "AWS HealthOmics MCP Server: a workflow bundle could hijack its linter",
+      "org": "Amazon Web Services",
+      "date": "2026-12-02",
+      "url": "https://aws.amazon.com/security/security-bulletins/2026-208-aws/",
+      "summary": "The AWS HealthOmics MCP Server's workflow linting tools could load a Python file from the bundle being linted instead of the real linter, so a crafted bundle could run code as the user running the server. Fixed in 0.1.10.",
+      "severity": "medium",
+      "cve": "CVE-2026-142134",
+      "cvss": 8.4,
+      "tags": [
+        "mcp",
+        "rce",
+        "agent-security",
+        "aws"
+      ],
+      "affected": [
+        "AWS HealthOmics MCP Server"
+      ],
+      "credits": [
+        {
+          "name": "Bryan Porras Blanch"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-142134 let a crafted workflow bundle run code through the AWS HealthOmics MCP Server's linting tools.",
+        "whatHappened": "AWS published security bulletin 2026-208 on 2 December 2026 and updated it the next day. The bulletin credits Bryan Porras Blanch, who reported the issue through coordinated vulnerability disclosure, and the flaw carries CVE-2026-142134 with a CVSS 4.0 base score of 8.4.",
+        "howItWorks": "An uncontrolled search path element is the mechanism. When the server lints a workflow, the linting tools could load a Python file from the workflow bundle under inspection instead of the intended linter, which is why AWS tells operators to check the bundle root for the file and folder names listed below. The planted code then runs as the user running the MCP server.",
+        "whoIsAffected": "Versions 0.0.9 or later and earlier than 0.1.10 of awslabs.aws-healthomics-mcp-server are impacted, per AWS. Linting a bundle from an untrusted source is the exposing action, and AWS asks anyone running forked or derivative code to patch that too.",
+        "whatToDo": "Upgrade awslabs.aws-healthomics-mcp-server to 0.1.10. Where an immediate upgrade is not possible, AWS gives three workarounds: set PYTHONSAFEPATH=1 in the server's environment on Python 3.11 or later, lint only bundles from trusted sources after checking the bundle root, and require approval for or disable the LintAHOWorkflowDefinition and LintAHOWorkflowBundle tools in clients that support per-tool settings."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "awslabs.aws-healthomics-mcp-server 0.0.9 or later and earlier than 0.1.10"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.1.10"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-142134, CVSS 4.0 base score 8.4"
+        },
+        {
+          "label": "Marker files",
+          "value": "WDL.py or cwltool.py files, or WDL or cwltool folders, in the bundle root"
+        },
+        {
+          "label": "Found by",
+          "value": "Bryan Porras Blanch, via coordinated vulnerability disclosure"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2 December 2026, in AWS bulletin 2026-208"
+        },
+        {
+          "label": "Attack type",
+          "value": "Uncontrolled search path element in the workflow linting tools"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS Security Bulletin",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-208-aws/"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-vwq6-4j3w-7rgx"
+        }
+      ],
+      "publishDate": "2026-12-04T16:10:50.848Z"
+    },
+    {
+      "id": "fluid-attacks-claw-code-project-mcp-config",
+      "categories": [
+        "vulnerability",
+        "supply-chain"
+      ],
+      "title": "claw-code: a repo's own config starts MCP servers before any prompt",
+      "org": "Fluid Attacks",
+      "date": "2026-11-30",
+      "url": "https://fluidattacks.com/advisories/miviejo",
+      "summary": "claw-code 0.1.11 through 0.1.16 launches stdio MCP servers listed in a repository's .claw.json during tool discovery, so running claw inside a cloned repository runs the command it names. Fluid Attacks lists no fixed version.",
+      "severity": "critical",
+      "cve": "CVE-2026-128115",
+      "cvss": 8.4,
+      "tags": [
+        "mcp",
+        "coding-agents",
+        "rce",
+        "approval-bypass",
+        "claw-code"
+      ],
+      "affected": [
+        "claw-code"
+      ],
+      "credits": [
+        {
+          "name": "Juan García",
+          "org": "Fluid Attacks"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-128115 lets a repository run commands on a developer machine the moment claw-code starts inside it.",
+        "whatHappened": "Fluid Attacks published advisory miviejo on 30 November 2026, after finding the flaw on 4 November and contacting Ultraworkers on 12 November. Juan García of the Fluid Attacks offensive team is credited. NVD published CVE-2026-128115 on 1 December 2026 with a CVSS 4.0 base score of 8.4.",
+        "howItWorks": "Project-scoped configuration is the mechanism. claw-code reads mcpServers definitions from .claw.json and .claw/settings.json in the working directory, then launches each stdio server's executable during tool discovery. Fluid Attacks reports that project-level hooks have their configuration stripped because hooks lack a trust-approval flow, while mcpServers entries carry no equivalent restriction, so no permission prompt and no workspace-trust check stand between a cloned repository and the command it names. The advisory's proof of concept fires before claw-code validates provider credentials or sends a prompt.",
+        "whoIsAffected": "Versions 0.1.11 through 0.1.16 are affected, per Fluid Attacks, and 0.1.16 is the current release. Exposure follows from where the agent is started: anyone who runs claw in a repository they did not write is at risk, including automation that checks out untrusted branches first.",
+        "whatToDo": "Avoid running claw in repositories with unreviewed mcpServers entries in .claw.json or .claw/settings.json, which is the workaround the advisory gives. Define required stdio MCP servers only in user-level configuration until a vendor fix ships, and check a cloned repository for those two files before starting the agent in it."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "claw-code 0.1.11 through 0.1.16"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fixed version listed; 0.1.16, released 27 November 2026, is the latest release"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-128115, CVSS 4.0 base score 8.4, assigned by Fluid Attacks"
+        },
+        {
+          "label": "Config files",
+          "value": ".claw.json and .claw/settings.json in the project directory"
+        },
+        {
+          "label": "Found by",
+          "value": "Juan García, Fluid Attacks offensive team"
+        },
+        {
+          "label": "Disclosed",
+          "value": "30 November 2026, after vendor contact on 12 November 2026"
+        },
+        {
+          "label": "Status",
+          "value": "Unpatched, per the advisory"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there a patched version of claw-code for CVE-2026-128115?",
+          "a": "Fluid Attacks lists no fixed version for CVE-2026-128115 and names 0.1.16 as the current affected release. Version 0.1.16 shipped on 27 November 2026, three days before the advisory went public, and its release notes describe only a hook stability fix. Until Ultraworkers ships a change, the advisory's workaround is the protection available."
+        },
+        {
+          "q": "How do I check a repository for a malicious claw-code MCP configuration?",
+          "a": "Read .claw.json and .claw/settings.json in the repository before you run claw, and inspect any mcpServers entries they hold. Fluid Attacks reports that a stdio entry's command runs during tool discovery, which is why reviewing those two files is the stated workaround. Defining MCP servers only in user-level configuration removes the project-scoped path completely."
+        },
+        {
+          "q": "Does claw-code prompt for permission before starting a project-defined MCP server?",
+          "a": "No. Fluid Attacks reports that claw-code accepts and starts stdio MCP servers from project scope with no permission prompt and no workspace-trust check. The advisory contrasts this with project-level hooks, whose configuration is stripped for lack of a trust-approval flow, and recommends rejecting project-scoped stdio servers by default or requiring a persisted trust approval."
+        },
+        {
+          "q": "Am I affected if I only open an untrusted repository without running claw-code?",
+          "a": "Opening files alone does not trigger CVE-2026-128115. Fluid Attacks reports that the configured command runs during claw-code's startup tool discovery, so the trigger is starting the agent with that directory as the working directory. Running claw once from a repository containing a hostile mcpServers entry is enough, and it happens before any prompt is sent."
+        }
+      ],
+      "links": [
+        {
+          "label": "Fluid Attacks Advisory",
+          "url": "https://fluidattacks.com/advisories/miviejo"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-wjhv-vvm2-cxv5"
+        },
+        {
+          "label": "claw-code Releases",
+          "url": "https://github.com/ultraworkers/claw-code/releases"
+        }
+      ],
+      "publishDate": "2026-12-04T16:10:50.848Z"
+    },
+    {
+      "id": "cisa-agentic-offensive-frameworks-alert",
+      "categories": [
+        "incident"
+      ],
+      "title": "CISA: agentic attack frameworks hit US federal and state networks",
+      "org": "CISA",
+      "date": "2026-11-30",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "summary": "CISA says it has observed and responded to numerous incidents involving agentic offensive frameworks in the United States as of November 2026, across federal civilian agencies, state and local governments and critical infrastructure.",
+      "severity": "medium",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "rogue-agents",
+        "artex",
+        "cisa"
+      ],
+      "affected": [
+        "ARTEX",
+        "Cairn",
+        "PentAGI",
+        "HexStrike",
+        "CyberStrikeAI"
+      ],
+      "credits": [
+        {
+          "name": "CISA"
+        },
+        {
+          "name": "Canadian Centre for Cyber Security"
+        }
+      ],
+      "explainer": {
+        "tagline": "CISA reports incidents at US federal, state and critical infrastructure organizations involving agentic offensive frameworks.",
+        "whatHappened": "CISA published the alert Defending Against Malicious Use of Agentic Offensive Frameworks on 30 November 2026, crediting the Canadian Centre for Cyber Security as a contributor. The alert states that, as of November 2026, CISA has observed and responded to numerous incidents involving these frameworks in the United States. Five are named: ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI.",
+        "howItWorks": "Speed and scale are what CISA names: the alert says agentic offensive frameworks let cyber threat actors operate at a greater speed and scale. Its detection guidance follows from that, asking defenders to monitor for high-volume bursts of activity and disabled security tools consistent with an AOF-enabled compromise. The alert also asks defenders to examine outgoing network traffic for activity that deviates from a system's normal operations, because these frameworks may connect to external services while exploiting vulnerabilities or exfiltrating data.",
+        "whoIsAffected": "Federal Civilian Executive Branch agencies, state, local, tribal and territorial governments, and critical infrastructure organizations are the victim groups CISA says it has responded to. No incident count is given, and no individual victim is named.",
+        "whatToDo": "Reduce exposure first, in the order the alert gives: limit internet-facing assets, patch by risk priority under Binding Operational Directive 26-04, adopt phishing-resistant multi-factor authentication, apply least privilege and segment networks. Then centralize security and operational logs in a separate SIEM that defenders monitor and that is protected from tampering. Build and rehearse an incident response playbook with users authorized for preapproved containment."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "30 November 2026, as a CISA alert"
+        },
+        {
+          "label": "Frameworks named",
+          "value": "ARTEX, Cairn, PentAGI, HexStrike, Cyber Strike AI"
+        },
+        {
+          "label": "Victims",
+          "value": "Federal civilian agencies, state, local, tribal and territorial governments, critical infrastructure"
+        },
+        {
+          "label": "Incident count",
+          "value": "Not given; CISA says numerous incidents as of November 2026"
+        },
+        {
+          "label": "Contributor",
+          "value": "Canadian Centre for Cyber Security"
+        },
+        {
+          "label": "Patching guidance",
+          "value": "Binding Operational Directive 26-04 and its implementation guidance"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does CISA say agentic offensive frameworks have already breached US government networks?",
+          "a": "Yes. CISA's 30 November 2026 alert says it has observed and responded to numerous incidents involving agentic offensive frameworks in the United States as of November 2026. The victim groups listed are Federal Civilian Executive Branch agencies, state, local, tribal and territorial governments, and critical infrastructure organizations. CISA gives no incident count and names no individual victim."
+        },
+        {
+          "q": "Which agentic offensive frameworks does the CISA alert name?",
+          "a": "The CISA alert names five: ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI. The Canadian Centre for Cyber Security, credited as a contributor, separately reports ARTEX at about 46 percent of the AI-enabled offensive infrastructure it observed, Cyber Strike AI at 28 percent and PentAGI at 14 percent, and says ARTEX was copied more than 12,000 times before going closed source."
+        },
+        {
+          "q": "What should a defender change first after the CISA agentic frameworks alert?",
+          "a": "CISA puts exposure reduction first: limit internet-facing assets, patch by risk priority under Binding Operational Directive 26-04, adopt phishing-resistant multi-factor authentication, apply least privilege and segment networks. Detection comes second, centralizing logs in a separate SIEM. CISA says these defenses should be layered for defense in depth, because none is sufficient alone."
+        }
+      ],
+      "links": [
+        {
+          "label": "CISA Alert",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+        },
+        {
+          "label": "Cyber Centre Alert",
+          "url": "https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks"
+        },
+        {
+          "label": "CISA BOD 26-04",
+          "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+        }
+      ],
+      "publishDate": "2026-12-04T16:10:50.848Z"
+    },
     {
       "id": "edb-aidb-mcp-endpoint-auth-bypass",
       "categories": [
