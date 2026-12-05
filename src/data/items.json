@@ -1,7 +1,200 @@
 {
-  "generatedAt": "2026-12-05T13:00:23.543Z",
+  "generatedAt": "2026-12-05T21:11:55.019Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "microsoft-cyberstrike-linux-intrusions",
+      "categories": [
+        "incident",
+        "research"
+      ],
+      "title": "CyberStrikeAI: Microsoft traces eight AI-assisted Linux intrusions",
+      "org": "Microsoft",
+      "date": "2026-12-01",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+      "summary": "Microsoft Security Research ties an intrusion at an internet provider to a CyberStrikeAI console, and reports seven more AI-enabled intrusions on Linux servers. The operator later swapped that console for an ARTEX fork named Hounded.",
+      "severity": "info",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "cyberstrikeai",
+        "artex",
+        "microsoft",
+        "linux"
+      ],
+      "affected": [
+        "CyberStrikeAI",
+        "ARTEX",
+        "Linux",
+        "PHP-FPM",
+        "WebLogic"
+      ],
+      "credits": [
+        {
+          "name": "Sumith Maniath",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Jeremiah Jasmin",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Microsoft Security Research"
+        }
+      ],
+      "explainer": {
+        "tagline": "Microsoft Security Research reports eight intrusions on Linux servers that it assesses were orchestrated with AI-assisted attack frameworks.",
+        "whatHappened": "Microsoft Security Research published an analysis on 1 December 2026 of an intrusion at an internet service provider whose infrastructure it linked to a CyberStrikeAI console, a platform Microsoft describes as built for authorized penetration testing. Sumith Maniath and Jeremiah Jasmin report seven further intrusions that share task-ID naming, shell command patterns and the same high tempo. The eight affected organizations span government, retail, telecommunications and payments, national rail, a business school, a university and a shared hosting provider.",
+        "howItWorks": "The operator reached Linux servers by exploiting internet-facing applications, listed below, then worked through web shells and Unix shell commands. Persistence came from SSH authorized_keys entries, cron jobs and sudo changes, while credentials were read from files and private keys on disk. When direct outbound connections failed, the operation set up an internal relay through a peer server and sent data out over a webhook. Microsoft states that the evidence does not establish complete autonomy or a continuous end-to-end command-and-control session.",
+        "whoIsAffected": "Internet-facing Linux application servers are the exposed surface, along with the databases, identity systems including AD CS, and business applications they reach. Microsoft did not link the seven additional intrusions to a named AI console, and says they are not confirmed CyberStrikeAI operations and not necessarily one campaign.",
+        "whatToDo": "Contain shell activity that originates from an application process, and rotate any credentials and tokens those hosts could read. Patch internet-facing applications, restrict administrative interfaces, disable PHP functions that run shell commands, and run applications under least-privileged accounts. Alert on changes to authorized_keys, sudoers and crontab, and on servers that begin forwarding traffic for peers."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "1 December 2026"
+        },
+        {
+          "label": "Intrusions",
+          "value": "Eight: one at an ISP and seven more"
+        },
+        {
+          "label": "Framework",
+          "value": "CyberStrikeAI console, later an ARTEX fork named Hounded"
+        },
+        {
+          "label": "ISP timeline",
+          "value": "Subscriber records queried about 7 minutes in, PHP shells on three peer servers within 13 minutes"
+        },
+        {
+          "label": "Entry points",
+          "value": "PHP-FPM, PHP-CGI, WebLogic, Talend, Next.js, Oracle listeners"
+        },
+        {
+          "label": "Sectors",
+          "value": "Government, retail, telecommunications and payments, national rail, education, shared hosting"
+        },
+        {
+          "label": "Assessment",
+          "value": "AI-assisted orchestration, full autonomy not established"
+        }
+      ],
+      "links": [
+        {
+          "label": "Microsoft Analysis",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+        },
+        {
+          "label": "ARTEX Defender Guide",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+        }
+      ],
+      "publishDate": "2026-12-05T21:11:55.019Z"
+    },
+    {
+      "id": "jfrog-hugging-face-spaces-cheat-lures",
+      "categories": [
+        "supply-chain",
+        "incident"
+      ],
+      "title": "Hugging Face: 3,501 Spaces pushed fake game cheats and a stealer",
+      "org": "JFrog",
+      "date": "2026-12-01",
+      "url": "https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/",
+      "summary": "JFrog Security Research found 3,501 Hugging Face Spaces and 1,559 GitHub repositories advertising game cheats that lead to a Windows information stealer. Hugging Face has disabled the affected Spaces.",
+      "severity": "medium",
+      "tags": [
+        "model-supply-chain",
+        "credential-theft",
+        "hugging-face",
+        "github",
+        "jfrog"
+      ],
+      "affected": [
+        "Hugging Face Spaces",
+        "Hugging Face Hub",
+        "GitHub"
+      ],
+      "credits": [
+        {
+          "name": "Guy Korolevski",
+          "org": "JFrog"
+        },
+        {
+          "name": "Andrii Polkovnychenko",
+          "org": "JFrog"
+        },
+        {
+          "name": "Ofri Ouzan",
+          "org": "JFrog"
+        },
+        {
+          "name": "JFrog Security Research"
+        }
+      ],
+      "explainer": {
+        "tagline": "JFrog Security Research mapped a malware lure network spanning Hugging Face Spaces, GitHub repositories and model repos.",
+        "whatHappened": "JFrog Security Research published its findings on 1 December 2026 after mapping a network of lure pages on Hugging Face and GitHub that advertise game cheats and cracked software. Guy Korolevski, Andrii Polkovnychenko and Ofri Ouzan counted the Spaces, repositories and accounts listed below, and followed one lure, a supposed Roblox scripting tool, through to its payload. JFrog reported the network to both platforms.",
+        "howItWorks": "Each Space points at a GitHub repository whose download instructions send the visitor to an external installer page that imitates a verified release. That page uses ClickFix social engineering: it asks the visitor to paste a command into the Windows Run dialog, which fetches a script and runs it in a hidden PowerShell window. The delivered archive carries a Go wrapper that decodes an embedded Windows executable, next to DLLs with valid Microsoft signatures. JFrog reports the stealer reads its command-and-control address from an Ethereum smart contract through a public RPC provider, so the operator can change that address without rebuilding the binary.",
+        "whoIsAffected": "Anyone who followed one of these Spaces or repositories to an installer page and ran the pasted command is exposed. JFrog reports the stealer takes browser passwords, cookies and history, Roblox and Steam session material, clipboard contents and screenshots. JFrog also writes that some of the Hugging Face accounts appear to be hijacked, because lure Spaces sit beside links to established X, GitHub and LinkedIn profiles.",
+        "whatToDo": "Treat a Space or a repository as untrusted content rather than vetted software, and never paste a command from a download page into the Run dialog, PowerShell or a terminal. JFrog advises against relying on a Verified label, a checksum or a password-protected archive as proof that a download is safe, and recommends avoiding the model repositories it lists. If the command or the executable ran, disconnect the device, get incident-response help, then revoke sessions and rotate browser, Steam and Roblox credentials from a clean device."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "1 December 2026"
+        },
+        {
+          "label": "Hugging Face Spaces",
+          "value": "3,501"
+        },
+        {
+          "label": "GitHub repositories",
+          "value": "1,559 across 1,557 accounts registered two weeks earlier"
+        },
+        {
+          "label": "Model repositories",
+          "value": "201, some holding the same lure pages"
+        },
+        {
+          "label": "Stars traded",
+          "value": "About 340,000, roughly 200 per repository"
+        },
+        {
+          "label": "Payload",
+          "value": "Windows information stealer, not matched to a known family"
+        },
+        {
+          "label": "Platform response",
+          "value": "Hugging Face disabled the Spaces, GitHub removed an earlier wave"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Did Hugging Face remove the malicious Spaces?",
+          "a": "Hugging Face has disabled the affected Spaces and taken action, according to JFrog's report of 1 December 2026. JFrog also notified GitHub, which it says will take active steps and had already removed an earlier wave of lure repositories along with the accounts behind them. JFrog published lists of the affected Spaces, repositories and model repos alongside the article."
+        },
+        {
+          "q": "Are the 201 model repositories in this network safe to download?",
+          "a": "JFrog recommends avoiding the 201 model repositories it identified. Some of them held the same game-cheat lure pages as the Spaces and others were empty, so the report does not describe a backdoored model file. JFrog published that list with Xray identifiers, so defenders can check whether any of the repositories reached their own environments."
+        },
+        {
+          "q": "Can GitHub stars be trusted when judging an AI repository?",
+          "a": "GitHub stars failed as a trust signal in this campaign. JFrog reports that 1,557 accounts registered two weeks earlier traded around 340,000 stars among themselves, about 200 per lure repository. JFrog's own guidance is not to rely on a Verified label, a checksum or a password-protected archive as proof that a download is safe."
+        }
+      ],
+      "links": [
+        {
+          "label": "JFrog Research",
+          "url": "https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/"
+        },
+        {
+          "label": "Affected HF Spaces",
+          "url": "https://research.jfrog.com/hf-spaces-market-cheats-but-serves-malware-affected-hf-spaces.txt"
+        }
+      ],
+      "publishDate": "2026-12-05T21:11:55.019Z"
+    },
     {
       "id": "cisa-nsa-oncd-ai-cryptanalysis-pqc",
       "categories": [
@@ -41,9 +234,9 @@
         }
       ],
       "explainer": {
-        "tagline": "ONCD, NSA and CISA say AI companies found results affecting cryptography in use, without naming the companies or the findings.",
-        "whatHappened": "The Office of the National Cyber Director, the National Security Agency and the Cybersecurity and Infrastructure Security Agency published a joint statement on 2026-12-02 saying American frontier AI companies disclosed discoveries that affect the security of some cryptography currently in use. The agencies add that frontier models have solved previously unsolved mathematical problems, and assess that recent advances do not present an immediate and widespread threat to that cryptography. Anthropic and OpenAI each posted an industry statement on the post-quantum transition the same day.",
-        "howItWorks": "The statement names neither the companies nor the mathematics, so the technical basis is not public. Cryptographer Filippo Valsorda reads the NSA inventory guidance, which tells operators to find elliptic curves other than P-384 and P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography, as pointing by exclusion at 256-bit curves such as P-256 and Curve25519. Valsorda also argues that the omission of RSA, and the absence of any claim about quantum computing progress, suggest a classical attack rather than a quantum one. Both readings are his inference from the wording, not statements by the agencies.",
+        "tagline": "ONCD, NSA and CISA say AI companies found results affecting cryptography in use; OpenAI and Anthropic later confirmed they were the companies.",
+        "whatHappened": "The Office of the National Cyber Director, the National Security Agency and the Cybersecurity and Infrastructure Security Agency published a joint statement on 2026-12-02 saying American frontier AI companies disclosed discoveries that affect the security of some cryptography currently in use. The agencies add that frontier models have solved previously unsolved mathematical problems, and assess that recent advances do not present an immediate and widespread threat to that cryptography. Anthropic and OpenAI each posted an industry statement on the post-quantum transition the same day, then identified themselves as the source of the findings in a joint statement on 2026-12-05.",
+        "howItWorks": "The agency statement names neither the companies nor the mathematics, so the technical basis is not public. Cryptographer Filippo Valsorda reads the NSA inventory guidance, which tells operators to find elliptic curves other than P-384 and P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography, as pointing by exclusion at 256-bit curves such as P-256 and Curve25519. Valsorda also argues that the omission of RSA, and the absence of any claim about quantum computing progress, suggest a classical attack rather than a quantum one. Both readings are his inference from the wording, not statements by the agencies, and the labs say they are withholding their methods and exact discovery timelines.",
         "whoIsAffected": "Chrome will reject TLS server certificates whose chain contains any CA certificate with an ECDSA P-256 key from 00:00 UTC on 2027-03-15, in Chrome 164 and later. The Chrome Root Program counted about 330 subordinate CA certificates and 3 roots with P-256 keys on 2026-12-02, run by 8 CA owners and covering about 25 percent of the unexpired TLS certificates Chrome trusts. A leaf certificate's own key is not the trigger.",
         "whatToDo": "Check whether any CA certificate in your chain uses a P-256 key, and ask your CA or hosting provider for a replacement chain before 2027-03-15. The Chrome Root Program recommends P-384 or RSA of at least 3072 bits, and encourages operators to move server keys off P-256 and enable the hybrid X25519MLKEM768 key agreement."
       },
@@ -61,8 +254,8 @@
           "value": "No immediate and widespread threat"
         },
         {
-          "label": "Findings disclosed",
-          "value": "Companies and results not named publicly"
+          "label": "Findings disclosed by",
+          "value": "OpenAI and Anthropic, self-identified on 2026-12-05; methods withheld"
         },
         {
           "label": "Chrome deadline",
@@ -88,13 +281,21 @@
         },
         {
           "q": "Which AI companies found the cryptography results?",
-          "a": "No agency names the companies or the findings: ONCD, NSA and CISA say only that American frontier AI companies disclosed them. Anthropic separately published research describing a theoretical quantum attack on structured lattices, and told The Record the result has no practical real-world consequence for today's security systems while lowering its long-term confidence in structured lattices. Any link to the advisory is unconfirmed."
+          "a": "OpenAI and Anthropic confirmed in a joint statement on 2026-12-05 that researchers at both companies separately found weaknesses in some internet cryptography while testing unreleased models, and that both reported them to the US government. The statement says the weaknesses lie in the underlying mathematics and have always existed, do not affect NIST's post-quantum standards, and are unrelated to Anthropic's recent lattice cryptography papers."
+        },
+        {
+          "q": "What are OpenAI and Anthropic doing about the findings?",
+          "a": "OpenAI and Anthropic say they restricted access to the findings, tightened security around their most capable models, and are withholding their methods and exact discovery timelines. Both state they are adding safeguards to their commercial and internal models to prevent them from helping develop new attacks on widely used cryptography, and are moving their own systems to post-quantum cryptography in the first half of 2027."
         }
       ],
       "links": [
         {
           "label": "Joint Statement",
           "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+        },
+        {
+          "label": "Labs Joint Statement",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
         },
         {
           "label": "Chrome Root Program",

@@ -22781,6 +22781,81 @@
         "BaaRai/ARTEX releases"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261205t211155z",
+      "timestamp": "2026-12-05T21:11:55.019Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories, VulnCheck, Microsoft, Anthropic, OpenAI, Google, AISI, OWASP GenAI, Embrace The Red, Zenity Labs, Simon Willison, AIR, Wiz, JFrog, ReversingLabs, Check Point, HiddenLayer, Trail of Bits, Socket, Hugging Face, Hacker News, repo-scan (3 candidates), paper-scan (55 papers, none clearing the two-signal bar that was not already in the feed) and talk-scan (36 uploads across 22 channels). Added Microsoft's eight AI-assisted Linux intrusions and JFrog's Hugging Face Spaces lure network, and patched the cryptanalysis item after OpenAI and Anthropic identified themselves as the source of the findings.",
+      "counts": {
+        "added": 2,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "microsoft-cyberstrike-linux-intrusions",
+          "title": "CyberStrikeAI: Microsoft traces eight AI-assisted Linux intrusions",
+          "category": "incident",
+          "severity": "info",
+          "note": "Microsoft Security Research's own incident analysis of eight in-the-wild intrusions, with a new ARTEX fork name and Linux-specific entry points and detections, distinct from the CISA alert and Unit 42's cadence research already in the feed."
+        },
+        {
+          "id": "jfrog-hugging-face-spaces-cheat-lures",
+          "title": "Hugging Face: 3,501 Spaces pushed fake game cheats and a stealer",
+          "category": "supply-chain",
+          "severity": "medium",
+          "note": "A measured, in-the-wild abuse campaign on the model hub with counts, a platform response and IOC lists, and a star-trading finding that undercuts the popularity signals defenders use to judge AI repositories."
+        }
+      ],
+      "updated": [
+        {
+          "id": "cisa-nsa-oncd-ai-cryptanalysis-pqc",
+          "title": "US agencies: AI companies disclosed findings that affect cryptography in use",
+          "note": "OpenAI and Anthropic named themselves as the source of the findings in a joint statement on 2026-12-05, and say NIST's post-quantum standards are unaffected."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "VulnCheck advisories",
+        "NVD",
+        "Microsoft Security Blog",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "aisi.gov.uk/blog",
+        "OWASP GenAI Security Project",
+        "embracethered.com",
+        "Zenity Labs",
+        "simonwillison.net",
+        "air.security/blog",
+        "wiz.io/blog",
+        "research.jfrog.com",
+        "reversinglabs.com/blog",
+        "research.checkpoint.com",
+        "hiddenlayer.com/research",
+        "blog.trailofbits.com",
+        "socket.dev/blog",
+        "huggingface.co/blog",
+        "Hacker News front page and Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + HF Daily Papers)",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }
