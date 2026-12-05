@@ -22701,6 +22701,86 @@
         "github.com/mcpjungle/MCPJungle"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261205t130023z",
+      "timestamp": "2026-12-05T13:00:23.543Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, CISA, the CCADB Chrome Root Program list, Anthropic, OpenAI, MSRC, Unit 42, Wiz, Zenity, AIR Security, Embrace The Red, Simon Willison, Socket, AISI, OWASP GenAI, Hugging Face, the HN front page, GitHub trending, paper-scan (56 papers, the one with two signals already in the feed), repo-scan (3 candidates, all failed the repo bar) and talk-scan (35 videos, the only qualifying talk already in the feed). Added the Endor Labs ARTEX prompt injection chain, the ONCD, NSA and CISA statement on AI-disclosed cryptanalysis with Chrome's P-256 deadline, and the greptimedb-mcp-server read-only gate bypass; nsa.gov, media.defense.gov, Dark Reading, PyPI and r/netsec returned 403 or could not be fetched.",
+      "counts": {
+        "added": 3,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "endor-artex-prompt-injection-rce",
+          "title": "ARTEX: a scanned website could run commands on the pentest server",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A demonstrated indirect prompt injection chain to command execution and cross-client credential access in a 32,000-star pentest framework that CISA, Microsoft and the Swiss NCSC all track, fixed inside the window."
+        },
+        {
+          "id": "cisa-nsa-oncd-ai-cryptanalysis-pqc",
+          "title": "US agencies: AI companies disclosed findings that affect cryptography in use",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "Three US agencies say frontier AI companies disclosed cryptanalysis affecting cryptography in use, and Chrome set a dated deadline that PKI owners must act on."
+        },
+        {
+          "id": "greptimedb-mcp-readonly-gate-bypass",
+          "title": "greptimedb-mcp-server: a comment inside a string slips writes past read-only",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "The read-only switch operators rely on when exposing a database over MCP did not hold, with a named reporter, an official score and a fix inside the window."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "CISA",
+        "CCADB public list",
+        "words.filippo.io",
+        "Anthropic news",
+        "OpenAI security news",
+        "Microsoft MSRC blog",
+        "Unit 42",
+        "Wiz blog",
+        "Zenity Labs",
+        "AIR Security blog",
+        "Embrace The Red",
+        "simonwillison.net",
+        "Socket blog",
+        "Endor Labs",
+        "UK AI Security Institute",
+        "OWASP GenAI Security Project",
+        "Hugging Face blog",
+        "Hacker News front page",
+        "github.com/trending",
+        "arXiv cs.CR via paper-scan",
+        "Hugging Face Daily Papers",
+        "repo-scan.json",
+        "talk-scan",
+        "kb.cert.org",
+        "Equixly blog",
+        "The Record",
+        "GreptimeDB advisories",
+        "BaaRai/ARTEX releases"
+      ],
+      "windowDays": 7
     }
   ]
 }

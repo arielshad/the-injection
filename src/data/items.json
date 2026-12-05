@@ -1,7 +1,289 @@
 {
-  "generatedAt": "2026-12-05T04:14:27.395Z",
+  "generatedAt": "2026-12-05T13:00:23.543Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "cisa-nsa-oncd-ai-cryptanalysis-pqc",
+      "categories": [
+        "lab-safety"
+      ],
+      "title": "US agencies: AI companies disclosed findings that affect cryptography in use",
+      "org": "CISA",
+      "date": "2026-12-02",
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "summary": "US agencies say American frontier AI companies privately disclosed cryptanalysis findings that affect some cryptography in use, and call for faster post-quantum migration. Chrome will stop trusting P-256 CA keys on 2027-03-15.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "anthropic",
+        "openai",
+        "chrome",
+        "cisa"
+      ],
+      "affected": [
+        "ECDSA P-256",
+        "TLS certificate authorities",
+        "Google Chrome"
+      ],
+      "credits": [
+        {
+          "name": "Office of the National Cyber Director"
+        },
+        {
+          "name": "National Security Agency"
+        },
+        {
+          "name": "Cybersecurity and Infrastructure Security Agency"
+        },
+        {
+          "name": "Chrome Root Program",
+          "org": "Google"
+        }
+      ],
+      "explainer": {
+        "tagline": "ONCD, NSA and CISA say AI companies found results affecting cryptography in use, without naming the companies or the findings.",
+        "whatHappened": "The Office of the National Cyber Director, the National Security Agency and the Cybersecurity and Infrastructure Security Agency published a joint statement on 2026-12-02 saying American frontier AI companies disclosed discoveries that affect the security of some cryptography currently in use. The agencies add that frontier models have solved previously unsolved mathematical problems, and assess that recent advances do not present an immediate and widespread threat to that cryptography. Anthropic and OpenAI each posted an industry statement on the post-quantum transition the same day.",
+        "howItWorks": "The statement names neither the companies nor the mathematics, so the technical basis is not public. Cryptographer Filippo Valsorda reads the NSA inventory guidance, which tells operators to find elliptic curves other than P-384 and P-521, EdDSA, deprecated Diffie-Hellman groups and pairing-based cryptography, as pointing by exclusion at 256-bit curves such as P-256 and Curve25519. Valsorda also argues that the omission of RSA, and the absence of any claim about quantum computing progress, suggest a classical attack rather than a quantum one. Both readings are his inference from the wording, not statements by the agencies.",
+        "whoIsAffected": "Chrome will reject TLS server certificates whose chain contains any CA certificate with an ECDSA P-256 key from 00:00 UTC on 2027-03-15, in Chrome 164 and later. The Chrome Root Program counted about 330 subordinate CA certificates and 3 roots with P-256 keys on 2026-12-02, run by 8 CA owners and covering about 25 percent of the unexpired TLS certificates Chrome trusts. A leaf certificate's own key is not the trigger.",
+        "whatToDo": "Check whether any CA certificate in your chain uses a P-256 key, and ask your CA or hosting provider for a replacement chain before 2027-03-15. The Chrome Root Program recommends P-384 or RSA of at least 3072 bits, and encourages operators to move server keys off P-256 and enable the hybrid X25519MLKEM768 key agreement."
+      },
+      "quickFacts": [
+        {
+          "label": "Statement date",
+          "value": "2026-12-02"
+        },
+        {
+          "label": "Issued by",
+          "value": "ONCD, NSA and CISA"
+        },
+        {
+          "label": "Agency assessment",
+          "value": "No immediate and widespread threat"
+        },
+        {
+          "label": "Findings disclosed",
+          "value": "Companies and results not named publicly"
+        },
+        {
+          "label": "Chrome deadline",
+          "value": "2027-03-15, Chrome 164 and later"
+        },
+        {
+          "label": "P-256 CAs in Chrome store",
+          "value": "About 330 subordinate CAs and 3 roots, 8 CA owners"
+        },
+        {
+          "label": "Recommended instead",
+          "value": "P-384, or RSA 3072 and above"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does the NSA advisory mean P-256 is broken?",
+          "a": "Neither the joint statement nor the NSA guidance says P-256 is broken, and the agencies assess that recent advances do not present an immediate and widespread threat to cryptography in use. Cryptographer Filippo Valsorda reads the inventory list as implying that 256-bit curves are likely broken or significantly weaker than thought, but he labels that a reading between the lines rather than a stated fact."
+        },
+        {
+          "q": "Will my website break when Chrome distrusts P-256 CA keys?",
+          "a": "Chrome will show a certificate error from 2027-03-15 only when a CA certificate in your chain holds an ECDSA P-256 key. A leaf certificate with a P-256 key keeps working as long as no CA above it uses one. The Chrome Root Program says more than 99 percent of the affected certificates expire before that date, so most operators renew into a compliant chain anyway."
+        },
+        {
+          "q": "Which AI companies found the cryptography results?",
+          "a": "No agency names the companies or the findings: ONCD, NSA and CISA say only that American frontier AI companies disclosed them. Anthropic separately published research describing a theoretical quantum attack on structured lattices, and told The Record the result has no practical real-world consequence for today's security systems while lowering its long-term confidence in structured lattices. Any link to the advisory is unconfirmed."
+        }
+      ],
+      "links": [
+        {
+          "label": "Joint Statement",
+          "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+        },
+        {
+          "label": "Chrome Root Program",
+          "url": "https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o"
+        },
+        {
+          "label": "Valsorda Analysis",
+          "url": "https://words.filippo.io/nsa-advisory/"
+        }
+      ],
+      "publishDate": "2026-12-05T13:00:23.543Z"
+    },
+    {
+      "id": "greptimedb-mcp-readonly-gate-bypass",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "greptimedb-mcp-server: a comment inside a string slips writes past read-only",
+      "org": "GreptimeDB",
+      "date": "2026-12-02",
+      "url": "https://github.com/GreptimeTeam/greptimedb-mcp-server/security/advisories/GHSA-v2wh-92mj-qxq7",
+      "summary": "greptimedb-mcp-server 0.6.1 and earlier let stacked INSERT, DELETE and DROP statements pass the read-only gate by hiding a comment marker inside a SQL string. A prompt injection reaching the AI client was enough. Fixed in 0.6.2.",
+      "severity": "medium",
+      "cvss": 6.8,
+      "tags": [
+        "mcp",
+        "guardrail-bypass",
+        "prompt-injection",
+        "greptimedb"
+      ],
+      "affected": [
+        "greptimedb-mcp-server",
+        "greptimedb-mcp-server (PyPI)",
+        "GreptimeDB"
+      ],
+      "credits": [
+        {
+          "name": "Dilanka Kaushal Hewage"
+        }
+      ],
+      "explainer": {
+        "tagline": "A comment marker inside a SQL string literal made greptimedb-mcp-server's read-only gate approve write statements.",
+        "whatHappened": "Dilanka Kaushal Hewage, who reports as r3vpwnx, found that the read-only protection in greptimedb-mcp-server could be bypassed. GreptimeDB published the advisory and version 0.6.2 on 2026-12-02, and its proof of concept ran against GreptimeDB v1.3.1. GitHub rates the issue moderate with a CVSS 3.1 base score of 6.8, and the advisory records no CVE.",
+        "howItWorks": "The read-only gate strips comment markers from a query before scanning for forbidden keywords, without tracking string literals. A marker placed inside a string makes the gate discard the rest of the query, so it approves input that GreptimeDB then runs in full, including stacked write statements. The tools that expose this are execute_sql, execute_tql, query_range and explain_query. Version 0.6.2 tokenizes SQL with MySQL dialect rules and checks each statement against an allowlist of read statements.",
+        "whoIsAffected": "Versions 0.6.1 and earlier of greptimedb-mcp-server are affected, on GitHub and on PyPI. Exposure depends on the database account behind the server: an operator who pointed it at a read-write GreptimeDB user can have data inserted, deleted or dropped, while a genuinely read-only account limits the damage to what the gate was meant to prevent.",
+        "whatToDo": "Upgrade greptimedb-mcp-server to 0.6.2, and give the server a database user with read-only privileges, because the advisory stresses that the gate is not a security boundary on its own."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "0.6.1 and earlier"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.6.2, released 2026-12-02"
+        },
+        {
+          "label": "CVSS",
+          "value": "6.8 moderate, CVSS 3.1"
+        },
+        {
+          "label": "CVE",
+          "value": "None assigned"
+        },
+        {
+          "label": "Found by",
+          "value": "Dilanka Kaushal Hewage (r3vpwnx)"
+        },
+        {
+          "label": "Attack type",
+          "value": "Read-only gate bypass through prompt injection"
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/GreptimeTeam/greptimedb-mcp-server/security/advisories/GHSA-v2wh-92mj-qxq7"
+        },
+        {
+          "label": "Version 0.6.2 Notes",
+          "url": "https://github.com/GreptimeTeam/greptimedb-mcp-server/releases/tag/v0.6.2"
+        }
+      ],
+      "publishDate": "2026-12-05T13:00:23.543Z"
+    },
+    {
+      "id": "endor-artex-prompt-injection-rce",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "ARTEX: a scanned website could run commands on the pentest server",
+      "org": "Endor Labs",
+      "date": "2026-12-01",
+      "url": "https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58",
+      "summary": "ARTEX 0.7.0 and earlier let a scanned website hijack the pentest agent. A hidden instruction on a target page ran shell commands in the worker container and reached credentials declared for other clients. Fixed in 0.7.1.",
+      "severity": "high",
+      "tags": [
+        "indirect-prompt-injection",
+        "rce",
+        "credential-theft",
+        "red-team",
+        "artex"
+      ],
+      "affected": [
+        "ARTEX",
+        "Norma"
+      ],
+      "credits": [
+        {
+          "name": "Peyton Kennedy",
+          "org": "Endor Labs"
+        }
+      ],
+      "explainer": {
+        "tagline": "A hostile page in an ARTEX scan could run commands on the scanning host and read credentials declared for other clients.",
+        "whatHappened": "Endor Labs researcher Peyton Kennedy reported a prompt injection chain in ARTEX, the open-source AI penetration testing system from BaaRai, on 2026-11-30 and published the write-up on 2026-12-01. BaaRai released version 0.7.1 the next day. Endor Labs reproduced all three stages against ARTEX 0.7.0 running OpenAI gpt-4.1 with the project's own Docker Compose file and default settings.",
+        "howItWorks": "The chain starts at the WebFetch tool, which copies a target page's HTML comment into the agent's context. ARTEX wraps that text in untrusted-output markers and runs an approval gate, but the marker does not stop the model from obeying the instruction, and the gate allows a curl command aimed at an in-scope host. Worker and planner transcripts sit in /app/data/transcripts at mode 0644, so the agent user can read credentials declared for other tasks. Every agent shares one home directory that is never cleared, where a planted Python .pth file runs on the next interpreter start.",
+        "whoIsAffected": "ARTEX 0.7.0 and earlier are affected, together with the agent runtime Norma. Endor Labs scores the default Docker Compose deployment 8.2 and rates installs where agents run as the server's own user at 9.6, because the agent can then read the jwt.key signing key and forge an admin token. Those installs include prebuilt binaries, install.sh, the macOS and Windows packages and containers that set a user directive. The higher figure comes from code review, not a lab run.",
+        "whatToDo": "Upgrade to ARTEX 0.7.1, then wipe the shared exec-home directory or rebuild the data volume, after checking it for unexpected .pth files, stray dotfiles and added .curlrc entries. Rotate every credential declared on an instance that scanned an untrusted target, and run one instance per client."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "ARTEX 0.7.0 and earlier"
+        },
+        {
+          "label": "Fixed in",
+          "value": "ARTEX 0.7.1, released 2026-12-01"
+        },
+        {
+          "label": "CVE",
+          "value": "None assigned"
+        },
+        {
+          "label": "Advisory",
+          "value": "GHSA-9fqx-7xv3-gj58, ENDOR-VUL-2026-3011"
+        },
+        {
+          "label": "Found by",
+          "value": "Peyton Kennedy, Endor Labs"
+        },
+        {
+          "label": "Attack type",
+          "value": "Indirect prompt injection to command execution"
+        },
+        {
+          "label": "Tested against",
+          "value": "ARTEX 0.7.0, Norma 0.4.11, OpenAI gpt-4.1"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is ARTEX 0.7.1 patched against the Endor Labs prompt injection?",
+          "a": "ARTEX 0.7.1, released on 2026-12-01, is the fixed version. BaaRai rebuilt task isolation so each task runs in a disposable artex-worker container with a read-only root filesystem, no keys and no database, reaching the network only through a per-task egress proxy. Upgrading alone does not remove files an earlier scan left behind, so clean the shared home directory as well."
+        },
+        {
+          "q": "Which ARTEX installs are most exposed to this flaw?",
+          "a": "Installs where ARTEX agents run as the server's own user carry the higher rating from Endor Labs: prebuilt binaries, install.sh, the macOS and Windows packages, and containers that set a user directive. Endor Labs scores those 9.6 from code review, because the agent can read the jwt.key signing key and forge an admin token. The default Docker Compose deployment scores 8.2."
+        },
+        {
+          "q": "Could the ARTEX flaw expose another client's data?",
+          "a": "Endor Labs recovered a credential belonging to a second client in its own lab. ARTEX wrote planner and worker transcripts to /app/data/transcripts at mode 0644, so the agent user could read credentials declared for other tasks without ever contacting that client's systems. The author expects vulnerability findings to be readable the same way, but did not test that path."
+        },
+        {
+          "q": "Was the ARTEX flaw exploited in the wild?",
+          "a": "Endor Labs reports no exploitation outside its own lab, and the write-up makes no claim that attackers used the chain. Peyton Kennedy reproduced all three stages on 2026-11-30 against ARTEX 0.7.0 with OpenAI gpt-4.1, and notes the model does not always comply and that only gpt-4.1 was tested. Operators who scanned untrusted targets should still rotate credentials."
+        },
+        {
+          "q": "How do I check an ARTEX server for leftovers from a scan?",
+          "a": "Inspect the shared exec-home directory on the ARTEX data volume before wiping it, looking for unexpected Python .pth files, stray dotfiles and added .curlrc entries, because a planted .pth file runs on every interpreter start. Confirm that /app/data/transcripts and any traffic captures are not readable by the agent's user, then rotate credentials declared on that instance."
+        }
+      ],
+      "links": [
+        {
+          "label": "Endor Labs Write-Up",
+          "url": "https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58"
+        },
+        {
+          "label": "ARTEX 0.7.1 Release",
+          "url": "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.1"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6aed54e3218b52d7afe06c7a/6b105d9b2c5a2913e68a9f7c_6b0ef36e7aa4c4f1b49d6948_ARTEX%2520blog%2520image%25201200%25C3%2597630%25402x.png",
+        "alt": "ARTEX vulnerability: prompt injection to RCE in an AI pentest agent",
+        "credit": "Endor Labs"
+      },
+      "publishDate": "2026-12-05T13:00:23.543Z"
+    },
     {
       "id": "aws-madpot-ai-exploit-attempts",
       "categories": [
