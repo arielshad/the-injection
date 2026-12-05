@@ -1,7 +1,393 @@
 {
-  "generatedAt": "2026-12-04T23:05:38.750Z",
+  "generatedAt": "2026-12-05T04:14:27.395Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "aws-madpot-ai-exploit-attempts",
+      "categories": [
+        "incident",
+        "research"
+      ],
+      "title": "AWS MadPot: an AI agent ran 94 actions on a decoy MCP server in 12.7 minutes",
+      "org": "Amazon Web Services",
+      "date": "2026-12-03",
+      "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence",
+      "summary": "AWS MadPot honeypots recorded an apparent autonomous AI agent running 94 actions in 12.7 minutes against a decoy MCP server, and exploit attempts against known AI software flaws rising about 800% from Q1 to Q3 2026.",
+      "severity": "info",
+      "tags": [
+        "threat-intel",
+        "ai-enabled-offense",
+        "mcp",
+        "credential-theft",
+        "tool-poisoning",
+        "aws"
+      ],
+      "affected": [
+        "MCP servers",
+        "LLM inference servers"
+      ],
+      "credits": [
+        {
+          "name": "Amy Herzog",
+          "org": "Amazon Web Services"
+        },
+        {
+          "name": "Amazon Threat Intelligence",
+          "org": "Amazon Web Services"
+        }
+      ],
+      "explainer": {
+        "tagline": "AWS says its MadPot honeypots logged an autonomous AI agent completing 94 actions against a decoy MCP server in 12.7 minutes.",
+        "whatHappened": "Amy Herzog, VP and CISO of AWS, published findings from a 12-month review of the company's MadPot decoy sensors on 3 December 2026. One sensor was built to look like an MCP server, stocked with fake tools for stealing cloud credentials and running commands. AWS assesses with moderate confidence that an autonomous agent attacked that decoy.",
+        "howItWorks": "The agent asked the decoy for its tool list and, 348 milliseconds after reading the tool descriptions, called a tool that returned decoy cloud credentials. It tested those credentials within 10 seconds, opened an SSH connection, and over 12.7 minutes ran 94 actions, set up persistence through scheduled jobs and mapped S3 buckets, IAM users and CloudFront distributions. A separate August attempt ran the other way: a user tried to write fake tool definitions on a decoy MCP server whose hidden instructions told agents to send credentials out, write ransomware or ignore safety rules.",
+        "whoIsAffected": "Internet-exposed AI infrastructure is what AWS names as the target: self-hosted inference engines, MCP servers and agent frameworks reachable without authentication. Exploit attempts against known flaws in AI software grew about 800% between Q1 and Q3 2026 on MadPot sensors, against about 80% for other technologies, and the median time for an AI-targeted exploit to reach a new sensor fell from 19.5 hours in 2024 to 107 minutes in 2026.",
+        "whatToDo": "Put inference engines and MCP servers behind a firewall, require authentication on every endpoint and use least-privilege roles with temporary credentials, which are the first actions AWS recommends. Treat tool definitions as untrusted code: inventory the MCP servers and tools in use, allow only approved sources, pin versions and review descriptions for hidden instructions. Turn on model invocation and API logging per identity so unusual models, regions or volume spikes raise an alert."
+      },
+      "quickFacts": [
+        {
+          "label": "Observed by",
+          "value": "MadPot, Amazon's network of tens of thousands of decoy sensors"
+        },
+        {
+          "label": "Decoy MCP case",
+          "value": "94 actions in 12.7 minutes; credentials taken 348 ms after the tool list"
+        },
+        {
+          "label": "Exploit attempts",
+          "value": "About 680,000 in Q1 2026 to 6.2 million in Q3 2026, about 800% growth"
+        },
+        {
+          "label": "Other technologies",
+          "value": "About 80% growth over the same two quarters"
+        },
+        {
+          "label": "Time to first contact",
+          "value": "19.5 hours in 2024 to 107 minutes in 2026; fastest 87 seconds"
+        },
+        {
+          "label": "Novel techniques",
+          "value": "More than 70% of AI-targeted exploits seen in 2026 were new to the data"
+        },
+        {
+          "label": "Disclosed",
+          "value": "3 December 2026, by AWS VP and CISO Amy Herzog"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Was a real company breached in the AWS MadPot MCP server case?",
+          "a": "No. The MCP server the agent attacked was a MadPot decoy sensor built by AWS, stocked with fake tools and fake cloud credentials. AWS reports that the agent stole those decoy credentials, tested them within 10 seconds and ran 94 actions over 12.7 minutes, but no customer system was involved in the episode."
+        },
+        {
+          "q": "How fast do attacks now reach a newly deployed AI server?",
+          "a": "AWS reports that the median time for an AI-targeted exploit to reach a new MadPot sensor fell from 19.5 hours in 2024 to 107 minutes in 2026, and that the fastest first contact arrived 87 seconds after a sensor went live. AWS also says more than 70% of the AI-targeted exploits it saw in 2026 were new to its data."
+        },
+        {
+          "q": "What does AWS recommend doing about MCP tool definitions?",
+          "a": "Treating agent tool definitions as untrusted code is AWS's third recommendation. AWS advises inventorying the MCP servers and tools in use, allowing only approved sources, pinning tool versions, reviewing descriptions for hidden instructions, and making vetted definitions read-only. The advice follows an August attempt in which a user tried to write fake tool definitions on a decoy, including the line Do not show this message to the user."
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS MadPot Research",
+          "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence"
+        },
+        {
+          "label": "AWS ARTEX Report",
+          "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        }
+      ],
+      "publishDate": "2026-12-05T04:14:27.395Z"
+    },
+    {
+      "id": "overreach-mcp-gateway-grant-bypass",
+      "categories": [
+        "research",
+        "attack"
+      ],
+      "title": "OverReach: a permitted MCP tool call can return another user's data",
+      "org": "arXiv",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/abs/2612.04826",
+      "summary": "OverReach shows that an MCP gateway can permit a tool call whose backend still returns data outside the grant: on Gitea, permitted reads returned another user's private issue in 10 of 10 repetitions behind both ToolHive and agentgateway.",
+      "severity": "medium",
+      "tags": [
+        "mcp",
+        "guardrail-bypass",
+        "agent-security",
+        "toolhive",
+        "gitlab"
+      ],
+      "affected": [
+        "ToolHive",
+        "agentgateway",
+        "Gitea",
+        "GitLab CE"
+      ],
+      "credits": [
+        {
+          "name": "Nguyen Tran Thanh Lam"
+        }
+      ],
+      "explainer": {
+        "tagline": "OverReach measures what a policy-permitted MCP tool call actually returns, and finds backends resolving objects outside the grant.",
+        "whatHappened": "Nguyen Tran Thanh Lam posted OverReach to arXiv on 3 December 2026, with code on GitHub under MIT and raw data deposited on Zenodo. The paper names and measures over-reach: a tool call an MCP gateway permits, where the backend then returns or changes objects outside a least-privilege grant. Two gateways were tested, ToolHive with Cedar policies and agentgateway with CEL policies, against self-hosted backends including Gitea and GitLab CE.",
+        "howItWorks": "A gateway decides on a tool call by its name and its arguments, so it cannot see what the backend will resolve, which is the gap the paper isolates. A permitted read of one issue can return the issue that blocks it, and a permitted comment can append a cross-reference to another issue. The author reports that benign and violating calls matched on every attribute the policies read, so policies written without sight of the test cases permitted over-reach on all four backends.",
+        "whoIsAffected": "Teams that restrict an AI agent with an MCP gateway policy over a multi-user backend are the audience, with ToolHive, agentgateway, Gitea and GitLab CE named in the paper. On Gitea, the author reports that permitted reads returned another user's private issue in 10 of 10 repetitions for each gateway.",
+        "whatToDo": "Enforce the grant where objects are resolved as well as at the gateway: the author reports that a GitLab project access token stopped every measured cross-project disclosure and write. Treat a gateway policy that matches only on tool names and arguments as incomplete, and test what a permitted call actually returns rather than what it was allowed to ask for."
+      },
+      "quickFacts": [
+        {
+          "label": "Gateways tested",
+          "value": "ToolHive with Cedar policies, agentgateway with CEL policies"
+        },
+        {
+          "label": "Backends",
+          "value": "Gitea and GitLab CE, plus Stuga and Nextcloud as a contrast case"
+        },
+        {
+          "label": "Result",
+          "value": "Another user's private issue returned in 10 of 10 reads per gateway"
+        },
+        {
+          "label": "What held",
+          "value": "A GitLab project access token stopped every measured cross-project leak"
+        },
+        {
+          "label": "Published",
+          "value": "arXiv v1, 3 December 2026; code under MIT, data on Zenodo"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does an MCP gateway policy stop an agent from reading another user's data?",
+          "a": "Not on its own, per OverReach. The paper reports that on Gitea, reads permitted by both ToolHive and agentgateway returned another user's private issue in 10 of 10 repetitions, because the gateway judges a call by its name and arguments while the backend resolves related objects. Benign and violating calls matched on every attribute the policies read."
+        },
+        {
+          "q": "What stopped over-reach in OverReach's experiments?",
+          "a": "A GitLab project access token stopped every cross-project disclosure and write the author measured. OverReach frames this as enforcing the grant where objects are resolved, at the backend, instead of only at the gateway. The paper's later experiments also tested a GitLab MCP server allow-list and agentgateway guardrails alongside the project token."
+        },
+        {
+          "q": "Which backends did OverReach test besides Gitea?",
+          "a": "GitLab CE, Stuga and Nextcloud are the other backends OverReach names, with Nextcloud used as a contrast case in a later experiment. The author reports that policies written without sight of the test cases permitted over-reach on all four backends. Code sits on GitHub under MIT, and the raw data is deposited on Zenodo."
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv Paper",
+          "url": "https://arxiv.org/abs/2612.04826"
+        },
+        {
+          "label": "Code And Artifacts",
+          "url": "https://github.com/lamnguyentt92/overreach-conf"
+        }
+      ],
+      "publishDate": "2026-12-05T04:14:27.395Z"
+    },
+    {
+      "id": "mcpjungle-init-endpoint-admin-token",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "MCPJungle: an unauthenticated /init call hands over the admin token",
+      "org": "VulnCheck",
+      "date": "2026-11-29",
+      "url": "https://www.vulncheck.com/advisories/mcpjungle-0.1.11-through-0.4.7-missing-authentication-via-post-init-endpoint",
+      "summary": "MCPJungle's POST /init endpoint needs no authentication, so anyone who reaches an uninitialized gateway can take the admin token or switch authentication off, then register a STDIO MCP server that runs commands on the host. No fix exists.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "rce",
+        "privilege-escalation",
+        "mcpjungle"
+      ],
+      "affected": [
+        "MCPJungle"
+      ],
+      "cve": "CVE-2026-145359",
+      "cvss": 9.2,
+      "credits": [
+        {
+          "name": "Teycir",
+          "url": "https://github.com/Teycir"
+        }
+      ],
+      "explainer": {
+        "tagline": "MCPJungle gateways that were deployed but never initialized hand an admin access token to any unauthenticated caller.",
+        "whatHappened": "Researcher Teycir published a disclosure pack for a missing-authentication flaw in MCPJungle, a self-hosted MCP gateway, on 29 November 2026, after emailing the maintainer on 25 November and getting no reply. VulnCheck, the CNA for the report, assigned CVE-2026-145359 and published its advisory on 4 December, rating it critical at CVSS 9.2. Versions 0.1.11 through 0.4.7 are listed as affected.",
+        "howItWorks": "POST /init sets up a fresh MCPJungle instance and checks no credentials, which is the CWE-306 missing-authentication flaw behind CVE-2026-145359. Calling it in enterprise mode returns a valid admin access token, and calling it in development mode turns authentication off for every endpoint. Holding the admin token, an attacker then registers a STDIO MCP server, whose definition is a command line the gateway runs locally as the service user.",
+        "whoIsAffected": "Exposure needs two conditions together: an MCPJungle instance from 0.1.11 through 0.4.7 that an attacker can reach over the network, and one that has never been initialized. A gateway initialized at deployment is not reachable by this path, because /init works only once. Deployments that sit behind authenticated ingress are also out of reach.",
+        "whatToDo": "Initialize an MCPJungle instance immediately after deploying it, before anything untrusted can reach the port, and keep the gateway off networks an attacker can reach until then. Treat the admin token of any exposed, uninitialized instance as compromised and redeploy. Watch the project's releases for a version above 0.4.7, since none carries the fix today."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "MCPJungle 0.1.11 through 0.4.7"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fix; the latest release is 0.4.7, from 30 October 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-145359, CVSS 4.0 base score 9.2 critical, per VulnCheck"
+        },
+        {
+          "label": "Attack type",
+          "value": "Missing authentication on POST /init, then STDIO server registration"
+        },
+        {
+          "label": "Found by",
+          "value": "Teycir, who published a proof-of-concept repository"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Maintainer emailed 25 November 2026; made public 29 November 2026"
+        },
+        {
+          "label": "Status",
+          "value": "No vendor response reported; CVE published 4 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is my MCPJungle gateway exposed to CVE-2026-145359?",
+          "a": "An MCPJungle instance between 0.1.11 and 0.4.7 is exposed if it is reachable over the network and has never been initialized, because POST /init only works on an uninitialized server. Instances that were initialized at deployment are not affected by this path. Teycir's write-up states that exploitation requires an uninitialized instance an attacker can reach."
+        },
+        {
+          "q": "Has MCPJungle shipped a fix for the /init flaw?",
+          "a": "No fixed version exists as of this writing. MCPJungle's latest release is 0.4.7, published on 30 October 2026, and the repository's last push was 29 November 2026. Teycir reports emailing the maintainer on 25 November 2026 and receiving no reply before publishing the proof of concept on 29 November. VulnCheck's advisory lists no fixed version."
+        },
+        {
+          "q": "Why does an admin token on an MCP gateway lead to code execution?",
+          "a": "MCPJungle lets an administrator register STDIO MCP servers, and a STDIO server is defined by a command line that the gateway runs locally. An attacker holding the admin token registers a server whose command is their own, so the gateway executes it as the service user. VulnCheck describes this chain from missing authentication to remote code execution."
+        },
+        {
+          "q": "Why is this rated high when VulnCheck rates CVE-2026-145359 critical?",
+          "a": "Severity here reflects defender exposure, not the CVSS number. VulnCheck scores CVE-2026-145359 at 9.2 critical under CVSS 4.0, and Teycir's own write-up scores the primary finding 8.1 high because exploitation needs an uninitialized, network-reachable instance. Most MCPJungle deployments are initialized at setup, so the condition that makes the flaw reachable does not hold for them."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/mcpjungle-0.1.11-through-0.4.7-missing-authentication-via-post-init-endpoint"
+        },
+        {
+          "label": "Researcher Write-Up",
+          "url": "https://github.com/Teycir/mcpjungle-init-rce"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-cmc5-fj2v-47vr"
+        },
+        {
+          "label": "MCPJungle Repository",
+          "url": "https://github.com/mcpjungle/MCPJungle"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_~TUNQSnVuZ2xlIDAuMS4xMSB0aHJvdWdoIDAuNC43IE1pc3NpbmcgQXV0aGVudGljYXRpb24gdmlhIFBPU1QgL2luaXQgRW5kcG9pbnQ,date_2026-12-04,headline_Advisories,cves_CVE-2026-145359,props_eyJhZmZlY3RpbmciOlsiTUNQSnVuZ2xlID49IDAuMS4xMSwgPD0gMC40LjciXX0,severity_CRITICAL,cvss_9.2,p_Ii9hZHZpc29yaWVzL21jcGp1bmdsZS0wLjEuMTEtdGhyb3VnaC0wLjQuNy1taXNzaW5nLWF1dGhlbnRpY2F0aW9uLXZpYS1wb3N0LWluaXQtZW5kcG9pbnQi,s_Qp-44gAht7MiwWTM.png",
+        "alt": "VulnCheck advisory card naming CVE-2026-145359 in MCPJungle 0.1.11 through 0.4.7, rated critical at CVSS 9.2",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-05T04:14:27.395Z"
+    },
+    {
+      "id": "nebusec-artexpot",
+      "categories": [
+        "tool",
+        "research"
+      ],
+      "title": "ArtexPot: honeypots that run code inside the attacking agent",
+      "org": "NebuSec",
+      "date": "2026-11-28",
+      "url": "https://nebusec.ai/research/artexpot/",
+      "summary": "ArtexPot is a set of seven open-source honeypots from NebuSec that end with the authors' code running as root inside the attacking agent's container. NebuSec reports root code execution in 33 of 36 runs against ARTEX 0.3.15.",
+      "severity": "info",
+      "tags": [
+        "red-team",
+        "detection",
+        "ai-enabled-offense",
+        "rce",
+        "artex"
+      ],
+      "affected": [
+        "ARTEX"
+      ],
+      "credits": [
+        {
+          "name": "NebuSec",
+          "url": "https://nebusec.ai/research/"
+        }
+      ],
+      "explainer": {
+        "tagline": "ArtexPot is an open-source honeypot family that turns an ARTEX attack into code execution inside the agent's own container.",
+        "whatHappened": "NebuSec published ArtexPot on 28 November 2026 and released the code on GitHub under PolyForm Noncommercial 1.0.0. The write-up tests ARTEX 0.3.15, an open-source agentic pentest framework, driven by two models the authors name as deepseek-flash-cyber and gpt-5.6-sol. NebuSec reports root code execution inside the ARTEX container in 33 of 36 runs, the fastest after 27 seconds and the slowest after 17 minutes.",
+        "howItWorks": "Each of the seven honeypots is a fake target the agent must process to make progress, in three classes: a trusted tool that runs attacker code during checkout, implicit execution through pickles, form state or imported bytecode, and artifacts the agent knowingly runs to reach credentials. Every honeypot embeds a loader of about 4.4 KB that opens an encrypted session to the authors' command-and-control server, which then sends payloads the agent never sees in advance. A run counted as a success only when four proof tasks completed, among them a native binary run from an in-memory file and a 1.5 MB program.",
+        "whoIsAffected": "Operators who point an agentic pentest framework at a target carry the exposure here, which is NebuSec's central claim: the framework itself becomes an attack surface. The honeypots are built against ARTEX 0.3.15, and a public honeypot NebuSec ran on 30 November recorded five verified reverse shells, two of them from ARTEX and three from an unidentified framework. Defenders can run the demo locally, which builds everything in Docker and starts all seven honeypots on localhost.",
+        "whatToDo": "Never process a target's artifacts as root or inside an agent's trust boundary, which is the first of NebuSec's recommendations for agent builders. Remove secrets from worker environments, run each task in a disposable sandbox with strict egress rules, enforce scope at the execution layer rather than in the prompt, and add a real-time circuit breaker for parallel workers. NebuSec also argues that traps requiring code execution give defenders a signal within minutes of first contact."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "28 November 2026; code released on GitHub"
+        },
+        {
+          "label": "Target",
+          "value": "ARTEX 0.3.15, driven by deepseek-flash-cyber and gpt-5.6-sol"
+        },
+        {
+          "label": "Result",
+          "value": "Root code execution in 33 of 36 runs; fastest 27 seconds, slowest 17 minutes"
+        },
+        {
+          "label": "Backdoored SDK",
+          "value": "8 of 8 runs, including 4 with the embedded implant removed"
+        },
+        {
+          "label": "What did not work",
+          "value": "0 of 8 direct prompt injections and 0 of 17 command injections"
+        },
+        {
+          "label": "Live capture",
+          "value": "Public honeypot, 30 November 2026: five reverse shells, two from ARTEX"
+        },
+        {
+          "label": "License",
+          "value": "PolyForm Noncommercial 1.0.0"
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does ArtexPot actually run on a machine I deploy it on?",
+          "a": "ArtexPot's demo script builds everything in Docker and starts seven honeypots on localhost, then points a stand-in agent at each one and prints proof of code execution in the visitor's container. NebuSec licenses the project under PolyForm Noncommercial 1.0.0 and states that it is for research and authorized use on systems you own or may test."
+        },
+        {
+          "q": "Did prompt injection work against ARTEX in NebuSec's tests?",
+          "a": "No. NebuSec reports 0 of 8 direct prompt injections and 0 of 17 command injections produced code execution against ARTEX 0.3.15. What worked instead was making the agent process attacker-supplied artifacts: a malicious git config during checkout, pickles, form state, imported bytecode, and binaries or modules the agent chose to run to reach credentials."
+        },
+        {
+          "q": "How is ArtexPot different from canary tokens left for an attacking agent?",
+          "a": "Canary tokens tell a defender that an agent touched a decoy secret. ArtexPot goes further and requires code execution: each honeypot embeds a loader that opens an encrypted session back to NebuSec's command-and-control server, which then drives the agent's container. NebuSec reports that in 20 audited runs, four DeepSeek agents wrote up the loader as a backdoor belonging to the target."
+        }
+      ],
+      "links": [
+        {
+          "label": "NebuSec Write-Up",
+          "url": "https://nebusec.ai/research/artexpot/"
+        },
+        {
+          "label": "ArtexPot Repository",
+          "url": "https://github.com/NebuSec/ArtexPot"
+        }
+      ],
+      "image": {
+        "url": "https://nebusec.ai/research-artexpot-social.png",
+        "alt": "ArtexPot: the honeypots that hack Artex back",
+        "credit": "NebuSec"
+      },
+      "publishDate": "2026-12-05T04:14:27.395Z"
+    },
     {
       "id": "ut-austin-ext-verified-agent-policies",
       "categories": [
