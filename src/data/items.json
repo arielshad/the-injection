@@ -1,7 +1,126 @@
 {
-  "generatedAt": "2026-12-06T10:58:00.548Z",
+  "generatedAt": "2026-12-06T19:08:55.243Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "google-gemini-cli-triage-cve-2026-85259",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Gemini CLI: a GitHub issue could run commands in triage workflows",
+      "org": "Google Cloud",
+      "date": "2026-12-01",
+      "url": "https://github.com/advisories/GHSA-g6vw-c6rx-j9ph",
+      "summary": "CVE-2026-85259 lets anyone who opens a GitHub issue run commands on the runner of a legacy Gemini CLI triage workflow. Google Cloud published the record on 2026-12-01 and scored it 10.0, seven months after the hardening merged.",
+      "severity": "high",
+      "cve": "CVE-2026-85259",
+      "cvss": 10,
+      "tags": [
+        "rce",
+        "credential-theft",
+        "coding-agents",
+        "agent-security",
+        "gemini-cli",
+        "github-actions"
+      ],
+      "affected": [
+        "Gemini CLI",
+        "run-gemini-cli",
+        "GitHub Actions"
+      ],
+      "credits": [
+        {
+          "name": "Dan Lisichkin"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-85259 lets an attacker who opens a GitHub issue run commands on the runner of a legacy Gemini CLI triage workflow.",
+        "whatHappened": "Google Cloud published CVE-2026-85259 on 2026-12-01, scoring it 10.0 under CVSS 4.0 and crediting Dan Lisichkin with the report. The flaw sits in legacy automated issue-triage workflows for Gemini CLI and the run-gemini-cli GitHub Action. StepSecurity published its own analysis of the advisory two days later.",
+        "howItWorks": "The triage workflow writes an untrusted issue title and body into a file, then has Gemini read that file and return a label. Crafted issue text reaches an OS command path, which Google classifies as CWE-78 command injection, so an unauthenticated attacker gains command execution or file reads on the runner. StepSecurity reports that actions/checkout also left git authentication inside the workspace .git/config, within reach of the agent's file-reading tool, and that clearing GITHUB_TOKEN did not remove it.",
+        "whoIsAffected": "Repositories running the legacy public-issue triage workflows shipped with Gemini CLI or run-gemini-cli before 2026-05-12 are exposed. Google states the affected range by date rather than by package version, so dependency scanners do not flag it. How far an attacker reaches depends on the agent's tool allowlist and on the secrets present on the runner.",
+        "whatToDo": "Update run-gemini-cli and @google/gemini-cli to current releases, or disable legacy triage of untrusted public issues until it has been reviewed. Set persist-credentials to false on checkout steps, restrict the coreTools allowlist, and avoid run_shell_command and --yolo on untrusted input. Google tells operators to rotate secrets that were present on affected runners, including GEMINI_API_KEY and APP_PRIVATE_KEY."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Gemini CLI and run-gemini-cli triage workflows dated before 2026-05-12"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fixed version named; Google points to current releases plus workflow changes"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-85259, published 2026-12-01 by Google Cloud"
+        },
+        {
+          "label": "CVSS",
+          "value": "10.0 critical under CVSS 4.0, scored by Google Cloud, urgency Amber"
+        },
+        {
+          "label": "Found by",
+          "value": "Dan Lisichkin"
+        },
+        {
+          "label": "Status",
+          "value": "CISA enrichment lists exploitation as none, automatable as yes"
+        },
+        {
+          "label": "Attack type",
+          "value": "OS command injection through GitHub issue content, CWE-78"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Gemini CLI setups does CVE-2026-85259 affect?",
+          "a": "CVE-2026-85259 affects legacy automated triage workflows that pass untrusted GitHub issue text to Gemini CLI or the run-gemini-cli action, in versions dated before 2026-05-12. Google describes the affected range by date rather than by package version, so a dependency scan will not flag it. Repositories that never ran triage on public issues are not exposed."
+        },
+        {
+          "q": "Is there a patched Gemini CLI version to install?",
+          "a": "Google names no fixed package version for CVE-2026-85259. The remediation is configuration: update run-gemini-cli and @google/gemini-cli to current releases, or disable legacy triage of untrusted public issues. Two hardening pull requests merged in May 2026 set persist-credentials to false across 33 workflow files in gemini-cli and six in run-gemini-cli. Google also tells operators to rotate runner secrets."
+        },
+        {
+          "q": "Has CVE-2026-85259 been exploited?",
+          "a": "CISA's enrichment of the CVE-2026-85259 record lists exploitation as none, automatable as yes, and technical impact as total. Google marks its own urgency for the record as Amber. No source reports exploitation in the wild. Google Cloud published the record on 2026-12-01, about seven months after the two hardening pull requests merged in May 2026."
+        },
+        {
+          "q": "Why does CVE-2026-85259 carry a CVSS score of 10.0?",
+          "a": "Google Cloud scored CVE-2026-85259 at 10.0 under CVSS 4.0 because a crafted GitHub issue needs no authentication and no user interaction, and the record rates confidentiality, integrity and availability impact as high on both the vulnerable and the subsequent system. That score reflects the worst case for an unhardened workflow, not a repository that took the May 2026 changes."
+        },
+        {
+          "q": "How do I check whether my repository is exposed to CVE-2026-85259?",
+          "a": "Search every branch, shared workflow and runner image for references to run-gemini-cli and @google/gemini-cli, because StepSecurity reports that this advisory carries no Dependabot alerts. StepSecurity says checkout left git authentication in the workspace .git/config, where the agent's file-reading tool could reach it, and that clearing the GITHUB_TOKEN variable did not remove that saved authentication."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-g6vw-c6rx-j9ph"
+        },
+        {
+          "label": "CVE Record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-85259"
+        },
+        {
+          "label": "StepSecurity Analysis",
+          "url": "https://www.stepsecurity.io/blog/cve-2026-85259-gemini-cli-triage-flaw-lets-issue-authors-run-code-in-github-actions"
+        },
+        {
+          "label": "Gemini CLI Patch",
+          "url": "https://github.com/google-gemini/gemini-cli/pull/26897"
+        },
+        {
+          "label": "Action Patch",
+          "url": "https://github.com/google-github-actions/run-gemini-cli/pull/518"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b117dc66886f057e5388213_Gemini%20CLI%20CVE-2026-85259%20cover%201280x720%20(thumbnail).png",
+        "alt": "Gemini CLI CVE-2026-85259 cover image",
+        "credit": "StepSecurity"
+      },
+      "publishDate": "2026-12-06T19:08:55.243Z"
+    },
     {
       "id": "cato-releak-m365-copilot-exfiltration",
       "categories": [
@@ -10030,7 +10149,7 @@
         },
         {
           "label": "CVE",
-          "value": "None known for any of the five advisories"
+          "value": "CVE-2026-145654 for the bypass, assigned 2026-12-06 along with three more; the open redirect has none"
         },
         {
           "label": "Found by",
@@ -10052,7 +10171,7 @@
         },
         {
           "q": "Did Obot assign CVE identifiers to these flaws?",
-          "a": "No CVE identifier is recorded on any of the five Obot advisories published on November 20, 2026. Obot scored them itself using CVSS 3.1: 9.6 for the anonymous rename bypass, 8.7 for the MCP OAuth sign-in capture, 7.1 for the cross-site request forgery, 6.3 for the URL template header leak and 4.7 for the open redirect."
+          "a": "Four of the five Obot advisories received CVE identifiers on 2026-12-06, sixteen days after disclosure: CVE-2026-145654 for the anonymous rename bypass, CVE-2026-145653 for the MCP OAuth sign-in capture, CVE-2026-145652 for the URL template header leak and CVE-2026-145651 for the cross-site request forgery. The open redirect advisory still has none. NVD scored the bypass 9.3 under CVSS 4.0."
         },
         {
           "q": "Who could exploit the Obot authorization bypass?",
@@ -10093,7 +10212,8 @@
           "url": "https://github.com/obot-platform/obot/releases/tag/v0.28.2"
         }
       ],
-      "publishDate": "2026-11-21T00:34:19.421Z"
+      "publishDate": "2026-11-21T00:34:19.421Z",
+      "cve": "CVE-2026-145654"
     },
     {
       "id": "servicenow-now-assist-email-agent-prompt-injection",

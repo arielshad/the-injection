@@ -22976,6 +22976,82 @@
         "talk-scan.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261206t190855z",
+      "timestamp": "2026-12-06T19:08:55.243Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Swept vendor and lab advisories, research blogs, arXiv, GitHub and talk sources for 2026-11-29 to 2026-12-06 and shipped one item: Google Cloud's CVE-2026-85259 for Gemini CLI issue-triage workflows, published 2026-12-01 at CVSS 10.0. Most of this week's GitHub Advisory Database and NVD activity was backfill of November disclosures, so it was left out: Obot 0.28.2 (upstream 2026-11-20), PraisonAI 4.8.0 (2026-11-19), the IBM Langflow OSS bulletin with 29 CVEs (2026-11-20), codebase-memory-mcp (2026-11-17), ARTEX SSE credential leak (2026-11-21), Crawl4AI (2026-11-20), mcp-proxy (2026-11-02) and powershell-mcp (2026-09-02). The Obot CVE assignment went in as an update instead.",
+      "counts": {
+        "added": 1,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "google-gemini-cli-triage-cve-2026-85259",
+          "title": "Gemini CLI: a GitHub issue could run commands in triage workflows",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Google Cloud published the CVE record on 2026-12-01, inside the window, at CVSS 4.0 10.0 with a named reporter, and the remediation is workflow configuration rather than a version bump, so defenders running Gemini CLI triage on public issues have to act."
+        }
+      ],
+      "updated": [
+        {
+          "id": "obot-mcp-anonymous-authorization-bypass",
+          "title": "Obot: renaming to anonymous reaches MCP servers a user was not granted",
+          "note": "Four of the five Obot 0.28.2 advisories received CVE ids in the GitHub Advisory Database and NVD on 2026-12-06, sixteen days after the November 20 disclosure this item covers. The item previously recorded that no CVE existed for any of them."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories (published-desc, pages 1 and 2)",
+        "MITRE CVE record API (cveawg)",
+        "obot-platform/obot repository advisories",
+        "MervinPraison/PraisonAI repository advisory",
+        "IBM security bulletin (Langflow OSS)",
+        "BaaRai/ARTEX repository advisory",
+        "unclecode/crawl4ai repository advisory",
+        "sparfenyuk/mcp-proxy repository advisory",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "aisi.gov.uk/work",
+        "embracethered.com/blog",
+        "simonwillison.net (December 2026)",
+        "air.security/blog",
+        "labs.zenity.io",
+        "research.jfrog.com",
+        "socket.dev/blog (JSON feed)",
+        "stepsecurity.io/blog",
+        "vulncheck.com/blog",
+        "research.checkpoint.com",
+        "blog.trailofbits.com",
+        "lakera.ai/blog",
+        "hiddenlayer.com/research",
+        "reversinglabs.com/blog",
+        "wiz.io/blog",
+        "msrc.microsoft.com/blog",
+        "genai.owasp.org/news",
+        "huggingface.co/blog",
+        "Hacker News front page and Show HN",
+        "github.com/trending (weekly)",
+        "repo-scan.json (13 queries, 3 candidates)",
+        "paper-scan (53 arXiv candidates, Hugging Face Daily Papers)",
+        "talk-scan (YouTube conference and security-voice channels)"
+      ],
+      "windowDays": 7
     }
   ]
 }
