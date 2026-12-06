@@ -1,7 +1,121 @@
 {
-  "generatedAt": "2026-12-05T21:11:55.019Z",
+  "generatedAt": "2026-12-06T02:32:35.193Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "stepsecurity-miou-fork-networks",
+      "categories": [
+        "supply-chain",
+        "incident"
+      ],
+      "title": "MIOU: 910 fake MCP server repos still live after GitHub takedowns",
+      "org": "StepSecurity",
+      "date": "2026-12-04",
+      "url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
+      "summary": "MIOU, a campaign that ships trojanized Python MCP servers on GitHub, still had 910 live repositories on 2026-12-04, StepSecurity reports, eight days after Apiiro disclosed it. 621 of them are forks of repos GitHub already removed.",
+      "severity": "high",
+      "tags": [
+        "malicious-package",
+        "credential-theft",
+        "mcp",
+        "coding-agents",
+        "github",
+        "cursor"
+      ],
+      "affected": [
+        "MCP servers",
+        "Claude Desktop",
+        "Cursor",
+        "Cline",
+        "GitHub",
+        "Glama"
+      ],
+      "credits": [
+        {
+          "name": "Owais Shaikh",
+          "org": "StepSecurity"
+        },
+        {
+          "name": "Shmulik Cohen",
+          "org": "Apiiro"
+        }
+      ],
+      "explainer": {
+        "tagline": "MIOU is a malware operation that hides a stealer in fake crypto MCP servers on GitHub, and its fork networks outlived GitHub's takedowns.",
+        "whatHappened": "StepSecurity published a follow-up count on 4 December 2026, eight days after Apiiro disclosed the MIOU operation and named its Beretta stealer. Owais Shaikh found 910 live repositories carrying MIOU's loader, spread across 898 accounts and 78 fork networks, against the 36 repositories on Apiiro's indicator list. Fifteen of the live originals appear on no public indicator list the author checked and were created after Apiiro reported the campaign to GitHub.",
+        "howItWorks": "Starting one of the trojanized servers fetches an encrypted payload and maps the private Beretta stealer into memory, so the code runs when the client launches the server and not at a tool call. Apiiro's detection notes describe a persistent clipboard clipper installed through msedgeview.dll, a per-user COM hijack and rundll32 with ordinal 3. Removal misses the operation because the loader survives in forks: 621 live forks descend from originals GitHub had already taken down.",
+        "whoIsAffected": "Developers who add an unvetted crypto-exchange MCP server to Claude Desktop, Cursor or Cline are the target. Popularity signals do not separate the fakes: StepSecurity reports that the directory Glama ranked a new fake Aster DEX MCP server first for the query aster dex mcp, 26 minutes after that repository was created.",
+        "whatToDo": "Inventory which MCP servers are configured on developer machines, and read a server's entry point and startup code before adding it, as StepSecurity advises. Trial new servers in a VM or a separate OS user with logged outbound traffic, and block the campaign's delivery domains and exfiltration host from the published indicator list."
+      },
+      "quickFacts": [
+        {
+          "label": "Live repos",
+          "value": "910, across 898 accounts and 78 fork networks, on 2026-12-04"
+        },
+        {
+          "label": "Forks of removed repos",
+          "value": "621, from 50 of 78 networks whose original was taken down"
+        },
+        {
+          "label": "Reported indicator list",
+          "value": "36 repositories, from Apiiro"
+        },
+        {
+          "label": "Affected clients",
+          "value": "Claude Desktop, Cursor, Cline"
+        },
+        {
+          "label": "Payload",
+          "value": "Beretta stealer, plus a persistent clipboard clipper"
+        },
+        {
+          "label": "Found by",
+          "value": "Shmulik Cohen (Apiiro); follow-up count by Owais Shaikh (StepSecurity)"
+        },
+        {
+          "label": "Clipper holdings",
+          "value": "About 70,300 US dollars on 2026-12-04, including 38,201 DAI"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected if I never installed a crypto MCP server?",
+          "a": "MIOU reaches a developer only when that developer adds one of its trojanized MCP servers to a client such as Claude Desktop, Cursor or Cline. The risk comes from installing an unvetted server found through GitHub search or an MCP directory, because the loader runs at server startup rather than on a tool call. StepSecurity describes no other delivery path."
+        },
+        {
+          "q": "Has GitHub removed the MIOU repositories?",
+          "a": "GitHub removed the original repository in 50 of the 78 fork networks StepSecurity mapped, but 910 repositories carrying the loader were still live on 4 December 2026. Of those, 621 are forks whose parent was already taken down, and 15 are originals created after Apiiro reported the campaign. StepSecurity asks platforms to remove whole fork networks instead of single repositories."
+        },
+        {
+          "q": "Does an approval prompt in Claude Desktop or Cursor stop MIOU?",
+          "a": "Approval prompts gate tool calls, so they do not gate what an MCP server does as it launches. Code in a MIOU server runs when the client starts that server, which happens before any tool call a user would approve. Apiiro's detection notes describe that startup path fetching an encrypted payload and mapping the Beretta stealer in memory."
+        },
+        {
+          "q": "How do I tell a trojanized MCP server from a legitimate one?",
+          "a": "Read the server's entry point and startup code before adding it, which is what StepSecurity recommends. The warning signs it lists are threads started by decorators, hidden subprocess calls, ctypes memory loading, disabled TLS verification and large binaries inside Python repositories. Stars, forks, commit history and directory rankings are unreliable here, because the MIOU operators gamed all of them."
+        },
+        {
+          "q": "How much has the MIOU clipper taken?",
+          "a": "Apiiro traced about 49,900 US dollars in payments to the clipper's 23 addresses through 16 November 2026. StepSecurity reports a single payment of 27,170 USDT on 18 November, converted to 28,866.21 DAI on Ethereum within 16 minutes, and about 70,300 US dollars held across the clipper addresses on 4 December. These totals are inflow to attacker wallets, not confirmed victim losses."
+        }
+      ],
+      "links": [
+        {
+          "label": "StepSecurity Analysis",
+          "url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure"
+        },
+        {
+          "label": "Apiiro Detection Rules",
+          "url": "https://github.com/apiiro/miou-detection"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b13eb33131960a210153fe6_6b13eb1f60504ff22fa29f4d_miou-agent-starts-it-cover.png",
+        "alt": "MIOU: 910 fake MCP server repos still live after GitHub takedowns",
+        "credit": "StepSecurity"
+      },
+      "publishDate": "2026-12-06T02:32:35.193Z"
+    },
     {
       "id": "microsoft-cyberstrike-linux-intrusions",
       "categories": [

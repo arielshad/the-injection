@@ -22856,6 +22856,60 @@
         "talk-scan.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261206t023235z",
+      "timestamp": "2026-12-06T02:32:35.193Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (25 newest MCP-related), Anthropic, OpenAI, MSRC, UK AISI, Embrace The Red, CISA, IBM security bulletins, paper-scan (54 arXiv candidates, 1 with two signals and already in the feed), repo-scan (3 candidates, all failed the repo bar), GitHub trending daily and weekly, Hacker News front page and talk-scan (37 videos). One item qualified: StepSecurity's 2026-12-04 count of MIOU repositories still live after disclosure. apiiro.com returned 403 to scripts, so the item cites StepSecurity's post and Apiiro's detection repository instead of Apiiro's own write-up.",
+      "counts": {
+        "added": 1,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "stepsecurity-miou-fork-networks",
+          "title": "MIOU: 910 fake MCP server repos still live after GitHub takedowns",
+          "category": "supply-chain",
+          "severity": "high",
+          "note": "Apiiro's original MIOU disclosure (2026-11-26) predates the window, but StepSecurity's 2026-12-04 measurement is a new event: the loader is still live in 910 repositories, mostly forks of repos GitHub already removed, and a directory re-ranked a new fake server first within half an hour."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "GitHub advisory database (NVD mirrors)",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "Microsoft MSRC blog",
+        "aisi.gov.uk",
+        "embracethered.com",
+        "stepsecurity.io",
+        "github.com/apiiro/miou-detection",
+        "equixly.com",
+        "IBM security bulletins",
+        "arXiv cs.CR via paper-scan",
+        "Hugging Face Daily Papers via paper-scan",
+        "repo-scan.json",
+        "github.com/trending",
+        "Hacker News front page",
+        "YouTube channels via talk-scan"
+      ],
+      "windowDays": 7
     }
   ]
 }
