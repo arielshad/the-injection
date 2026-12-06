@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:49:13Z",
+  "generatedAt": "2026-12-06T14:46:26Z",
   "tools": [
     {
       "slug": "skillspector",
@@ -18,7 +18,7 @@
       ],
       "homepage": "https://docs.nvidia.com/skills/scanning-agent-skills",
       "added": "2026-10-09",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "tencent-ai-infra-guard",
@@ -36,7 +36,7 @@
       ],
       "homepage": "https://tencent.github.io/AI-Infra-Guard/",
       "added": "2026-10-09",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "snyk-agent-scan",
@@ -52,7 +52,7 @@
         "Coding agents"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "cisco-mcp-scanner",
@@ -66,7 +66,7 @@
         "MCP servers"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "splx-agentic-radar",
@@ -80,7 +80,7 @@
         "Agentic workflows"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "numbat",
@@ -96,7 +96,7 @@
         "OpenClaw"
       ],
       "added": "2026-10-11",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "protectai-modelscan",
@@ -110,7 +110,7 @@
         "Model files"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "picklescan",
@@ -125,7 +125,7 @@
         "Hugging Face models"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "fickling",
@@ -140,7 +140,7 @@
         "PyTorch models"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "api-relay-audit",
@@ -159,7 +159,7 @@
       ],
       "homepage": "https://toby-bridges.github.io/api-relay-audit/",
       "added": "2026-10-15",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "pantheon-medusa",
@@ -178,7 +178,7 @@
         "LLM applications"
       ],
       "added": "2026-10-17",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "ship-safe",
@@ -198,7 +198,7 @@
         "Kubernetes"
       ],
       "added": "2026-10-29",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "agent-threat-rules",
@@ -217,7 +217,26 @@
         "LLM input and output"
       ],
       "added": "2026-11-17",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
+    },
+    {
+      "slug": "0security",
+      "name": "0security",
+      "repo": "0sec-labs/0security",
+      "kind": "scanner",
+      "description": "Runs AI security agents over a codebase to find and fix security risks, and scans MCP servers, model files, LLM apps, live model endpoints and AI coding tool configuration.",
+      "license": "MIT OR Apache-2.0 (core), 0security Enterprise License (enterprise directory)",
+      "maintainer": "Swiss Applied AI & Cybersecurity Research Lab",
+      "covers": [
+        "MCP servers",
+        "Model files",
+        "LLM apps",
+        "Live model endpoints",
+        "AI coding tool configuration"
+      ],
+      "homepage": "https://docs.0.security/",
+      "added": "2026-12-06",
+      "checked": "2026-12-06"
     },
     {
       "slug": "nemo-guardrails",
@@ -232,7 +251,7 @@
       ],
       "homepage": "https://docs.nvidia.com/nemo/guardrails",
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "guardrails-ai",
@@ -246,7 +265,7 @@
         "LLM applications"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "purple-llama",
@@ -261,7 +280,7 @@
         "Open-weight models"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "hol-guard",
@@ -281,7 +300,7 @@
         "Agent skills"
       ],
       "added": "2026-10-12",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "pipelock",
@@ -301,7 +320,7 @@
       ],
       "homepage": "https://pipelab.org/learn",
       "added": "2026-10-12",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "adrian",
@@ -320,7 +339,7 @@
       ],
       "homepage": "https://docs.adrian.secureagentics.ai",
       "added": "2026-10-14",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "vestige",
@@ -340,7 +359,7 @@
         "OpenClaw"
       ],
       "added": "2026-10-15",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "superagent-sdk",
@@ -359,7 +378,7 @@
       ],
       "homepage": "https://docs.superagent.sh",
       "added": "2026-10-16",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "arcjet-js",
@@ -381,7 +400,7 @@
       ],
       "homepage": "https://docs.arcjet.com",
       "added": "2026-10-17",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "aegis",
@@ -401,7 +420,7 @@
         "LlamaIndex"
       ],
       "added": "2026-10-17",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "agentsafe",
@@ -421,7 +440,7 @@
         "Kubernetes"
       ],
       "added": "2026-10-23",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "emilia-protocol",
@@ -442,7 +461,7 @@
       ],
       "homepage": "https://www.emiliaprotocol.ai",
       "added": "2026-10-24",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "prismor",
@@ -464,7 +483,7 @@
       ],
       "homepage": "https://prismor.dev",
       "added": "2026-10-28",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "tracekit",
@@ -484,7 +503,7 @@
       ],
       "homepage": "https://github.com/Cygnux-Labs/Tracekit/wiki",
       "added": "2026-10-28",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "solongate-agent-security",
@@ -501,7 +520,7 @@
         "OpenCode"
       ],
       "added": "2026-11-09",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "surrogateshield",
@@ -521,7 +540,7 @@
       ],
       "homepage": "https://sherwinvishesh.github.io/SurrogateShield/",
       "added": "2026-11-11",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "praetorian-augustus",
@@ -541,7 +560,7 @@
         "REST API endpoints"
       ],
       "added": "2026-10-12",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "garak",
@@ -556,7 +575,7 @@
         "Chatbots"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "pyrit",
@@ -570,7 +589,7 @@
         "Generative AI systems"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "promptfoo",
@@ -585,7 +604,7 @@
         "Agents"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "deepteam",
@@ -599,7 +618,7 @@
         "LLM systems"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "anamorpher",
@@ -617,7 +636,7 @@
         "Pillow"
       ],
       "added": "2026-10-09",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "agentic-security",
@@ -638,7 +657,7 @@
       ],
       "homepage": "https://agentic-security.vercel.app",
       "added": "2026-10-13",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "safelabs-eval",
@@ -659,7 +678,7 @@
         "Semantic Kernel"
       ],
       "added": "2026-10-13",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "agent-opfor",
@@ -676,7 +695,7 @@
       ],
       "homepage": "https://docs.agentopfor.ai",
       "added": "2026-10-14",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "agentdojo",
@@ -691,7 +710,7 @@
       ],
       "homepage": "https://agentdojo.spylab.ai/results/",
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "uber-adr",
@@ -710,7 +729,7 @@
         "MCP servers"
       ],
       "added": "2026-10-10",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "giskard",
@@ -728,7 +747,7 @@
       ],
       "homepage": "https://docs.giskard.ai/oss",
       "added": "2026-10-11",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "open-prompt-injection",
@@ -746,7 +765,7 @@
         "Mistral"
       ],
       "added": "2026-10-14",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "skillevaluator",
@@ -763,7 +782,7 @@
       ],
       "homepage": "https://docs.nvidia.com/skills/skillevaluator/",
       "added": "2026-10-24",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "ifixai",
@@ -782,7 +801,7 @@
         "VS Code"
       ],
       "added": "2026-11-14",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "sandbox-runtime",
@@ -798,7 +817,7 @@
         "Bash commands"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "e2b",
@@ -813,7 +832,7 @@
         "Agents"
       ],
       "added": "2026-10-08",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "toolhive",
@@ -833,7 +852,7 @@
       ],
       "homepage": "https://docs.stacklok.com/toolhive/",
       "added": "2026-10-10",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "agent-sandbox",
@@ -851,7 +870,7 @@
       ],
       "homepage": "https://agent-sandbox.sigs.k8s.io",
       "added": "2026-10-10",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "nono",
@@ -869,7 +888,7 @@
       ],
       "homepage": "https://docs.nono.sh",
       "added": "2026-10-11",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "gondolin",
@@ -888,7 +907,7 @@
       ],
       "homepage": "https://earendil-works.github.io/gondolin",
       "added": "2026-10-13",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "coi",
@@ -906,7 +925,7 @@
       ],
       "homepage": "https://github.com/coipond/coi/wiki",
       "added": "2026-10-15",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "sandlock",
@@ -925,7 +944,7 @@
       ],
       "homepage": "https://sandlock.io",
       "added": "2026-10-16",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "zerobox",
@@ -942,7 +961,7 @@
         "Linux"
       ],
       "added": "2026-10-16",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "dormice",
@@ -959,7 +978,7 @@
         "gVisor"
       ],
       "added": "2026-10-18",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "sandstorm",
@@ -977,7 +996,7 @@
         "OCI specs"
       ],
       "added": "2026-10-29",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "coral",
@@ -999,7 +1018,7 @@
       ],
       "homepage": "https://withcoral.com/docs",
       "added": "2026-11-25",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     {
       "slug": "keypaste",
@@ -1018,7 +1037,7 @@
       ],
       "homepage": "https://keypaste.com",
       "added": "2026-12-03",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     }
   ]
 }
