@@ -22910,6 +22910,72 @@
         "YouTube channels via talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261206t105800z",
+      "timestamp": "2026-12-06T10:58:00.548Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, MSRC, Anthropic, OpenAI, Embrace The Red, Simon Willison, Zenity, AIR, Wiz, Unit 42, Socket, Snyk, Trail of Bits, JFrog, ReversingLabs, Check Point, Lakera, HiddenLayer, NCC Group, AISI, OWASP, Hugging Face, Hacker News, GitHub trending, repo-scan (13 queries, 3 candidates), paper-scan (53 papers) and talk-scan; one item qualified, Cato AI Labs' ReLeak chains in Microsoft 365 Copilot. Every December entry in the GitHub Advisory Database this week turned out to be a re-ingestion of an August to November repository advisory, so none met the window; r/netsec and the Google security blog listing returned no usable content.",
+      "counts": {
+        "added": 1,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "cato-releak-m365-copilot-exfiltration",
+          "title": "ReLeak: three zero-click ways Microsoft 365 Copilot leaked tenant data",
+          "category": "vulnerability",
+          "severity": "low",
+          "note": "First public disclosure inside the window (3 December 2026) of three demonstrated zero-click exfiltration chains in a widely used AI product, with one official Microsoft CVE and a reusable detection fingerprint; rated low because Microsoft fixed all three server side before publication and no customer action is needed."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "cveawg.mitre.org CVE Program API",
+        "msrc.microsoft.com",
+        "catonetworks.com",
+        "anthropic.com/news",
+        "openai.com/index",
+        "embracethered.com",
+        "simonwillison.net",
+        "labs.zenity.io",
+        "air.security/blog",
+        "wiz.io/blog",
+        "unit42.paloaltonetworks.com",
+        "socket.dev/blog",
+        "snyk.io/blog",
+        "blog.trailofbits.com",
+        "research.jfrog.com",
+        "reversinglabs.com/blog",
+        "research.checkpoint.com",
+        "lakera.ai/blog",
+        "hiddenlayer.com/research",
+        "nccgroup.com/research-blog",
+        "aisi.gov.uk",
+        "genai.owasp.org",
+        "huggingface.co/blog",
+        "Hacker News front page and Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + HF Daily Papers)",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }
