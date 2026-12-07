@@ -23183,6 +23183,73 @@
         "helpnetsecurity.com"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261207t230622z",
+      "timestamp": "2026-12-07T23:06:22.235Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories, the Dec 5 to Dec 7 CVE wave, Anthropic, AISI, Unit 42, Wiz, Socket, AIR, Zenity, Embrace The Red, HiddenLayer, Simon Willison, Hugging Face, Hacker News, github.com/trending, repo-scan (3 candidates) and paper-scan (46 candidates); added CrowdStrike's Apereo CAS intrusion report and the FBI's 5 December indicator notice. Left out: the Obot, Pydantic AI, Nextcloud MCP, LLM Council, PraisonAI and Apache Submarine advisories, which are either already in the feed or had their original disclosure outside the window with only a CVE assigned inside it.",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "crowdstrike-apereo-cas-llm-campaign",
+          "title": "Apereo CAS: an LLM-guided intruder took about 9,000 MFA seeds",
+          "category": "incident",
+          "severity": "high",
+          "note": "First-hand incident report on an in-the-wild, LLM-assisted campaign against a widely deployed single sign-on product, with a fix available, concrete indicators and a secret-rotation list."
+        },
+        {
+          "id": "fbi-psa-super-intelligence-indicators",
+          "title": "FBI: an indicator list for intrusions run by agentic AI frameworks",
+          "category": "incident",
+          "severity": "info",
+          "note": "A new FBI primary source that supplies the indicator set its own 13 November product and CISA's 30 November alert do not, and adds law enforcement to the targeted sectors."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan (arXiv + Hugging Face Daily Papers)",
+        "talk-scan (YouTube channels)",
+        "arxiv.org",
+        "ic3.gov",
+        "cisa.gov",
+        "crowdstrike.com",
+        "apereo.github.io",
+        "anthropic.com/news",
+        "aisi.gov.uk",
+        "embracethered.com",
+        "labs.zenity.io",
+        "air.security/blog",
+        "simonwillison.net",
+        "unit42.paloaltonetworks.com",
+        "wiz.io/blog",
+        "socket.dev/blog",
+        "huggingface.co/blog",
+        "hiddenlayer.com",
+        "news.ycombinator.com",
+        "thehackernews.com"
+      ],
+      "windowDays": 7
     }
   ]
 }

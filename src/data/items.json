@@ -1,7 +1,205 @@
 {
-  "generatedAt": "2026-12-07T09:18:53.228Z",
+  "generatedAt": "2026-12-07T23:06:22.235Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "crowdstrike-apereo-cas-llm-campaign",
+      "categories": [
+        "incident"
+      ],
+      "title": "Apereo CAS: an LLM-guided intruder took about 9,000 MFA seeds",
+      "org": "CrowdStrike",
+      "date": "2026-12-07",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "summary": "CrowdStrike says an unknown actor used an LLM-assisted workflow to break into three companies through Apereo CAS single sign-on servers between 4 and 9 October 2026, taking about 9,000 TOTP seeds, Kerberos keytabs and SAML signing keys.",
+      "severity": "high",
+      "tags": [
+        "ai-enabled-offense",
+        "credential-theft",
+        "rce",
+        "threat-intel",
+        "apereo-cas",
+        "crowdstrike"
+      ],
+      "affected": [
+        "Apereo CAS"
+      ],
+      "credits": [
+        {
+          "name": "Counter Adversary Operations",
+          "org": "CrowdStrike"
+        }
+      ],
+      "explainer": {
+        "tagline": "CrowdStrike reports three Apereo CAS intrusions in five days that an LLM-assisted workflow drove from exploit to credential theft.",
+        "whatHappened": "CrowdStrike Counter Adversary Operations published the report LLM-Assisted Campaign Against Apereo CAS Demonstrates Iterative AI Capabilities on 7 December 2026. The report covers three intrusions between 4 and 9 October 2026, at a US logistics company, a multinational insurance company and a US insurance company, all reached through Apereo CAS single sign-on servers. CrowdStrike states that it does not currently attribute the activity to a named adversary.",
+        "howItWorks": "An unauthenticated Spring Expression Language injection in Apereo CAS is the likely entry point. CrowdStrike did not observe the initial exploit, but matched the actor's injection in the CAS theme-resolution mechanism to the flaw Apereo disclosed on 8 September 2026: a crafted theme header sent to the public login endpoint reaches Thymeleaf as part of a view name, invokes its expression parser and runs commands as the CAS service account. CrowdStrike calls the operation a human guided agentic attack, pointing to fast retries after failures and heavy use of tools already on the host.",
+        "whoIsAffected": "Apereo CAS 7.3.x before 7.3.8.3 carries the injection flaw. Apereo says credentials, user interaction, optional modules and custom themes are not needed to exploit it, so a default deployment is exposed. Running CAS in a container or behind a load balancer did not protect the three victims, and because the flaw has no CVE, a defender watching CVE feeds would not have seen it.",
+        "whatToDo": "Update Apereo CAS to 7.3.8.3 or later, which CrowdStrike puts first in its recommendations. Treat every secret the server held as compromised and rotate it, starting with the categories listed below. CrowdStrike also asks defenders to keep egress allowlists on CAS instances, alert on unusual child processes of the Java CAS process, and disable interpreters such as JShell and Python in CAS containers that do not need them."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Apereo CAS 7.3.x before 7.3.8.3"
+        },
+        {
+          "label": "Fixed in",
+          "value": "Apereo CAS 7.3.8.3, disclosed and fixed 8 September 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "None assigned; CrowdStrike says it recommended Apereo request one"
+        },
+        {
+          "label": "Victims",
+          "value": "A US logistics company and two insurance companies, 4 to 9 October 2026"
+        },
+        {
+          "label": "Taken",
+          "value": "About 9,000 TOTP seeds, Kerberos keytabs, SAML signing keys, OAuth and JWT signing material, a LAPS password and a wildcard TLS private key"
+        },
+        {
+          "label": "Found by",
+          "value": "CrowdStrike Counter Adversary Operations; no named adversary"
+        },
+        {
+          "label": "Indicators",
+          "value": "C2 at 84.75.40[.]95 on ports 8443 and 8444; exploit binary SHA256 a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Apereo CAS patched against the SpEL injection used in this campaign?",
+          "a": "Apereo CAS 7.3.8.3 fixes the theme-header injection, and Apereo describes that version as a drop-in replacement for most deployments. Only the 7.3.x line is affected, according to Apereo's best-effort analysis of the other maintained versions. CrowdStrike's first recommendation is to update to 7.3.8.3 or later, because the servers it saw compromised in October had not been updated."
+        },
+        {
+          "q": "Which secrets should an Apereo CAS operator rotate after this campaign?",
+          "a": "CrowdStrike recorded about 9,000 TOTP seeds pulled from an Oracle MFA database at one victim, along with Kerberos keytabs, SAML signing keys and OAuth and JWT signing material. At a third victim the actor decrypted credentials from stored CAS blobs, extracted a LAPS password and stole a wildcard TLS certificate private key. Rotate all of those categories."
+        },
+        {
+          "q": "Does the Apereo CAS theme-header flaw have a CVE identifier?",
+          "a": "No CVE covers the Apereo CAS Spring Expression Language injection. Apereo published it as a disclosure post on 8 September 2026, four days after an anonymous third party reported it, and CrowdStrike says it recommended that Apereo request an identifier. Defenders who track exposure only through CVE feeds, or through scanners keyed to CVE data, would not have seen this flaw at all."
+        },
+        {
+          "q": "What made this campaign AI-assisted rather than an ordinary intrusion?",
+          "a": "CrowdStrike calls the activity a human guided agentic attack and points to pace and iteration. Two of the three intrusions ran about 70 minutes from first contact to credential theft, the actor retried quickly after failed requests, and an SSH key comment was reused across cases. A privilege escalation attempt using CVE-2026-52910 against Ubuntu 24.04 failed, with no evidence of success."
+        },
+        {
+          "q": "Who found the Apereo CAS flaw in the first place?",
+          "a": "Third-party researchers who asked to stay anonymous reported the Apereo CAS theme-header flaw on 4 September 2026, and the CAS security team validated and tested it before shipping 7.3.8.3 on 8 September. Apereo states that the work behind the report was almost entirely driven by AI analysis. AI therefore helped find the flaw, and an LLM-assisted actor later exploited servers that had not patched."
+        }
+      ],
+      "links": [
+        {
+          "label": "CrowdStrike Report",
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+        },
+        {
+          "label": "Apereo Disclosure",
+          "url": "https://apereo.github.io/2026/09/08/vuln/"
+        },
+        {
+          "label": "CAS 7.3.8.3 Release",
+          "url": "https://github.com/apereo/cas/releases/tag/v7.3.8.3"
+        }
+      ],
+      "publishDate": "2026-12-07T23:06:22.235Z"
+    },
+    {
+      "id": "fbi-psa-super-intelligence-indicators",
+      "categories": [
+        "incident"
+      ],
+      "title": "FBI: an indicator list for intrusions run by agentic AI frameworks",
+      "org": "FBI",
+      "date": "2026-12-05",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205",
+      "summary": "The FBI published more than 100 IP addresses and behavioral indicators for intrusions automated by agentic AI frameworks, which it says have hit government, law enforcement and critical infrastructure since at least October 2026.",
+      "severity": "info",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "rogue-agents",
+        "detection",
+        "artex",
+        "fbi"
+      ],
+      "affected": [
+        "ARTEX"
+      ],
+      "credits": [
+        {
+          "name": "FBI",
+          "org": "Internet Crime Complaint Center"
+        }
+      ],
+      "explainer": {
+        "tagline": "The FBI's 5 December 2026 public service announcement gives indicators for intrusions that agentic AI frameworks automate.",
+        "whatHappened": "The FBI released the public service announcement Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector on 5 December 2026, numbered I-120526-PSA. The notice widens an earlier FBI product on the ARTEX framework, dated 13 November 2026, to the broader class of what the FBI calls Super Intelligence frameworks, and adds law enforcement to the sectors it names. Campaigns have run since at least October 2026, according to the FBI.",
+        "howItWorks": "Speed and reuse are the signatures the FBI describes: fast decisions, quick retries of failed requests, and immediate use of newly found credentials. The notice says these frameworks chain small misconfigurations together to reach administrative control, and that attackers hijack non-human identities and API tokens instead of deploying traditional malware. The FBI also warns that an organization's own internal AI tools can be turned against it by hidden instructions in the untrusted content those tools read, which is prompt injection.",
+        "whoIsAffected": "Organizations worldwide across several critical infrastructure sectors are the FBI's stated targets, with government and law enforcement called out. The notice asks anyone running internet-facing applications, self-service portals, cloud infrastructure or partner and supplier systems to act on it. No victim is named and no incident count is given.",
+        "whatToDo": "Shrink the external attack surface first: inventory every internet-facing system including peripheral and legacy applications, restrict admin consoles to trusted paths, and move applications behind Zero Trust access where that is possible. Then automate containment, so credentials can be revoked and systems isolated without waiting for a person, with human review afterward. Replace long-lived machine credentials with short-lived, task-specific tokens, and bar AI systems that read untrusted input from changing payments, records or settings without human validation."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "5 December 2026, FBI public service announcement I-120526-PSA"
+        },
+        {
+          "label": "Frameworks named",
+          "value": "ARTEX, plus what the FBI calls other Super Intelligence frameworks"
+        },
+        {
+          "label": "Sectors",
+          "value": "Government, law enforcement and critical infrastructure, worldwide"
+        },
+        {
+          "label": "Activity since",
+          "value": "At least October 2026"
+        },
+        {
+          "label": "Indicators",
+          "value": "More than 100 defanged IPv4 addresses, user agent strings containing artex, and a STIX attachment"
+        },
+        {
+          "label": "Earlier product",
+          "value": "The notice cites an FBI product on ARTEX dated 13 November 2026"
+        },
+        {
+          "label": "Reporting",
+          "value": "A local FBI field office or ic3.gov, with the eight evidence categories the notice lists"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which AI attack frameworks does the FBI name in this notice?",
+          "a": "The FBI names ARTEX, an open-source AI penetration testing framework, and refers to other Super Intelligence frameworks without listing them. CISA's separate 30 November alert names five: ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI. The FBI notice also lists supporting tools seen alongside them, including AdaptixC2, vshell, WISP and the LLM gateway software CLIProxyAPI and New API."
+        },
+        {
+          "q": "What indicators does the FBI give for an intrusion run by agentic AI?",
+          "a": "The FBI notice carries more than 100 defanged IPv4 addresses and a STIX attachment, plus behaviors defenders can hunt on: user agent strings containing artex, accounts created within seconds of each other, rapid API querying, ADFS and Azure AD B2C probing, password spraying through proxies, and Exchange authentication testing. The FBI asks defenders to vet the addresses first, because cloud addresses get reassigned."
+        },
+        {
+          "q": "How does the FBI notice differ from CISA's agentic offensive frameworks alert?",
+          "a": "CISA's 30 November alert reports incidents it responded to at US federal agencies, state and local governments and critical infrastructure, and carries no indicator list. The FBI's 5 December notice is worldwide in scope, adds law enforcement as a targeted sector, and supplies the indicators CISA's alert lacks. Their defensive advice overlaps on exposure reduction, identity hardening and logging."
+        }
+      ],
+      "links": [
+        {
+          "label": "FBI PSA",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        },
+        {
+          "label": "FBI ARTEX Alert",
+          "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+        },
+        {
+          "label": "CISA AOF Alert",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+        }
+      ],
+      "publishDate": "2026-12-07T23:06:22.235Z"
+    },
     {
       "id": "open-multi-agent-symlink-sandbox-root",
       "categories": [
