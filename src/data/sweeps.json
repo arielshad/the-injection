@@ -23052,6 +23052,74 @@
         "talk-scan (YouTube conference and security-voice channels)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261207t010216z",
+      "timestamp": "2026-12-07T01:02:16.374Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories (400 records in the window via the API, plus the MCP, Obot and LiteLLM listings), the modelcontextprotocol/servers advisories, Anthropic news, Simon Willison, AISI, OWASP GenAI, MSRC, Wiz, AIR Security, Socket, Hugging Face blog, Hacker News, github.com/trending, repo-scan (3 candidates), paper-scan (50 papers, 1 with two signals) and talk-scan (38 videos). Two items made the bar: the 32-advisory MCP reference servers wave of 5 December and Vectoral's LLM honeypot report.",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "mcp-servers-v2-7-0-advisory-wave",
+          "title": "MCP reference servers: 32 advisories, five of them critical",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "The project's own advisories and release notes, dated 5 December, disclose 32 flaws including five critical command-execution paths in mcp-server-git, and the fixes shipped the same day; four times the size of the 27 November wave already in the feed."
+        },
+        {
+          "id": "vectoral-llm-honeypot-network",
+          "title": "Vectoral: 14 decoy LLM servers drew 426,832 requests in four weeks",
+          "category": "incident",
+          "severity": "info",
+          "note": "First-hand measurement of who attacks exposed LLM inference servers, with a printed traffic breakdown and two concrete Ollama model-management abuses; distinct from the AWS MadPot item, which covered one agent against a decoy MCP server."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "GitHub advisories REST API",
+        "github.com/modelcontextprotocol/servers security advisories",
+        "github.com/obot-platform/obot security advisories",
+        "github.com/BerriAI/litellm security advisories",
+        "anthropic.com/news",
+        "simonwillison.net",
+        "aisi.gov.uk",
+        "genai.owasp.org",
+        "microsoft.com/msrc/blog",
+        "wiz.io/blog",
+        "air.security/blog",
+        "embracethered.com",
+        "socket.dev/blog",
+        "huggingface.co/blog",
+        "equixly.com",
+        "hol.org",
+        "vectoral.com/blog",
+        "Hacker News front page",
+        "Hacker News Algolia search",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + HF Daily Papers)",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }

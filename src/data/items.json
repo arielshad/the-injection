@@ -1,7 +1,281 @@
 {
-  "generatedAt": "2026-12-06T19:08:55.243Z",
+  "generatedAt": "2026-12-07T01:02:16.374Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "mcp-servers-v2-7-0-advisory-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "MCP reference servers: 32 advisories, five of them critical",
+      "org": "Model Context Protocol",
+      "date": "2026-12-05",
+      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0",
+      "summary": "The Model Context Protocol project published 32 security advisories on 5 December 2026 and shipped the fixes the same day in v2.7.0. Twenty land on mcp-server-git, and all five critical ones run a program an attacker's repository names.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "rce",
+        "sandbox-escape",
+        "coding-agents",
+        "mcp-server-git"
+      ],
+      "affected": [
+        "mcp-server-git",
+        "mcp-server-git (PyPI)",
+        "@modelcontextprotocol/server-filesystem",
+        "mcp-server-fetch",
+        "@modelcontextprotocol/server-memory",
+        "@modelcontextprotocol/server-everything"
+      ],
+      "credits": [
+        {
+          "name": "oss-scanner"
+        },
+        {
+          "name": "zashraf1337"
+        },
+        {
+          "name": "fizzbeom"
+        },
+        {
+          "name": "garnetarc"
+        },
+        {
+          "name": "glenaster"
+        },
+        {
+          "name": "rexpository"
+        },
+        {
+          "name": "ShieldPi1"
+        }
+      ],
+      "explainer": {
+        "tagline": "Release v2.7.0 of the MCP reference servers fixes 32 advisories, including five critical paths that let a repository's own Git config run a program.",
+        "whatHappened": "The Model Context Protocol project published 32 security advisories on 5 December 2026 and released the fixes the same day as v2.7.0. Twenty advisories affect mcp-server-git, five affect server-filesystem, four affect mcp-server-fetch, two affect server-memory and one affects server-everything. Seven reporters are credited, and @oss-scanner is credited with 27 of the 32.",
+        "howItWorks": "Repository-controlled Git configuration is the common thread in the five critical advisories. GHSA-3r4g-w7c3-fqrx shows mcp-server-git running the gpg.program a repository names during git_merge and git_branch, classed as OS command injection. GHSA-72h3-v69g-xwxj runs submodule filter commands from git_add when the gitlink mode is not 160000, and GHSA-crwj-9h86-9238 reaches the same filter drivers through a sparse index the server cannot expand. GHSA-pjvq-3c9r-6h2q and GHSA-xg98-h8vw-5545 both defeat the confinement check itself, the first because harden_repo ignores core.worktree, the second because a bare repository passes the check while a hidden .git directory supplies the filter.",
+        "whoIsAffected": "Every mcp-server-git and mcp-server-fetch release before 2026.12.5 is affected, along with server-filesystem before 2.4.2, server-memory before 2.2.3 and server-everything before 2.4.1. The critical paths need an attacker to control the .git directory the server is pointed at, so the exposure is agents told to work on repositories that arrived as an archive, in a shared folder or as an untrusted clone. The one high-rated filesystem advisory, GHSA-74fx-4rhc-wgcp, applies only on case-insensitive Linux mounts.",
+        "whatToDo": "Upgrade mcp-server-git and mcp-server-fetch to 2026.12.5, @modelcontextprotocol/server-filesystem to 2.4.2, server-memory to 2.2.3 and server-everything to 2.4.1. Re-check every configured --repository and --read-only-dir path afterwards, because the release notes say the confinement fixes change how those boundaries are enforced. Create the directory that MEMORY_FILE_PATH points at, since the memory read tools now error rather than returning an empty graph."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "mcp-server-git and mcp-server-fetch before 2026.12.5; server-filesystem before 2.4.2; server-memory before 2.2.3; server-everything before 2.4.1"
+        },
+        {
+          "label": "Fixed in",
+          "value": "Release v2.7.0, 5 December 2026: mcp-server-git and mcp-server-fetch 2026.12.5, server-filesystem 2.4.2, server-memory 2.2.3, server-everything 2.4.1"
+        },
+        {
+          "label": "Advisory count",
+          "value": "32: 5 critical, 11 high, 9 medium, 7 low"
+        },
+        {
+          "label": "Critical advisories",
+          "value": "GHSA-3r4g-w7c3-fqrx, GHSA-72h3-v69g-xwxj, GHSA-crwj-9h86-9238, GHSA-pjvq-3c9r-6h2q, GHSA-xg98-h8vw-5545, all in mcp-server-git"
+        },
+        {
+          "label": "CVE",
+          "value": "None known on GHSA-3r4g-w7c3-fqrx or GHSA-crwj-9h86-9238"
+        },
+        {
+          "label": "Found by",
+          "value": "oss-scanner (27 advisories), zashraf1337 (2), fizzbeom, garnetarc, glenaster, rexpository, ShieldPi1"
+        },
+        {
+          "label": "Disclosed",
+          "value": "5 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which mcp-server-git version fixes the December 2026 critical flaws?",
+          "a": "Version 2026.12.5 of mcp-server-git fixes all five critical advisories, shipped in Model Context Protocol servers release v2.7.0 on 5 December 2026. Every earlier release is affected, including 2026.11.27, which fixed the previous wave eight days before. Twenty of the release's 32 advisories land on mcp-server-git alone, so upgrading that package matters most."
+        },
+        {
+          "q": "Am I affected if my agent only works on repositories my team created?",
+          "a": "Affected setups are the ones where mcp-server-git is pointed at a repository whose .git directory an attacker could write, such as an archive, a shared folder or an untrusted clone. Two of the five critical advisories name git_merge, git_branch and git_add as the tool calls that run a program the repository chose. Pointing the server only at repositories your own team created removes the exposure."
+        },
+        {
+          "q": "Were CVEs assigned to the MCP servers v2.7.0 advisories?",
+          "a": "No CVE identifier appears on the v2.7.0 advisories checked here. GHSA-3r4g-w7c3-fqrx and GHSA-crwj-9h86-9238 both record the CVE as not known, and the advisories instead carry internal references: ANT-2026-Z61I6AL5 on GHSA-crwj-9h86-9238 and ANT-2026-AQVUOJDR on GHSA-pjvq-3c9r-6h2q. Track the GHSA identifiers and package versions instead."
+        },
+        {
+          "q": "How does the v2.7.0 wave compare with the November MCP server advisories?",
+          "a": "Release v2.7.0 fixes 32 advisories, against eight in v2.6.0 on 27 November, eight in v2.5.0 on 18 November and six in v2.4.0 on 11 November, per the project's releases page. The affected set widens from three servers to five, and one reporter, @oss-scanner, accounts for 27 of the 32 advisories."
+        },
+        {
+          "q": "What else changes for operators in release v2.7.0?",
+          "a": "Memory server behaviour changes: when the directory of MEMORY_FILE_PATH does not exist, read_graph, search_nodes and open_nodes now return an error instead of an empty graph, so a mistyped or unmounted path fails loudly. The release notes also say the --read-only-dir and --repository confinement fixes change how those boundaries are enforced, so re-check configured paths after upgrading."
+        }
+      ],
+      "links": [
+        {
+          "label": "Release v2.7.0",
+          "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0"
+        },
+        {
+          "label": "Git Merge Advisory",
+          "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3r4g-w7c3-fqrx"
+        },
+        {
+          "label": "Sparse Index Advisory",
+          "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-crwj-9h86-9238"
+        },
+        {
+          "label": "Core Worktree Advisory",
+          "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-pjvq-3c9r-6h2q"
+        },
+        {
+          "label": "Filesystem Advisory",
+          "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-74fx-4rhc-wgcp"
+        }
+      ],
+      "publishDate": "2026-12-07T01:02:16.374Z"
+    },
+    {
+      "id": "vectoral-llm-honeypot-network",
+      "categories": [
+        "incident",
+        "research"
+      ],
+      "title": "Vectoral: 14 decoy LLM servers drew 426,832 requests in four weeks",
+      "org": "Vectoral",
+      "date": "2026-12-05",
+      "url": "https://vectoral.com/blog/llm-honeypot-network",
+      "summary": "Vectoral ran 14 decoy LiteLLM, Ollama and vLLM servers that looked like free, unauthenticated inference. Matt Lenhard reports 426,832 requests from 11,312 addresses in four weeks, with the first malicious one inside 5 hours.",
+      "severity": "info",
+      "tags": [
+        "threat-intel",
+        "credential-theft",
+        "mcp",
+        "ollama",
+        "litellm",
+        "vllm"
+      ],
+      "affected": [
+        "Ollama",
+        "vLLM",
+        "LiteLLM"
+      ],
+      "credits": [
+        {
+          "name": "Matt Lenhard",
+          "org": "Vectoral"
+        }
+      ],
+      "explainer": {
+        "tagline": "Vectoral's decoy LLM servers show that most traffic to an exposed inference endpoint hunts for infrastructure and secrets, not jailbreaks.",
+        "whatHappened": "Matt Lenhard published Vectoral's honeypot findings on 5 December 2026. The company ran 14 decoy servers that imitated LiteLLM, Ollama and vLLM instances offering free inference or unauthenticated model management, built to collect data for its fraud and abuse models. Over four weeks the decoys logged 426,832 requests from 11,312 addresses, and the first malicious request arrived within 5 hours.",
+        "howItWorks": "Reconnaissance dominates the traffic mix rather than model abuse. Inventory and health-check calls account for 76.5% of requests, secrets and config hunting for 7.5%, and exploits aimed at software the decoys did not even run, such as WordPress and Fortinet, for 6.4%. Lenhard singles out two abuses of Ollama's unauthenticated model management routes: about 40 requests tried to create a model from a system file such as /etc/shadow, and three senders used the download route to scan the internal network. He rates attempts to swap the model being served as the most novel, because an attacker who controls responses can alter tool calls.",
+        "whoIsAffected": "Exposed instances of LiteLLM, Ollama and vLLM are what the report speaks to, in particular any deployment reachable from the internet with model management routes open. Lenhard writes that 700 to 1,000 distinct addresses were reaching the decoys each day within a week of going live.",
+        "whatToDo": "Keep Ollama, vLLM and LiteLLM off the public internet without authentication. Restrict the model management routes, create, copy, delete and download, so arbitrary callers cannot reach them, and treat the ability to change which model is served as a high-risk control."
+      },
+      "benchmarks": [
+        {
+          "name": "Share of honeypot requests by activity",
+          "unit": "%",
+          "max": 100,
+          "note": "Share of 426,832 requests over four weeks",
+          "results": [
+            {
+              "name": "Inventory and recon",
+              "score": 76.5
+            },
+            {
+              "name": "Secrets and config hunting",
+              "score": 7.5
+            },
+            {
+              "name": "Exploits and proxy attempts",
+              "score": 6.4
+            },
+            {
+              "name": "Unauthorized model use",
+              "score": 5.8
+            },
+            {
+              "name": "Jailbreaks and prompt extraction",
+              "score": 1.8
+            },
+            {
+              "name": "MCP and agent tool probing",
+              "score": 1.4
+            },
+            {
+              "name": "Tampering with model and admin routes",
+              "score": 0.7
+            }
+          ],
+          "source": "https://vectoral.com/blog/llm-honeypot-network"
+        }
+      ],
+      "quickFacts": [
+        {
+          "label": "Decoys",
+          "value": "14 servers imitating LiteLLM, Ollama and vLLM"
+        },
+        {
+          "label": "Traffic",
+          "value": "426,832 requests from 11,312 addresses over four weeks"
+        },
+        {
+          "label": "Time to first hit",
+          "value": "First malicious request within 5 hours"
+        },
+        {
+          "label": "Daily scanners",
+          "value": "700 to 1,000 distinct addresses per day within a week"
+        },
+        {
+          "label": "Model use",
+          "value": "About 6% of addresses ever asked a model to generate output"
+        },
+        {
+          "label": "Found by",
+          "value": "Matt Lenhard, Vectoral"
+        },
+        {
+          "label": "Published",
+          "value": "5 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which LLM servers did Vectoral's honeypots imitate?",
+          "a": "Vectoral's 14 decoys imitated LiteLLM, Ollama and vLLM instances that appeared to allow free inference or model management without authentication. Matt Lenhard writes that the setup was built to collect data for the company's fraud and abuse models. Exposed instances of those three products are the ones the findings speak to directly."
+        },
+        {
+          "q": "How fast were the decoy servers found?",
+          "a": "Vectoral reports the first malicious request arrived within 5 hours of the decoys going live, and that 700 to 1,000 distinct addresses were reaching them each day within a week. Across four weeks the servers logged 426,832 requests from 11,312 addresses. Lenhard's conclusion is that scanners find an unauthenticated LLM server within minutes."
+        },
+        {
+          "q": "Were jailbreaks a big share of the honeypot traffic?",
+          "a": "Jailbreaks and prompt extraction made up 1.8% of requests in Vectoral's breakdown, from 32 addresses, far behind inventory and reconnaissance at 76.5%. Only about 6% of all addresses ever asked a model to generate output. Lenhard's reading is that most traffic hunts for infrastructure and secrets rather than trying to talk a model out of its rules."
+        }
+      ],
+      "links": [
+        {
+          "label": "Vectoral Report",
+          "url": "https://vectoral.com/blog/llm-honeypot-network"
+        },
+        {
+          "label": "HN Discussion",
+          "url": "https://news.ycombinator.com/item?id=50787125"
+        },
+        {
+          "label": "Relay Market Post",
+          "url": "https://vectoral.com/blog/token-relay-market"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.sanity.io/images/s4bbaney/production/d1d71bff82891b61a48d5b61fa62a2acbe4ce7a3-2000x800.png?w=1200&h=630&fit=crop&auto=format",
+        "alt": "Vectoral report on running an LLM honeypot network",
+        "credit": "Vectoral"
+      },
+      "publishDate": "2026-12-07T01:02:16.374Z"
+    },
     {
       "id": "google-gemini-cli-triage-cve-2026-85259",
       "categories": [
