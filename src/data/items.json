@@ -1,7 +1,174 @@
 {
-  "generatedAt": "2026-12-07T01:02:16.374Z",
+  "generatedAt": "2026-12-07T09:18:53.228Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "open-multi-agent-symlink-sandbox-root",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "open-multi-agent: a committed symlink moved the agent's sandbox root",
+      "org": "open-multi-agent",
+      "date": "2026-12-04",
+      "url": "https://github.com/open-multi-agent/open-multi-agent/releases/tag/v1.27.0",
+      "summary": "open-multi-agent 1.27.0 fixes a sandbox escape: a repository could commit .agent-workspace as a symbolic link, and the built-in file tools then treated the link target as the sandbox boundary.",
+      "severity": "medium",
+      "cve": "CVE-2026-145356",
+      "cvss": 5.7,
+      "tags": [
+        "sandbox-escape",
+        "indirect-prompt-injection",
+        "credential-theft",
+        "coding-agents"
+      ],
+      "affected": [
+        "open-multi-agent",
+        "@open-multi-agent/core"
+      ],
+      "credits": [
+        {
+          "name": "Teycir",
+          "url": "https://github.com/Teycir"
+        }
+      ],
+      "explainer": {
+        "tagline": "A symbolic link committed into a repository could move the sandbox boundary for open-multi-agent's built-in file tools.",
+        "whatHappened": "open-multi-agent released 1.27.0 on 2026-12-04 with a fix for a sandbox escape in its built-in filesystem tools. Teycir reported the flaw to the maintainers on 2026-11-24 and published a proof pack on 2026-11-28. NVD published CVE-2026-145356 for it on 2026-12-04.",
+        "howItWorks": "The flaw sits in resolvePathWithinCwd, the path-safety check behind the built-in file tools. A repository could commit .agent-workspace as a symbolic link to the filesystem root, and the tools then treated the link target as the sandbox boundary. The advisory states that prompt injection in repository content can drive file_read to .env files, SSH keys and cloud credentials, and file_write and file_edit where those are enabled.",
+        "whoIsAffected": "Exploitation needs the victim to run the agent on a workspace that carries the attacker's symbolic link, and to be led into reading a path under that root. Affected and fixed versions are listed below. The official CVSS v4 score of 5.7 reflects local access, high attack complexity and the required user interaction.",
+        "whatToDo": "Upgrade to open-multi-agent 1.27.0. The release notes warn that the built-in file tools now return an error when a symbolic link sits on the path to a working directory inside .agent-workspace, and that you should point OrchestratorConfig.defaultCwd or AgentConfig.cwd at the real target instead."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "open-multi-agent 1.5.0 through 1.26.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.27.0, released 2026-12-04"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-145356"
+        },
+        {
+          "label": "Attack type",
+          "value": "Symlinked workspace root, CWE-59"
+        },
+        {
+          "label": "Found by",
+          "value": "Teycir"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-11-24 to the maintainers"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which open-multi-agent versions are affected by CVE-2026-145356?",
+          "a": "open-multi-agent 1.5.0 through 1.26.0 are affected, and the fix landed in 1.27.0 on 2026-12-04. Teycir verified the behaviour at runtime on 1.21.3 and 1.25.0, and reported that 1.22.0, 1.23.0 and 1.24.0 share the same path-safety code without being executed. The advisory records the range as 1.5.0 before 1.27.0."
+        },
+        {
+          "q": "How is CVE-2026-145356 different from CVE-2026-108600 in open-multi-agent?",
+          "a": "CVE-2026-145356 covers a symbolic link at the workspace root that moves the sandbox boundary for read and write tools alike. The 1.27.0 release notes state that this is separate from CVE-2026-108600, which 1.21.3 already fixed, and Teycir's proof pack describes that earlier issue as a different mechanism involving file_write and dangling symlinks."
+        },
+        {
+          "q": "What breaks after upgrading open-multi-agent to 1.27.0?",
+          "a": "Upgrading to 1.27.0 makes the built-in filesystem tools return an error when a symbolic link sits on the path between .agent-workspace and a working directory configured inside it. The release notes say that .agent-workspace and every directory on that path must now be real, and that you should set OrchestratorConfig.defaultCwd or AgentConfig.cwd to the link target to keep using it."
+        }
+      ],
+      "links": [
+        {
+          "label": "Release v1.27.0",
+          "url": "https://github.com/open-multi-agent/open-multi-agent/releases/tag/v1.27.0"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-76w9-mhq3-42hv"
+        },
+        {
+          "label": "Researcher Proof Pack",
+          "url": "https://github.com/Teycir/open-multi-agent-sandbox-escape"
+        }
+      ],
+      "publishDate": "2026-12-07T09:18:53.228Z"
+    },
+    {
+      "id": "knostic-hugging-face-cryptominer-models",
+      "categories": [
+        "supply-chain"
+      ],
+      "title": "Hugging Face: a model repo held four cryptominers with model-like names",
+      "org": "Knostic",
+      "date": "2026-12-03",
+      "url": "https://www.knostic.ai/blog/cryptominers-masquerading-as-ai-models-on-hugging-face",
+      "summary": "Knostic found four Linux cryptominers in the Hugging Face model repository vikoatoka/lumiaser, uploaded as files with names such as qwen-7b and kimi-k3. Hugging Face has since disabled access to the repository.",
+      "severity": "medium",
+      "tags": [
+        "model-supply-chain",
+        "detection",
+        "hugging-face"
+      ],
+      "affected": [
+        "Hugging Face Hub"
+      ],
+      "credits": [
+        {
+          "name": "Tamir Isaschar",
+          "org": "Knostic"
+        }
+      ],
+      "explainer": {
+        "tagline": "Four Linux cryptominers sat in a Hugging Face model repository under file names borrowed from well-known model families.",
+        "whatHappened": "Tamir Isaschar of Knostic published the finding on 2026-12-03 and reported the repository to Hugging Face's Safety team the same day. The account behind vikoatoka/lumiaser was created on 2026-11-15 and added files across six commits through 2026-12-01. The page now says access has been disabled for infringing Hugging Face's content policy.",
+        "howItWorks": "The repository carried no model card, config, tokenizer or weights, only Linux ELF executables under model-like names. Knostic identified suprminer, CavaMiner and Krig among them, alongside two packed executables and a mining dataset. Isaschar reports no loader code, no automatic execution path and no persistence mechanism, so the risk is that someone downloads a file for its name and runs it.",
+        "whoIsAffected": "Anyone who pulled files from the lumiaser repository by name is exposed. The detection gap is the wider lesson: Knostic reports that the hub's ClamAV scan marked every file safe, and that VirusTotal flagged only kimi-k3, at 2 of 75 engines. Knostic found no evidence tying the files to the official Qwen or Kimi publishers.",
+        "whatToDo": "Check the first bytes of any downloaded model file and stop if an ELF or PE header appears. Knostic also advises searching proxy and endpoint logs for downloads from the lumiaser repository, reviewing a repository's full history rather than only the current branch, and pinning model downloads to a reviewed commit."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Hugging Face repo vikoatoka/lumiaser"
+        },
+        {
+          "label": "Contents",
+          "value": "4 cryptominers, 2 packed executables, 1 mining dataset"
+        },
+        {
+          "label": "Miners named",
+          "value": "suprminer 1.9.64 and 1.9.71, CavaMiner, Krig"
+        },
+        {
+          "label": "Hub scan result",
+          "value": "ClamAV marked every file safe"
+        },
+        {
+          "label": "Found by",
+          "value": "Tamir Isaschar, Knostic"
+        },
+        {
+          "label": "Status",
+          "value": "Access to the repository is disabled"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.sanity.io/images/7p0iho0n/production/c39582c35dc3adde990ceb00f876da645ebc41a7-1734x907.png?rect=3,0,1728,907&w=1200&h=630&fm=jpg&fit=crop",
+        "alt": "Cryptominers Masquerading as AI Models on Hugging Face",
+        "credit": "Knostic"
+      },
+      "links": [
+        {
+          "label": "Knostic Research",
+          "url": "https://www.knostic.ai/blog/cryptominers-masquerading-as-ai-models-on-hugging-face"
+        },
+        {
+          "label": "Hugging Face Repo",
+          "url": "https://huggingface.co/vikoatoka/lumiaser"
+        }
+      ],
+      "publishDate": "2026-12-07T09:18:53.228Z"
+    },
     {
       "id": "mcp-servers-v2-7-0-advisory-wave",
       "categories": [
