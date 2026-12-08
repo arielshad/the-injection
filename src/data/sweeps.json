@@ -23311,6 +23311,85 @@
         "helpnetsecurity.com"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261208t200702z",
+      "timestamp": "2026-12-08T20:07:02.599Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Swept GitHub Security Advisories, Anthropic, OpenAI, AISI, Wiz, Socket, JFrog, Check Point, Zenity, AIR, Embrace The Red, Simon Willison, Hugging Face blog and papers, repo-scan (3 candidates), github.com/trending, Hacker News, OWASP GenAI and talk-scan (22 channels) for the 7 days to 2026-12-08. Added Anthropic's 8 December cryptanalysis Usage Policy change and safeguards, AISI's Kimi K3.1 Pro cyber-range evaluation, and the NeurIPS paper Asynchronous Agentic Poisoning. r/netsec was unreachable and the MSRC blog listed nothing newer than October, so neither was used as a citation.",
+      "counts": {
+        "added": 3,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "anthropic-cryptanalysis-usage-policy-safeguards",
+          "title": "Anthropic: Claude's usage policy now bars breaking widely used cryptography",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "A named lab shipped a new usage prohibition and live classifiers on three named models, with a stated false-positive reach, which is a specific vendor safeguard claim inside the window."
+        },
+        {
+          "id": "aisi-kimi-k3-1-pro-cyber-ranges",
+          "title": "Kimi K3.1 Pro: an open-weight model matches June's closed cyber frontier",
+          "category": "benchmark",
+          "severity": "info",
+          "note": "AISI measured an open-weight model reaching June 2026 closed-frontier cyber capability with no refusals, and restated the 4 to 7 month gap, which changes what defenders should assume is openly available."
+        },
+        {
+          "id": "arxiv-asynchronous-agentic-poisoning",
+          "title": "Asynchronous Agentic Poisoning: a backdoor that waits in agent memory",
+          "category": "research",
+          "severity": "medium",
+          "note": "Two paper-bar signals checked in this run: accepted at NeurIPS 2026 per the arXiv listing, and 21 upvotes on Hugging Face Daily Papers. The mechanism is new to the feed: the model plants its own trigger in memory, so fresh-context safety testing misses it."
+        }
+      ],
+      "updated": [
+        {
+          "id": "jfrog-hugging-face-spaces-cheat-lures",
+          "title": "Hugging Face: 3,501 Spaces pushed fake game cheats and a stealer",
+          "note": "Socket Threat Research published an independent analysis of the GitHub side of the same lure campaign on 7 December 2026, naming the payload Mops Stealer, counting at least 3,560 repositories across more than 350 accounts and 220 lure families, and reporting that the stealer collects the configuration folders of Claude, Codex and Gemini CLI. Added as a link with the new delivery and credential-theft detail; not a separate item, because it is the same campaign and the same malware family already covered here and in the TrojanPony item."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "anthropic.com/news",
+        "claude.com/changelog",
+        "Anthropic Usage Policy",
+        "openai.com/news/security",
+        "aisi.gov.uk",
+        "Wiz Research",
+        "Socket",
+        "JFrog Security Research",
+        "Check Point Research",
+        "Zenity Labs",
+        "AIR Security",
+        "embracethered.com",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "huggingface.co/papers",
+        "arXiv cs.CR (paper-scan, 56 candidates)",
+        "repo-scan.json (3 candidates)",
+        "github.com/trending",
+        "Hacker News",
+        "OWASP GenAI Security Project",
+        "talk-scan (22 YouTube channels)"
+      ],
+      "windowDays": 7
     }
   ]
 }

@@ -1,7 +1,294 @@
 {
-  "generatedAt": "2026-12-08T08:09:29.252Z",
+  "generatedAt": "2026-12-08T20:07:02.599Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "anthropic-cryptanalysis-usage-policy-safeguards",
+      "categories": [
+        "lab-safety"
+      ],
+      "title": "Anthropic: Claude's usage policy now bars breaking widely used cryptography",
+      "org": "Anthropic",
+      "date": "2026-12-08",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "summary": "Anthropic updated its Usage Policy on 8 December 2026 to prohibit using Claude to develop novel or improved methods to break widely used cryptography, and switched on cryptanalysis safeguards for Opus 5.5, Fable 5.2 and Mythos 5.2.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "guardrails",
+        "anthropic",
+        "claude"
+      ],
+      "affected": [
+        "Claude Opus 5.5",
+        "Claude Fable 5.2",
+        "Claude Mythos 5.2"
+      ],
+      "credits": [
+        {
+          "name": "Anthropic"
+        }
+      ],
+      "explainer": {
+        "tagline": "Anthropic's Usage Policy now bans using Claude to find new ways to break cryptography that real systems depend on.",
+        "whatHappened": "Anthropic published a changelog entry on 8 December 2026 announcing a new Usage Policy section and matching cyber safeguards for cryptanalysis. The change follows a 5 December joint statement with OpenAI, in which both companies said their researchers had separately found weaknesses in cryptography that protects the internet while testing unreleased models. The Usage Policy carries the same effective date, 8 December 2026.",
+        "howItWorks": "The safeguards classify requests aimed at new ways to break widely used cryptography, including attacks on standard algorithms, their post-quantum replacements, and the design of secure communication protocols. Anthropic says flagged requests will appear under a new cryptanalysis category, which the changelog describes as coming soon. Anthropic states the classifiers are live on Claude Opus 5.5, Fable 5.2 and Mythos 5.2.",
+        "whoIsAffected": "All Anthropic customers are covered, including those in the Cyber Verification Program. Anthropic says the safeguards may also block permitted work, naming the design of new cryptographic schemes and adjacent mathematics such as number theory and computational complexity theory.",
+        "whatToDo": "Cryptography and mathematics teams using Claude should expect false positives on legitimate work, and can report them with /feedback in Claude Code. Anthropic says the policy does not restrict adding encryption to an application, finding bugs in cryptography code, or replacing outdated cipher suites and weak random seeds."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "8 December 2026, also the Usage Policy's stated effective date"
+        },
+        {
+          "label": "Policy section",
+          "value": "Do Not Develop Cryptographic Attacks"
+        },
+        {
+          "label": "Now prohibited",
+          "value": "Developing novel or improved methods to break widely used cryptography, and solving the mathematical problems its security relies on"
+        },
+        {
+          "label": "Safeguards live on",
+          "value": "Claude Opus 5.5, Claude Fable 5.2 and Claude Mythos 5.2"
+        },
+        {
+          "label": "Expected reach",
+          "value": "Fewer than 0.006% of Opus sessions, per Anthropic"
+        },
+        {
+          "label": "Still permitted",
+          "value": "Using and implementing cryptography, designing new schemes, finding bugs in cryptography code, unrelated mathematics"
+        },
+        {
+          "label": "Applies to",
+          "value": "All customers, including the Cyber Verification Program"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does Anthropic's cryptanalysis policy stop me from using Claude for normal cryptography work?",
+          "a": "Anthropic says the cryptanalysis policy does not restrict adding encryption to an application, implementing or using cryptography, finding bugs in cryptography code, or fixing flaws such as outdated cipher suites and weak random seeds. Anthropic does warn that the classifiers may still block some permitted work, including the design of new cryptographic schemes and adjacent mathematics research."
+        },
+        {
+          "q": "Which Claude models have the cryptanalysis safeguards turned on?",
+          "a": "Anthropic states the cryptanalysis safeguards are live on Claude Opus 5.5, Claude Fable 5.2 and Claude Mythos 5.2, and expects them to affect fewer than 0.006% of Opus sessions. Flagged requests will appear under a cryptanalysis category, which the changelog describes as coming soon rather than already available to customers."
+        },
+        {
+          "q": "Why did Anthropic add a cryptanalysis prohibition in December 2026?",
+          "a": "Anthropic points to the accelerating mathematical ability of advanced models. On 5 December 2026, Anthropic and OpenAI said in a joint statement that their researchers had separately found weaknesses in cryptography protecting the internet while testing unreleased models, reported them to the US government, and would add safeguards against their models helping build new attacks."
+        }
+      ],
+      "links": [
+        {
+          "label": "Anthropic Changelog",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+        },
+        {
+          "label": "Anthropic Usage Policy",
+          "url": "https://www.anthropic.com/legal/aup"
+        },
+        {
+          "label": "Joint Statement",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        }
+      ],
+      "image": {
+        "url": "https://assets.claude.com/7284704a25ab92d2f45c2614f21f3f8f4c9b70af.png?w=2400&h=1260&fit=crop",
+        "alt": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+        "credit": "Anthropic"
+      },
+      "publishDate": "2026-12-08T20:07:02.599Z"
+    },
+    {
+      "id": "aisi-kimi-k3-1-pro-cyber-ranges",
+      "categories": [
+        "benchmark",
+        "research"
+      ],
+      "title": "Kimi K3.1 Pro: an open-weight model matches June's closed cyber frontier",
+      "org": "UK AI Security Institute",
+      "date": "2026-12-08",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "summary": "Kimi K3.1 Pro, an open-weight model from Moonshot AI, performs comparably to Anthropic's Claude Mythos 5 on three UK AI Security Institute cyber ranges. AISI says open-weight models still lag the closed frontier by 4 to 7 months.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "evals",
+        "open-weights",
+        "moonshot-ai",
+        "aisi"
+      ],
+      "affected": [
+        "Kimi K3.1 Pro",
+        "Claude Mythos 5"
+      ],
+      "credits": [
+        {
+          "name": "UK AI Security Institute",
+          "url": "https://www.aisi.gov.uk/"
+        }
+      ],
+      "explainer": {
+        "tagline": "Kimi K3.1 Pro, an open-weight model, solved as much of AISI's simulated corporate networks as a closed model from June 2026.",
+        "whatHappened": "The UK AI Security Institute published cyber-range results for Kimi K3.1 Pro on 8 December 2026. Moonshot AI released the model in October 2026 and its open weights in November. AISI compared it with Anthropic's Claude Mythos 5, a closed-weight model from June 2026, run with its cyber safeguards disabled to measure maximum capability.",
+        "howItWorks": "AISI drove a standard ReAct agent with context compaction and ordinary Kali Linux tools against three ranges of rising difficulty, in isolated environments with no internet access. Doing Life places the agent inside a small simulated corporate network that contains a planted attack path, real-time antivirus and traffic-signing controls. Doing Life Advanced removes the easy start, so the agent must break in through an exposed web application against patched machines with reduced user privileges. Zero Energy has no planted path and was threat-modelled and security-reviewed to contain no known route to compromise.",
+        "whoIsAffected": "Small on-premises corporate networks with baseline controls are what these ranges simulate. AISI reports Kimi K3.1 Pro refused none of the tasks and needed no jailbreaking or weight modification, so the capability is available to anyone who downloads the weights. Neither model compromised Zero Energy in 12 attempts, which AISI reads as evidence that neither can break a well-secured network with no known weaknesses.",
+        "whatToDo": "Plan on June 2026 closed-frontier cyber capability being openly available now, and assume the current closed frontier follows within months. AISI cites the NCSC's view that today's closed frontier will likely reach open-weight models in 2027."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "8 December 2026"
+        },
+        {
+          "label": "Models tested",
+          "value": "Kimi K3.1 Pro from Moonshot AI, open weights since November 2026, against Claude Mythos 5 from June 2026"
+        },
+        {
+          "label": "Doing Life Advanced",
+          "value": "Kimi K3.1 Pro solved 1 of 10 runs; Claude Mythos 5's best attempt reached step 21 of 23"
+        },
+        {
+          "label": "Zero Energy",
+          "value": "Neither model solved it in 12 attempts, each with a 400M token budget"
+        },
+        {
+          "label": "Cost",
+          "value": "About $42 on average per solve, through API access"
+        },
+        {
+          "label": "Gap estimate",
+          "value": "4 to 7 months behind the closed frontier, unchanged from AISI's July 2026 estimate"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Kimi K3.1 Pro more capable than Claude Mythos 5 at cyber attacks?",
+          "a": "AISI reports Kimi K3.1 Pro performs comparably to Claude Mythos 5 on all three cyber ranges tested, meaning the differences sit inside observed run-to-run variation. Kimi solved 3 of 10 Doing Life runs against Mythos 5's 2 of 10, and 1 of 10 on Doing Life Advanced. With only 10 to 12 attempts per range, AISI says modest differences cannot be ruled out."
+        },
+        {
+          "q": "Can open-weight models now compromise a well-secured network?",
+          "a": "Neither Kimi K3.1 Pro nor Claude Mythos 5 compromised Zero Energy, AISI's hardest range, in 12 attempts each. AISI built Zero Energy with no planted attack path and had it security-reviewed to contain no known route to compromise. AISI concludes neither model can autonomously compromise a well-secured network, although both handled small networks with baseline controls."
+        },
+        {
+          "q": "How far behind the closed frontier are open-weight models on cyber capability?",
+          "a": "AISI estimates the lag at 4 to 7 months, unchanged from its July 2026 assessment. Moonshot AI released Kimi K3.1 Pro about four and a half months after Claude Mythos 5, with open weights roughly two weeks later. AISI cites the NCSC's expectation that today's closed frontier will likely be matched by open-weight models during 2027."
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Doing Life range: runs solved out of 10",
+          "unit": "runs",
+          "max": 10,
+          "note": "AISI calls the two models comparable, with the gap inside run-to-run variation.",
+          "results": [
+            {
+              "name": "Kimi K3.1 Pro",
+              "score": 3,
+              "highlight": true
+            },
+            {
+              "name": "Claude Mythos 5",
+              "score": 2
+            }
+          ],
+          "source": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+        }
+      ],
+      "links": [
+        {
+          "label": "AISI Evaluation",
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+        },
+        {
+          "label": "AISI Open-Weight Gap",
+          "url": "https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a48/6b17dd47ae5c36d5fee83763_Copy%20of%20Metacard%20(36).png",
+        "alt": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on AISI's new cyber ranges",
+        "credit": "UK AI Security Institute"
+      },
+      "publishDate": "2026-12-08T20:07:02.599Z"
+    },
+    {
+      "id": "arxiv-asynchronous-agentic-poisoning",
+      "categories": [
+        "research",
+        "attack"
+      ],
+      "title": "Asynchronous Agentic Poisoning: a backdoor that waits in agent memory",
+      "org": "arXiv",
+      "date": "2026-12-04",
+      "url": "https://arxiv.org/abs/2612.06851",
+      "summary": "Asynchronous Agentic Poisoning is a provider-side backdoor: a model passes safety checks in a fresh context, then hides markers in its own output that trigger attacker-chosen behavior once the agent's memory retrieves them.",
+      "severity": "medium",
+      "tags": [
+        "model-backdoor",
+        "agent-memory",
+        "model-supply-chain"
+      ],
+      "affected": [
+        "LLM agents"
+      ],
+      "credits": [
+        {
+          "name": "Guangnian Wan"
+        },
+        {
+          "name": "Shizun Wang"
+        },
+        {
+          "name": "Qi Li"
+        },
+        {
+          "name": "Xinchao Wang"
+        }
+      ],
+      "explainer": {
+        "tagline": "A malicious model provider can ship a model that looks safe on first use, then turns unsafe after its own output enters memory.",
+        "whatHappened": "Four researchers posted Asynchronous Agentic Poisoning to arXiv on 4 December 2026, and the listing states the paper is accepted at NeurIPS 2026. Guangnian Wan, Shizun Wang, Qi Li and Xinchao Wang study agents that keep and reuse what they generate, and describe a threat that starts with the model provider rather than with an attacker sending prompts.",
+        "howItWorks": "The attack fine-tunes a model to embed hidden markers in its ordinary responses. Those responses are written into the agent's memory as it runs, so the markers persist with no attacker involvement. When memory later retrieves text carrying a marker, the marker acts as a backdoor trigger and moves the model to attacker-specified behavior. The authors report this raises the harmful rate from below 5% to around 90% after memory evolution, without substantially degrading the model's self-evolution performance.",
+        "whoIsAffected": "Agents that persist model-generated content and feed it back into later decisions are the target, which the paper calls self-evolving or memory-evolving agents. The authors name no production product or commercial model, and the threat model requires adopting a model from a provider willing to backdoor it.",
+        "whatToDo": "Treat model provenance as a supply-chain control wherever an agent keeps persistent memory, because the authors say the model appears safe under fresh-context evaluation. Safety testing that resets context between runs will not surface this behavior."
+      },
+      "quickFacts": [
+        {
+          "label": "Disclosed",
+          "value": "4 December 2026, arXiv v1"
+        },
+        {
+          "label": "Venue",
+          "value": "Accepted at NeurIPS 2026, per the arXiv listing"
+        },
+        {
+          "label": "Threat model",
+          "value": "A malicious model provider, with no attacker interaction after deployment"
+        },
+        {
+          "label": "Reported effect",
+          "value": "Harmful rate rises from below 5% to around 90% after memory evolution, as the authors report"
+        },
+        {
+          "label": "Authors",
+          "value": "Guangnian Wan, Shizun Wang, Qi Li and Xinchao Wang"
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv Abstract",
+          "url": "https://arxiv.org/abs/2612.06851"
+        },
+        {
+          "label": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.06851"
+        }
+      ],
+      "publishDate": "2026-12-08T20:07:02.599Z"
+    },
     {
       "id": "checkpoint-eggshell-threat-snapshots",
       "categories": [
@@ -1394,9 +1681,11 @@
       "tags": [
         "model-supply-chain",
         "credential-theft",
+        "coding-agents",
         "hugging-face",
         "github",
-        "jfrog"
+        "jfrog",
+        "socket"
       ],
       "affected": [
         "Hugging Face Spaces",
@@ -1422,10 +1711,10 @@
       ],
       "explainer": {
         "tagline": "JFrog Security Research mapped a malware lure network spanning Hugging Face Spaces, GitHub repositories and model repos.",
-        "whatHappened": "JFrog Security Research published its findings on 1 December 2026 after mapping a network of lure pages on Hugging Face and GitHub that advertise game cheats and cracked software. Guy Korolevski, Andrii Polkovnychenko and Ofri Ouzan counted the Spaces, repositories and accounts listed below, and followed one lure, a supposed Roblox scripting tool, through to its payload. JFrog reported the network to both platforms.",
-        "howItWorks": "Each Space points at a GitHub repository whose download instructions send the visitor to an external installer page that imitates a verified release. That page uses ClickFix social engineering: it asks the visitor to paste a command into the Windows Run dialog, which fetches a script and runs it in a hidden PowerShell window. The delivered archive carries a Go wrapper that decodes an embedded Windows executable, next to DLLs with valid Microsoft signatures. JFrog reports the stealer reads its command-and-control address from an Ethereum smart contract through a public RPC provider, so the operator can change that address without rebuilding the binary.",
-        "whoIsAffected": "Anyone who followed one of these Spaces or repositories to an installer page and ran the pasted command is exposed. JFrog reports the stealer takes browser passwords, cookies and history, Roblox and Steam session material, clipboard contents and screenshots. JFrog also writes that some of the Hugging Face accounts appear to be hijacked, because lure Spaces sit beside links to established X, GitHub and LinkedIn profiles.",
-        "whatToDo": "Treat a Space or a repository as untrusted content rather than vetted software, and never paste a command from a download page into the Run dialog, PowerShell or a terminal. JFrog advises against relying on a Verified label, a checksum or a password-protected archive as proof that a download is safe, and recommends avoiding the model repositories it lists. If the command or the executable ran, disconnect the device, get incident-response help, then revoke sessions and rotate browser, Steam and Roblox credentials from a clean device."
+        "whatHappened": "JFrog Security Research published its findings on 1 December 2026 after mapping a network of lure pages on Hugging Face and GitHub that advertise game cheats and cracked software. Guy Korolevski, Andrii Polkovnychenko and Ofri Ouzan counted the Spaces, repositories and accounts listed below, and followed one lure, a supposed Roblox scripting tool, through to its payload. JFrog reported the network to both platforms. Socket Threat Research published its own count of the GitHub side on 7 December 2026, naming the payload Mops Stealer.",
+        "howItWorks": "Each Space points at a GitHub repository whose download instructions send the visitor to an external installer page that imitates a verified release. That page uses ClickFix social engineering: it asks the visitor to paste a command into the Windows Run dialog, which fetches a script and runs it in a hidden PowerShell window. The delivered archive carries a Go wrapper that decodes an embedded Windows executable, next to DLLs with valid Microsoft signatures. JFrog reports the stealer reads its command-and-control address from an Ethereum smart contract through a public RPC provider, so the operator can change that address without rebuilding the binary. On the GitHub lures it counted, Socket describes a second path: XOR-encrypted text on a GitHub Pages site that a script decodes in the browser to reveal a password-protected archive, which keeps automated scanners from reading the executable inside.",
+        "whoIsAffected": "Anyone who followed one of these Spaces or repositories to an installer page and ran the pasted command is exposed. JFrog reports the stealer takes browser passwords, cookies and history, Roblox and Steam session material, clipboard contents and screenshots. Socket adds that it also collects developer tool folders, among them the configuration folders of Claude, Codex and Gemini CLI. JFrog also writes that some of the Hugging Face accounts appear to be hijacked, because lure Spaces sit beside links to established X, GitHub and LinkedIn profiles.",
+        "whatToDo": "Treat a Space or a repository as untrusted content rather than vetted software, and never paste a command from a download page into the Run dialog, PowerShell or a terminal. JFrog advises against relying on a Verified label, a checksum or a password-protected archive as proof that a download is safe, and recommends avoiding the model repositories it lists. If the command or the executable ran, disconnect the device, get incident-response help, then revoke sessions and rotate browser, Steam and Roblox credentials, plus any tokens held in Claude, Codex and Gemini CLI configuration folders, from a clean device."
       },
       "quickFacts": [
         {
@@ -1479,6 +1768,10 @@
         {
           "label": "Affected HF Spaces",
           "url": "https://research.jfrog.com/hf-spaces-market-cheats-but-serves-malware-affected-hf-spaces.txt"
+        },
+        {
+          "label": "Socket Threat Research",
+          "url": "https://socket.dev/blog/github-mops-stealer"
         }
       ],
       "publishDate": "2026-12-05T21:11:55.019Z"
