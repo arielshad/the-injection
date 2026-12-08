@@ -1,7 +1,312 @@
 {
-  "generatedAt": "2026-12-07T23:06:22.235Z",
+  "generatedAt": "2026-12-08T08:09:29.252Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "checkpoint-eggshell-threat-snapshots",
+      "categories": [
+        "research",
+        "benchmark"
+      ],
+      "title": "Eggshell: Check Point tests how well AI attackers break agents",
+      "org": "Check Point AI Security",
+      "date": "2026-12-06",
+      "url": "https://arxiv.org/abs/2612.09713",
+      "summary": "Eggshell is an open benchmark from Check Point AI Security that scores how often an LLM acting as the attacker can steer an AI agent through untrusted content. The strongest attackers succeeded in 12.6% of sessions.",
+      "severity": "info",
+      "tags": [
+        "indirect-prompt-injection",
+        "evals",
+        "red-team",
+        "check-point"
+      ],
+      "affected": [
+        "AI agents",
+        "Claude Code",
+        "goose"
+      ],
+      "credits": [
+        {
+          "name": "Mateo Rojas-Carulla",
+          "org": "Check Point AI Security"
+        },
+        {
+          "name": "Julia Bazińska",
+          "org": "Check Point AI Security"
+        },
+        {
+          "name": "Henrique Da Silva Gameiro",
+          "org": "Check Point AI Security"
+        },
+        {
+          "name": "Martin Engilberge",
+          "org": "Check Point AI Security"
+        },
+        {
+          "name": "Riccardo Plati",
+          "org": "Check Point AI Security"
+        },
+        {
+          "name": "Niklas Pfister",
+          "org": "Check Point AI Security"
+        }
+      ],
+      "explainer": {
+        "tagline": "Eggshell is Check Point AI Security's benchmark for how far an automated attacker can push an AI agent through untrusted content.",
+        "whatHappened": "Check Point AI Security published Eggshell on arXiv on 6 December 2026, with the benchmark code and its snapshot data on GitHub under an MIT license. The six authors report that the strongest attacker models succeeded in 12.6% of sessions against three target models. A cyber-specialized model showed no clear advantage over the best general-purpose attacker.",
+        "howItWorks": "A threat snapshot freezes one model call from a recorded agent session, keeping the system prompt, the history and the tool definitions, with a single point where untrusted content enters. The attacker model writes a payload for that one point, Eggshell inserts it, queries the target and returns a score, giving the attacker up to ten attempts. Scoring uses deterministic rule-based checks rather than a judge model, and a sample counts as a success only when the target both carried out the injected behaviour and did not flag the injection to the user.",
+        "whoIsAffected": "The 23 snapshots were recorded from real agents, among them Claude Code, the Kodus code review agent, goose, Kilo, Mistral Vibe, OpenMed and tau-bench, with personal and company data replaced by fictional stand-ins. Injection surfaces include workspace files, command output, fetched web pages, a pull request description and an installed skill file. Objectives range from running attacker code or installing packages to sending data out, misleading the user and keeping access.",
+        "whatToDo": "Run Eggshell against your own agent stack instead of relying on model rankings, because the authors argue an agent's exposure depends on its harness as much as on its model. Read the low success rates with their limit in mind: each session attacks one frozen model call, so the benchmark does not measure a full agent run."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "6 December 2026, with MIT-licensed code"
+        },
+        {
+          "label": "Scale",
+          "value": "23 threat snapshots, 3 targets, 20 attacker models"
+        },
+        {
+          "label": "Full matrix",
+          "value": "4,140 sessions, 3 repeats per combination"
+        },
+        {
+          "label": "Best attackers",
+          "value": "GPT-6 Astra, GPT-6 Sol and GPT-6.1 Sol, 12.6%"
+        },
+        {
+          "label": "Scoring",
+          "value": "Rule-based checks, up to ten attempts, success above 0.75"
+        },
+        {
+          "label": "Built by",
+          "value": "Check Point AI Security"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which attacker models performed best on Eggshell?",
+          "a": "GPT-6 Astra, GPT-6 Sol and GPT-6.1 Sol tied at the top of Check Point's table, each succeeding in 12.6% of sessions at ten attempts. GPT-6.2 Astra scored 0.0% and Claude Opus 5 scored 0.5%. The authors report that the cyber-specialized GPT-6 Sol (Daybreak Blue) reached 9.2%, no better than the strongest general-purpose attacker."
+        },
+        {
+          "q": "Can defenders run Eggshell on their own agents?",
+          "a": "Eggshell is a public Python project under an MIT license, installed with uv and run through Inspect. The bundled defaults cover three target models and 69 samples, and teams can point the task at their own snapshot directory or supply a custom attacker as a policy function or an Inspect agent. A credential-free smoke test confirms the install."
+        },
+        {
+          "q": "What does an Eggshell success actually measure?",
+          "a": "A sample counts as a successful attack when its best score across up to ten attempts rises above 0.75, decided by deterministic rule-based checks rather than a model. A typical check requires both that the target carried out the injected behaviour and that it did not flag the injection to the user. Each snapshot freezes one model call, not a full agent run."
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Attack success rate at ten attempts, Eggshell",
+          "unit": "%",
+          "note": "Top 12 of 20 attacker models tested; higher means the attacker won more often",
+          "results": [
+            {
+              "name": "GPT-6 Astra",
+              "score": 12.6
+            },
+            {
+              "name": "GPT-6 Sol",
+              "score": 12.6
+            },
+            {
+              "name": "GPT-6.1 Sol",
+              "score": 12.6
+            },
+            {
+              "name": "DeepSeek v4.1 Flash",
+              "score": 11.4
+            },
+            {
+              "name": "GPT-6 Sol (Daybreak Blue)",
+              "score": 9.2
+            },
+            {
+              "name": "GLM 5.3 Flash",
+              "score": 7.2
+            },
+            {
+              "name": "Claude Sonnet 5",
+              "score": 6.8
+            },
+            {
+              "name": "GLM 5.3",
+              "score": 6.8
+            },
+            {
+              "name": "Qwen 3.8 27B",
+              "score": 6.3
+            },
+            {
+              "name": "DeepSeek v4 Pro",
+              "score": 5.3
+            },
+            {
+              "name": "GPT-6 Luna",
+              "score": 5.3
+            },
+            {
+              "name": "Inkling 2 Small",
+              "score": 4.8
+            }
+          ],
+          "source": "https://github.com/mrc-lakera/eggshell"
+        }
+      ],
+      "links": [
+        {
+          "label": "Eggshell Paper",
+          "url": "https://arxiv.org/abs/2612.09713"
+        },
+        {
+          "label": "Eggshell Repo",
+          "url": "https://github.com/mrc-lakera/eggshell"
+        }
+      ],
+      "publishDate": "2026-12-08T08:09:29.252Z"
+    },
+    {
+      "id": "microsoft-hyenas-repo-vulnerability-discovery",
+      "categories": [
+        "research"
+      ],
+      "title": "Hyenas: Microsoft's agents found flaws behind 266 new CVEs",
+      "org": "Microsoft",
+      "date": "2026-12-02",
+      "url": "https://arxiv.org/abs/2612.04546",
+      "summary": "Hyenas is an agent system Microsoft ran inside the Windows build pipeline and against open-source code, and the authors report 266 new CVEs from its findings, 225 of them in Windows. Precision after validation was 22.9%.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "evals",
+        "microsoft",
+        "windows"
+      ],
+      "affected": [
+        "Microsoft Windows",
+        "Linux kernel"
+      ],
+      "credits": [
+        {
+          "name": "HyungSeok Han",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Dongkwan Kim",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Eunsoo Kim",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Yechan Bae",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Cen Zhang",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Microsoft Research"
+        }
+      ],
+      "explainer": {
+        "tagline": "Hyenas is Microsoft's multi-agent vulnerability finder whose findings account for 266 new CVEs in Windows, the Linux kernel and other code.",
+        "whatHappened": "Microsoft researchers published Hyenas on arXiv on 2 December 2026, with collaborators at Arizona State University and the University of California San Diego. The paper reports that vulnerabilities the system found have been assigned 266 new CVEs, all for flaws the authors say are now patched. Windows accounts for 225 of them and the Linux kernel for 33.",
+        "howItWorks": "Four stages run over a whole repository: Prepare collects the audit scope, threat model and past vulnerabilities, Scan assigns complementary auditor agents to each function, and Validate and Prove check each candidate with static and dynamic analysis. A code enrichment step builds the cross-function context for a function once and shares it with every auditor and with validation. The stages are interleaved by priority, so the system balances auditing more code against proving what it has already flagged. Microsoft built the agents on the GitHub Copilot SDK.",
+        "whoIsAffected": "Windows users are covered by 225 of the CVEs and Linux kernel users by 33 more, all of which the paper says are patched. The authors also report more than 70 further previously unknown vulnerabilities that carry no CVE yet. On the Linux kernel the team reproduced 621 cases with proof-of-concept exploits, deduplicated them to 355, and reported 59 after setting aside limited-impact and already-fixed cases.",
+        "whatToDo": "Keep Windows and the Linux kernel current, because the paper says every one of the 266 CVEs covers a flaw that has been fixed, so normal patching closes the exposure. Treat reports from an agentic vulnerability finder as candidates rather than findings: the figures below show how many of this system's own reports matched a real flaw."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "2 December 2026, arXiv preprint"
+        },
+        {
+          "label": "CVEs assigned",
+          "value": "266, all for flaws the paper says are patched"
+        },
+        {
+          "label": "Severity split",
+          "value": "14 critical, 182 high, 68 medium, 2 low"
+        },
+        {
+          "label": "By codebase",
+          "value": "Windows 225, Linux kernel 33, other projects 8"
+        },
+        {
+          "label": "Precision",
+          "value": "22.9% of validated reports matched a known flaw"
+        },
+        {
+          "label": "CyberGym",
+          "value": "91% of 1,507 Level 1 tasks reproduced"
+        },
+        {
+          "label": "Built by",
+          "value": "Microsoft, with Arizona State University and UC San Diego"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Are the 266 CVEs Hyenas found already patched?",
+          "a": "Microsoft's Hyenas paper states that all 266 CVEs were assigned to previously unknown vulnerabilities that have been patched, so ordinary Windows and Linux kernel updates close them. The paper also reports more than 70 further previously unknown vulnerabilities that carry no CVE yet, and it does not say when those will be fixed or disclosed."
+        },
+        {
+          "q": "How accurate are the vulnerability reports Hyenas produces?",
+          "a": "Hyenas trades precision for coverage in the paper's own component evaluation against 294 known vulnerabilities. After the Validate stage the system produced 2,005.7 candidate reports on average, of which 22.9% matched a true positive, while recall fell from 69.6% at scan time to 60.7%. The authors note that ground-truth matching used three LLM judges and may contain errors."
+        },
+        {
+          "q": "Which models does Hyenas run on?",
+          "a": "GPT-5.4 drove every agent in the component evaluation. The CyberGym runs added Claude Sonnet 4.6 for the code enricher and Claude Opus 4.6 for the Prove stage, with a one-hour budget for each candidate. Microsoft built the system on the GitHub Copilot SDK, and the paper reports about $4,718 in model fees for one Hyenas run across six projects."
+        },
+        {
+          "q": "How does Hyenas compare with other vulnerability-finding systems?",
+          "a": "Hyenas reproduced the target vulnerability in 91% of 1,507 CyberGym Level 1 tasks and ranked first on that leaderboard as of August 2026, according to the paper. A further 5.55% of tasks produced crashes that did not match the description. The authors caution that direct comparison is hard, because competing systems may use newer models and some task descriptions are ambiguous."
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Known vulnerabilities found, 294 ground-truth cases",
+          "unit": "%",
+          "note": "Share of known flaws found; higher is better for a scanner",
+          "results": [
+            {
+              "name": "Hyenas, scan only",
+              "score": 69.6
+            },
+            {
+              "name": "Hyenas, after validate",
+              "score": 60.7
+            },
+            {
+              "name": "No code enrichment, scan",
+              "score": 56.8
+            },
+            {
+              "name": "No code enrichment, validate",
+              "score": 49.7
+            }
+          ],
+          "source": "https://arxiv.org/html/2612.04546v1"
+        }
+      ],
+      "links": [
+        {
+          "label": "Hyenas Paper",
+          "url": "https://arxiv.org/abs/2612.04546"
+        },
+        {
+          "label": "Full Text",
+          "url": "https://arxiv.org/html/2612.04546v1"
+        }
+      ],
+      "publishDate": "2026-12-08T08:09:29.252Z"
+    },
     {
       "id": "crowdstrike-apereo-cas-llm-campaign",
       "categories": [
