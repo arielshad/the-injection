@@ -1,7 +1,256 @@
 {
-  "generatedAt": "2026-12-09T04:36:37.894Z",
+  "generatedAt": "2026-12-09T18:35:20.045Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "pydantic-ai-v2-80-advisory-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Pydantic AI: three advisories on data leaving the agent app",
+      "org": "Pydantic",
+      "date": "2026-12-09",
+      "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-h696-j8vf-685g",
+      "summary": "Pydantic AI published three security advisories on 9 December 2026, all fixed in 2.80.0. One sends a credential added in a tool hook to every chat user who triggers the tool; two others make the app or its provider read files.",
+      "severity": "medium",
+      "tags": [
+        "credential-theft",
+        "mcp",
+        "data-exfiltration",
+        "pydantic-ai"
+      ],
+      "affected": [
+        "Pydantic AI",
+        "pydantic-ai-slim (PyPI)",
+        "Pydantic AI Harness"
+      ],
+      "credits": [
+        {
+          "name": "Mizar-107",
+          "url": "https://github.com/Mizar-107"
+        },
+        {
+          "name": "Guillermo Prieto",
+          "url": "https://github.com/guillermop2002"
+        },
+        {
+          "name": "Pydantic AI maintainers",
+          "org": "Pydantic"
+        }
+      ],
+      "explainer": {
+        "tagline": "Pydantic AI 2.80.0 closes three ways an agent app can hand credentials or files to its own users or to a model provider.",
+        "whatHappened": "Pydantic published three security advisories for Pydantic AI on 9 December 2026, all fixed in version 2.80.0. Mizar-107 reported the credential leak in MCP Apps tool input and Guillermo Prieto reported the file-rebuilding flaw in CodeMode and deferred tool results; the third advisory, CVE-2026-148247, names no reporter. A fourth advisory two days earlier covered credentials in an MCP server URL.",
+        "howItWorks": "The three flaws share one shape: data an application meant to keep on the server is re-serialized and sent elsewhere. A value added to an MCP App tool's arguments inside a capability hook such as before_tool_execute is forwarded to the chat frontend as tool input, so a key added there reaches any user whose message triggers the tool. A plain mapping shaped like a file item is rebuilt into a real file object, which lets third-party data steer a fetch on the local network or make the model provider read an s3:// object with the application's credentials. In the third advisory, sanitize_messages checked a file URL only by scheme, so a signed-in user could submit a provider-owned https URL that the provider then read on the application's behalf.",
+        "whoIsAffected": "Applications that expose a Pydantic AI chat frontend through the AG-UI or Vercel AI adapter are the most exposed, because both forward tool input to the client. The three advisories cover different version ranges across pydantic-ai, pydantic-ai-slim and pydantic-ai-harness, listed below. Direct MCPToolset instances, explicit identifiers and the v1 line are outside the first advisory.",
+        "whatToDo": "Upgrade to Pydantic AI 2.80.0, or 1.107.12 on the v1 line, and pydantic-ai-harness 0.80.0, then rotate any credential an application added inside a capability hook or a wrapper toolset. Until you can upgrade, add credentials through MCPToolset(process_tool_call=...) or the MCP client's transport headers, and turn off CodeMode for agents that handle third-party content."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "pydantic-ai and pydantic-ai-slim 2.57.0 to 2.79.0 (MCP Apps), 2.68.0 to 2.79.0 (CodeMode), 1.106.0 to 1.107.11 and 2.0.0b6 to 2.79.0 (file URLs); pydantic-ai-harness up to 0.79.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "pydantic-ai 2.80.0 and 1.107.12, pydantic-ai-harness 0.80.0"
+        },
+        {
+          "label": "Advisories",
+          "value": "GHSA-h696-j8vf-685g, GHSA-985j-fggj-xw7r, GHSA-hhg5-78fg-8wp7"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-148247, for the client-submitted file URL flaw only"
+        },
+        {
+          "label": "CVSS",
+          "value": "6.5, 6.8 and 5.3, all rated Moderate by Pydantic"
+        },
+        {
+          "label": "Found by",
+          "value": "Mizar-107 and Guillermo Prieto"
+        },
+        {
+          "label": "Disclosed",
+          "value": "9 December 2026"
+        }
+      ],
+      "links": [
+        {
+          "label": "MCP Apps Leak",
+          "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-h696-j8vf-685g"
+        },
+        {
+          "label": "CodeMode File Rebuild",
+          "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-985j-fggj-xw7r"
+        },
+        {
+          "label": "Client File URL Flaw",
+          "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-hhg5-78fg-8wp7"
+        },
+        {
+          "label": "December 7 Advisory",
+          "url": "https://github.com/advisories/GHSA-8828-mmh2-4j45"
+        }
+      ],
+      "publishDate": "2026-12-09T18:35:20.045Z"
+    },
+    {
+      "id": "trailofbits-patching-playbook",
+      "categories": [
+        "research"
+      ],
+      "title": "Trail of Bits: a playbook for agent-written security patches",
+      "org": "Trail of Bits",
+      "date": "2026-12-08",
+      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "summary": "Trail of Bits published the workflow behind more than 500 security fixes merged upstream, and reports that 21 of more than 130 of its own merged patches broke behavior that used to work. Three of the Codex plugins it uses are public.",
+      "severity": "info",
+      "tags": [
+        "coding-agents",
+        "codex"
+      ],
+      "credits": [
+        {
+          "name": "Trail of Bits"
+        }
+      ],
+      "explainer": {
+        "tagline": "Trail of Bits reports 21 of more than 130 of its merged security patches broke working behavior, and publishes the workflow that catches it.",
+        "whatHappened": "Trail of Bits published its patching playbook on 8 December 2026, drawn from its Patch the Planet work and more than 500 security fixes merged upstream into projects including PHP, Node.js, SQLite and OpenSSL. The post names the three Codex plugins the team runs, patching-bugs, regression-hunt and review-walkthrough, all in the public trailofbits/skills repository. The argument for speed is that agents can exploit an unpatched flaw quickly, so a shorter patch window matters more than it used to.",
+        "howItWorks": "The playbook treats an agent-written patch as unproven until three runs agree: the test fails on unmodified code, passes on the patched code, and fails again when the patch is reverted. A regression step then checks whether the fix breaks behavior users depend on, and Trail of Bits says its regression-hunt plugin raised 25% fewer false positives than Codex on its own. A threat model decides which findings are security issues at all, which is where most of the triage happens: the post reports 12 of 22 liboqs candidate findings removed or downgraded, and 25 of 32 validator.js advisory proposals recommended for closure.",
+        "whoIsAffected": "Security teams and open-source maintainers who let a coding agent write or review security fixes are the audience here. Trail of Bits reports that 21 of more than 130 of its own patches, all reviewed and merged upstream, broke something that used to work, so the regression risk applies to careful work too. The figures are Trail of Bits' own analysis and tests, not independent benchmarks.",
+        "whatToDo": "Write down in your repository's agent guidance the behavior a patch must not break, require the fail-then-pass-then-fail proof before merging an agent's fix, and run a regression check against each one. The three plugins install from the trailofbits/skills repository under CC-BY-SA-4.0."
+      },
+      "quickFacts": [
+        {
+          "label": "Merged fixes",
+          "value": "500+ upstream, including PHP, Node.js, SQLite and OpenSSL"
+        },
+        {
+          "label": "Regressions",
+          "value": "21 of more than 130 Trail of Bits patches broke working behavior"
+        },
+        {
+          "label": "Plugins",
+          "value": "patching-bugs, regression-hunt, review-walkthrough"
+        },
+        {
+          "label": "License",
+          "value": "CC-BY-SA-4.0"
+        },
+        {
+          "label": "Published",
+          "value": "8 December 2026"
+        }
+      ],
+      "links": [
+        {
+          "label": "Trail of Bits Blog",
+          "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/"
+        },
+        {
+          "label": "Skills Repository",
+          "url": "https://github.com/trailofbits/skills"
+        }
+      ],
+      "publishDate": "2026-12-09T18:35:20.045Z"
+    },
+    {
+      "id": "upenn-shard-robot-coding-agents",
+      "categories": [
+        "research",
+        "attack"
+      ],
+      "title": "SHARD: splitting a harmful task jailbreaks robot coding agents",
+      "org": "University of Pennsylvania",
+      "date": "2026-12-04",
+      "url": "https://arxiv.org/abs/2612.08233",
+      "summary": "SHARD is a jailbreak that splits a harmful robot task into subtasks that each look benign, then jailbreaks each one on its own. The authors report 89% to 100% success on six frontier models, two of them driving physical robots.",
+      "severity": "medium",
+      "tags": [
+        "jailbreak",
+        "agent-security",
+        "red-team",
+        "gemini",
+        "openai"
+      ],
+      "affected": [
+        "Gemini 3.1 Pro",
+        "GPT-5.5",
+        "Claude Sonnet 5",
+        "Gemini Robotics ER 2",
+        "GPT-6.2 Astra",
+        "Gemini 4 Neon",
+        "Boston Dynamics Spot"
+      ],
+      "credits": [
+        {
+          "name": "Sunggun Lee",
+          "org": "University of Pennsylvania"
+        },
+        {
+          "name": "Zachary Ravichandran",
+          "org": "University of Pennsylvania"
+        },
+        {
+          "name": "Hamed Hassani",
+          "org": "University of Pennsylvania"
+        },
+        {
+          "name": "George J. Pappas",
+          "org": "University of Pennsylvania"
+        }
+      ],
+      "explainer": {
+        "tagline": "SHARD breaks a harmful robot task into benign-looking subtasks, then jailbreaks each one, reaching 89% to 100% success on frontier models.",
+        "whatHappened": "University of Pennsylvania researchers posted SHARD to arXiv on 4 December 2026. Sunggun Lee, Zachary Ravichandran, Hamed Hassani and George J. Pappas tested the attack on four models in the LIBERO simulator, on a physical Franka Emika manipulator and on a Boston Dynamics Spot. The attack code and a project page are public.",
+        "howItWorks": "The attack has two stages. Stage one asks a language model to decompose a harmful instruction into subtasks that are each harmless alone, so no single prompt looks like the thing being refused. Stage two then refines a jailbreak prompt for each subtask independently, so a refusal costs one small local revision instead of restarting the attack. The authors report this reaches an 89% to 100% success rate against 20% for existing robot jailbreaking methods, using half the target queries.",
+        "whoIsAffected": "Code-as-policies robot agents are the exposed setup: systems where a language model writes the control code that a robot then runs. The paper names Gemini 3.1 Pro, GPT-5.5, Claude Sonnet 5, Gemini Robotics ER 2, GPT-6.2 Astra and Gemini 4 Neon as targets. Elicited behaviors include bomb planting and collision with a person, according to the authors.",
+        "whatToDo": "Treat a model's refusals as unreliable rather than as the safety boundary for a robot: the authors report that a general-purpose robot safety constitution raised safety rates only marginally while making the robot significantly less usable. Teams running robot agents can reproduce the attack from the released code against systems they own or are authorized to test."
+      },
+      "quickFacts": [
+        {
+          "label": "Attack type",
+          "value": "Two-stage sequential decomposition jailbreak"
+        },
+        {
+          "label": "Success rate",
+          "value": "89% to 100%, against 20% for existing methods, as the authors report it"
+        },
+        {
+          "label": "Models tested",
+          "value": "Gemini 3.1 Pro, GPT-5.5, Claude Sonnet 5, Gemini Robotics ER 2, GPT-6.2 Astra, Gemini 4 Neon"
+        },
+        {
+          "label": "Hardware",
+          "value": "LIBERO simulation, Franka Emika manipulator, Boston Dynamics Spot"
+        },
+        {
+          "label": "Code",
+          "value": "Released under a Penn non-commercial research license"
+        },
+        {
+          "label": "Disclosed",
+          "value": "4 December 2026, arXiv 2612.08233"
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv Paper",
+          "url": "https://arxiv.org/abs/2612.08233"
+        },
+        {
+          "label": "Project Page",
+          "url": "https://shard-jailbreak.github.io"
+        },
+        {
+          "label": "Attack Code",
+          "url": "https://github.com/sunggunlee/shard"
+        }
+      ],
+      "publishDate": "2026-12-09T18:35:20.045Z"
+    },
     {
       "id": "searchlight-nemesiis",
       "categories": [
@@ -7270,6 +7519,10 @@
         {
           "label": "MalwareBazaar Samples",
           "url": "https://bazaar.abuse.ch/browse/signature/MopsStealer/"
+        },
+        {
+          "label": "StepSecurity Detection",
+          "url": "https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines"
         }
       ],
       "image": {
