@@ -23390,6 +23390,80 @@
         "talk-scan (22 YouTube channels)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261209t043637z",
+      "timestamp": "2026-12-09T04:36:37.894Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Swept vendor and lab security posts, GitHub and VulnCheck advisories, research groups, papers, repos, trending and talks for 2 to 9 December 2026. Added three items: NemesIIS, a pre-auth RCE in IIS and ASP.NET found by Searchlight Cyber with OpenAI's Daybreak models; CVE-2026-147579, an unfixed critical auth bypass in Agent Infra's AIO Sandbox; and a Microsoft report on a ClickFix campaign that drives OpenCode to steal browser cookies. Dropped as already in the feed: the Obot advisory cluster, MCPJungle, LangBot, AIDB, greptimedb-mcp-server, AgentCrew and Socket's agent-framework, LiteLLM, Shai-Hulud and Cursor extension stories. Dropped as outside the window despite new database records this week: the Nextcloud MCP Server advisory (maintainer advisory 15 July 2026) and mobile-mcp CVE-2026-108391 (14 October 2026); Check Point's ChatGPT Lockdown Mode bypass is from 5 November. Dropped for want of named credits: PraisonAI CVE-2026-145055 and DB-GPT CVE-2026-147354. paper-scan returned 65 arXiv candidates in the window and none reached two signals; Hugging Face Daily Papers showed one security paper with 1 upvote. repo-scan returned 4 candidates, all failing the repo bar (a fork, a jailbreak guide, and two sub-100-star solo projects with no write-up), and GitHub trending held no AI security tools. talk-scan found no conference talk over 20,000 views and no non-retelling from a strong security voice. Hugging Face Daily Papers upvotes were unavailable this run (hfDaysRead 0), and NVD, MSRC and the Google security blog returned script-walled pages, so Microsoft's CVE detail was read through Searchlight Cyber and OpenAI instead.",
+      "counts": {
+        "added": 3,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "searchlight-nemesiis",
+          "title": "NemesIIS: pre-auth code execution in IIS, found with OpenAI's models",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Pre-authentication RCE in IIS and ASP.NET on all current Windows Server versions, disclosed 8 December with a Microsoft update, and found with OpenAI's models, which is the AI security angle."
+        },
+        {
+          "id": "agent-infra-aio-sandbox-auth-bypass",
+          "title": "AIO Sandbox: a query string skips the API key and opens a root shell",
+          "category": "vulnerability",
+          "severity": "critical",
+          "note": "Critical CVE published 8 December against a 6,400-star agent sandbox, unauthenticated, with no patched version listed and no vendor reply on the public issue."
+        },
+        {
+          "id": "microsoft-clickfix-opencode-stealer",
+          "title": "ClickFix: a fake captcha turns OpenCode into a cookie stealer",
+          "category": "incident",
+          "severity": "medium",
+          "note": "First in-the-wild campaign in the feed that uses a legitimate coding agent as the data collector, with named Microsoft researchers, IoCs and removal steps."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "VulnCheck advisories",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "Microsoft Security Blog",
+        "Searchlight Cyber Research",
+        "Unit 42",
+        "Check Point Research",
+        "Trail of Bits blog",
+        "Zenity blog",
+        "AIR Security blog",
+        "Socket blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "Hugging Face blog",
+        "huggingface.co/papers",
+        "arXiv cs.CR (paper-scan, 65 candidates)",
+        "repo-scan.json (4 candidates)",
+        "github.com/trending",
+        "talk-scan (22 channels)",
+        "Hacker News front page",
+        "OWASP GenAI Security Project",
+        "UK AI Security Institute"
+      ],
+      "windowDays": 7
     }
   ]
 }

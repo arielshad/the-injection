@@ -1,7 +1,312 @@
 {
-  "generatedAt": "2026-12-08T20:07:02.599Z",
+  "generatedAt": "2026-12-09T04:36:37.894Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "searchlight-nemesiis",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "NemesIIS: pre-auth code execution in IIS, found with OpenAI's models",
+      "org": "Searchlight Cyber",
+      "date": "2026-12-08",
+      "url": "https://www.slcyber.io/research/nemesiis",
+      "summary": "NemesIIS is a pre-authentication code execution flaw in Microsoft IIS running ASP.NET Framework, reachable with one HTTP request. Adam Kues of Searchlight Cyber found it with OpenAI's Daybreak models. Apply Microsoft's update.",
+      "severity": "high",
+      "cve": "CVE-2026-142748",
+      "tags": [
+        "rce",
+        "cyber-capability",
+        "iis",
+        "exchange-server",
+        "openai"
+      ],
+      "affected": [
+        "Microsoft IIS",
+        "ASP.NET Framework",
+        "Microsoft Exchange Server",
+        "Microsoft SharePoint Server",
+        "Windows Server"
+      ],
+      "credits": [
+        {
+          "name": "Adam Kues",
+          "org": "Searchlight Cyber"
+        },
+        {
+          "name": "Searchlight Cyber research team",
+          "org": "Searchlight Cyber"
+        }
+      ],
+      "explainer": {
+        "tagline": "NemesIIS is a pre-authentication remote code execution flaw in Microsoft IIS running ASP.NET Framework, reachable with one HTTP request.",
+        "whatHappened": "Searchlight Cyber published NemesIIS on 8 December 2026, a pre-authentication remote code execution flaw in Microsoft IIS and the ASP.NET Framework. Adam Kues, a security researcher at Searchlight Cyber, found it with the company's research team, and OpenAI says he used Codex and OpenAI's Daybreak models to do it. Searchlight Cyber and OpenAI reported the flaw jointly to Microsoft on 2 December 2026, and OpenAI says CISA was notified.",
+        "howItWorks": "The flaw is a chain of logic errors in the platform rather than memory corruption, so one HTTP request is enough to reach it. Searchlight Cyber says no custom ASP.NET application, non-default setting or prior access to the server is needed, and confirmed exploitation on a fresh Windows install with IIS and ASP.NET enabled and the default website configuration unchanged. OpenAI describes the affected code as shared by Exchange Server and SharePoint Server, which is why both products are exposed.",
+        "whoIsAffected": "IIS instances running the ASP.NET Framework on Windows Server 2012 through Windows Server 2025 are affected, which Searchlight Cyber describes as all current versions. In OpenAI's lab tests an unauthenticated attacker could run code on an Exchange server, while SharePoint needed an account allowed to add or edit site content. OpenAI says Microsoft's later update indicates the problem reaches beyond those two products.",
+        "whatToDo": "Apply the Microsoft security update for CVE-2026-142748 and check where affected .NET Framework versions are installed across Windows estates, as OpenAI advises. Organizations that need time to test updates can fall back on temporary protections: Searchlight Cyber says mitigation options were shared with Cloudflare and Akamai as a first line of defence."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "IIS with ASP.NET Framework, Windows Server 2012 to 2025"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-142748"
+        },
+        {
+          "label": "Attack type",
+          "value": "Pre-authentication remote code execution, one HTTP request"
+        },
+        {
+          "label": "Found by",
+          "value": "Adam Kues, Searchlight Cyber, using OpenAI's Daybreak models"
+        },
+        {
+          "label": "Reported",
+          "value": "2 December 2026, jointly to Microsoft"
+        },
+        {
+          "label": "Disclosed",
+          "value": "8 December 2026"
+        },
+        {
+          "label": "Status",
+          "value": "Microsoft security update available; technical write-up withheld"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there a patch for NemesIIS?",
+          "a": "Microsoft has a security update for CVE-2026-142748, and OpenAI advises applying the applicable Microsoft security updates and reviewing Microsoft's guidance promptly. Searchlight Cyber links to Microsoft's security bulletin but does not describe release dates. Organizations that need time to test updates may benefit from temporary protections, and Searchlight Cyber says mitigation options went to Cloudflare and Akamai."
+        },
+        {
+          "q": "Which Windows versions does NemesIIS affect?",
+          "a": "Searchlight Cyber says NemesIIS affects IIS instances running the ASP.NET Framework on Windows Server 2012 through Windows Server 2025, covering all current versions. The team confirmed the flaw on a fresh Windows installation with IIS and ASP.NET enabled and the default website configuration unchanged, so a server does not need a custom ASP.NET application to be exposed."
+        },
+        {
+          "q": "Has NemesIIS been exploited in the wild?",
+          "a": "Neither Searchlight Cyber nor OpenAI reports any exploitation of NemesIIS in the wild. Searchlight Cyber is holding back the detailed technical write-up for now because of how easy the flaw is to exploit, and says a later post on its research blog will cover technical details, affected versions, test results, detection guidance and recommended mitigations."
+        },
+        {
+          "q": "What part did AI play in finding NemesIIS?",
+          "a": "Adam Kues of Searchlight Cyber found NemesIIS using Codex and OpenAI's Daybreak models, according to OpenAI. OpenAI says it analysed the binaries with Codex, verified the findings in controlled environments, and designed temporary protections while Microsoft prepared a patch. OpenAI expects more findings like this as researchers revisit older software with AI, and says attackers will likely gain similar capabilities."
+        }
+      ],
+      "links": [
+        {
+          "label": "NemesIIS Research",
+          "url": "https://www.slcyber.io/research/nemesiis"
+        },
+        {
+          "label": "OpenAI Response Post",
+          "url": "https://openai.com/index/vulnerability-response-with-ai/"
+        },
+        {
+          "label": "Microsoft Advisory",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6a2184b69833d9fd0aa95784/6b183cd8b1defbda8adf96bb_Searchlight%20Cyber%20discovers%20NemesIIS%20.jpg",
+        "alt": "Searchlight Cyber header graphic announcing the NemesIIS discovery",
+        "credit": "Searchlight Cyber"
+      },
+      "publishDate": "2026-12-09T04:36:37.894Z"
+    },
+    {
+      "id": "agent-infra-aio-sandbox-auth-bypass",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "AIO Sandbox: a query string skips the API key and opens a root shell",
+      "org": "VulnCheck",
+      "date": "2026-12-08",
+      "url": "https://www.vulncheck.com/advisories/aio-sandbox-through-1.11.0-authentication-bypass-via-nginx-api-key-gateway",
+      "summary": "CVE-2026-147579 lets an unauthenticated request read files and start a shell with sudo to root in AIO Sandbox, the agent container from Agent Infra, by adding a query string its nginx gateway reads as a static file. No fix is listed.",
+      "severity": "critical",
+      "cve": "CVE-2026-147579",
+      "cvss": 9.3,
+      "tags": [
+        "agent-security",
+        "rce",
+        "privilege-escalation",
+        "aio-sandbox"
+      ],
+      "affected": [
+        "AIO Sandbox"
+      ],
+      "credits": [
+        {
+          "name": "Teycir Ben Soltane",
+          "url": "https://github.com/Teycir"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-147579 lets an unauthenticated GET request skip AIO Sandbox's API key check by faking a static file in its query string.",
+        "whatHappened": "VulnCheck published CVE-2026-147579 on 8 December 2026, a critical authentication bypass in AIO Sandbox, the all-in-one agent container from Agent Infra. Teycir Ben Soltane found the flaw, emailed the maintainers on 21 November 2026 because the project had no security policy, published his write-up on 26 November, and opened a public issue on the repository on 8 December. VulnCheck scores it 9.3.",
+        "howItWorks": "The sandbox's nginx gateway decides whether to require an API key by matching the full request URI, which includes the query string. Appending a query such as a .json suffix to a protected GET endpoint makes the request look like a static asset, so the key check is skipped and the backend service never re-checks it. Reaching the file download endpoint returns arbitrary files, and the shell WebSocket endpoint hands over a session as the gem user, which has passwordless sudo.",
+        "whoIsAffected": "AIO Sandbox 1.11.0 and earlier are affected, per VulnCheck. Any deployment whose sandbox port is reachable by an attacker is exposed, because no credentials are needed at all. Only GET requests can be abused: Ben Soltane reports that other methods still return 401.",
+        "whatToDo": "Keep AIO Sandbox ports off networks an attacker can reach until a fixed release appears, because VulnCheck lists no patched version. Ben Soltane's write-up recommends matching on the request path without arguments in the nginx config, re-checking the API key in the backend service, requiring authentication on the shell endpoints even internally, and removing passwordless sudo from the gem user."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "AIO Sandbox 1.11.0 and earlier"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-147579"
+        },
+        {
+          "label": "CVSS",
+          "value": "9.3 (CVSS v4.0), VulnCheck"
+        },
+        {
+          "label": "Attack type",
+          "value": "Unauthenticated file read and shell via nginx gateway bypass"
+        },
+        {
+          "label": "Found by",
+          "value": "Teycir Ben Soltane"
+        },
+        {
+          "label": "Vendor notified",
+          "value": "21 November 2026, by email"
+        },
+        {
+          "label": "Status",
+          "value": "No patched version listed; no vendor response recorded"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is AIO Sandbox patched against CVE-2026-147579?",
+          "a": "VulnCheck lists no patched version for CVE-2026-147579, and the GitHub Advisory Database shows affected and patched versions as unknown. Teycir Ben Soltane re-checked the upstream repository on 2 December 2026 and reported the vulnerable nginx configuration still present. The issue he opened on the project on 8 December carries no maintainer reply, no assignee and no labels."
+        },
+        {
+          "q": "How do I tell whether my AIO Sandbox is exposed?",
+          "a": "Any AIO Sandbox whose HTTP port an attacker can reach is exposed, because CVE-2026-147579 needs no credentials. Ben Soltane's proof of concept appends a query string ending in a static file extension to a GET request for a protected endpoint such as the file download or shell URL route. A 200 response to that unauthenticated request shows the bypass works."
+        },
+        {
+          "q": "How far does the AIO Sandbox bypass reach?",
+          "a": "The bypass gives arbitrary file reads and a shell as the gem user inside the sandbox container, and that account holds passwordless sudo to root. Ben Soltane also reports Jupyter and code-server reachable without credentials. His write-up does not claim host-level compromise, so the documented impact is root inside the container rather than on the Docker host."
+        },
+        {
+          "q": "What do teams use AIO Sandbox for?",
+          "a": "AIO Sandbox is an open-source container from Agent Infra that bundles a browser, a shell, a file system, MCP and a VSCode server into one workspace for AI agents. Teams run it so an agent has a single sandboxed environment for all of those tools. The project is Apache-2.0 licensed and its most recent release is version 1.11.0."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/aio-sandbox-through-1.11.0-authentication-bypass-via-nginx-api-key-gateway"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-phf3-hfc9-3jh6"
+        },
+        {
+          "label": "Researcher Write-Up",
+          "url": "https://github.com/Teycir/agent-infra-sandbox-auth-bypass/blob/82d477de12fd8fbc888f04a92bc1f30d61d6e705/README.md"
+        },
+        {
+          "label": "Project Issue",
+          "url": "https://github.com/agent-infra/sandbox/issues/261"
+        }
+      ],
+      "publishDate": "2026-12-09T04:36:37.894Z"
+    },
+    {
+      "id": "microsoft-clickfix-opencode-stealer",
+      "categories": [
+        "incident",
+        "attack"
+      ],
+      "title": "ClickFix: a fake captcha turns OpenCode into a cookie stealer",
+      "org": "Microsoft",
+      "date": "2026-12-08",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "summary": "ClickFix operators now install a fake PDF Viewer browser extension on Windows and run OpenCode, an open-source coding agent, unattended to collect and upload browser cookies, Microsoft Threat Intelligence reports.",
+      "severity": "medium",
+      "tags": [
+        "ai-enabled-offense",
+        "coding-agents",
+        "credential-theft",
+        "threat-intel",
+        "opencode"
+      ],
+      "affected": [
+        "OpenCode",
+        "Google Chrome",
+        "Microsoft Edge",
+        "Brave",
+        "Opera",
+        "Microsoft Windows"
+      ],
+      "credits": [
+        {
+          "name": "Sagar Patil",
+          "org": "Microsoft Threat Intelligence"
+        },
+        {
+          "name": "Ric Robielos",
+          "org": "Microsoft Threat Intelligence"
+        }
+      ],
+      "explainer": {
+        "tagline": "A ClickFix lure installs a fake PDF Viewer extension and drives OpenCode, an open-source coding agent, to steal browser cookies.",
+        "whatHappened": "Microsoft Threat Intelligence reported on 8 December 2026 that a ClickFix campaign aimed at cryptocurrency users abuses OpenCode, a legitimate open-source AI coding agent, on Windows devices. A compromised site shows a fake reCAPTCHA advertising cryptocurrency prices and tells the visitor to press Win+R, Ctrl+V and Enter, which runs a PowerShell command already placed on the clipboard. Microsoft does not attribute the campaign to a named threat actor.",
+        "howItWorks": "The pasted command fetches an installer script, strips its Mark-of-the-Web metadata and runs it. The script registers a browser extension named PDF Viewer into Chrome, Edge, Brave and Opera profiles by editing browser preference files and using headless browser automation, and the extension carries no PDF rendering code. A PowerShell wrapper then launches OpenCode unattended with a task prompt pulled from the command-and-control server, or from a GitHub-hosted fallback, so the agent itself gathers the data and uploads it.",
+        "whoIsAffected": "Windows users who paste and run the campaign's command are affected, with the extension landing in Chrome, Edge, Brave and Opera profiles. Microsoft says the campaign targets cryptocurrency users and gives no victim counts. Microsoft also notes a retained prompt aimed at wallets, seed phrases, private keys and two-factor secrets that it did not observe in use in this campaign.",
+        "whatToDo": "Remove the PDF Viewer extension, the agent task runner and the hourly scheduled task, then judge whether sessions or credentials were exposed, as Microsoft advises: deleting the extension alone leaves the persistence in place. Microsoft also recommends blocking developer-mode extension installs, managing extensions centrally, enabling PowerShell script-block logging, and reviewing which AI agent tools are installed."
+      },
+      "quickFacts": [
+        {
+          "label": "Abused agent",
+          "value": "OpenCode, launched unattended with attacker prompts"
+        },
+        {
+          "label": "Extension",
+          "value": "PDF Viewer 1.0.5, in Chrome, Edge, Brave and Opera"
+        },
+        {
+          "label": "Persistence",
+          "value": "Hourly scheduled task named PDFViewerMaintenance"
+        },
+        {
+          "label": "Data taken",
+          "value": "Cookies, up to 5,000 history entries, screenshots, form fields"
+        },
+        {
+          "label": "Initial access",
+          "value": "Fake reCAPTCHA, Win+R paste of a PowerShell command"
+        },
+        {
+          "label": "Found by",
+          "value": "Microsoft Threat Intelligence"
+        },
+        {
+          "label": "Status",
+          "value": "Active campaign, 13 indicators of compromise published"
+        }
+      ],
+      "links": [
+        {
+          "label": "Microsoft Report",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+        },
+        {
+          "label": "OpenCode Repository",
+          "url": "https://github.com/anomalyco/opencode"
+        },
+        {
+          "label": "ClickFix Explainer",
+          "url": "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/"
+        }
+      ],
+      "publishDate": "2026-12-09T04:36:37.894Z"
+    },
     {
       "id": "anthropic-cryptanalysis-usage-policy-safeguards",
       "categories": [
