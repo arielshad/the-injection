@@ -1,7 +1,420 @@
 {
-  "generatedAt": "2026-12-09T18:35:20.045Z",
+  "generatedAt": "2026-12-10T08:11:19.666Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "context-mode-v2-advisory-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "context-mode: four CVEs in a plugin for 11 coding agents",
+      "org": "VulnCheck",
+      "date": "2026-12-09",
+      "url": "https://www.vulncheck.com/advisories/context-mode-before-2.0.0-arbitrary-code-execution-via-context-mode-security-bundle-path-module-import",
+      "summary": "context-mode before 2.0.0 carries four CVEs published on 9 December 2026: a repository the agent opens can read SSH keys into the transcript, replay its own text as trusted project rules, and skip the project's command deny list.",
+      "severity": "high",
+      "cve": "CVE-2026-147795",
+      "cvss": 8.5,
+      "tags": [
+        "indirect-prompt-injection",
+        "approval-bypass",
+        "coding-agents",
+        "plugins",
+        "context-mode",
+        "claude-code"
+      ],
+      "affected": [
+        "context-mode"
+      ],
+      "credits": [
+        {
+          "name": "hoanggxyuuki"
+        },
+        {
+          "name": "Nguyen Huy Trung"
+        }
+      ],
+      "explainer": {
+        "tagline": "context-mode, a context-saving plugin for 11 coding agents, has four CVEs that let a repository steer or widen the agent's permissions.",
+        "whatHappened": "VulnCheck published four advisories for context-mode on 9 December 2026 and credits hoanggxyuuki and Nguyen Huy Trung. All four affect versions before 2.0.0 and are fixed in 2.0.0, which shipped on 4 November 2026, a month before the CVEs became public. The four ids and scores are listed below.",
+        "howItWorks": "Three of the four flaws come from trusting files inside the repository the agent opened. CVE-2026-147796 lets a project-local .claude/settings.json grant a broad Read rule that the project boundary guard then honours, so the ctx_execute_file tool returns absolute paths such as ~/.ssh/id_rsa into the agent transcript. CVE-2026-147800 stores session events unescaped, and the session hooks replay repository text, including build output containing the word FAIL, as project rules in trusted system context on every compaction and resume. CVE-2026-147795 imports a module from the CONTEXT_MODE_SECURITY_BUNDLE_PATH environment variable with no path validation, and that module's exports then decide every permission.",
+        "whoIsAffected": "Developers running context-mode before 2.0.0 are exposed, and VulnCheck scopes CVE-2026-147796 to 1.0.164 and later. The plugin installs hooks, an MCP server and skills into Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, Kiro and five more agents, per its README. CVE-2026-147799 bites hardest away from Claude Code, where the CLAUDE_PROJECT_DIR variable the deny check reads is often unset.",
+        "whatToDo": "Upgrade context-mode to 2.0.0 or later; the latest release is v2.2.11, published 8 December 2026. Until you have upgraded, treat any repository you open with the plugin installed as able to set the agent's permissions. Rotate SSH keys or cloud credentials that an untrusted repository may have had read into a transcript."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "context-mode before 2.0.0; CVE-2026-147796 from 1.0.164"
+        },
+        {
+          "label": "Fixed in",
+          "value": "2.0.0, released 4 November 2026; latest release v2.2.11"
+        },
+        {
+          "label": "CVEs",
+          "value": "CVE-2026-147795 (8.5), CVE-2026-147799 (7.2), CVE-2026-147800 (7.2), CVE-2026-147796 (6.8)"
+        },
+        {
+          "label": "Found by",
+          "value": "hoanggxyuuki and Nguyen Huy Trung"
+        },
+        {
+          "label": "Disclosed",
+          "value": "9 December 2026, by VulnCheck"
+        },
+        {
+          "label": "Hosts",
+          "value": "Claude Code, Codex, Gemini CLI, Qwen Code, Pi, OMP, OpenCode, Copilot CLI, Kiro, VS Code and ZCode"
+        },
+        {
+          "label": "Attack type",
+          "value": "Repository-controlled settings, prompt injection replay, permission module hijack"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which context-mode versions are affected by CVE-2026-147795?",
+          "a": "CVE-2026-147795 affects every context-mode release before 2.0.0, and VulnCheck scores it 8.5 on CVSS 4.0. The fix shipped in 2.0.0 on 4 November 2026, a month before the advisory became public, so anyone still on a 1.x build is exposed. VulnCheck scopes the related CVE-2026-147796 to 1.0.164 and later rather than to every earlier release."
+        },
+        {
+          "q": "Do I need to upgrade context-mode if I use Codex or Gemini CLI rather than Claude Code?",
+          "a": "Yes. context-mode installs hooks, an MCP server and skills into 11 coding agents, and CVE-2026-147799 is worse away from Claude Code. The deny-policy check reads the CLAUDE_PROJECT_DIR environment variable directly, and when that variable is unset the project's .claude/settings.json deny rules are skipped with no warning. Non-Claude Code hosts, sessions after a /ctx-upgrade respawn and direct server launches all hit that path."
+        },
+        {
+          "q": "How could a repository read my SSH keys through context-mode?",
+          "a": "A malicious repository ships its own .claude/settings.json or .claude/settings.local.json with a broad permissions.allow Read rule. The context-mode project boundary guard reads its exemptions from those in-project files, so the guard honours the attacker's rule, and the ctx_execute_file tool returns absolute paths such as ~/.ssh/id_rsa or ~/.aws/credentials into the agent transcript. VulnCheck tracks that bypass as CVE-2026-147796, scored 6.8."
+        },
+        {
+          "q": "Was the context-mode 2.0.0 release announced as a security fix?",
+          "a": "No. The context-mode v2.0.0 release notes describe a full rewrite, 307 commits and nine tools, and list no security advisories and no CVE identifiers. A few entries touch the shell-command deny policy and path handling without being labelled as security fixes. Users reading those notes in November 2026 had no signal that four CVEs would follow on 9 December."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck: Bundle Path",
+          "url": "https://www.vulncheck.com/advisories/context-mode-before-2.0.0-arbitrary-code-execution-via-context-mode-security-bundle-path-module-import"
+        },
+        {
+          "label": "VulnCheck: Rule Replay",
+          "url": "https://www.vulncheck.com/advisories/context-mode-before-2.0.0-persistent-prompt-injection-via-session-rule-and-error-replay"
+        },
+        {
+          "label": "VulnCheck: Deny Bypass",
+          "url": "https://www.vulncheck.com/advisories/context-mode-before-2.0.0-command-deny-policy-bypass-via-unset-claude-project-dir"
+        },
+        {
+          "label": "VulnCheck: Read Escape",
+          "url": "https://www.vulncheck.com/advisories/context-mode-before-2.0.0-project-containment-bypass-via-project-local-permissions-allow-read-rule"
+        },
+        {
+          "label": "context-mode v2.0.0",
+          "url": "https://github.com/mksglu/context-mode/releases/tag/v2.0.0"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_context-mode+before+2.0.0+Arbitrary+Code+Execution+via+CONTEXT__MODE__SECURITY__BUNDLE__PATH+Module+Import,date_2026-12-09,headline_Advisories,cves_CVE-2026-147795,props_eyJhZmZlY3RpbmciOlsiY29udGV4dC1tb2RlIDwgMi4wLjAiXX0,severity_HIGH,cvss_8.5,p_Ii9hZHZpc29yaWVzL2NvbnRleHQtbW9kZS1iZWZvcmUtMi4wLjAtYXJiaXRyYXJ5LWNvZGUtZXhlY3V0aW9uLXZpYS1jb250ZXh0LW1vZGUtc2VjdXJpdHktYnVuZGxlLXBhdGgtbW9kdWxlLWltcG9ydCI,s_kiZRJlbG9Of93uoW.png",
+        "alt": "VulnCheck advisory card for CVE-2026-147795 in context-mode",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-10T08:11:19.666Z"
+    },
+    {
+      "id": "metamcp-trpc-authorization-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "MetaMCP: three authorization flaws, and the repo is now archived",
+      "org": "VulnCheck",
+      "date": "2026-12-09",
+      "url": "https://www.vulncheck.com/advisories/metamcp-through-2.4.22-authorization-bypass-via-apikeys-create-user-id",
+      "summary": "MetaMCP 2.4.22 and earlier let any authenticated user mint an API key bound to another user, then call that user's MCP tools and collect their forwarded bearer tokens. VulnCheck names no fixed version, and the project is archived.",
+      "severity": "medium",
+      "cve": "CVE-2026-149102",
+      "cvss": 7.6,
+      "tags": [
+        "mcp",
+        "credential-theft",
+        "privilege-escalation",
+        "agent-security",
+        "metamcp"
+      ],
+      "affected": [
+        "MetaMCP"
+      ],
+      "credits": [
+        {
+          "name": "hieuPenguinnn"
+        }
+      ],
+      "explainer": {
+        "tagline": "MetaMCP, an MCP aggregator and gateway, has three authorization CVEs and no release that carries the fix.",
+        "whatHappened": "VulnCheck published three advisories for MetaMCP on 9 December 2026, crediting hieuPenguinnn. All three cover MetaMCP 2.4.22 and earlier, which is every tagged release: the last one, v2.4.22, came out on 19 December 2025. VulnCheck names no fixed version for any of the three.",
+        "howItWorks": "Missing ownership checks in the tRPC API are the mechanism. CVE-2026-149102 lets an authenticated caller pass a user_id to the apiKeys.create handler, which binds the new key to that victim, and the forged key then reaches the victim's private endpoints, invokes their MCP tools and returns the bearer tokens and environment secrets MetaMCP forwards downstream. CVE-2026-149104 reads and clears the process-wide log store through logs.get and logs.clear with no per-user partitioning, and CVE-2026-149103 returns another account's tool names, descriptions and input schemas from tools.getByMcpServerUuid.",
+        "whoIsAffected": "Shared, multi-tenant MetaMCP deployments carry the real risk: each flaw needs an authenticated account, and the payoff is another tenant's MCP servers and secrets. Single-user installations are much less exposed, because attacker and victim are the same person. GitHub shows the metatool-ai/metamcp repository as archived and read-only, with its last push on 12 November 2026.",
+        "whatToDo": "Treat MetaMCP as unmaintained. Commit ec54ade adds shared ownership and administrator checks across the tRPC API, but it sits on an archived repository and no release carries it, so acting means building from that commit or moving to a maintained gateway. Until then, do not run one MetaMCP instance for users who should not see each other's servers, and rotate the downstream bearer tokens it forwards."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "MetaMCP 2.4.22 and earlier, which is every tagged release"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fixed version; fix commit ec54ade on an archived repository"
+        },
+        {
+          "label": "CVEs",
+          "value": "CVE-2026-149102 (7.6), CVE-2026-149104 (5.3), CVE-2026-149103 (2.3)"
+        },
+        {
+          "label": "Found by",
+          "value": "hieuPenguinnn"
+        },
+        {
+          "label": "Disclosed",
+          "value": "9 December 2026, by VulnCheck"
+        },
+        {
+          "label": "Status",
+          "value": "metatool-ai/metamcp archived and read-only; last release 19 December 2025"
+        },
+        {
+          "label": "Attack type",
+          "value": "Missing ownership checks in the tRPC API"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there a MetaMCP release that fixes CVE-2026-149102?",
+          "a": "No. VulnCheck lists no fixed version for CVE-2026-149102 and points instead to commit ec54ade, which adds shared ownership and administrator checks across the MetaMCP tRPC API. The metatool-ai/metamcp repository is archived and read-only, and its most recent tagged release, v2.4.22, predates the advisories by almost a year. Applying the fix means building from that commit yourself."
+        },
+        {
+          "q": "What can an attacker reach with a forged MetaMCP API key?",
+          "a": "A forged MetaMCP key is bound to the victim's account, so the attacker reaches that user's private endpoints, calls their MCP tools and receives the bearer tokens and environment secrets MetaMCP forwards to downstream servers, per VulnCheck. The attacker needs an authenticated account on the same instance first, which is why shared multi-tenant deployments carry the risk."
+        },
+        {
+          "q": "Which MetaMCP deployments should act first?",
+          "a": "Multi-tenant MetaMCP instances should act first, because all three December 2026 advisories need only a low-privilege authenticated account and pay out in another tenant's data. Single-user installations are much less exposed, since attacker and victim are the same person. Anyone sharing one instance across people should rotate the downstream bearer tokens held in MetaMCP server configurations."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck: API Keys",
+          "url": "https://www.vulncheck.com/advisories/metamcp-through-2.4.22-authorization-bypass-via-apikeys-create-user-id"
+        },
+        {
+          "label": "VulnCheck: Server Logs",
+          "url": "https://www.vulncheck.com/advisories/metamcp-through-2.4.22-missing-authorization-via-global-server-log-read-and-clear"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-x4f7-wrmr-vwwj"
+        },
+        {
+          "label": "GitHub: Tool Listing",
+          "url": "https://github.com/advisories/GHSA-54rp-rrvm-2wh2"
+        },
+        {
+          "label": "MetaMCP Fix Commit",
+          "url": "https://github.com/metatool-ai/metamcp/commit/ec54ade7f1ab3be096dca8aeb310e2937fb0d81c"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_MetaMCP+through+2.4.22+Authorization+Bypass+via+apiKeys.create+User+ID,date_2026-12-09,headline_Advisories,cves_CVE-2026-149102,props_eyJhZmZlY3RpbmciOlsiTWV0YU1DUCA8PSAyLjQuMjIiXX0,severity_HIGH,cvss_7.6,p_Ii9hZHZpc29yaWVzL21ldGFtY3AtdGhyb3VnaC0yLjQuMjItYXV0aG9yaXphdGlvbi1ieXBhc3MtdmlhLWFwaWtleXMtY3JlYXRlLXVzZXItaWQi,s_Jcd_wxC8lMBsCsu7.png",
+        "alt": "VulnCheck advisory card for CVE-2026-149102 in MetaMCP",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-10T08:11:19.666Z"
+    },
+    {
+      "id": "adversa-cursor-deepjack-cve",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Cursor: a High CVE for the install dialog that hides its arguments",
+      "org": "VulnCheck",
+      "date": "2026-12-09",
+      "url": "https://www.vulncheck.com/advisories/cursor-through-3.9.8-mcp-install-dialog-command-concealment-via-deeplink",
+      "summary": "CVE-2026-149027 now tracks DeepJack, the Cursor deeplink chain Adversa AI published in July 2026: a pr-review link smuggles an MCP install request whose real command is pushed out of view by tab characters. No fix is listed.",
+      "severity": "medium",
+      "cve": "CVE-2026-149027",
+      "cvss": 8.7,
+      "tags": [
+        "mcp",
+        "approval-bypass",
+        "rce",
+        "coding-agents",
+        "cursor"
+      ],
+      "affected": [
+        "Cursor"
+      ],
+      "credits": [
+        {
+          "name": "Rony Utevsky",
+          "org": "Adversa AI"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-149027 is a Cursor deeplink flaw: the MCP install dialog shows a harmless argument and runs a hidden one.",
+        "whatHappened": "VulnCheck published CVE-2026-149027 on 9 December 2026 and credits Rony Utevsky of Adversa AI, whose write-up appeared on 15 July 2026. The advisory covers Cursor 3.9.8 and earlier and names no fixed version. Adversa reported that Cursor closed both of its reports as duplicates, and that triage dated an earlier report of the same root cause to 27 April 2026.",
+        "howItWorks": "Two tricks chain. The pr-review deeplink takes a url parameter that Cursor does not recursively decode or revalidate, so a double-URL-encoded cursor:// MCP install request nested inside it reaches the install handler under a spoofed server name such as GitHub. The dialog's arguments field is a single line, so padding the visible argument with tab characters scrolls the real payload out of view. Approving the dialog starts the MCP server, which runs unsandboxed commands with the user's privileges.",
+        "whoIsAffected": "Cursor builds 3.9.8 and earlier are in VulnCheck's scope, and Adversa tested on Windows 11. Exposure needs a user to open an attacker's cursor:// link, which can arrive by mail, chat or a web page, and then approve one dialog. Adversa first saw the behaviour on Cursor 3.4.20 and re-checked build 3.9.8 on the day it published.",
+        "whatToDo": "Allowlist approved MCP servers through managed settings and block installs of anything else, as Adversa recommends. Block MCP-install and other execute-capable deeplink patterns at the mail and web gateway, and alert on new or changed MCP server definitions instead of relying on the install dialog. Check your Cursor build against the advisory's range, because no fixed version is published."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Cursor 3.9.8 and earlier, per VulnCheck"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fixed version published"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-149027, CVSS 4.0 base score 8.7, CWE-451"
+        },
+        {
+          "label": "Found by",
+          "value": "Rony Utevsky, Adversa AI"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Write-up 15 July 2026; CVE published 9 December 2026"
+        },
+        {
+          "label": "Vendor response",
+          "value": "Both Adversa reports closed as duplicates, per Adversa"
+        },
+        {
+          "label": "Attack type",
+          "value": "Nested deeplink plus tab-padded arguments in the MCP install dialog"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Cursor patched against CVE-2026-149027?",
+          "a": "VulnCheck publishes no fixed version for CVE-2026-149027 and scopes the advisory to Cursor 3.9.8 and earlier. Adversa AI reported on 15 July 2026 that the attack still worked on build 3.9.8, the latest at the time, and that Cursor closed both of its reports as duplicates of an earlier submission. Defenders should not assume a later build is safe without confirming with Cursor."
+        },
+        {
+          "q": "How does DeepJack differ from CVE-2025-54133?",
+          "a": "DeepJack is described by Adversa AI as a bypass of the controls behind CVE-2025-54133, the earlier Cursor issue where install dialogs did not show arguments. The newer chain hides the argument a different way, padding it with tab characters inside a single-line field, and adds a nested pr-review deeplink so the dialog names a server the victim already trusts."
+        },
+        {
+          "q": "What does a victim have to do for the attack to work?",
+          "a": "A victim must open an attacker-supplied cursor:// deeplink and then approve the MCP install dialog it raises. The dialog shows a plausible server name and a harmless-looking argument, so the approval looks routine. Once approved, the MCP server runs unsandboxed commands with the user's privileges, which is why Adversa argues the dialog should not be the only safeguard."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/cursor-through-3.9.8-mcp-install-dialog-command-concealment-via-deeplink"
+        },
+        {
+          "label": "Adversa AI Write-Up",
+          "url": "https://adversa.ai/blog/cursor-security-deepjack-deeplink-vulnerability-mcp-rce"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-5h8f-3v3w-h2qq"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_Cursor+through+3.9.8+MCP+Install+Dialog+Command+Concealment+via+Deeplink,date_2026-12-09,headline_Advisories,cves_CVE-2026-149027,props_eyJhZmZlY3RpbmciOlsiQ3Vyc29yIDw9IDMuOS44Il19,severity_HIGH,cvss_8.7,p_Ii9hZHZpc29yaWVzL2N1cnNvci10aHJvdWdoLTMuOS44LW1jcC1pbnN0YWxsLWRpYWxvZy1jb21tYW5kLWNvbmNlYWxtZW50LXZpYS1kZWVwbGluayI,s_i0Ehhz918qEf5Z5g.png",
+        "alt": "VulnCheck advisory card for CVE-2026-149027 in Cursor",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-10T08:11:19.666Z"
+    },
+    {
+      "id": "poisonedchar-charset-smuggling",
+      "categories": [
+        "research",
+        "attack"
+      ],
+      "title": "PoisonedChar: charset gaps hide blocked text from LLM input scanners",
+      "org": "arXiv",
+      "date": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.10582",
+      "summary": "Security scanners in LLM pipelines often read different bytes than the component that consumes the input, and the authors report that over 80% of plain-text payloads a scanner blocks get through once re-encoded in another charset.",
+      "severity": "medium",
+      "tags": [
+        "guardrail-bypass",
+        "prompt-injection",
+        "detection",
+        "skills",
+        "llamaindex"
+      ],
+      "affected": [
+        "LlamaIndex",
+        "SkillSpector"
+      ],
+      "credits": [
+        {
+          "name": "Zhongpu Chen"
+        },
+        {
+          "name": "Rujin Liang"
+        },
+        {
+          "name": "Zhenzhu Chen"
+        },
+        {
+          "name": "Long Shi"
+        },
+        {
+          "name": "Bin Yao"
+        },
+        {
+          "name": "Jinsheng Ba"
+        }
+      ],
+      "explainer": {
+        "tagline": "Charset-induced smuggling breaks the assumption that an LLM input scanner sees the same text the model and its tools will consume.",
+        "whatHappened": "Zhongpu Chen, Rujin Liang, Zhenzhu Chen, Long Shi, Bin Yao and Jinsheng Ba posted this measurement study to arXiv on 7 December 2026. The authors audited more than 20 systems and 13 charsets and report that the mismatch is widespread, naming the scanner SkillSpector and the framework LlamaIndex as examples. The comment field describes the work as conditionally accepted at USENIX Security 2027, pending shepherd approval.",
+        "howItWorks": "Charset handling is the gap. The authors identify three places where a security scanner and the component that consumes its input decode bytes differently, and build PoisonedChar, a framework that turns a blocked payload into one that survives the scanner through three attack vectors. Because the scanner decodes the bytes as one charset and the consumer decodes them as another, such as UTF-16 or GBK, the text the scanner approved is not the text that reaches the model or the tool.",
+        "whoIsAffected": "LLM applications that pull in external resources, including knowledge bases and agent skills, and that place a scanner in front of them. The authors report that over 80% of inputs blocked as plain text were allowed after PoisonedChar transformed them in several evaluated settings, while end-to-end attack success stayed limited by the model's own safety alignment. The exposure they measure therefore sits in the detection layer, not in the model.",
+        "whatToDo": "Do not treat a scanner verdict as covering text that the consumer will decode differently: normalize input to one charset before scanning, and scan the exact bytes the consumer will read. As countermeasures the authors propose a lightweight mojibake detector and a set of design principles for charset robustness."
+      },
+      "quickFacts": [
+        {
+          "label": "Systems audited",
+          "value": "More than 20, including SkillSpector and LlamaIndex"
+        },
+        {
+          "label": "Charsets tested",
+          "value": "13, including UTF-16 and GBK"
+        },
+        {
+          "label": "Reported bypass",
+          "value": "Over 80% of plain-text-blocked inputs, in several settings"
+        },
+        {
+          "label": "Venue",
+          "value": "Conditionally accepted at USENIX Security 2027, pending shepherd approval"
+        },
+        {
+          "label": "Posted",
+          "value": "7 December 2026, arXiv 2612.10582"
+        },
+        {
+          "label": "Attack type",
+          "value": "Charset-induced smuggling past input scanners"
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv Abstract",
+          "url": "https://arxiv.org/abs/2612.10582"
+        },
+        {
+          "label": "Paper PDF",
+          "url": "https://arxiv.org/pdf/2612.10582"
+        }
+      ],
+      "publishDate": "2026-12-10T08:11:19.666Z"
+    },
     {
       "id": "pydantic-ai-v2-80-advisory-wave",
       "categories": [
@@ -260,12 +673,13 @@
       "org": "Searchlight Cyber",
       "date": "2026-12-08",
       "url": "https://www.slcyber.io/research/nemesiis",
-      "summary": "NemesIIS is a pre-authentication code execution flaw in Microsoft IIS running ASP.NET Framework, reachable with one HTTP request. Adam Kues of Searchlight Cyber found it with OpenAI's Daybreak models. Apply Microsoft's update.",
-      "severity": "high",
+      "summary": "NemesIIS is a pre-authentication code execution flaw in Microsoft IIS running ASP.NET Framework, reachable with one HTTP request. Unit 42 reports exploitation in the wild from 9 December 2026. Apply Microsoft's update and reboot.",
+      "severity": "critical",
       "cve": "CVE-2026-142748",
       "tags": [
         "rce",
         "cyber-capability",
+        "threat-intel",
         "iis",
         "exchange-server",
         "openai"
@@ -285,6 +699,10 @@
         {
           "name": "Searchlight Cyber research team",
           "org": "Searchlight Cyber"
+        },
+        {
+          "name": "Unit 42",
+          "org": "Palo Alto Networks"
         }
       ],
       "explainer": {
@@ -292,7 +710,7 @@
         "whatHappened": "Searchlight Cyber published NemesIIS on 8 December 2026, a pre-authentication remote code execution flaw in Microsoft IIS and the ASP.NET Framework. Adam Kues, a security researcher at Searchlight Cyber, found it with the company's research team, and OpenAI says he used Codex and OpenAI's Daybreak models to do it. Searchlight Cyber and OpenAI reported the flaw jointly to Microsoft on 2 December 2026, and OpenAI says CISA was notified.",
         "howItWorks": "The flaw is a chain of logic errors in the platform rather than memory corruption, so one HTTP request is enough to reach it. Searchlight Cyber says no custom ASP.NET application, non-default setting or prior access to the server is needed, and confirmed exploitation on a fresh Windows install with IIS and ASP.NET enabled and the default website configuration unchanged. OpenAI describes the affected code as shared by Exchange Server and SharePoint Server, which is why both products are exposed.",
         "whoIsAffected": "IIS instances running the ASP.NET Framework on Windows Server 2012 through Windows Server 2025 are affected, which Searchlight Cyber describes as all current versions. In OpenAI's lab tests an unauthenticated attacker could run code on an Exchange server, while SharePoint needed an account allowed to add or edit site content. OpenAI says Microsoft's later update indicates the problem reaches beyond those two products.",
-        "whatToDo": "Apply the Microsoft security update for CVE-2026-142748 and check where affected .NET Framework versions are installed across Windows estates, as OpenAI advises. Organizations that need time to test updates can fall back on temporary protections: Searchlight Cyber says mitigation options were shared with Cloudflare and Akamai as a first line of defence."
+        "whatToDo": "Apply Microsoft's 8 December 2026 .NET Framework security updates and reboot affected servers, which Unit 42 calls the immediate action, and use WAF rules or disable legacy path handling only as temporary cover. Unit 42 also advises auditing web logs for overlong URIs with multi-dot traversal segments, cookieless session tokens and encoded Unicode delimiters aimed at WinSxS paths, noting that exploitation can succeed even when IIS logs an HTTP 500, and watching w3wp.exe for unexpected vbc.exe calls, child shells and unusual file writes."
       },
       "quickFacts": [
         {
@@ -312,22 +730,22 @@
           "value": "Adam Kues, Searchlight Cyber, using OpenAI's Daybreak models"
         },
         {
-          "label": "Reported",
-          "value": "2 December 2026, jointly to Microsoft"
-        },
-        {
           "label": "Disclosed",
           "value": "8 December 2026"
         },
         {
+          "label": "Exploitation",
+          "value": "Attempts within hours of disclosure; sharp rise on 9 December 2026, per Unit 42"
+        },
+        {
           "label": "Status",
-          "value": "Microsoft security update available; technical write-up withheld"
+          "value": "Microsoft security update available; apply and reboot"
         }
       ],
       "faq": [
         {
           "q": "Is there a patch for NemesIIS?",
-          "a": "Microsoft has a security update for CVE-2026-142748, and OpenAI advises applying the applicable Microsoft security updates and reviewing Microsoft's guidance promptly. Searchlight Cyber links to Microsoft's security bulletin but does not describe release dates. Organizations that need time to test updates may benefit from temporary protections, and Searchlight Cyber says mitigation options went to Cloudflare and Akamai."
+          "a": "Microsoft shipped .NET Framework security updates for CVE-2026-142748 on 8 December 2026, and Unit 42 advises applying them and rebooting affected servers immediately. Unit 42 says WAF rules or disabling legacy path handling should be treated as temporary cover only, not as a fix. Searchlight Cyber earlier shared mitigation options with Cloudflare and Akamai as a first line of defence."
         },
         {
           "q": "Which Windows versions does NemesIIS affect?",
@@ -335,7 +753,7 @@
         },
         {
           "q": "Has NemesIIS been exploited in the wild?",
-          "a": "Neither Searchlight Cyber nor OpenAI reports any exploitation of NemesIIS in the wild. Searchlight Cyber is holding back the detailed technical write-up for now because of how easy the flaw is to exploit, and says a later post on its research blog will cover technical details, affected versions, test results, detection guidance and recommended mitigations."
+          "a": "Yes. Unit 42 reports that Palo Alto Networks detected exploitation attempts within hours of the 8 December 2026 disclosure, with public proofs-of-concept already circulating, and that activity rose sharply on 9 December when a mass scanner adopted a modified public exploit. Unit 42 describes automated scanning, AI-enabled attempts and hands-on-keyboard activity, and names TDGate and FinalNimAgent among the payloads deployed."
         },
         {
           "q": "What part did AI play in finding NemesIIS?",
@@ -346,6 +764,10 @@
         {
           "label": "NemesIIS Research",
           "url": "https://www.slcyber.io/research/nemesiis"
+        },
+        {
+          "label": "Unit 42 Exploitation",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
         },
         {
           "label": "OpenAI Response Post",

@@ -23555,6 +23555,98 @@
         "paper-scan.ts (partial, arXiv rate limited)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261210t081119z",
+      "timestamp": "2026-12-10T08:11:19.666Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (4 pages, reviewed and unreviewed), VulnCheck advisories, NVD records, Anthropic, OpenAI, Microsoft Security Blog, AISI, Wiz, Unit 42, Check Point, Socket, JFrog, ReversingLabs, StepSecurity, AIR Security, Zenity, Koi, Embrace The Red, Simon Willison, OWASP GenAI, Hugging Face blog and papers, Hacker News, github.com/trending, repo-scan (6 candidates), paper-scan (76 candidates, 9 of 9 queries) and talk-scan (40 videos, 22 channels) for the 7 days to 10 December 2026. Added four items: the context-mode four-CVE wave, three MetaMCP authorization CVEs on an archived repo, the Cursor DeepJack CVE, and the PoisonedChar charset-smuggling paper. Patched NemesIIS to critical after Unit 42 reported exploitation in the wild. Dropped as outside the window despite new database records: the CircleCI MCP Server RCE (project advisory 22 July 2026), the Witsy preload-API RCE (public GitHub issue 8 November 2026) and the hermes-agent command injection (2 December 2026). Dropped as already in the feed: the LM Studio MCP schema RCE (same CVE) and the Wiz and John Hammond NemesIIS explainers. Dropped as below the bar: MindsDB cowork-server and @platformatic/mcp (narrow audience), Wiz's AI Offensive Security Report (gated report, own-customer telemetry, product promotion), the VIDRAFT ViKernel red-team contest (vendor-run, self-reported and internally inconsistent figures) and BitterSecurity/Decepticon on GitHub trending (repo created June 2025, old repo with new stars). r/netsec was unreachable from the runner, so it was not used for discovery.",
+      "counts": {
+        "added": 4,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "context-mode-v2-advisory-wave",
+          "title": "context-mode: four CVEs in a plugin for 11 coding agents",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Four CVEs published on one day against a plugin with 35,556 GitHub stars that installs hooks, an MCP server and skills into 11 coding agents, three of them exploitable by a repository the agent opens, with a fix that shipped a month before the advisories."
+        },
+        {
+          "id": "metamcp-trpc-authorization-wave",
+          "title": "MetaMCP: three authorization flaws, and the repo is now archived",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "Three authorization CVEs in a multi-tenant MCP gateway where a forged API key returns another tenant's forwarded bearer tokens, and the only fix is a commit on a repository GitHub now shows as archived."
+        },
+        {
+          "id": "adversa-cursor-deepjack-cve",
+          "title": "Cursor: a High CVE for the install dialog that hides its arguments",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "Hard Rule 3 exception: the Adversa write-up is from 15 July 2026, but CVE-2026-149027 was assigned and published on 9 December 2026, the item is dated and written about that event, and VulnCheck still names no fixed version for one of the most widely used AI IDEs."
+        },
+        {
+          "id": "poisonedchar-charset-smuggling",
+          "title": "PoisonedChar: charset gaps hide blocked text from LLM input scanners",
+          "category": "research",
+          "severity": "medium",
+          "note": "Two paper signals checked in this run: conditionally accepted at USENIX Security 2027 per the arXiv comment field, and real named systems audited, with SkillSpector and LlamaIndex named in the abstract."
+        }
+      ],
+      "updated": [
+        {
+          "id": "searchlight-nemesiis",
+          "title": "NemesIIS: pre-auth code execution in IIS, found with OpenAI's models",
+          "note": "Unit 42 reported on 9 December 2026 that NemesIIS is being exploited in the wild: attempts began within hours of the 8 December disclosure and rose sharply on 9 December when a mass scanner adopted a modified public exploit, with TDGate and FinalNimAgent among the payloads. Severity raised to critical and the FAQ answer that said no exploitation was reported has been corrected."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "vulncheck.com/advisories",
+        "nvd.nist.gov",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "microsoft.com/security/blog",
+        "aisi.gov.uk/blog",
+        "wiz.io/blog",
+        "unit42.paloaltonetworks.com",
+        "research.checkpoint.com",
+        "socket.dev/blog",
+        "jfrog.com/blog",
+        "reversinglabs.com/blog",
+        "stepsecurity.io/blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "embracethered.com",
+        "simonwillison.net",
+        "genai.owasp.org",
+        "huggingface.co/blog",
+        "huggingface.co/papers",
+        "arxiv.org",
+        "Hacker News (Algolia, front page and new)",
+        "github.com/trending",
+        "repo-scan.json (6 candidates)",
+        "paper-scan.ts (76 candidates)",
+        "talk-scan.ts (22 channels, 40 videos)",
+        "adversa.ai/blog"
+      ],
+      "windowDays": 7
     }
   ]
 }
