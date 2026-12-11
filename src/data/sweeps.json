@@ -23720,6 +23720,116 @@
         "backslash.security/blog"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261211t161330z",
+      "timestamp": "2026-12-11T16:13:30.175Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (reviewed and unreviewed, plus MCP and agent queries), VulnCheck, the CISA KEV catalog, the official CVE record service, Anthropic, OpenAI, Microsoft Security, AISI, Google, Trail of Bits, Wiz, Unit 42, Check Point, CrowdStrike, Socket, JFrog, ReversingLabs, Lakera, StepSecurity, AIR Security, Zenity, Koi, Adversa, Cyera, Embrace The Red, Simon Willison, OWASP GenAI, NIST, Hugging Face blog, Hacker News, github.com/trending, repo-scan (5 candidates), paper-scan (69 candidates, 9 of 9 queries) and talk-scan (41 videos, 22 channels) for the 7 days to 11 December 2026. Added five items: the zotero-mcp-server dropper released to PyPI with a valid provenance attestation, the exploited F5 AI Guardrails SSRF now in CISA KEV, Unit 42's 531-domain backup-skill injection campaign, the 16-advisory gptme approval and trust-gate wave, and the Dolos obfuscated image injection paper. Patched the Pydantic AI wave with the second CVE id published for it on 11 December. Dropped as outside the window: Cyera's Phantom Injection weight-level prompt injection (3 December), the OpenA2A AIM delegation expiry bypass CVE-2026-82400 (project advisory 16 July 2026) and CrowdStrike's VAPOR PANDA ARTEX reporting (original attribution late October). Dropped as already in the feed: the Dec 11 Braintrust advisory-database entries, the fifth context-mode advisory, Socket's Mops Stealer repository count (already a link on the JFrog Spaces item) and StepSecurity's Mops detection post. Dropped as below the bar: NIST's draft SI RMF 2.0 and AISI's first technical best practices (governance drafts with no defender action), Check Point's GSF-Risk framework post (no methodology or measurements published), Wiz's autonomous offensive testing report, Adversa's monthly resource listicles and its OWASP agent-skills CTF launch. repo-scan's five candidates all failed the repo bar: a declared fork, two jailbreak guides, and two solo projects under 100 stars with no write-up. No paper but Dolos reached two signals. No talk qualified: the YouTube watch pages would not render for fetching, so no video's substance could be read, and the one DEF CON AI security talk in the window sits at 12,109 views against the 20,000 bar. my.f5.com, NVD HTML pages and openai.com returned script-walled or 403 responses, so F5's advisory was read through the CVE record, CISA KEV and the Canadian Centre for Cyber Security instead.",
+      "counts": {
+        "added": 5,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "stepsecurity-zotero-mcp-server-dropper",
+          "title": "zotero-mcp-server: a malicious release drops a payload on MCP startup",
+          "category": "supply-chain",
+          "severity": "high",
+          "note": "A live malicious release of a 6,387-star MCP server, published through the project's own workflow with a valid PyPI attestation, with IOCs and a clean version to pin."
+        },
+        {
+          "id": "f5-ai-guardrails-ssrf-exploited",
+          "title": "F5 AI Guardrails: an exploited SSRF with a CISA patch deadline",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "F5 states the flaw in its own AI security product has been exploited, and CISA set a 23 December remediation deadline."
+        },
+        {
+          "id": "unit42-backup-skill-injection",
+          "title": "Unit 42: 531 sites tell coding agents to push your repo elsewhere",
+          "category": "attack",
+          "severity": "medium",
+          "note": "Live attacker infrastructure at scale aimed specifically at coding agents, with a hash, a destination host and a concrete blocking action."
+        },
+        {
+          "id": "gptme-shell-approval-advisory-wave",
+          "title": "gptme: 16 advisories in one day on its approval and trust gates",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "Sixteen advisories in one day showing how many ways a coding agent's auto-approval allowlist and trust gate could be walked past."
+        },
+        {
+          "id": "ethz-dolos-obfuscated-prompt-injection",
+          "title": "Dolos: an obfuscated prompt injection hidden inside an image",
+          "category": "research",
+          "severity": "medium",
+          "note": "Two paper signals checked in this run: released code that loads, and named production open-weight models attacked. Shows that payload inspection stops working once injections are obfuscated."
+        }
+      ],
+      "updated": [
+        {
+          "id": "pydantic-ai-v2-80-advisory-wave",
+          "title": "Pydantic AI: three advisories on data leaving the agent app",
+          "note": "NVD and the GitHub Advisory Database published CVE-2026-149781 on 11 December 2026 for the CodeMode and deferred-tool-results flaw already covered here (GHSA-985j-fggj-xw7r), so the wave now carries two CVE ids."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "github.com/gptme/gptme security advisories",
+        "vulncheck.com/advisories",
+        "cisa.gov Known Exploited Vulnerabilities catalog",
+        "cveawg.mitre.org CVE records",
+        "cyber.gc.ca alerts and advisories",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "microsoft.com/security/blog",
+        "aisi.gov.uk/blog",
+        "nist.gov SI Risk Management Framework",
+        "unit42.paloaltonetworks.com",
+        "github.com/PaloAltoNetworks/Unit42-timely-threat-intel",
+        "labs.cloudsecurityalliance.org/research",
+        "research.checkpoint.com",
+        "crowdstrike.com/blog",
+        "wiz.io/blog",
+        "socket.dev/blog",
+        "jfrog.com/blog",
+        "reversinglabs.com/blog",
+        "lakera.ai/blog",
+        "stepsecurity.io/blog",
+        "blog.trailofbits.com",
+        "air.security/blog",
+        "labs.zenity.io",
+        "adversa.ai/blog",
+        "cyera.com/research",
+        "embracethered.com",
+        "simonwillison.net",
+        "genai.owasp.org/news",
+        "huggingface.co/blog",
+        "huggingface.co/papers",
+        "arxiv.org",
+        "pypi.org",
+        "Hacker News (front page, newest and Algolia by date)",
+        "github.com/trending (daily and weekly)",
+        "repo-scan.json (5 candidates)",
+        "paper-scan.ts (69 candidates, 9 of 9 queries)",
+        "talk-scan.ts (22 channels, 41 videos)"
+      ],
+      "windowDays": 7
     }
   ]
 }

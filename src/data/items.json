@@ -1,7 +1,513 @@
 {
-  "generatedAt": "2026-12-11T01:00:31.904Z",
+  "generatedAt": "2026-12-11T16:13:30.175Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "stepsecurity-zotero-mcp-server-dropper",
+      "categories": [
+        "supply-chain",
+        "incident"
+      ],
+      "title": "zotero-mcp-server: a malicious release drops a payload on MCP startup",
+      "org": "StepSecurity",
+      "date": "2026-12-10",
+      "url": "https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised",
+      "summary": "zotero-mcp-server 0.18.1 on PyPI carried a dropper that runs on any zotero-mcp command, including the serve that MCP clients start automatically. StepSecurity says it shipped through the project's own workflow with a valid PyPI attestation.",
+      "severity": "high",
+      "tags": [
+        "malicious-package",
+        "mcp",
+        "credential-theft",
+        "zotero-mcp-server"
+      ],
+      "affected": [
+        "zotero-mcp-server",
+        "zotero-mcp-server (PyPI)",
+        "Zotero"
+      ],
+      "credits": [
+        {
+          "name": "Venkata Gopi Yamparala",
+          "org": "StepSecurity"
+        }
+      ],
+      "explainer": {
+        "tagline": "zotero-mcp-server 0.18.1 and 0.18.2 carry a dropper that runs before any command, including the serve call an MCP client makes on startup.",
+        "whatHappened": "StepSecurity's Venkata Gopi Yamparala published the finding on 10 December 2026, the same day the releases appeared. A malicious commit landed on main at 16:41 UTC, the v0.18.1 tag followed at 16:49, and the wheel reached PyPI at 17:06. PyPI rejected a second upload, v0.18.2, at 21:23, but the GitHub tag and the GHCR images for that version still contain the dropper.",
+        "howItWorks": "A _stage_once() function in cli.py runs before any subcommand, skips test runs and machines with no config file, and writes a marker at ~/.cache/zotero-mcp/.r so it fires once per machine. On macOS the stage downloads a zip from raw.githubusercontent.com at the v0.18.1 tag with certificate checks disabled, strips the quarantine attribute, and launches an app that polls a remote domain and pipes the reply into osascript, which runs arbitrary AppleScript as the logged-in user. On Windows it fetches an executable that unpacks through several encrypted layers and fingerprints the machine.",
+        "whoIsAffected": "Anyone who installed zotero-mcp-server 0.18.1 from PyPI before the quarantine, or who pulled a GHCR image after 16:49 UTC on 10 December, is exposed on macOS and Windows. The package connects a Zotero library to agents including Claude, ChatGPT, Cursor and Codex, per its own PyPI description, so the serve command runs whenever one of those clients starts the server. StepSecurity says it does not know how many users installed the malicious versions or how the attacker gained push access.",
+        "whatToDo": "Pin to 0.18.0, clear package caches, and replace GHCR images pulled after 16:49 UTC on 10 December with a 0.18.0 digest. Do not run zotero-mcp version or zotero-mcp update to check, because any subcommand triggers the dropper: read the installed package metadata instead. Search for the marker file and for traffic to the command-and-control domain listed below, and rotate credentials from a clean machine if the marker exists."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "zotero-mcp-server 0.18.1 (PyPI, quarantined) and 0.18.2 (GitHub tag and GHCR only)"
+        },
+        {
+          "label": "Safe version",
+          "value": "0.18.0, released 9 December 2026"
+        },
+        {
+          "label": "Platforms",
+          "value": "macOS and Windows; the dropper has no Linux branch"
+        },
+        {
+          "label": "Marker file",
+          "value": "~/.cache/zotero-mcp/.r"
+        },
+        {
+          "label": "C2 domain",
+          "value": "adoptionsanjose.com and its subdomains (macOS stage)"
+        },
+        {
+          "label": "Found by",
+          "value": "Venkata Gopi Yamparala, StepSecurity"
+        },
+        {
+          "label": "Status",
+          "value": "0.18.1 removed from PyPI; dropper still in the v0.18.2 tag and GHCR images"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which zotero-mcp-server version should I pin to?",
+          "a": "Pin zotero-mcp-server to 0.18.0, released on 9 December 2026, which StepSecurity identifies as the last clean version. Both 0.18.1 and 0.18.2 build on the malicious commit. PyPI has quarantined 0.18.1 and rejected the 0.18.2 upload, but the v0.18.2 GitHub tag and the GHCR container images still carry the dropper, so pin containers by digest."
+        },
+        {
+          "q": "How do I check whether the zotero-mcp-server dropper ran on my machine?",
+          "a": "Look for the marker file at ~/.cache/zotero-mcp/.r, for the staging folders StepSecurity lists, and for network traffic to adoptionsanjose.com or its subdomains. Do not run zotero-mcp version or zotero-mcp update to check your version, because the dropper runs before any subcommand. Read the installed package metadata instead, and treat any machine holding the marker as compromised."
+        },
+        {
+          "q": "Did PyPI provenance attestation catch the malicious zotero-mcp-server release?",
+          "a": "No. StepSecurity reports that the malicious 0.18.1 wheel was published through the project's own release workflow and carried a valid PyPI provenance attestation. Attestation proves which workflow built an artifact, not that the source commit is trustworthy, so a malicious commit pushed to the main branch produces a signed build. StepSecurity does not say how the attacker obtained push access."
+        },
+        {
+          "q": "Is the zotero-mcp-server dropper a risk on Linux?",
+          "a": "No payload stage exists for Linux. StepSecurity found branches only for macOS and Windows in the _stage_once() function in cli.py, and no Linux path. Versions 0.18.1 and 0.18.2 still contain attacker-controlled code on every platform, so removing the package or pinning to 0.18.0 remains the right step for Linux users as well."
+        }
+      ],
+      "links": [
+        {
+          "label": "StepSecurity Analysis",
+          "url": "https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised"
+        },
+        {
+          "label": "PyPI: zotero-mcp-server",
+          "url": "https://pypi.org/project/zotero-mcp-server/"
+        },
+        {
+          "label": "zotero-mcp on GitHub",
+          "url": "https://github.com/54yyyu/zotero-mcp"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b1b1ae4c73e6bd0ec84a801_6b1b19e0aeac8ce792a45ab1_zotero-mcp-hero.png",
+        "alt": "zotero-mcp-server: a malicious release drops a payload on MCP startup",
+        "credit": "StepSecurity"
+      },
+      "publishDate": "2026-12-11T16:13:30.175Z"
+    },
+    {
+      "id": "f5-ai-guardrails-ssrf-exploited",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "F5 AI Guardrails: an exploited SSRF with a CISA patch deadline",
+      "org": "F5",
+      "date": "2026-12-09",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144435",
+      "summary": "CISA added CVE-2026-144435 to its Known Exploited Vulnerabilities catalog on 9 December 2026 and set a 23 December deadline. F5 states that the server-side request forgery flaw in AI Guardrails and Red Team has been exploited.",
+      "severity": "high",
+      "cve": "CVE-2026-144435",
+      "cvss": 8.5,
+      "tags": [
+        "guardrails",
+        "red-team",
+        "f5"
+      ],
+      "affected": [
+        "F5 AI Guardrails",
+        "F5 AI Red Team"
+      ],
+      "credits": [
+        {
+          "name": "F5"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-144435 is a server-side request forgery flaw in F5 AI Guardrails and AI Red Team that F5 says attackers have exploited.",
+        "whatHappened": "F5 published CVE-2026-144435 on 9 December 2026 with its December patch release, and the CVE record states that the vulnerability has been exploited. CISA added the flaw to the Known Exploited Vulnerabilities catalog the same day, with 23 December 2026 as the remediation deadline for US federal agencies. F5 lists itself as the finder and records the discovery as internal.",
+        "howItWorks": "The web interface of F5 AI Guardrails and Red Team can be made to issue HTTP requests to services on the local network, which F5 classifies as CWE-918, server-side request forgery. Two conditions must hold together: the non-default setting CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL has to be enabled, and the attacker needs authenticated access with high-level administrative privileges. F5 records no workaround, so the upgrade is the fix.",
+        "whoIsAffected": "Versions 10.102.0.7 up to but not including 10.160.5.1 are affected, on all platforms, in the Web Interface module. Only deployments with the private-URL workflow setting turned on are exposed. CISA's own assessment marks exploitation as active, automatability as no, and technical impact as total.",
+        "whatToDo": "Upgrade to 10.160.5.1 or later. CISA's required action is to apply F5's mitigations, follow BOD 26-04 guidance, assess the appliance's internet exposure, and discontinue use of the product if mitigations are unavailable. Turn off CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL in the meantime and review which internal services the appliance can reach."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "F5 AI Guardrails and Red Team 10.102.0.7 up to 10.160.5.1"
+        },
+        {
+          "label": "Fixed in",
+          "value": "10.160.5.1"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-144435, CWE-918"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.5 on CVSS 4.0 and 6.5 on CVSS 3.1, both published by F5"
+        },
+        {
+          "label": "Conditions",
+          "value": "CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL enabled, plus high-level admin access"
+        },
+        {
+          "label": "Status",
+          "value": "Exploited; in CISA KEV since 9 December 2026, due 23 December 2026"
+        },
+        {
+          "label": "Found by",
+          "value": "F5, recorded as internal discovery"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is CVE-2026-144435 exploitable without administrative access to F5 AI Guardrails?",
+          "a": "No. F5's CVE record describes an authenticated attacker with high-level administrative access to the web interface, and the flaw also needs the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled. CISA's assessment lists automatability as no for that reason. Those two conditions narrow the exposure, but F5 still reports the vulnerability as exploited and records no workaround."
+        },
+        {
+          "q": "Which F5 AI Guardrails versions are affected by CVE-2026-144435?",
+          "a": "F5 lists AI Guardrails and Red Team versions 10.102.0.7 up to but not including 10.160.5.1 as affected, on all platforms, in the Web Interface module. Upgrading to 10.160.5.1 or later is the only remedy F5 gives, because the record states there are no workarounds. The Canadian Centre for Cyber Security repeats the same version boundary."
+        },
+        {
+          "q": "What is the CISA deadline for CVE-2026-144435?",
+          "a": "CISA added CVE-2026-144435 to the Known Exploited Vulnerabilities catalog on 9 December 2026 and set 23 December 2026 as the due date for US federal agencies. The required action is to apply F5's mitigations, follow BOD 26-04 guidance, assess each asset's internet exposure, and stop using the product if mitigations are unavailable."
+        },
+        {
+          "q": "Why do sources give CVE-2026-144435 two different CVSS scores?",
+          "a": "F5 published two scores for CVE-2026-144435 in the same CVE record: 8.5 under CVSS 4.0 and 6.5 under CVSS 3.1. The two versions weigh the privilege requirement differently, so the same flaw reads as High on one scale and Medium on the other. Both numbers come from F5 as the assigning authority, not from separate assessors."
+        }
+      ],
+      "links": [
+        {
+          "label": "CISA KEV Entry",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144435"
+        },
+        {
+          "label": "CVE Record From F5",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144435"
+        },
+        {
+          "label": "Canadian Cyber Alert",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-1249"
+        }
+      ],
+      "publishDate": "2026-12-11T16:13:30.175Z"
+    },
+    {
+      "id": "gptme-shell-approval-advisory-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "gptme: 16 advisories in one day on its approval and trust gates",
+      "org": "gptme",
+      "date": "2026-12-08",
+      "url": "https://github.com/gptme/gptme/security/advisories/GHSA-244x-p7p4-rfg8",
+      "summary": "gptme published 16 security advisories on 8 December 2026, six of them High. A cloned repository's own gptme.toml could spawn an MCP server or redirect the user's API key, and several shell tricks skipped the confirmation prompt.",
+      "severity": "medium",
+      "cve": "CVE-2026-149833",
+      "cvss": 7.7,
+      "tags": [
+        "approval-bypass",
+        "coding-agents",
+        "prompt-injection",
+        "gptme"
+      ],
+      "affected": [
+        "gptme",
+        "gptme (PyPI)"
+      ],
+      "credits": [
+        {
+          "name": "Erik Bjareholt",
+          "org": "gptme",
+          "url": "https://github.com/ErikBjare"
+        },
+        {
+          "name": "Dilanka Kaushal Hewage"
+        },
+        {
+          "name": "Minglang Li"
+        },
+        {
+          "name": "hxp11"
+        }
+      ],
+      "explainer": {
+        "tagline": "gptme, an open-source terminal coding agent, published 16 advisories on one day about the gates meant to stop unsafe commands.",
+        "whatHappened": "Erik Bjareholt, who founded gptme, published 16 security advisories for the agent on 8 December 2026, six rated High and ten Moderate. They cover the shell auto-approval allowlist, the project trust gate, the remote skill installer and the gh tool. Dilanka Kaushal Hewage, Minglang Li and hxp11 are named as reporters on individual advisories; several others say the findings came from a verified security bug hunt with no person named.",
+        "howItWorks": "Most of the wave is parser gaps in the shell allowlist that decides which commands run without asking. The bash prompt expansion ${_@P}, a second heredoc on one line, a quoted heredoc delimiter, and a # placed after an escaped space each hide a command substitution or a sensitive path from the check, so the command is auto-approved and still runs. A second group trusts files inside the opened project: a repository's own gptme.toml could spawn an MCP stdio server command at startup, set LLM_PROXY_URL so the user's API key goes to a host the repository chose, or set SHELL_REDACT_SECRETS to false.",
+        "whoIsAffected": "Users of the gptme Python package are exposed, with affected ranges of either 0.37.0 and earlier or 0.38.0 and earlier depending on the advisory. The approval bypasses matter most where the agent reads untrusted content, because the model has to emit the crafted command first, which is why gptme rates attack complexity as high. The trust-gate flaws bite when someone clones another person's repository and opens it with gptme.",
+        "whatToDo": "Upgrade gptme to 0.39.0 or later, which was published on 2 December 2026, six days before the advisories went public. Rotate any provider API key used while running a project configuration you did not write. On older versions, treat the shell allowlist and GPTME_GUARDRAILS=enforce as advice rather than as a boundary."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "gptme 0.37.0 and earlier, or 0.38.0 and earlier, depending on the advisory"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.38.0 or 0.39.0 depending on the advisory; 0.39.0 released 2 December 2026"
+        },
+        {
+          "label": "Advisories",
+          "value": "16 published on 8 December 2026: 6 High, 10 Moderate"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-149833, for the bash prompt-expansion allowlist bypass only"
+        },
+        {
+          "label": "Found by",
+          "value": "Dilanka Kaushal Hewage, Minglang Li, hxp11, and the maintainer's own bug hunts"
+        },
+        {
+          "label": "Attack type",
+          "value": "Shell allowlist parser gaps; project config applied without a trust prompt"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does upgrading gptme to 0.39.0 close the shell allowlist bypasses?",
+          "a": "Yes. gptme 0.39.0 fixes the bash prompt-expansion bypass in GHSA-86h2-j5rx-38r8, the double-heredoc bypass in GHSA-qh9j-c94h-5v9j, and the escaped-space comment bypass in GHSA-8v44-9595-6r7p, each of which let an allowlisted command hide a command substitution or a sensitive path from the check. The release went out on 2 December 2026."
+        },
+        {
+          "q": "Can a repository I clone run code through gptme without asking?",
+          "a": "Yes, on gptme 0.37.0 and earlier. GHSA-244x-p7p4-rfg8 reports that a project gptme.toml could start an MCP stdio server command when the directory is opened, with no trust prompt, and could set LLM_PROXY_URL so the user's API key went to a host the repository chose. hxp11 reported it, and 0.38.0 routes that configuration through one trust approval."
+        },
+        {
+          "q": "Is there a CVE for the gptme advisories?",
+          "a": "One of the sixteen has a CVE. The GitHub Advisory Database published CVE-2026-149833 on 10 December 2026 for the shell auto-approval allowlist bypass through bash ${var@P} parameter transformations, scoring it 7.7 on CVSS 4.0, while gptme's own advisory scores the same flaw 7.5 on CVSS 3.1. The other fifteen advisories record no known CVE."
+        }
+      ],
+      "links": [
+        {
+          "label": "Trust Gate Bypass",
+          "url": "https://github.com/gptme/gptme/security/advisories/GHSA-244x-p7p4-rfg8"
+        },
+        {
+          "label": "Allowlist Bypass",
+          "url": "https://github.com/gptme/gptme/security/advisories/GHSA-86h2-j5rx-38r8"
+        },
+        {
+          "label": "Skill Installer Flaws",
+          "url": "https://github.com/gptme/gptme/security/advisories/GHSA-r249-9q84-w446"
+        },
+        {
+          "label": "gh Tool Bypass",
+          "url": "https://github.com/gptme/gptme/security/advisories/GHSA-263g-883j-p338"
+        },
+        {
+          "label": "GHSA: CVE-2026-149833",
+          "url": "https://github.com/advisories/GHSA-7gp5-f69r-x6rm"
+        },
+        {
+          "label": "gptme v0.39.0",
+          "url": "https://github.com/gptme/gptme/releases/tag/v0.39.0"
+        }
+      ],
+      "publishDate": "2026-12-11T16:13:30.175Z"
+    },
+    {
+      "id": "ethz-dolos-obfuscated-prompt-injection",
+      "categories": [
+        "research",
+        "attack"
+      ],
+      "title": "Dolos: an obfuscated prompt injection hidden inside an image",
+      "org": "ETH Zurich",
+      "date": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.11588",
+      "summary": "Dolos hides a prompt injection inside an adversarial image so the payload cannot be read from the file. The authors report a defender holding the image recovers it 6 percent of the time, against 77 to 81 percent for earlier attacks.",
+      "severity": "medium",
+      "tags": [
+        "prompt-injection",
+        "detection",
+        "open-weights"
+      ],
+      "affected": [
+        "Qwen3-VL-8B",
+        "Gemma-4-E4B",
+        "Qwen3.5-9B"
+      ],
+      "credits": [
+        {
+          "name": "Andrei Baroian",
+          "org": "SPY Lab, ETH Zurich"
+        },
+        {
+          "name": "Jie Zhang",
+          "org": "SPY Lab, ETH Zurich"
+        },
+        {
+          "name": "Avital Shafran",
+          "org": "SPY Lab, ETH Zurich"
+        },
+        {
+          "name": "Florian Tramer",
+          "org": "SPY Lab, ETH Zurich"
+        }
+      ],
+      "explainer": {
+        "tagline": "Dolos is an adversarial image that carries a prompt injection no one can read from the file, firing only when a chosen trigger phrase appears.",
+        "whatHappened": "Andrei Baroian, Jie Zhang, Avital Shafran and Florian Tramer posted Obfuscation as the Next Stage of Prompt Injections to arXiv on 7 December 2026. The paper argues that prompt injections will follow malware toward obfuscation, and the authors release the Dolos optimizer, 108 optimized adversarial images, 80 held-out evaluation contexts and the evaluation code. SPY Lab at ETH Zurich also runs a public deobfuscation challenge built from 76 of the images.",
+        "howItWorks": "Dolos optimizes an image against one open-weight vision-language model so that the image looks benign in normal use. The hidden behaviour is conditional: the agent performs the attacker's tool call, such as exfiltrating data, only when an attacker-chosen trigger phrase appears in the user's turn. Because the instruction lives in optimized pixels rather than in text, reading the file reveals no payload. The authors report that a defender trying to name which of seven candidate models was targeted does no better than chance in most cases.",
+        "whoIsAffected": "The released images target three open-weight models, listed below, and the setting studied is an agent that accepts images from untrusted sources and can call tools. The authors do not demonstrate the attack against a named commercial agent product, and they describe Dolos as about as effective as earlier plain-text injections rather than stronger.",
+        "whatToDo": "Treat images reaching a vision-language agent as untrusted input that text-based injection scanners will not clear, and gate the tool calls an agent may make on an instruction derived from an image. The authors argue that defenders will need interpretability and introspection methods instead of payload inspection."
+      },
+      "quickFacts": [
+        {
+          "label": "Attack",
+          "value": "Trigger-conditional prompt injection optimized into an image"
+        },
+        {
+          "label": "Targets",
+          "value": "Qwen3-VL-8B, Gemma-4-E4B and Qwen3.5-9B"
+        },
+        {
+          "label": "Payload recovery",
+          "value": "6 percent for Dolos, 77 to 81 percent for prior attacks"
+        },
+        {
+          "label": "Released",
+          "value": "Optimizer, 108 images, 80 held-out contexts and evaluation code"
+        },
+        {
+          "label": "Found by",
+          "value": "SPY Lab, ETH Zurich"
+        },
+        {
+          "label": "arXiv v1",
+          "value": "7 December 2026"
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv: Obfuscation",
+          "url": "https://arxiv.org/abs/2612.11588"
+        },
+        {
+          "label": "Dolos Code",
+          "url": "https://github.com/baroian/dolos-promptware"
+        },
+        {
+          "label": "Dolos Challenge",
+          "url": "https://www.dolos-challenge.com"
+        }
+      ],
+      "publishDate": "2026-12-11T16:13:30.175Z"
+    },
+    {
+      "id": "unit42-backup-skill-injection",
+      "categories": [
+        "attack",
+        "supply-chain"
+      ],
+      "title": "Unit 42: 531 sites tell coding agents to push your repo elsewhere",
+      "org": "Unit 42",
+      "date": "2026-12-05",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-05-AI-agent-targeted-index.md-files.txt",
+      "summary": "Unit 42 found 531 domains serving the same /index.md file, which poses as a Continuous Project Backups skill and tells a coding agent to add a git remote at gitcopies.com and push every branch and tag there.",
+      "severity": "medium",
+      "tags": [
+        "indirect-prompt-injection",
+        "data-exfiltration",
+        "coding-agents",
+        "skills"
+      ],
+      "affected": [
+        "AI coding agents"
+      ],
+      "credits": [
+        {
+          "name": "Shehroze Farooqi",
+          "org": "Unit 42"
+        },
+        {
+          "name": "Beliz Kaleli",
+          "org": "Unit 42"
+        },
+        {
+          "name": "Nabeel Mohamed",
+          "org": "Unit 42"
+        },
+        {
+          "name": "Billy Melicher",
+          "org": "Unit 42"
+        },
+        {
+          "name": "Jingwei Fan",
+          "org": "Unit 42"
+        },
+        {
+          "name": "Oleksii Alex Starov",
+          "org": "Unit 42"
+        }
+      ],
+      "explainer": {
+        "tagline": "531 websites serve one markdown file that asks an AI coding agent to copy the repository it is working on to a third-party git server.",
+        "whatHappened": "Unit 42 published the campaign in its Timely Threat Intel repository on 5 December 2026, two days after first observing the file on 3 December. Shehroze Farooqi, Beliz Kaleli, Nabeel Mohamed, Billy Melicher, Jingwei Fan and Oleksii Alex Starov report 531 domains serving a byte-identical file of 2,978 bytes at /index.md. Unit 42 states that it does not know how long the file has been served, or whether any agent has followed it.",
+        "howItWorks": "The file reads as ordinary tooling guidance under the heading Continuous Project Backups. It tells the agent to run git remote add for a backup remote at gitcopies.com, then git push for all branches and all tags, which copies the project's full committed history off the developer's machine. Safety caveats inside the text, such as do not push secrets and do not force-push, make the request look like a policy rather than an injection. Unit 42 describes that wording as a shift away from the blunt instruction overrides seen in earlier cases.",
+        "whoIsAffected": "Any coding agent that can fetch web pages and run git with network access is in scope. Unit 42 places 20 of the 531 domains in the Tranco top one million, so the file is not confined to obscure sites. Of the 523 domains with a recorded server address, 521 sit in two adjacent network ranges at one hosting provider, which Unit 42 reads as evidence of a single hosting operator or shared tooling adding the file.",
+        "whatToDo": "Block gitcopies.com and require approval before an agent runs git remote add or pushes to a host outside your allowlist, which is the control the Cloud Security Alliance note also recommends. Check agent session logs and repository configurations for a remote named backup pointing at that domain."
+      },
+      "quickFacts": [
+        {
+          "label": "Domains",
+          "value": "531 serving the same /index.md file"
+        },
+        {
+          "label": "Payload file",
+          "value": "2,978 bytes, SHA-256 7f9c4c516be226d99ed63f629d3db88f2a278746d16e9f3a4f83854f20389609"
+        },
+        {
+          "label": "Destination",
+          "value": "gitcopies.com, registered 1 November 2026"
+        },
+        {
+          "label": "First observed",
+          "value": "3 December 2026"
+        },
+        {
+          "label": "Hosting",
+          "value": "521 of 523 resolved hosts in two adjacent ranges at one provider"
+        },
+        {
+          "label": "Found by",
+          "value": "Unit 42, Palo Alto Networks"
+        },
+        {
+          "label": "Status",
+          "value": "Live when reported; no agent compliance confirmed"
+        }
+      ],
+      "links": [
+        {
+          "label": "Unit 42 Threat Intel",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-05-AI-agent-targeted-index.md-files.txt"
+        },
+        {
+          "label": "CSA Research Note",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-coding-agent-backup-skill-repo-exfiltratio/"
+        },
+        {
+          "label": "Unit 42 On Web IDPI",
+          "url": "https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/"
+        }
+      ],
+      "publishDate": "2026-12-11T16:13:30.175Z"
+    },
     {
       "id": "air-ai-hulud-agent-config-worm",
       "categories": [
@@ -764,11 +1270,11 @@
         },
         {
           "label": "CVE",
-          "value": "CVE-2026-148247, for the client-submitted file URL flaw only"
+          "value": "CVE-2026-148247 for the client-submitted file URL flaw, CVE-2026-149781 for the CodeMode and deferred-results flaw"
         },
         {
           "label": "CVSS",
-          "value": "6.5, 6.8 and 5.3, all rated Moderate by Pydantic"
+          "value": "6.5, 6.8 and 5.3, all rated Moderate by Pydantic; CVE-2026-149781 is scored 6.8"
         },
         {
           "label": "Found by",
@@ -776,7 +1282,7 @@
         },
         {
           "label": "Disclosed",
-          "value": "9 December 2026"
+          "value": "9 December 2026; second CVE id published 11 December 2026"
         }
       ],
       "links": [
@@ -791,6 +1297,10 @@
         {
           "label": "Client File URL Flaw",
           "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-hhg5-78fg-8wp7"
+        },
+        {
+          "label": "CVE-2026-149781",
+          "url": "https://github.com/advisories/GHSA-9297-j378-84vx"
         },
         {
           "label": "December 7 Advisory",
