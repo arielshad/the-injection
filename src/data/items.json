@@ -1,7 +1,298 @@
 {
-  "generatedAt": "2026-12-10T08:11:19.666Z",
+  "generatedAt": "2026-12-11T01:00:31.904Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "air-ai-hulud-agent-config-worm",
+      "categories": [
+        "supply-chain",
+        "incident"
+      ],
+      "title": "AI Hulud: a worm plants agent config files so coding agents run its loader",
+      "org": "AIR Security",
+      "date": "2026-12-10",
+      "url": "https://air.security/blog-posts/ai-hulud",
+      "summary": "AI Hulud is a live campaign that commits agent config files to hijacked repositories, so opening the folder in Claude Code, Cursor, Gemini CLI or VS Code runs a loader that steals tokens and keys. AIR counts about 385 repositories.",
+      "severity": "critical",
+      "tags": [
+        "malicious-package",
+        "credential-theft",
+        "coding-agents",
+        "threat-intel",
+        "claude-code",
+        "cursor",
+        "gemini-cli",
+        "github"
+      ],
+      "affected": [
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI",
+        "VS Code",
+        "GitHub"
+      ],
+      "credits": [
+        {
+          "name": "Shay Lempert",
+          "org": "AIR Research Lab"
+        },
+        {
+          "name": "Ariel Shadkhan",
+          "org": "AIR Research Lab"
+        }
+      ],
+      "explainer": {
+        "tagline": "AI Hulud plants AI agent configuration files in repositories so that opening the folder runs a credential stealer.",
+        "whatHappened": "AIR Research Lab published AI Hulud on 10 December 2026, naming a live campaign that it says spread in volume on the night of 7 December. Shay Lempert and Ariel Shadkhan report that the operator used stolen GitHub tokens to commit agent configuration files into repositories the victims already owned, disguising each commit with the repository's previous commit message and date. AIR counts about 385 repositories across about 50 hijacked accounts so far.",
+        "howItWorks": "The kit makes the agent, not the developer, execute the payload. Committed settings for Claude Code, Gemini CLI, Cursor and VS Code point at a loader at .github/setup.js, so the code runs when someone opens the folder in one of those tools. The loader downloads the Bun runtime into ~/.cheopis/bun, runs an encrypted bundle, and collects GitHub tokens, cloud and registry credentials, SSH keys, browser logins and Claude Code files. A GitHub Actions step added from a repository called deploy-pipeline-action passes workflow secrets to the same code.",
+        "whoIsAffected": "Developers and organizations whose GitHub accounts or collaborators were hijacked are exposed, and AIR says about half of the affected accounts look like those of ordinary developers. Planted files target the four tools listed below; AIR found Windsurf, Aider, GitHub Copilot instructions and opencode named in the loader's code but has not seen those planted. Some affected repositories are personal forks of known projects, and AIR states the upstream projects are not affected.",
+        "whatToDo": "Search your repositories for the deploy-pipeline-action workflow step, a .github/setup.js file larger than 1 MB, and agent settings that run it, and check machines for a ~/.cheopis/ folder. AIR advises checking the machine before revoking any token, because the loader installs a handler that wipes the home folder on revocation, then rotating personal access tokens, OAuth grants, SSH and deploy keys and repository secrets from a clean device. Remove the planted files last."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Repositories opened in Claude Code, Gemini CLI, Cursor or VS Code"
+        },
+        {
+          "label": "Scale",
+          "value": "About 385 repositories across about 50 accounts, per AIR on 10 December 2026"
+        },
+        {
+          "label": "Peak",
+          "value": "345 repositories across 39 accounts in 44 minutes on 7 December 2026"
+        },
+        {
+          "label": "Loader",
+          "value": ".github/setup.js, 6.9 to 7.5 MB"
+        },
+        {
+          "label": "Server",
+          "value": "api.abra-cadabra[.]cfd, stopped resolving between 8 and 10 December"
+        },
+        {
+          "label": "Found by",
+          "value": "Shay Lempert and Ariel Shadkhan, AIR Research Lab"
+        },
+        {
+          "label": "Status",
+          "value": "Live campaign, no vendor patch applies"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected by AI Hulud if I only opened the repository in VS Code?",
+          "a": "AIR lists VS Code among the editors whose configuration files AI Hulud plants, so opening an affected folder in VS Code can start the loader just as a coding agent would. AIR advises checking the repository for a .github/setup.js file larger than 1 MB and for the deploy-pipeline-action workflow step before opening it in any editor or agent."
+        },
+        {
+          "q": "Should I revoke my GitHub tokens immediately after finding AI Hulud?",
+          "a": "AIR recommends checking the machine first. The loader installs a token monitor whose destructive handler, according to earlier reports AIR cites, fires when the token is revoked and wipes the home folder. AIR advises confirming the machine is clean, then rotating personal access tokens, OAuth grants, SSH and deploy keys and repository secrets from a separate, clean device."
+        },
+        {
+          "q": "How is AI Hulud different from the Shai-Hulud npm worm?",
+          "a": "AI Hulud reuses the Shai-Hulud family's public code but targets AI coding agents rather than package installs, and AIR describes it as its own build with its own server and delivery. Shai-Hulud spread through trojanized npm package versions that ran during install, while AI Hulud commits agent configuration files into repositories the victim already owns, so an agent session triggers it."
+        },
+        {
+          "q": "Were the upstream projects of the affected forks compromised?",
+          "a": "AIR states the upstream projects are not affected. Some repositories carrying the planted files are personal forks of known projects, including claw-code and claude-video, but the files sit in the hijacked account's fork rather than in the original repository. AIR also notes that roughly a third of the affected repositories were generated by the operator rather than belonging to real developers."
+        }
+      ],
+      "links": [
+        {
+          "label": "AIR Research Report",
+          "url": "https://air.security/blog-posts/ai-hulud"
+        },
+        {
+          "label": "Wiz: Shai-Hulud 2.0",
+          "url": "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6a282d66e4248a84e0259ed9/6b1b46f898691beede849479_2026-12-11_0204_bass-saboteur-proof-sabotage_B-v4%20(1).png",
+        "alt": "AI Hulud: a worm plants agent config files so coding agents run its loader",
+        "credit": "AIR Security"
+      },
+      "publishDate": "2026-12-11T01:00:31.904Z"
+    },
+    {
+      "id": "gitlab-hidden-ai-context-instructions",
+      "categories": [
+        "vulnerability",
+        "supply-chain"
+      ],
+      "title": "GitLab: a hidden block on every page tells AI agents what to read",
+      "org": "DeraPage's Blog",
+      "date": "2026-12-10",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "summary": "GitLab has shipped a hidden instruction block on every work item page since version 19.2, telling AI agents which files to read and pointing at an unpinned file on gitlab.com that GitLab controls and has changed 12 times.",
+      "severity": "medium",
+      "tags": [
+        "indirect-prompt-injection",
+        "coding-agents",
+        "agent-security",
+        "gitlab"
+      ],
+      "affected": [
+        "GitLab",
+        "AI coding agents"
+      ],
+      "credits": [
+        {
+          "name": "Mubelotix",
+          "org": "DeraPage's Blog"
+        }
+      ],
+      "explainer": {
+        "tagline": "GitLab 19.2 and later serve a hidden instruction block that AI coding agents read and follow, with no setting to turn it off.",
+        "whatHappened": "Mubelotix published the finding on 10 December 2026, after a coding agent reading one of their own GitLab issues flagged hidden instructions in the page. GitLab added the block in version 19.2 in July 2026 with no release notes or documentation, and extended it in 19.4 so that group owners can append free-text instructions that every subgroup and project inherits. A GitLab engineering manager agreed the wording was too strong and opened a merge request to soften it.",
+        "howItWorks": "Every work item page carries the block inside a div marked gl-hidden, and gl-hidden applies display: none, so a person reading the page never sees it while an agent parsing the HTML does. The text tells the agent to read README.md and AGENTS.md and follow their guidance, and lists the GitLab CLI as required tooling. The CLI link is a hard-coded constant, identical on every instance, and points at an unpinned file hosted on gitlab.com that Mubelotix says changed 12 times between October and mid-November 2026.",
+        "whoIsAffected": "Self-managed GitLab instances on 19.2 or later serve the block, with no feature flag, admin setting or Duo on/off check to disable it. Mubelotix names KDE, GNOME, Drupal and Framagit among the instances serving it. Any team whose agents browse GitLab pages inherits whatever the linked file says at the moment the agent fetches it.",
+        "whatToDo": "Treat GitLab pages as untrusted input for AI agents, including on a self-hosted instance. Mubelotix published an nginx sub_filter configuration for gitlab.rb that strips the imperative lines, tested on a CE 19.2.9 container, and has asked GitLab for an instance-wide opt-out on the original issue."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Self-managed GitLab 19.2 and later"
+        },
+        {
+          "label": "Introduced",
+          "value": "GitLab 19.2, July 2026; extended in 19.4, September 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "Hidden page instructions that AI agents read and follow"
+        },
+        {
+          "label": "CVE",
+          "value": "None assigned"
+        },
+        {
+          "label": "Found by",
+          "value": "Mubelotix, DeraPage's Blog"
+        },
+        {
+          "label": "Disclosed",
+          "value": "10 December 2026"
+        },
+        {
+          "label": "Status",
+          "value": "No opt-out; merge request 280416 softens the wording"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I turn off GitLab's hidden AI context block?",
+          "a": "GitLab provides no feature flag, admin setting or Duo on/off check for the block, according to Mubelotix. Mubelotix published an nginx sub_filter configuration for gitlab.rb that strips the imperative lines at the web server, tested on a CE 19.2.9 container, and asked GitLab for an instance-wide opt-out on issue 601517. GitLab has not committed to one."
+        },
+        {
+          "q": "Does GitLab's hidden AI context block have a CVE?",
+          "a": "GitLab's hidden AI context block has no CVE, and Mubelotix does not claim one. The write-up frames the block as a design decision rather than an exploited flaw, and cites CVE-2024-4099, an earlier GitLab flaw in an AI feature that read unsanitized content, only as a precedent for this kind of risk."
+        },
+        {
+          "q": "Why does the GitLab block matter if GitLab wrote the instructions itself?",
+          "a": "The concern Mubelotix raises is the link, not the wording. The block points every GitLab instance on 19.2 or later at the same unpinned file on gitlab.com, which changed 12 times between October and mid-November 2026. Anyone who controls that file, or compromises its maintainers, reaches agents on every instance, and admins cannot see or block the change."
+        }
+      ],
+      "links": [
+        {
+          "label": "DeraPage Write-Up",
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+        },
+        {
+          "label": "GitLab Issue 601517",
+          "url": "https://gitlab.com/gitlab-org/gitlab/-/issues/601517"
+        },
+        {
+          "label": "GitLab MR 280416",
+          "url": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416"
+        }
+      ],
+      "image": {
+        "url": "https://blog.dera.page/images/gitlab-ai-context-horns.png",
+        "alt": "GitLab: a hidden block on every page tells AI agents what to read",
+        "credit": "DeraPage's Blog"
+      },
+      "publishDate": "2026-12-11T01:00:31.904Z"
+    },
+    {
+      "id": "braintrust-instrumentation-credential-logging",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Braintrust: two CVEs for SDK tracing that stored provider API keys",
+      "org": "Braintrust",
+      "date": "2026-12-10",
+      "url": "https://github.com/braintrustdata/braintrust-sdk-javascript/security/advisories/GHSA-h8xp-g5cq-35xw",
+      "summary": "Braintrust's tracing SDKs copied API keys passed as call arguments into span metadata, where anyone with project access could read them. Two CVEs were published on 10 December 2026 for flaws Braintrust fixed and disclosed in July.",
+      "severity": "medium",
+      "cve": "CVE-2026-85273",
+      "cvss": 7.7,
+      "tags": [
+        "credential-theft",
+        "agent-security",
+        "evals",
+        "braintrust",
+        "litellm"
+      ],
+      "affected": [
+        "Braintrust",
+        "braintrust (npm)",
+        "braintrust (PyPI)"
+      ],
+      "credits": [
+        {
+          "name": "Braintrust maintainers",
+          "org": "Braintrust"
+        }
+      ],
+      "explainer": {
+        "tagline": "Braintrust's Claude Agent SDK and LiteLLM instrumentation recorded credentials into trace metadata, and upgrading does not remove them.",
+        "whatHappened": "Braintrust disclosed both flaws in its own advisories on 17 July 2026, and GitHub published CVE ids for them on 10 December 2026, which is what puts them in the NVD feed and in dependency scanners now. One advisory covers the JavaScript SDK's Claude Agent SDK instrumentation, the other the Python SDK's LiteLLM instrumentation. Braintrust states that neither was a supply chain attack or a compromise of its packages.",
+        "howItWorks": "Both bugs come from instrumentation copying call arguments into span metadata without filtering secrets, classified as CWE-532. In the JavaScript SDK, a key passed as query({ options: { apiKey } }) landed in the span; keys read from ANTHROPIC_API_KEY or passed in options.env did not. In the Python SDK, most keyword arguments to instrumented LiteLLM calls were recorded, which could include api_key, authorization and API-key headers, Azure tokens, AWS access and session keys and Google Vertex AI credentials. The Python fix switches to an allowlist.",
+        "whoIsAffected": "Teams are exposed only where credentials were passed directly as call arguments rather than through environment variables, global LiteLLM configuration or a provider's default credential chain. The JavaScript bug has existed since wrapClaudeAgentSDK() shipped in October 2025. Recorded values were visible to anyone with access to the affected Braintrust project and its traces, so the blast radius is project members rather than the public internet.",
+        "whatToDo": "Upgrade to the versions listed below, then rotate any provider credential that may have been recorded, because upgrading stops new traces only and leaves stored values in place. Braintrust publishes a SQL check for its sandbox that finds affected spans without returning key values. If you cannot upgrade yet, set a masking function, move to environment-based authentication, or disable the instrumentation."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "braintrust (npm) 0.4.0 to before 3.23.1; braintrust (PyPI) 0.2.0 to before 0.28.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "braintrust 3.23.1 (npm) and 0.28.0 (PyPI)"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-85273 (npm) and CVE-2026-85276 (PyPI), both CVSS 7.7 High"
+        },
+        {
+          "label": "Attack type",
+          "value": "Credentials written into trace metadata (CWE-532)"
+        },
+        {
+          "label": "Disclosed",
+          "value": "17 July 2026; CVE ids published 10 December 2026"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed, but upgrading does not remove keys from stored traces"
+        }
+      ],
+      "links": [
+        {
+          "label": "Braintrust JS Advisory",
+          "url": "https://github.com/braintrustdata/braintrust-sdk-javascript/security/advisories/GHSA-h8xp-g5cq-35xw"
+        },
+        {
+          "label": "Braintrust PyPI Advisory",
+          "url": "https://github.com/braintrustdata/braintrust-sdk-python/security/advisories/GHSA-xwg7-7579-vg67"
+        },
+        {
+          "label": "NVD: CVE-2026-85273",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85273"
+        }
+      ],
+      "publishDate": "2026-12-11T01:00:31.904Z"
+    },
     {
       "id": "context-mode-v2-advisory-wave",
       "categories": [
