@@ -1,7 +1,175 @@
 {
-  "generatedAt": "2026-12-12T08:14:12.484Z",
+  "generatedAt": "2026-12-12T23:39:17.011Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "owasp-genai-data-security-v2-part-4",
+      "categories": [
+        "research"
+      ],
+      "title": "OWASP: part 4 of its GenAI data security guide covers agentic AI",
+      "org": "OWASP GenAI Security Project",
+      "date": "2026-12-11",
+      "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/",
+      "summary": "OWASP released part 4 of its GenAI Data Security Best Practices v2.0 on 11 December 2026, covering agentic AI: multi-agent architectures, tools, plugins, skills and Model Context Protocol integrations.",
+      "severity": "info",
+      "tags": [
+        "agent-security",
+        "mcp",
+        "skills",
+        "owasp"
+      ],
+      "affected": [
+        "AI agents",
+        "MCP servers"
+      ],
+      "credits": [
+        {
+          "name": "OWASP GenAI Security Project",
+          "org": "OWASP"
+        }
+      ],
+      "explainer": {
+        "tagline": "Part 4 of OWASP's GenAI Data Security Best Practices v2.0 covers how to keep data safe inside agentic AI systems.",
+        "whatHappened": "The OWASP GenAI Security Project published Part 4 of GenAI Data Security Best Practices v2.0 on 11 December 2026. The guide is the agentic AI instalment of a twelve-part implementation playbook from the project's AI Data Security Initiative, and follows Part 3 on training pipelines, retrieval and AI memory.",
+        "howItWorks": "Architectural patterns and tiered security controls are set out for seven areas: agent identity, credential management, memory isolation, delegation, tool sandboxing, human oversight and secure data exchange. OWASP says the document also carries implementation guidance, tooling references and compliance mappings.",
+        "whoIsAffected": "Teams running multi-agent systems, agent tools, plugins, skills or Model Context Protocol integrations are the audience OWASP names for Part 4.",
+        "whatToDo": "Compare the tiered controls in Part 4 for agent identity, credentials, memory isolation and tool sandboxing against what your own agent deployment enforces today."
+      },
+      "links": [
+        {
+          "label": "OWASP Resource Page",
+          "url": "https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/"
+        },
+        {
+          "label": "Data Security Initiative",
+          "url": "https://genai.owasp.org/initiatives/ai-data-security-initiative/"
+        }
+      ],
+      "image": {
+        "url": "https://genai.owasp.org/wp-content/uploads/2026/12/GenAi-Data-Security-Best-Practices-v2-Part-4-Cover.jpg",
+        "alt": "GenAI Data Security Best Practices v2.0 Part 4 cover",
+        "credit": "OWASP GenAI Security Project"
+      },
+      "publishDate": "2026-12-12T23:39:17.011Z"
+    },
+    {
+      "id": "trailofbits-orjson-unpatched-cves",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "orjson: five unpatched flaws found with OpenAI's models",
+      "org": "Trail of Bits",
+      "date": "2026-12-10",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "summary": "orjson, a Python JSON library downloaded about eight million times a day, has five unpatched flaws, including a heap buffer overflow and cache poisoning. Trail of Bits and OpenAI found them with GPT models, and no fix is available.",
+      "severity": "high",
+      "cve": "CVE-2026-111186",
+      "tags": [
+        "rce",
+        "cyber-capability",
+        "orjson",
+        "openai",
+        "python"
+      ],
+      "affected": [
+        "orjson",
+        "Python"
+      ],
+      "credits": [
+        {
+          "name": "Alexis Challande",
+          "org": "Trail of Bits"
+        },
+        {
+          "name": "William Tan",
+          "org": "Trail of Bits"
+        },
+        {
+          "name": "Predrag Gruevski",
+          "org": "OpenAI"
+        }
+      ],
+      "explainer": {
+        "tagline": "orjson, one of the most used Python JSON libraries, carries five unpatched flaws that crafted JSON or a crafted list can reach.",
+        "whatHappened": "Trail of Bits and OpenAI disclosed five vulnerabilities in the orjson Python library on 10 December 2026, after four months of attempts to reach its maintainer. Alexis Challande and William Tan of Trail of Bits and Predrag Gruevski of OpenAI published the findings, which their teams discovered with GPT-5.6, GPT-6 and GPT-6 Cyber. OpenAI's CNA assigned three of the CVE ids on 15 October 2026 and CERT assigned two more on 2 November 2026.",
+        "howItWorks": "Four of the reported bugs sit in orjson's serializer and decoder. The compact serializer reserves output space for a list before writing its elements, then writes numbers without rechecking capacity in release builds, which gives a heap buffer overflow that can crash a process, return data from an earlier request or, with a suitable heap layout, lead to code execution. A second serializer bug writes closing brackets past the end of the buffer, because the capacity checks are debug assertions that release builds compile out. The decoder also reads a released memoryview through a dangling pointer. The fifth bug is cache poisoning: orjson.loads() caches object keys by a 64-bit non-cryptographic hash and reuses a cached key on a hash match without comparing the strings, so a colliding key can place a value in the wrong field even when the application verified a signature over the raw bytes.",
+        "whoIsAffected": "Applications that hand untrusted JSON or untrusted data to orjson are exposed, across the versions listed below. Trail of Bits counts about 3,000 packages that depend on orjson directly and about 17,000 that depend on it indirectly, which includes services that never call it themselves. Downgrading is not an escape, because the authors say older releases may also be affected.",
+        "whatToDo": "Move to Python's standard json module or to jiter where the performance and the API fit, or install meteorjson, the Trail of Bits fork that keeps the orjson 3.13.0 API and that the firm says it will patch until 31 May 2027. Trace indirect use with uv tree --invert --package orjson or pip show orjson, and do not downgrade orjson as a stopgap."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "orjson 3.13.0, the 3.12.x and 3.11.x series, and releases back to at least 3.10.6; some 3.8.x wheels"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No upstream fix; meteorjson fork, maintained to 31 May 2027"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-111182, CVE-2026-111186, CVE-2026-111189, CVE-2026-120505, CVE-2026-120506"
+        },
+        {
+          "label": "Found by",
+          "value": "Trail of Bits and OpenAI, using GPT-5.6, GPT-6 and GPT-6 Cyber"
+        },
+        {
+          "label": "Disclosed",
+          "value": "10 December 2026; first maintainer contact 6 August 2026"
+        },
+        {
+          "label": "Status",
+          "value": "Maintainer replied once, on 26 August 2026, and two later releases shipped without fixes"
+        },
+        {
+          "label": "Reach",
+          "value": "About 3,000 direct dependent packages, about eight million downloads a day"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there a patched version of orjson?",
+          "a": "No patched orjson release exists. Trail of Bits says the flaws are unfixed upstream as of 3.13.0, and that orjson 3.12.0 and 3.13.0 both shipped after the first report without addressing them. Teams that cannot move to Python's json module or to jiter can install meteorjson, the Trail of Bits fork that keeps the orjson 3.13.0 API and is maintained until 31 May 2027."
+        },
+        {
+          "q": "Which orjson versions are affected?",
+          "a": "Trail of Bits names orjson 3.13.0, the entire 3.12.x and 3.11.x series, and releases back to at least 3.10.6 from July 2024. The advisory for the out-of-bounds write also lists some 3.8.x wheels on macOS, glibc Linux, musl Linux and Windows. Earlier releases may be affected too, which is why the authors tell users not to downgrade as a workaround."
+        },
+        {
+          "q": "How do I check whether my project pulls in orjson?",
+          "a": "Trail of Bits gives two commands for tracing the dependency: uv tree --invert --package orjson, and pip show orjson. Either one shows whether another package brings orjson in, which matters because about 17,000 packages depend on the library indirectly. Services that never pass untrusted JSON or untrusted data into an orjson call carry less exposure than those that do."
+        },
+        {
+          "q": "What part did AI play in finding the orjson flaws?",
+          "a": "Trail of Bits and OpenAI say their teams discovered these vulnerabilities using GPT-5.6, GPT-6 and GPT-6 Cyber. Trail of Bits found its first issue on 25 July 2026 and OpenAI found issues independently on 19 August 2026, and the two organizations began collaborating on 23 November 2026. OpenAI's CNA assigned three of the five CVE ids and CERT assigned the other two."
+        }
+      ],
+      "links": [
+        {
+          "label": "Trail of Bits Advisory",
+          "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
+        },
+        {
+          "label": "meteorjson Fork",
+          "url": "https://github.com/trailofbits/meteorjson"
+        },
+        {
+          "label": "GHSA Heap Overflow",
+          "url": "https://github.com/advisories/GHSA-gxwc-9pfr-x84p"
+        },
+        {
+          "label": "GHSA Cache Poisoning",
+          "url": "https://github.com/advisories/GHSA-8w9h-qcf8-jg86"
+        }
+      ],
+      "image": {
+        "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/unpatched-critical-vulnerabilities-in-orjson-image-1.png",
+        "alt": "Unpatched critical vulnerabilities in orjson",
+        "credit": "Trail of Bits"
+      },
+      "publishDate": "2026-12-12T23:39:17.011Z"
+    },
     {
       "id": "openai-gpt-6-3-astra-card",
       "categories": [
@@ -2023,6 +2191,10 @@
         {
           "label": "Microsoft Advisory",
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+        },
+        {
+          "label": "Microsoft Guidance",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
         }
       ],
       "image": {

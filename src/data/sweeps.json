@@ -23914,6 +23914,84 @@
         "talk-scan.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261212t233917z",
+      "timestamp": "2026-12-12T23:39:17.011Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (MCP, agent, LLM and orjson queries, reviewed and unreviewed), VulnCheck advisories, Red Hat's CVE database, CISA advisories, Microsoft Security Blog, Anthropic news, UK AISI, OWASP GenAI, Trail of Bits, CrowdStrike, Wiz, Check Point Research, Socket, StepSecurity, ReversingLabs, JFrog, Lakera, HiddenLayer, AIR Security, Zenity, Embrace The Red, Simon Willison, Hugging Face blog, Hacker News front page and Show HN, github.com/trending, repo-scan (6 candidates), paper-scan (54 papers, 9 of 9 queries) and talk-scan (39 videos, 22 channels) for the 7 days to 12 December 2026. Added two items: the five unpatched orjson vulnerabilities that Trail of Bits and OpenAI disclosed on 10 December after the maintainer shipped two releases without fixes, and OWASP's Part 4 guide on securing agentic AI. Patched the NemesIIS item with Microsoft's 11 December guidance attributing exploitation to ARTEX and similar frameworks. Dropped as outside the window despite new database records this week: the CircleCI MCP Server shared-token flaw (project advisory 10 August 2026), the Letta default-credentials flaw (CVE-2026-77936, 20 October 2026), the convex anonymous-mode DNS rebinding advisory (30 October 2026), the Azure DevOps MCP pull-request injection (Manifold Security, July 2026) and Reuters' Meta Muse reporting (18 November 2026). Dropped CrowdStrike's OpenClaw Gmail hook research, published 10 December, because the post states the research was first presented publicly at Day Zero 2026 and Fal.Con 2026 in September 2026 and names no in-window fix or CVE. Dropped for want of named credits: the four SGLang advisories published 9 to 12 December, the AgenticRun privilege-escalation CVE in Red Hat's Lightspeed Operator (Red Hat says the upstream audit did not establish an exploit chain) and the Agenta CVE. Dropped as already in the feed: the fifth context-mode advisory, the Pydantic AI and Braintrust database entries, the Bytebase DBHub advisory and Wiz's NemesIIS runtime post. Dropped as below the bar: Check Point's GSF-Risk multi-agent post (framework claims with no published measurements), AISI's first technical best practices (governance guidance with no defender action) and cloudflare/security-audit-skill on GitHub trending (repo created 18 June 2026, an old repo with new stars). repo-scan's six candidates all failed the repo bar: three jailbreak guides, two solo projects under 100 stars with no write-up, and an agent review pane that is not a security tool. No paper reached two signals: paper-scan found no released code, accepted venue or Hugging Face upvote signal on any of the 54 candidates. No talk qualified: the one AI security conference talk in the window sits at 13,497 views against the 20,000 bar, and the strong-voice uploads were retellings of stories already in the feed. Unit 42's threat research index and Lakera's blog rendered without post listings, koi.security now redirects to Palo Alto Networks, and image downloads were blocked in this runner, so both covers were judged from og-image.ts output and titled rather than described.",
+      "counts": {
+        "added": 2,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "trailofbits-orjson-unpatched-cves",
+          "title": "orjson: five unpatched flaws found with OpenAI's models",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Five CVEs with no upstream fix in a library with about 3,000 direct dependents, found with OpenAI's models and disclosed jointly by Trail of Bits and OpenAI inside the window."
+        },
+        {
+          "id": "owasp-genai-data-security-v2-part-4",
+          "title": "OWASP: part 4 of its GenAI data security guide covers agentic AI",
+          "category": "research",
+          "severity": "info",
+          "note": "New OWASP guidance published 11 December that covers agent identity, memory isolation, tool sandboxing and MCP integrations, the agentic sequel to the Part 3 item already in the feed."
+        }
+      ],
+      "updated": [
+        {
+          "id": "searchlight-nemesiis",
+          "title": "NemesIIS: pre-auth code execution in IIS, found with OpenAI's models",
+          "note": "Microsoft published defender guidance on 11 December 2026 saying it observed ARTEX and similar agentic offensive frameworks exploiting NemesIIS, with one campaign reaching highly privileged cloud access in under three hours."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "VulnCheck advisories",
+        "Red Hat CVE database",
+        "CISA cybersecurity advisories",
+        "Microsoft Security Blog",
+        "Anthropic news",
+        "UK AI Security Institute",
+        "OWASP GenAI Security Project",
+        "blog.trailofbits.com",
+        "CrowdStrike blog",
+        "Wiz blog",
+        "Check Point Research",
+        "Socket blog",
+        "StepSecurity blog",
+        "ReversingLabs blog",
+        "JFrog blog",
+        "HiddenLayer innovation hub",
+        "air.security/blog",
+        "zenity.io/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "Hacker News front page",
+        "Hacker News Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }
