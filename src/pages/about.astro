@@ -3,19 +3,40 @@ import Base from "@/layouts/Base.astro";
 import { SEVERITY_ORDER } from "@/data/schema";
 import { SEVERITY_META } from "@/data/categories";
 import SeverityBadge from "@/components/SeverityBadge.astro";
-import { SITE, u } from "@/site";
+import { SITE, abs, u } from "@/site";
+import { allItems } from "@/data/feed";
+import { researcherPath, slugify } from "@/lib/entities";
 
 const prompt = `${SITE.repoUrl}/blob/main/prompts/update-feed.md`;
 const soul = `${SITE.repoUrl}/blob/main/SOUL.md`;
 const link = "underline decoration-ink/30 underline-offset-2 hover:decoration-acid";
+
+// Disclosure: stories that credit the editor's own research, counted from the feed.
+const own = SITE.editor ? allItems().filter((i) => i.credits.some((c) => slugify(c.name) === slugify(SITE.editor))) : [];
+const ownOrgs = [...new Set(own.map((i) => i.org))];
+const ownPath = SITE.editor ? researcherPath(SITE.editor) : undefined;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: `About ${SITE.name}`,
+    url: abs("/about/"),
+    isPartOf: { "@id": abs("/#website") },
+    about: { "@id": abs("/#org") },
+    ...(SITE.editor ? { editor: { "@type": "Person", name: SITE.editor, ...(ownPath ? { url: abs(ownPath) } : {}) } } : {}),
+  },
+];
 ---
 
-<Base title="About, method and corrections" description={`How ${SITE.name} finds, verifies, credits and rates AI security news, how an AI agent writes it, and how to get a story corrected.`} path="/about/">
+<Base title="About, method and corrections" description={`How ${SITE.name} finds, verifies, credits and rates AI security news, how an AI agent writes it, and how to get a story corrected.`} path="/about/" jsonLd={jsonLd}>
   <article class="mx-auto max-w-2xl py-12">
     <p class="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">About</p>
     <h1 class="mt-2 font-heading text-5xl font-semibold text-white sm:text-6xl">What this is</h1>
     <p class="mt-6 text-lg leading-relaxed">{SITE.name} tracks AI security: prompt injection, jailbreaks, agent permissions and sandboxes, the supply chain of skills, MCP servers and plugins, and what labs claim about the safety of their models. Each item says what happened, how it works, who is exposed and what to do.</p>
     {SITE.editor && <p class="mt-4 leading-relaxed">{SITE.name} is edited by {SITE.editor}, who is responsible for the rules below and for corrections.</p>}
+    {own.length > 0 && (
+      <p id="disclosure" class="mt-4 leading-relaxed text-muted-foreground"><strong class="text-ink">Disclosure.</strong> {SITE.editor} is credited as a researcher on {own.length} {own.length === 1 ? "story" : "stories"} here, published by {ownOrgs.join(" and ")}. Those stories go through the same checks as every other story{ownPath && <>, and they are listed on <a href={u(ownPath)} class={link}>{SITE.editor}'s researcher page</a></>}.</p>
+    )}
 
     <h2 id="how-it-is-made" class="mt-12 font-heading text-3xl">How is it made?</h2>
     <p class="mt-4 leading-relaxed"><strong>An AI agent finds and writes every story.</strong> It runs every hour and follows a <a href={prompt} rel="noopener" class={link}>published prompt</a> and a <a href={soul} rel="noopener" class={link}>published editorial voice</a>. It reads vendor advisories, research groups, papers, new open-source repos on GitHub, conference talks and community sources, and writes a draft.</p>

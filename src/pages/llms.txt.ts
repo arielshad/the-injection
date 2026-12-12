@@ -36,6 +36,8 @@ export function GET() {
     `- [Open-source AI security tools](${abs("/tools/")}): an evergreen directory of scanners, guardrails, red-team kits, evals and sandboxes ([JSON](${abs("/tools.json")}))`,
     `- [Exposure by ecosystem](${abs("/exposure/")}): the last 30 days of stories, grouped by ecosystem`,
     `- [Security by product](${abs("/products/")}): every story, CVE and technique for each AI product (Claude Code, GitHub Copilot, Codex, Gemini CLI and more)`,
+    `- [CVE index](${abs("/cve/")}): every CVE in AI software tracked here, one page each at ${abs("/cve/<CVE-ID>/")} with CVSS, affected products, the fix and who found it`,
+    `- [Researchers](${abs("/researchers/")}) and [publishers](${abs("/publishers/")}): every credited researcher or team and every disclosing organization, with their stories and CVEs`,
     `- [AI security glossary](${abs("/learn/")}): plain-English definitions (prompt injection, tool poisoning, sandbox escape...), each with every real case`,
     `- [AI Security Index](${abs("/stats/")}): live statistics with ready-made citations`,
     `- [Weekly digests](${abs("/week/")}): one page per week, most severe first ([RSS](${abs("/week/rss.xml")}))`,

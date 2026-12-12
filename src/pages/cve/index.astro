@@ -1,0 +1,53 @@
+---
+import Base from "@/layouts/Base.astro";
+import CveTable from "@/components/CveTable.astro";
+import { cveHubs, kevLink } from "@/lib/entities";
+import { hubImage } from "@/lib/hub-cards";
+import { SITE, abs } from "@/site";
+import { fmtDate } from "@/lib/slim";
+
+const hubs = cveHubs();
+const items = hubs.map((h) => h.items[0]);
+const critical = items.filter((i) => i.severity === "critical").length;
+const high = items.filter((i) => i.severity === "high").length;
+const kev = hubs.filter((h) => kevLink(h.items)).length;
+const oldest = [...items].sort((a, b) => (a.date < b.date ? -1 : 1))[0];
+const scored = items.filter((i) => i.cvss !== undefined).map((i) => i.cvss!).sort((a, b) => a - b);
+const median = scored.length ? scored[Math.floor(scored.length / 2)] : undefined;
+
+const answer = `${SITE.name} has tracked ${hubs.length} CVEs in AI software, agents and their tooling since ${fmtDate(oldest.date)}. ${critical} are rated critical and ${high} high${median !== undefined ? `; the median CVSS score is ${median}` : ""}${kev ? `, and ${kev} are in CISA's Known Exploited Vulnerabilities catalog` : ""}. Each CVE has its own page with the affected products, the fix and the researchers who found it.`;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "CVEs in AI software",
+    description: answer,
+    url: abs("/cve/"),
+    isPartOf: { "@id": abs("/#website") },
+    dateModified: items.map((i) => i.publishDate).sort().pop(),
+    mainEntity: { "@type": "ItemList", numberOfItems: hubs.length, itemListElement: hubs.map((h, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/cve/${h.id}/`), name: h.id })) },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE.name, item: abs("/") },
+      { "@type": "ListItem", position: 2, name: "CVEs", item: abs("/cve/") },
+    ],
+  },
+];
+const mono = "font-mono text-[10.5px] uppercase tracking-[0.06em]";
+---
+
+<Base title="CVEs in AI software, agents and MCP servers" description={answer} path="/cve/" image={hubImage("cve")} jsonLd={jsonLd}>
+  <header class="border-b border-line py-10">
+    <p class={`${mono} text-muted-foreground`}>CVE index</p>
+    <h1 class="mt-2 font-heading text-5xl font-semibold text-white sm:text-6xl">CVEs in AI software</h1>
+    <p id="in-short" class="mt-5 max-w-3xl border-l-2 border-acid pl-4 text-[16px] leading-relaxed">{answer}</p>
+  </header>
+  <section aria-labelledby="all-h" class="pt-8">
+    <h2 id="all-h" class="font-heading text-3xl">Every CVE, newest first</h2>
+    <CveTable items={items} affects />
+  </section>
+</Base>

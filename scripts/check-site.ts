@@ -166,6 +166,47 @@ if (existsSync(join(DIST, "news-sitemap.xml"))) {
 }
 check(read("robots.txt").includes("/news-sitemap.xml"), "robots.txt: names the news sitemap");
 
+// Entity pages: one per CVE, publisher and credited researcher, linked both ways with their stories.
+const cveItems = (feed.items as { id: string; cve?: string }[]).filter((i) => i.cve);
+const cveIndex = existsSync(join(DIST, "cve/index.html")) ? read("cve/index.html") : "";
+check(cveIndex, "cve/: index exists");
+for (const { id, cve } of cveItems) {
+  const p = `cve/${cve}/index.html`;
+  check(existsSync(join(DIST, p)), `${p}: exists for story ${id}`);
+  if (!existsSync(join(DIST, p))) continue;
+  const html = read(p);
+  const ld = jsonLd(html);
+  check((html.match(/<h1[\s>]/g) ?? []).length === 1 && new RegExp(`<h1[^>]*>${cve}</h1>`).test(html), `${p}: one <h1>, the CVE ID`);
+  check(new RegExp(`<link rel="canonical" href="[^"]*/cve/${cve}/"`).test(html), `${p}: canonical is itself`);
+  check(/<title>CVE-\d{4}-\d+/.test(html), `${p}: title starts with the CVE ID`);
+  check(html.indexOf('id="in-short"') > 0 && html.indexOf('id="in-short"') < html.indexOf('id="key-facts"'), `${p}: in-short before key-facts`);
+  check(html.includes(`/items/${id}/"`), `${p}: links its story`);
+  check(read(`items/${id}/index.html`).includes(`/cve/${cve}/"`), `items/${id}/: links /cve/${cve}/`);
+  check(cveIndex.includes(`/cve/${cve}/"`), `cve/: links ${cve}`);
+  check(ld.some((o) => o["@type"] === "WebPage" && o.about?.termCode === cve), `${p}: WebPage JSON-LD about the CVE`);
+  check(ld.some((o) => o["@type"] === "FAQPage") && ld.some((o) => o["@type"] === "BreadcrumbList"), `${p}: FAQPage and BreadcrumbList JSON-LD`);
+  check(sm.includes(`/cve/${cve}/</loc><lastmod>`), `${p}: in the sitemap with lastmod`);
+}
+for (const kind of ["publishers", "researchers"]) {
+  const idx = existsSync(join(DIST, `${kind}/index.html`)) ? read(`${kind}/index.html`) : "";
+  hubPage(`${kind}/index.html`, kind);
+  const slugs = existsSync(join(DIST, kind)) ? readdirSync(join(DIST, kind)).filter((d) => !d.includes(".")) : [];
+  check(slugs.length > 0, `${kind}/: at least one page`);
+  for (const slug of slugs) {
+    const p = `${kind}/${slug}/index.html`;
+    check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug), `${p}: ASCII slug`);
+    hubPage(p, kind);
+    const html = read(p);
+    const stories = [...new Set([...html.matchAll(/href="\/items\/([^/"]+)\/"/g)].map((m) => m[1]))];
+    check(stories.length >= 2, `${p}: lists at least 2 stories (got ${stories.length})`);
+    for (const id of stories) check(read(`items/${id}/index.html`).includes(`/${kind}/${slug}/"`), `items/${id}/: links back to /${kind}/${slug}/`);
+    check(idx.includes(`/${kind}/${slug}/"`), `${kind}/: links ${slug}`);
+    if (kind === "researchers") check(jsonLd(html).some((o) => o["@type"] === "ProfilePage" && o.mainEntity?.name), `${p}: ProfilePage JSON-LD`);
+    check(kb(p) < 400, `${p}: under 400 KB (got ${kb(p)} KB)`);
+  }
+}
+check(llms.includes("/cve/") && llms.includes("/researchers/") && llms.includes("/publishers/"), "llms.txt: lists the CVE, researcher and publisher indexes");
+
 // About page states the policies the Organization JSON-LD points at.
 const about = read("about/index.html");
 for (const id of ["how-it-is-made", "verification", "corrections"]) check(about.includes(`id="${id}"`), `about: has #${id}`);
