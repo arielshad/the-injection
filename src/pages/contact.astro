@@ -13,6 +13,7 @@ import { SITE, u } from "@/site";
       <li><a href={`${SITE.feedbackUrl}/issues/new?template=story-tip.yml`}>Suggest a story</a>: public research, an advisory or a fix.</li>
       <li><a href={`${SITE.feedbackUrl}/discussions`}>Start a discussion</a> for questions and ideas.</li>
     </ul>
+    {SITE.contactEmail && <p>For anything that should not be public, email the editor{SITE.editor && `, ${SITE.editor}`}, at <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>}
     <h2>Corrections</h2>
     <p>Open a correction with the story URL, what is wrong (severity, affected versions, CVE, credit, a fact or a link) and the source that shows it. Corrections are reviewed and applied in a later update, on the same URL. Separately, every hour the update agent re-reads its sources and can revise a story when a vendor ships a fix or a CVE is assigned.</p>
     <h2>Research and advisories</h2>
