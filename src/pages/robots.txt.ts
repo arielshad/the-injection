@@ -9,6 +9,7 @@ export function GET() {
     "",
     ...AI_BOTS.flatMap((b) => [`User-agent: ${b}`, "Allow: /", ""]),
     `Sitemap: ${abs("/sitemap-index.xml")}`,
+    `Sitemap: ${abs("/news-sitemap.xml")}`,
     "",
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

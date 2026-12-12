@@ -200,3 +200,21 @@ export const allSweeps = (): SweepReport[] =>
   [...sweepLog.sweeps].sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1));
 
 export const lastSweep = (): SweepReport | undefined => allSweeps()[0];
+
+/** When each story was last changed by a sweep (its newest `updated` entry). */
+const lastUpdate = new Map<string, string>();
+for (const s of sweepLog.sweeps) {
+  for (const u of s.updated ?? []) {
+    const prev = lastUpdate.get(u.id);
+    if (!prev || s.timestamp > prev) lastUpdate.set(u.id, s.timestamp);
+  }
+}
+
+/**
+ * The real modified time of a story: the newest sweep that updated it, or its
+ * publishDate if none did (or if the update predates publication).
+ */
+export const updatedAt = (item: Item): string => {
+  const u = lastUpdate.get(item.id);
+  return u && u > item.publishDate ? u : item.publishDate;
+};

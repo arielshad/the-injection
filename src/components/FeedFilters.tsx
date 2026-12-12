@@ -16,7 +16,9 @@ const EVENT = "feed:filter";
 function apply({ q, cat, sev }: State) {
   const term = q.trim().toLowerCase();
   let shown = 0;
-  document.querySelectorAll<HTMLLIElement>("[data-feed-list] > li").forEach((li) => {
+  // The "Older stories" divider is not a story: it shows only when nothing is filtered.
+  document.querySelectorAll<HTMLLIElement>("[data-feed-list] > li[data-feed-divider]").forEach((li) => (li.hidden = !!(term || cat || sev)));
+  document.querySelectorAll<HTMLLIElement>("[data-feed-list] > li:not([data-feed-divider])").forEach((li) => {
     const ok =
       (!cat || (li.dataset.cats ?? "").split(" ").includes(cat)) &&
       (!sev || li.dataset.sev === sev) &&

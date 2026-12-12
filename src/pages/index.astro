@@ -73,6 +73,7 @@ const itemList = {
       <a href={u("/stats/")} class="text-muted-foreground hover:text-ink">AI Security Index →</a>
       <a href={u("/products/")} class="text-muted-foreground hover:text-ink">By product →</a>
       <a href={u("/learn/")} class="text-muted-foreground hover:text-ink">Glossary →</a>
+      <a href={u("/week/")} class="text-muted-foreground hover:text-ink">Every week →</a>
     </p>
   </section>
 
@@ -117,6 +118,6 @@ const itemList = {
   </section>
 
   <div class="mt-12">
-    <FeedList items={items} categories={categories} severities={SEVERITY_ORDER} />
+    <FeedList items={items} categories={categories} severities={SEVERITY_ORDER} full={40} max={600} />
   </div>
 </Base>
