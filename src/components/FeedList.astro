@@ -4,11 +4,17 @@
  * for crawlers, agents and no-JS readers). Filtering is done by the small
  * FeedFilters island, which only hides rows: no story data is duplicated into
  * JavaScript props.
+ *
+ * The newest `full` stories get the full row (thumbnail, meter, summary,
+ * share). The next ones, up to `max`, are compact text rows, so the page stays
+ * small enough for crawlers and LLM fetchers to read to the end. Search and
+ * filters cover every listed row; stories past `max` are on the weekly pages.
  */
 import type { Category, Item, Severity } from "@/data/schema";
 import { CATEGORY_META } from "@/data/categories";
 import { SeverityMeter } from "@/components/SeverityMeter";
 import FeedFilters from "@/components/FeedFilters";
+import FeedRowsCompact from "@/components/FeedRowsCompact.astro";
 import { coverArt } from "@/lib/cover";
 import { abs, u } from "@/site";
 
@@ -16,20 +22,25 @@ interface Props {
   items: Item[];
   categories: { id: Category; label: string; count: number }[];
   severities: Severity[];
+  /** How many of the newest stories get the full row. */
+  full?: number;
+  /** How many stories the page lists at most; every story is also on its weekly digest page. */
+  max?: number;
 }
-const { items, categories, severities } = Astro.props;
-const sevCounts = severities.map((s) => ({ id: s, count: items.filter((i) => i.severity === s).length })).filter((s) => s.count > 0);
+const { items, categories, severities, full = 40, max = Infinity } = Astro.props;
+const listed = items.slice(0, max);
+const sevCounts = severities.map((s) => ({ id: s, count: listed.filter((i) => i.severity === s).length })).filter((s) => s.count > 0);
 ---
 
 <section aria-labelledby="feed-heading" class="grid gap-6 lg:grid-cols-[1fr_14rem] lg:gap-8">
   <div class="min-w-0">
     <div class="flex items-baseline justify-between font-mono text-[11px] uppercase tracking-[0.06em] text-muted-foreground">
       <h2 id="feed-heading">Incident feed</h2>
-      <span><span data-feed-count>{items.length}</span> of {items.length} · newest first</span>
+      <span><span data-feed-count>{listed.length}</span> of {listed.length} · newest first</span>
     </div>
     <div class="mt-3 lg:hidden"><FeedFilters client:idle layout="top" categories={categories} severities={sevCounts} /></div>
     <ol class="mt-3 space-y-[2px]" data-feed-list>
-      {items.map((it) => {
+      {items.slice(0, full).map((it) => {
         const art = coverArt(it);
         return (
           <li data-sev={it.severity} data-cats={it.categories.join(" ")} class="feed-item">
@@ -57,7 +68,13 @@ const sevCounts = severities.map((s) => ({ id: s, count: items.filter((i) => i.s
           </li>
         );
       })}
+      <FeedRowsCompact items={items.slice(full, max)} divider={full > 0 && items.length > full ? "Older stories" : ""} />
     </ol>
+    {items.length > max && (
+      <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.06em] text-muted-foreground" data-feed-more>
+        {items.length - max} older {items.length - max === 1 ? "story is" : "stories are"} listed <a href={u("/week/")} class="text-acid hover:underline">week by week →</a>
+      </p>
+    )}
     <p class="hidden py-16 text-center font-mono text-[12px] text-muted-foreground" data-feed-empty>0 matches. Clear a filter or try another term.</p>
   </div>
   <aside class="hidden lg:block" aria-label="Filters">

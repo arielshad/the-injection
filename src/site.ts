@@ -8,6 +8,10 @@ export const SITE = {
   url: (import.meta.env.SITE_URL || process.env.SITE_URL || "https://theinjection.dev").replace(/\/$/, ""),
   locale: "en",
   twitter: "",
+  /** The person responsible for the site, shown on /about/. Empty until the owner chooses to be named. */
+  editor: "" as string,
+  /** The public source repo: the prompt the agent follows and the scripts that check its work. */
+  repoUrl: "https://github.com/arielshad/the-injection",
   /** Public contact address. Empty until the owner sets one; pages and JSON-LD only show it when set. */
   contactEmail: (import.meta.env.CONTACT_EMAIL || process.env.CONTACT_EMAIL || "") as string,
   /** Public feedback: corrections, story tips (issues) and questions (discussions). */
