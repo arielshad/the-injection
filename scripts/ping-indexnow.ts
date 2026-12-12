@@ -1,7 +1,7 @@
 /**
  * Tell IndexNow (Bing, Yandex, Seznam, Naver: one call reaches all) which
- * URLs changed in the latest sweep: the homepage plus every item page added
- * or updated by the most recent sweep report.
+ * URLs changed in the latest sweep: the homepage, every item page added or
+ * updated by the most recent sweep report, and the CVE pages of those items.
  *
  * Ownership is proved by the key file served at <SITE_URL>/<KEY>.txt, which
  * is public/<KEY>.txt in this repo. The key is public by design, so it lives
@@ -16,7 +16,8 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import type { SweepLog } from "../src/data/feed.ts";
-import { ROOT, SWEEPS_PATH, readJson } from "./lib/common.ts";
+import type { Feed } from "../src/data/schema.ts";
+import { ITEMS_PATH, ROOT, SWEEPS_PATH, readJson } from "./lib/common.ts";
 
 const KEY = "0fee53cce59a8207084ece1518580740";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
@@ -35,7 +36,12 @@ let changed: string[] = [];
 try {
   const log = readJson<SweepLog>(SWEEPS_PATH);
   const last = log.sweeps.at(-1);
-  changed = [...(last?.added ?? []), ...(last?.updated ?? [])].map((a) => `${site}/items/${a.id}/`);
+  const ids = [...(last?.added ?? []), ...(last?.updated ?? [])].map((a) => a.id);
+  changed = ids.map((id) => `${site}/items/${id}/`);
+  // Every story with a CVE has a page at /cve/<id>/ built from it, so it changed too.
+  const feed = readJson<Feed>(ITEMS_PATH);
+  const cves = feed.items.filter((i) => ids.includes(i.id) && i.cve).map((i) => `${site}/cve/${i.cve}/`);
+  if (cves.length) changed.push(...cves, `${site}/cve/`);
 } catch {
   /* no sweep log yet */
 }
