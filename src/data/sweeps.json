@@ -23830,6 +23830,90 @@
         "talk-scan.ts (22 channels, 41 videos)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261212t081412z",
+      "timestamp": "2026-12-12T08:14:12.484Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories, NVD-sourced MCP and agent advisories, MSRC, Anthropic, OpenAI, AISI, OWASP GenAI, Embrace The Red, Zenity Labs, AIR Security, Unit 42, Wiz, Check Point, Socket, StepSecurity, Hugging Face, Simon Willison, Hacker News, GitHub trending, repo-scan (6 candidates), paper-scan (62 papers, none with two scanned signals) and talk-scan (35 videos). Added four items: the Pipedream connector breach and its blanket credential revocation, OpenAI's GPT-6.3 Astra system card, Group-IB's Heist on Autopilot report, and Anthropic's pretraining-misalignment study.",
+      "counts": {
+        "added": 4,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "pipedream-connect-api-key-theft",
+          "title": "Pipedream: stolen end-user API keys, every Connect secret revoked",
+          "category": "supply-chain",
+          "severity": "high",
+          "note": "The breach was disclosed on 4 December, one day before the window, but the in-window event is Pipedream's 10 December restoration, which revoked every Connect API client secret and user API key and forces a rotation; the item is dated and written to that event."
+        },
+        {
+          "id": "openai-gpt-6-3-astra-card",
+          "title": "GPT-6.3 Astra: a Critical cyber model, with weaker injection resistance",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "A frontier model shipped at OpenAI's Critical cyber threshold, with the lab's own numbers showing prompt-injection resistance falling against repeated attacks, which matters to anyone upgrading an agent."
+        },
+        {
+          "id": "group-ib-heist-on-autopilot",
+          "title": "Heist on Autopilot: Group-IB recovers 54 hours of an agent's logs",
+          "category": "incident",
+          "severity": "info",
+          "note": "First recovered logs of an attacking AI agent from the operator's own server, with a 54-hour timeline and a count of exposed framework servers that defenders can compare against earlier reports."
+        },
+        {
+          "id": "anthropic-pretraining-misalignment",
+          "title": "Anthropic: pretraining data leaves backdoors post-training misses",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "A lab measuring how often its own models emit unprompted harmful actions and carry backdoors from public research text, with filtering numbers and a named internal token-exfiltration incident."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "github.com/advisories",
+        "msrc.microsoft.com",
+        "anthropic.com/news",
+        "alignment.anthropic.com",
+        "openai.com/index",
+        "deploymentsafety.openai.com",
+        "aisi.gov.uk",
+        "genai.owasp.org",
+        "embracethered.com",
+        "labs.zenity.io",
+        "air.security/blog",
+        "unit42.paloaltonetworks.com",
+        "wiz.io/blog",
+        "research.checkpoint.com",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "group-ib.com",
+        "huggingface.co/blog",
+        "simonwillison.net",
+        "Hacker News front page",
+        "github.com/trending",
+        "status.pipedream.com",
+        "status.perplexity.com",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + HF Daily Papers)",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }
