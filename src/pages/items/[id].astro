@@ -2,7 +2,7 @@
 import { u } from "@/site";
 import Base from "@/layouts/Base.astro";
 import SeverityBadge from "@/components/SeverityBadge.astro";
-import { allItems, relatedItems } from "@/data/feed";
+import { allItems, relatedItems, updatedAt } from "@/data/feed";
 import { CATEGORY_META, SEVERITY_META } from "@/data/categories";
 import type { Item } from "@/data/schema";
 import { SITE, abs } from "@/site";
@@ -29,27 +29,38 @@ const primary = CATEGORY_META[item.categories[0]];
 const related = relatedItems(item, 4);
 const words = [item.summary, ...Object.values(item.explainer), ...(item.faq ?? []).flatMap((f) => [f.q, f.a])].join(" ").split(/\s+/).length;
 
+// Headings are the questions a reader types; `label` is the short form for the contents rail.
 const sections = [
-  { id: "what-happened", label: "What happened", body: item.explainer.whatHappened },
-  { id: "how-it-works", label: "How it works", body: item.explainer.howItWorks },
-  { id: "who-is-affected", label: "Who is affected", body: item.explainer.whoIsAffected },
-  ...(item.explainer.whatToDo ? [{ id: "what-to-do", label: "What to do", body: item.explainer.whatToDo }] : []),
+  { id: "what-happened", heading: "What happened?", label: "What happened", body: item.explainer.whatHappened },
+  { id: "how-it-works", heading: "How does it work?", label: "How it works", body: item.explainer.howItWorks },
+  { id: "who-is-affected", heading: "Who is affected?", label: "Who is affected", body: item.explainer.whoIsAffected },
+  ...(item.explainer.whatToDo ? [{ id: "what-to-do", heading: "What should you do?", label: "What to do", body: item.explainer.whatToDo }] : []),
 ];
+
+// Published = when this page went up; modified = the newest sweep that changed it.
+const published = item.publishDate;
+const modified = updatedAt(item);
+const wasUpdated = modified.slice(0, 10) !== published.slice(0, 10);
 
 const facts = [
   { label: "Severity", value: SEVERITY_META[item.severity].label },
-  { label: "Published by", value: item.org },
   { label: "Disclosed", value: fmtDate(item.date) },
+  { label: "Published by", value: item.org },
   ...(item.cve ? [{ label: "CVE", value: item.cve }] : []),
   ...(item.cvss !== undefined ? [{ label: "CVSS", value: String(item.cvss) }] : []),
   ...(item.affected?.length ? [{ label: "Affects", value: item.affected.join(", ") }] : []),
-  ...(item.quickFacts ?? []),
 ];
+// The item's own quick facts, minus any that repeat a row above (e.g. a second "Disclosed").
+const builtIn = new Set(facts.map((f) => f.label.toLowerCase()));
+facts.push(...(item.quickFacts ?? []).filter((f) => !builtIn.has(f.label.trim().toLowerCase())));
 
 const products = productLinks(item);
 const week = isoWeek(item.date);
 const askContext = `${SEVERITY_META[item.severity].label}-severity ${primary.label.toLowerCase()} story from ${item.org}${item.cve ? `, ${item.cve}` : ""}${item.affected?.length ? `. Affects: ${item.affected.slice(0, 5).join(", ")}` : ""}.`;
 const tagHref = (t: string) => (isTopicTag(t) ? u(`/learn/${t}/`) : u(`/?q=${encodeURIComponent(t)}`));
+
+/** Credits that name a team or company rather than a person. */
+const isTeam = (name: string) => /\b(team|lab|labs|research|security|inc|group|institute|university|project)\b/i.test(name);
 
 const card = { path: `/og/${item.id}.png`, alt: itemCardAlt(item), width: OG_WIDTH, height: OG_HEIGHT };
 
@@ -59,8 +70,8 @@ const article = {
   "@id": abs(`${path}#article`),
   headline: item.title,
   description: item.summary,
-  datePublished: `${item.date}T12:00:00Z`,
-  dateModified: item.publishDate,
+  datePublished: published,
+  dateModified: modified,
   url: abs(path),
   mainEntityOfPage: abs(path),
   image: { "@type": "ImageObject", url: abs(card.path), width: card.width, height: card.height, caption: card.alt },
@@ -72,16 +83,18 @@ const article = {
     ...(item.affected ?? []).map((name) => ({ "@type": "Thing", name })),
     ...item.tags.filter(isTopicTag).map((t) => ({ "@type": "DefinedTerm", name: GLOSSARY[t].term, url: abs(`/learn/${t}/`), inDefinedTermSet: abs("/learn/") })),
   ],
-  author: item.credits.map((c) => ({
-    "@type": "Person",
+  // The Injection wrote this page; the credited researchers did the research, so they are mentions.
+  author: { "@type": "Organization", "@id": abs("/#org"), name: SITE.name, url: abs("/") },
+  mentions: item.credits.map((c) => ({
+    "@type": isTeam(c.name) ? "Organization" : "Person",
     name: c.name,
-    ...(c.org ? { affiliation: { "@type": "Organization", name: c.org } } : {}),
+    ...(c.org && !isTeam(c.name) ? { affiliation: { "@type": "Organization", name: c.org } } : {}),
     ...(c.url ? { url: c.url } : {}),
   })),
   publisher: { "@id": abs("/#org") },
   isBasedOn: item.url,
   citation: item.links.map((l) => l.url),
-  speakable: { "@type": "SpeakableSpecification", cssSelector: ["#tagline", "#what-happened"] },
+  speakable: { "@type": "SpeakableSpecification", cssSelector: ["#in-short", "#what-happened"] },
 };
 const breadcrumb = {
   "@context": "https://schema.org",
@@ -122,8 +135,8 @@ const faqLd = item.faq?.length
   path={path}
   image={card}
   ogType="article"
-  publishedTime={`${item.date}T12:00:00Z`}
-  modifiedTime={item.publishDate}
+  publishedTime={published}
+  modifiedTime={modified}
   section={primary.label}
   tags={item.tags}
   labels={[
@@ -153,7 +166,7 @@ const faqLd = item.faq?.length
         <h1 class="mt-5 font-heading text-[clamp(34px,4.6vw,60px)] font-semibold leading-[1.0] text-white">{item.title}</h1>
         <p id="tagline" class="mt-5 text-xl leading-relaxed text-ink/80">{item.explainer.tagline}</p>
         <p class="mt-6 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-          <time datetime={item.date}>{fmtDate(item.date)}</time> · {item.org} · Research by{" "}
+          Disclosed <time datetime={item.date}>{fmtDate(item.date)}</time> · {item.org} · Research by{" "}
           {item.credits.map((c, i) => (
             <>
               {i > 0 && ", "}
@@ -163,26 +176,50 @@ const faqLd = item.faq?.length
           ))}
         </p>
       </header>
-      {item.video ? <VideoFacade item={item} video={item.video} class="mt-8" /> : <Cover item={item} ratio="16/9" size="xl" class="mt-8" eager />}
+      <section id="in-short" aria-labelledby="in-short-h" class="mt-8 border-l-2 border-acid pl-4">
+        <h2 id="in-short-h" class="font-mono text-[11px] uppercase tracking-wider text-acid">In short</h2>
+        <p class="mt-2 text-lg leading-relaxed">{item.summary}</p>
+        <ul class="mt-4 flex flex-wrap items-center gap-2" aria-label="Sources">
+          {item.links.slice(0, 3).map((l) => (
+            <li class="max-w-full">
+              <a href={l.url} rel="noopener" class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-[12.5px] hover:border-acid">
+                <span class="shrink-0 font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">{domainOf(l.url)}</span>
+                <span class="min-w-0 max-w-[16rem] truncate">{l.label}</span>
+              </a>
+            </li>
+          ))}
+          {item.links.length > 3 && <li><a href="#sources-h" class="font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-ink">+{item.links.length - 3} sources</a></li>}
+        </ul>
+        <p class="mt-4 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+          Published <time datetime={published}>{fmtDate(published)}</time>
+          {wasUpdated && <> · Updated <time datetime={modified}>{fmtDate(modified)}</time></>}
+          {" "}· {item.links.length} sources, all fetched
+        </p>
+      </section>
 
-      <p class="mt-8 border-l-2 border-acid pl-4 text-lg leading-relaxed">{item.summary}</p>
-      <ul class="mt-5 flex flex-wrap items-center gap-2" aria-label="Sources">
-        {item.links.slice(0, 3).map((l) => (
-          <li class="max-w-full">
-            <a href={l.url} rel="noopener" class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-[12.5px] hover:border-acid">
-              <span class="shrink-0 font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">{domainOf(l.url)}</span>
-              <span class="min-w-0 max-w-[16rem] truncate">{l.label}</span>
-            </a>
-          </li>
-        ))}
-        {item.links.length > 3 && <li><a href="#sources-h" class="font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-ink">+{item.links.length - 3} sources</a></li>}
-      </ul>
+      <section id="key-facts" aria-labelledby="key-facts-h" class="mt-8 rounded-md border border-line bg-card">
+        <h2 id="key-facts-h" class="border-b border-line px-4 py-2 font-mono text-[11px] uppercase tracking-wider">Key facts</h2>
+        <table class="w-full text-left text-sm">
+          <tbody class="divide-y divide-border">
+            {facts.map((f) => (
+              <tr>
+                <th scope="row" class="w-[9.5rem] px-4 py-2.5 align-top font-normal text-muted-foreground">{f.label}</th>
+                <td class="px-4 py-2.5 font-medium [overflow-wrap:anywhere]">{f.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <a href={item.url} rel="noopener" data-track="read-original" data-track-item={item.id} class="block border-t border-line bg-acid px-4 py-2.5 text-center font-mono text-[11px] uppercase tracking-wider text-black hover:bg-white">Read the original ↗</a>
+      </section>
+
+      {item.video ? <VideoFacade item={item} video={item.video} class="mt-8" /> : <Cover item={item} ratio="16/9" size="xl" class="mt-8" eager />}
 
       {sections.map((s, i) => (
         <section id={s.id} class="mt-10" aria-labelledby={`${s.id}-h`}>
-          <h2 id={`${s.id}-h`} class="flex items-baseline gap-3 font-heading text-3xl">
-            <span class="font-mono text-xs text-acid">0{i + 1}</span>{s.label}
-          </h2>
+          <div class="flex items-baseline gap-3">
+            <span aria-hidden="true" class="font-mono text-xs text-acid">0{i + 1}</span>
+            <h2 id={`${s.id}-h`} class="font-heading text-3xl">{s.heading}</h2>
+          </div>
           <p class="mt-3 max-w-prose text-[1.05rem] leading-[1.75] text-ink/80">{s.body}</p>
         </section>
       ))}
@@ -204,7 +241,10 @@ const faqLd = item.faq?.length
       )}
 
       <section class="mt-14" aria-labelledby="sources-h">
-        <h2 id="sources-h" class="flex items-baseline justify-between border-b border-line pb-2 font-heading text-3xl">Sources <span class="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{item.links.length} links, all fetched</span></h2>
+        <div class="flex items-baseline justify-between border-b border-line pb-2">
+          <h2 id="sources-h" class="font-heading text-3xl">Sources</h2>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{item.links.length} links, all fetched</span>
+        </div>
         <ol class="mt-3 space-y-2">
           {item.links.map((l, i) => (
             <li class="flex items-baseline gap-3 text-sm">
@@ -218,21 +258,10 @@ const faqLd = item.faq?.length
     </div>
 
     <aside class="space-y-8 lg:sticky lg:top-6 lg:self-start">
-      <div class="rounded-md border border-line bg-card">
-        <p class="border-b border-line px-4 py-2 font-mono text-[11px] uppercase tracking-wider">Case file</p>
-        <dl class="divide-y divide-border text-sm">
-          {facts.map((f) => (
-            <div class="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-2 px-4 py-2.5">
-              <dt class="text-muted-foreground">{f.label}</dt>
-              <dd class="font-medium [overflow-wrap:anywhere]">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <a href={item.url} rel="noopener" data-track="read-original" data-track-item={item.id} class="block border-t border-line bg-acid px-4 py-2.5 text-center font-mono text-[11px] uppercase tracking-wider text-black hover:bg-white">Read the original ↗</a>
-      </div>
       <nav aria-label="On this page" class="hidden lg:block">
         <p class="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">On this page</p>
         <ol class="mt-2 space-y-1 border-l border-border" data-toc>
+          <li><a href="#key-facts" data-toc-link="key-facts" class="-ml-px block border-l-2 border-transparent py-1 pl-3 text-sm text-muted-foreground hover:text-ink">Key facts</a></li>
           {sections.map((s, i) => (
             <li><a href={`#${s.id}`} data-toc-link={s.id} class="-ml-px block border-l-2 border-transparent py-1 pl-3 text-sm text-muted-foreground hover:text-ink"><span class="mr-2 font-mono text-[10.5px]">0{i + 1}</span>{s.label}</a></li>
           ))}

@@ -3,22 +3,35 @@ import Base from "@/layouts/Base.astro";
 import { SEVERITY_ORDER } from "@/data/schema";
 import { SEVERITY_META } from "@/data/categories";
 import SeverityBadge from "@/components/SeverityBadge.astro";
-import { SITE } from "@/site";
+import { SITE, u } from "@/site";
+
+const prompt = `${SITE.repoUrl}/blob/main/prompts/update-feed.md`;
+const soul = `${SITE.repoUrl}/blob/main/SOUL.md`;
+const link = "underline decoration-ink/30 underline-offset-2 hover:decoration-acid";
 ---
 
-<Base title="About and method" description={`How ${SITE.name} finds, verifies, credits and rates AI security news.`} path="/about/">
+<Base title="About, method and corrections" description={`How ${SITE.name} finds, verifies, credits and rates AI security news, how an AI agent writes it, and how to get a story corrected.`} path="/about/">
   <article class="mx-auto max-w-2xl py-12">
     <p class="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">About</p>
     <h1 class="mt-2 font-heading text-5xl font-semibold text-white sm:text-6xl">What this is</h1>
     <p class="mt-6 text-lg leading-relaxed">{SITE.name} tracks AI security: prompt injection, jailbreaks, agent permissions and sandboxes, the supply chain of skills, MCP servers and plugins, and what labs claim about the safety of their models. Each item says what happened, how it works, who is exposed and what to do.</p>
-    <h2 class="mt-12 font-heading text-3xl">The rules</h2>
+    {SITE.editor && <p class="mt-4 leading-relaxed">{SITE.name} is edited by {SITE.editor}, who is responsible for the rules below and for corrections.</p>}
+
+    <h2 id="how-it-is-made" class="mt-12 font-heading text-3xl">How is it made?</h2>
+    <p class="mt-4 leading-relaxed"><strong>An AI agent finds and writes every story.</strong> It runs every hour and follows a <a href={prompt} rel="noopener" class={link}>published prompt</a> and a <a href={soul} rel="noopener" class={link}>published editorial voice</a>. It reads vendor advisories, research groups, papers, new open-source repos on GitHub, conference talks and community sources, and writes a draft.</p>
+    <p class="mt-4 leading-relaxed">A script then fetches every link in the draft. If a source cannot be opened and read, the item does not go in. The site is static: each update is a commit to a <a href={SITE.repoUrl} rel="noopener" class={link}>public repository</a>, and each commit redeploys.</p>
+    <p class="mt-4 leading-relaxed">Every run is recorded in the <a href={u("/log/")} class={link}>sweep log</a>, including runs that add nothing, with what was searched, what was added or updated, and why.</p>
+
+    <h2 id="verification" class="mt-12 font-heading text-3xl">How is it checked?</h2>
     <ul class="mt-4 space-y-3 leading-relaxed">
       <li><strong>Every link is fetched.</strong> If a source cannot be opened and read, the item does not go in.</li>
       <li><strong>Researchers are credited by name.</strong> The people who did the work come first, not whoever reposted it.</li>
+      <li><strong>Claims are attributed.</strong> When a vendor says its product is safe, the story says who claims it.</li>
       <li><strong>No padding.</strong> A quiet day is a short feed.</li>
       <li><strong>Plain English.</strong> Written for defenders who are busy, not for a review panel.</li>
     </ul>
-    <h2 class="mt-12 font-heading text-3xl">Severity</h2>
+
+    <h2 id="severity" class="mt-12 font-heading text-3xl">How is severity rated?</h2>
     <dl class="mt-4 divide-y divide-border border-y border-border">
       {SEVERITY_ORDER.map((s) => (
         <div class="grid grid-cols-[6rem_1fr] items-start gap-4 py-3">
@@ -27,7 +40,9 @@ import { SITE } from "@/site";
         </div>
       ))}
     </dl>
-    <h2 class="mt-12 font-heading text-3xl">How it updates</h2>
-    <p class="mt-4 leading-relaxed">An agent runs every hour. It reads vendor advisories, research groups, papers, new open-source repos on GitHub, conference talks and community sources, writes a draft, and a script fetches every link in it before anything is published. The site is static: each update is a commit, and each commit redeploys.</p>
+
+    <h2 id="corrections" class="mt-12 font-heading text-3xl">How do corrections work?</h2>
+    <p class="mt-4 leading-relaxed">If a story gets a fact, a credit, a version or a severity wrong, <a href={`${SITE.feedbackUrl}/issues/new?template=correction.yml`} rel="noopener" class={link}>report a correction</a> on GitHub, or see <a href={u("/contact/")} class={link}>contact</a> for other ways to reach us. Reports are public.</p>
+    <p class="mt-4 leading-relaxed">A correction changes the story itself. The story then shows an <strong>Updated</strong> date next to its published date, and the <a href={u("/log/")} class={link}>sweep log</a> records the change with a note on what changed. When a story is removed instead, the log records the removal and the reason.</p>
   </article>
 </Base>

@@ -63,7 +63,8 @@ const siteGraph = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      // A news publisher; the policy links point at the sections of /about/ that state them.
+      "@type": "NewsMediaOrganization",
       "@id": abs("/#org"),
       name: SITE.name,
       url: abs("/"),
@@ -75,7 +76,11 @@ const siteGraph = {
       ...(SITE.contactEmail
         ? { email: SITE.contactEmail, contactPoint: { "@type": "ContactPoint", contactType: "editorial", email: SITE.contactEmail, url: abs("/contact/"), availableLanguage: ["en"] } }
         : { contactPoint: { "@type": "ContactPoint", contactType: "editorial", url: `${SITE.feedbackUrl}/issues`, availableLanguage: ["en"] } }),
-      sameAs: [SITE.feedbackUrl],
+      publishingPrinciples: abs("/about/"),
+      verificationFactCheckingPolicy: abs("/about/#verification"),
+      correctionsPolicy: abs("/about/#corrections"),
+      actionableFeedbackPolicy: abs("/contact/"),
+      sameAs: [SITE.feedbackUrl, SITE.repoUrl],
     },
     {
       "@type": "WebSite",

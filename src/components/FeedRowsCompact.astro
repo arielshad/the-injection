@@ -1,0 +1,47 @@
+---
+/**
+ * Compact feed rows: one text line per story (severity, category, source,
+ * CVE, title, date). Rendered inside FeedList's <ol>, so the filters cover
+ * them. Global styles only, so no per-element scope attributes: each row
+ * stays near 300 bytes, which keeps long lists light.
+ */
+import type { Item } from "@/data/schema";
+import { CATEGORY_META, SEVERITY_META } from "@/data/categories";
+import { u } from "@/site";
+
+interface Props {
+  items: Item[];
+  /** Label for a divider row before the compact rows; none when empty. */
+  divider?: string;
+}
+const { items, divider = "" } = Astro.props;
+---
+
+{divider && <li data-feed-divider class="fc-div">{divider}</li>}
+{items.map((it) => (
+  <li data-sev={it.severity} data-cats={it.categories.join(" ")} class={`fc fc-${it.severity}`}>
+    <a href={u(`/items/${it.id}/`)}><span class="fc-m"><b>{SEVERITY_META[it.severity].label}</b> · {CATEGORY_META[it.categories[0]].label} · {it.org}{it.cve && ` · ${it.cve}`}</span><span class="fc-t">{it.title}</span><time datetime={it.date}>{it.date}</time></a>
+  </li>
+))}
+
+<style is:global>
+  .fc > a { display: grid; grid-template-columns: 1fr; gap: .125rem 1.25rem; border-left: 2px solid var(--line); background: var(--panel); padding: .5rem 1rem; transition: background-color .15s; }
+  .fc > a:hover { background: var(--panel-2); }
+  .fc-m { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted-foreground); }
+  .fc-t { font-family: var(--font-heading); font-weight: 600; font-size: 15px; line-height: 1.375; color: #fff; }
+  .fc > a:hover .fc-t { text-decoration: underline; text-decoration-color: var(--acid); }
+  .fc time { display: none; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-foreground); }
+  @media (min-width: 640px) {
+    .fc > a { grid-template-columns: 1fr auto; }
+    .fc-m { grid-column: 1; }
+    .fc-t { grid-column: 1; font-size: 16px; }
+    .fc time { display: block; grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  }
+  .fc-critical > a { border-left-color: var(--sev-critical); } .fc-critical b { color: var(--sev-critical); }
+  .fc-high > a { border-left-color: var(--sev-high); } .fc-high b { color: var(--sev-high); }
+  .fc-medium > a { border-left-color: var(--sev-medium); } .fc-medium b { color: var(--sev-medium); }
+  .fc-low > a { border-left-color: var(--sev-low); } .fc-low b { color: var(--sev-low); }
+  .fc-info > a { border-left-color: var(--sev-info); } .fc-info b { color: var(--sev-info); }
+  .fc b { font-weight: 500; }
+  .fc-div { padding: 1.5rem 0 .5rem; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted-foreground); }
+</style>

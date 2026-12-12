@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { TOPIC_TAGS, isTopicTag } from "../src/data/tags.ts";
 
 const DIST = new URL("../dist/", import.meta.url).pathname;
-const feed = JSON.parse(readFileSync(new URL("../src/data/items.json", import.meta.url), "utf8")) as { items: { id: string }[] };
+const feed = JSON.parse(readFileSync(new URL("../src/data/items.json", import.meta.url), "utf8")) as { generatedAt: string; items: { id: string; publishDate: string }[] };
 const fails: string[] = [];
 const check = (ok: unknown, msg: string) => { if (!ok) fails.push(msg); };
 const read = (p: string) => readFileSync(join(DIST, p), "utf8");
@@ -25,10 +25,26 @@ const ratio = homeText.length / home.length;
 check(ratio >= 0.05, `homepage: text/HTML ratio >= 5% (got ${(ratio * 100).toFixed(1)}%)`);
 check(home.includes('rel="alternate" type="text/markdown"'), "homepage: links its Markdown twin");
 
-// Organization JSON-LD: description and a contact point.
-const org = jsonLd(home).flatMap((o) => o["@graph"] ?? [o]).find((o) => o["@type"] === "Organization");
+// Organization JSON-LD: a news publisher with a description, a contact point and its policies.
+const org = jsonLd(home).flatMap((o) => o["@graph"] ?? [o]).find((o) => o["@type"] === "NewsMediaOrganization");
+check(org, "Organization JSON-LD: NewsMediaOrganization in the site graph");
 check(org?.description, "Organization JSON-LD: description");
 check(org?.contactPoint, "Organization JSON-LD: contactPoint");
+check(org?.publishingPrinciples && org?.correctionsPolicy && org?.verificationFactCheckingPolicy, "Organization JSON-LD: publishingPrinciples, correctionsPolicy, verificationFactCheckingPolicy");
+
+// Size budgets: long lists must stay readable to the end by crawlers and LLM fetchers.
+// The homepage lists the newest 600 (older ones as compact rows); every story is
+// always on its weekly digest page, so none loses its crawl path.
+const kb = (p: string) => Math.round(Buffer.byteLength(read(p)) / 1024);
+check(kb("index.html") < 600, `homepage: under 600 KB of HTML (got ${kb("index.html")} KB)`);
+const homeLinks = feed.items.filter((i) => home.includes(`/items/${i.id}/"`)).length;
+check(homeLinks === Math.min(600, feed.items.length), `homepage: lists the newest ${Math.min(600, feed.items.length)} stories (got ${homeLinks})`);
+const weekPages = readdirSync(join(DIST, "week")).filter((d) => /^\d{4}-w\d\d$/.test(d)).map((d) => read(`week/${d}/index.html`)).join("");
+for (const { id } of feed.items) check(weekPages.includes(`/items/${id}/"`), `items/${id}/: linked from a weekly digest page`);
+for (const d of readdirSync(join(DIST, "category"))) {
+  const p = `category/${d}/index.html`;
+  if (existsSync(join(DIST, p))) check(kb(p) < 400, `${p}: under 400 KB of HTML (got ${kb(p)} KB)`);
+}
 
 // Markdown twins for the homepage and every story.
 check(existsSync(join(DIST, "index.md")) && read("index.md").startsWith("# "), "index.md: exists and starts with an H1");
@@ -53,6 +69,19 @@ for (const item of feed.items as { id: string; title: string }[]) {
   const size = existsSync(join(DIST, "og", `${item.id}.png`)) ? pngSize(`og/${item.id}.png`) : null;
   check(size?.join("x") === "1200x630", `og/${item.id}.png: a 1200x630 PNG (got ${size?.join("x") ?? "missing"})`);
   check(jsonLd(html).some((o) => o["@type"] === "NewsArticle" && o.image?.url === img), `items/${item.id}/: NewsArticle JSON-LD image is the card`);
+}
+
+// Story pages: the answer and the facts come before the explainer; headings are clean
+// text; the article is authored by the site, published when it went up.
+for (const item of feed.items) {
+  const html = read(`items/${item.id}/index.html`);
+  const at = (s: string) => html.indexOf(s);
+  check(at('id="in-short"') > 0 && at('id="in-short"') < at('id="key-facts"') && at('id="key-facts"') < at('id="what-happened"'), `items/${item.id}/: In short, then Key facts, then What happened`);
+  check(!/<h2[^>]*>\s*(<[^>]+>\s*)*\d/.test(html), `items/${item.id}/: no <h2> starts with a digit`);
+  const art = jsonLd(html).find((o) => o["@type"] === "NewsArticle");
+  check(art?.author?.["@id"]?.endsWith("/#org"), `items/${item.id}/: NewsArticle author is the site`);
+  check(art?.datePublished === item.publishDate, `items/${item.id}/: datePublished is publishDate`);
+  check(art?.dateModified >= art?.datePublished, `items/${item.id}/: dateModified is not before datePublished`);
 }
 
 // Share and Ask AI on every story; topic tags link to their glossary page.
@@ -123,6 +152,23 @@ if (existsSync(join(DIST, "404.html"))) {
 const sm = readdirSync(DIST).filter((f) => /^sitemap-\d+\.xml$/.test(f)).map(read).join("");
 check(sm.includes("<lastmod>"), "sitemap: has lastmod");
 check(read("robots.txt").includes("Sitemap: "), "robots.txt: names the sitemap");
+
+// News sitemap: well formed, only the last 2 days, at most 1,000 URLs, named in robots.txt.
+check(existsSync(join(DIST, "news-sitemap.xml")), "news-sitemap.xml: exists");
+if (existsSync(join(DIST, "news-sitemap.xml"))) {
+  const ns = read("news-sitemap.xml");
+  const locs = ns.match(/<url>/g)?.length ?? 0;
+  check(ns.startsWith("<?xml") && ns.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"') && ns.trim().endsWith("</urlset>"), "news-sitemap.xml: well formed urlset with the news namespace");
+  check(locs <= 1000 && locs === (ns.match(/<news:publication_date>/g)?.length ?? 0), `news-sitemap.xml: <= 1000 URLs, each with a publication date (got ${locs})`);
+  const now = new Date(feed.generatedAt).getTime();
+  const dates = [...ns.matchAll(/<news:publication_date>([^<]+)</g)].map((m) => new Date(m[1]).getTime());
+  check(dates.every((d) => now - d <= 2 * 86400000), "news-sitemap.xml: only stories from the last 2 days");
+}
+check(read("robots.txt").includes("/news-sitemap.xml"), "robots.txt: names the news sitemap");
+
+// About page states the policies the Organization JSON-LD points at.
+const about = read("about/index.html");
+for (const id of ["how-it-is-made", "verification", "corrections"]) check(about.includes(`id="${id}"`), `about: has #${id}`);
 
 if (fails.length) {
   console.error(`check-site: ${fails.length} failure(s)\n - ${fails.join("\n - ")}`);
