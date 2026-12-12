@@ -3,14 +3,28 @@ import Base from "@/layouts/Base.astro";
 import { SEVERITY_ORDER } from "@/data/schema";
 import { SEVERITY_META } from "@/data/categories";
 import SeverityBadge from "@/components/SeverityBadge.astro";
-import { SITE, u } from "@/site";
+import { SITE, abs, u } from "@/site";
+import { researcherPath } from "@/lib/entities";
 
 const prompt = `${SITE.repoUrl}/blob/main/prompts/update-feed.md`;
 const soul = `${SITE.repoUrl}/blob/main/SOUL.md`;
 const link = "underline decoration-ink/30 underline-offset-2 hover:decoration-acid";
+
+const ownPath = SITE.editor ? researcherPath(SITE.editor) : undefined;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: `About ${SITE.name}`,
+    url: abs("/about/"),
+    isPartOf: { "@id": abs("/#website") },
+    about: { "@id": abs("/#org") },
+    ...(SITE.editor ? { editor: { "@type": "Person", name: SITE.editor, ...(ownPath ? { url: abs(ownPath) } : {}) } } : {}),
+  },
+];
 ---
 
-<Base title="About, method and corrections" description={`How ${SITE.name} finds, verifies, credits and rates AI security news, how an AI agent writes it, and how to get a story corrected.`} path="/about/">
+<Base title="About, method and corrections" description={`How ${SITE.name} finds, verifies, credits and rates AI security news, how an AI agent writes it, and how to get a story corrected.`} path="/about/" jsonLd={jsonLd}>
   <article class="mx-auto max-w-2xl py-12">
     <p class="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">About</p>
     <h1 class="mt-2 font-heading text-5xl font-semibold text-white sm:text-6xl">What this is</h1>

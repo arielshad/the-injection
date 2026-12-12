@@ -16,6 +16,7 @@ import { isoWeek, productHubs, weekKey } from "@/lib/hubs";
 import { hubImage } from "@/lib/hub-cards";
 import { fmtDate } from "@/lib/slim";
 import { SITE, abs, u } from "@/site";
+import { publisherPath, researcherPath } from "@/lib/entities";
 
 const items = allItems();
 const updated = feed.generatedAt.slice(0, 10);
@@ -201,13 +202,13 @@ const bar = "h-2 rounded-r-[4px] bg-ink/70";
     <section id="sources" aria-labelledby="sources-h">
       <h2 id="sources-h" class={h2}>Top sources</h2>
       <ol class="mt-4 divide-y divide-line border-y border-line text-sm">
-        {orgs.slice(0, 10).map(([o, n], i) => <li class="flex justify-between gap-3 py-2"><span><span class="mr-3 font-mono text-[11px] text-muted-foreground">{i + 1}</span>{o}</span><span class="font-mono text-[12px]">{n}</span></li>)}
+        {orgs.slice(0, 10).map(([o, n], i) => <li class="flex justify-between gap-3 py-2"><span><span class="mr-3 font-mono text-[11px] text-muted-foreground">{i + 1}</span>{publisherPath(o) ? <a href={u(publisherPath(o)!)} class="underline decoration-ink/30 underline-offset-2 hover:decoration-acid">{o}</a> : o}</span><span class="font-mono text-[12px]">{n}</span></li>)}
       </ol>
     </section>
     <section id="researchers" aria-labelledby="researchers-h">
       <h2 id="researchers-h" class={h2}>Most credited</h2>
       <ol class="mt-4 divide-y divide-line border-y border-line text-sm">
-        {researchers.slice(0, 10).map(([r, n], i) => <li class="flex justify-between gap-3 py-2"><span><span class="mr-3 font-mono text-[11px] text-muted-foreground">{i + 1}</span>{r}</span><span class="font-mono text-[12px]">{n}</span></li>)}
+        {researchers.slice(0, 10).map(([r, n], i) => <li class="flex justify-between gap-3 py-2"><span><span class="mr-3 font-mono text-[11px] text-muted-foreground">{i + 1}</span>{researcherPath(r) ? <a href={u(researcherPath(r)!)} class="underline decoration-ink/30 underline-offset-2 hover:decoration-acid">{r}</a> : r}</span><span class="font-mono text-[12px]">{n}</span></li>)}
       </ol>
     </section>
     <aside>

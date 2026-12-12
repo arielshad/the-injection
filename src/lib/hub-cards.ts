@@ -7,6 +7,7 @@ import { GLOSSARY, whatIs } from "@/data/glossary";
 import { TOPIC_TAGS } from "@/data/tags";
 import { SITE } from "@/site";
 import { productHubs, topicItems, weeks } from "@/lib/hubs";
+import { cveHubs, publisherHubs, researcherHubs } from "@/lib/entities";
 import { OG_HEIGHT, OG_WIDTH } from "@/lib/og";
 
 export interface HubCard { slug: string; seed: string; kicker: string; detail?: string; title: string; byline?: string; alt: string }
@@ -22,6 +23,9 @@ export function hubCards(): HubCard[] {
     { slug: "products", seed: "hub-products", kicker: "Products", detail: `${productHubs().length} products`, title: "AI product security history", byline: "Every tracked vulnerability and attack, grouped by the product it hits.", alt: `AI product security history on ${SITE.name}` },
     { slug: "learn", seed: "hub-learn", kicker: "Glossary", detail: `${TOPIC_TAGS.length} terms`, title: "AI security glossary", byline: "Prompt injection, tool poisoning, sandbox escapes and more, each with real cases.", alt: `${SITE.name} AI security glossary` },
     { slug: "week", seed: "hub-week", kicker: "Weekly", detail: `${ws.length} weeks`, title: "AI security, week by week", byline: "Weekly digests of AI security news, most severe first.", alt: `${SITE.name} weekly digests` },
+    { slug: "cve", seed: "hub-cve", kicker: "CVE index", detail: `${cveHubs().length} CVEs`, title: "CVEs in AI software", byline: "Every tracked CVE in AI products, agents and MCP servers, with the fix and who found it.", alt: `CVEs in AI software on ${SITE.name}` },
+    { slug: "publishers", seed: "hub-publishers", kicker: "Publishers", detail: `${publisherHubs().length} publishers`, title: "Who discloses AI security issues", byline: "Labs, vendors and research teams, each with every story and CVE they put out.", alt: `AI security publishers on ${SITE.name}` },
+    { slug: "researchers", seed: "hub-researchers", kicker: "Researchers", detail: `${researcherHubs().length} credited`, title: "AI security researchers", byline: "Every researcher and team credited on AI security stories, with their CVEs.", alt: `AI security researchers on ${SITE.name}` },
     ...productHubs().map((h) => ({
       slug: `products/${h.product.slug}`,
       seed: `product-${h.product.slug}`,

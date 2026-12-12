@@ -1,0 +1,115 @@
+---
+/**
+ * The body shared by publisher and researcher pages: an answer paragraph,
+ * counts, their CVEs, every story, related people or publishers, and products.
+ */
+import Base from "@/layouts/Base.astro";
+import StoryList from "@/components/StoryList.astro";
+import CveTable from "@/components/CveTable.astro";
+import ShareBar from "@/components/ShareBar.astro";
+import { topProducts } from "@/lib/hubs";
+import { hubImage } from "@/lib/hub-cards";
+import type { Item } from "@/data/schema";
+import { SITE, abs, u } from "@/site";
+
+interface Props {
+  kind: "publisher" | "researcher";
+  name: string;
+  path: string;
+  /** Kicker above the name, e.g. "Publisher" or "Researcher · AIR Security". */
+  kicker: string;
+  title: string;
+  answer: string;
+  items: Item[];
+  /** Linked names in the sidebar: researchers on a publisher page, publishers on a researcher page. */
+  related: { name: string; href?: string; count: number }[];
+  relatedLabel: string;
+  /** An outside link: the researcher's own profile. */
+  profile?: string;
+  faq: { q: string; a: string }[];
+  jsonLd: Record<string, unknown>[];
+}
+const { kind, name, path, kicker, title, answer, items, related, relatedLabel, profile, faq, jsonLd } = Astro.props;
+const index = kind === "publisher" ? { href: "/publishers/", label: "Publishers" } : { href: "/researchers/", label: "Researchers" };
+const serious = items.filter((i) => i.severity === "critical" || i.severity === "high");
+const cves = items.filter((i) => i.cve);
+const products = topProducts(items, 6);
+const tiles = [
+  { v: items.length, l: "Stories" },
+  { v: serious.length, l: "High or critical" },
+  { v: cves.length, l: "With a CVE" },
+  { v: items[0].date, l: "Latest disclosure" },
+];
+const mono = "font-mono text-[10.5px] uppercase tracking-[0.06em]";
+const link = "underline decoration-ink/30 underline-offset-2 hover:decoration-acid";
+const all = [
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE.name, item: abs("/") },
+      { "@type": "ListItem", position: 2, name: index.label, item: abs(index.href) },
+      { "@type": "ListItem", position: 3, name, item: abs(path) },
+    ],
+  },
+  ...jsonLd,
+];
+---
+
+<Base title={title} description={answer} path={path} image={hubImage(index.href.slice(1, -1))} jsonLd={all}>
+  <nav aria-label="Breadcrumb" class={`pt-6 ${mono} text-muted-foreground`}><a href={u(index.href)} class="hover:text-ink">{index.label}</a> <span class="mx-1.5">/</span> {kicker}</nav>
+  <header class="border-b border-line pb-8 pt-4">
+    <h1 class="font-heading text-[clamp(36px,5vw,64px)] font-semibold leading-none text-white">{name}</h1>
+    <p id="in-short" class="mt-5 max-w-3xl border-l-2 border-acid pl-4 text-[16px] leading-relaxed">{answer}</p>
+    {profile && <p class={`mt-4 ${mono}`}><a href={profile} rel="noopener" class="text-muted-foreground hover:text-ink">Profile ↗</a></p>}
+  </header>
+
+  <div class="grid gap-10 pt-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
+    <div class="min-w-0 space-y-12">
+      <section aria-label="In numbers" class="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-4">
+        {tiles.map((t) => <div class="bg-panel p-4"><p class="font-heading text-3xl font-semibold text-white">{t.v}</p><p class={`mt-1 ${mono} text-muted-foreground`}>{t.l}</p></div>)}
+      </section>
+
+      {cves.length > 0 && (
+        <section aria-labelledby="cves-h">
+          <h2 id="cves-h" class="border-b border-line pb-2 font-heading text-3xl">CVEs</h2>
+          <CveTable items={cves} />
+        </section>
+      )}
+
+      <section aria-labelledby="stories-h">
+        <h2 id="stories-h" class="mb-3 font-heading text-3xl">Every story</h2>
+        <StoryList items={items} />
+      </section>
+
+      <section aria-labelledby="faq-h">
+        <h2 id="faq-h" class="border-b border-line pb-2 font-heading text-3xl">Questions people ask</h2>
+        <dl class="divide-y divide-border">
+          {faq.map((f) => <div class="py-5"><dt class="font-medium">{f.q}</dt><dd class="mt-2 max-w-prose leading-relaxed text-muted-foreground">{f.a}</dd></div>)}
+        </dl>
+      </section>
+    </div>
+
+    <aside class="space-y-8 lg:sticky lg:top-6 lg:self-start">
+      {related.length > 0 && (
+        <div>
+          <p class={`${mono} text-muted-foreground`}>{relatedLabel}</p>
+          <ul class="mt-2 space-y-1 text-sm">
+            {related.map((r) => <li class="flex justify-between gap-3">{r.href ? <a href={u(r.href)} class={link}>{r.name}</a> : <span>{r.name}</span>}<span class="font-mono text-[11px] text-muted-foreground">{r.count}</span></li>)}
+          </ul>
+        </div>
+      )}
+      {products.length > 0 && (
+        <div>
+          <p class={`${mono} text-muted-foreground`}>Products</p>
+          <ul class="mt-2 space-y-1 text-sm">
+            {products.map((p) => <li class="flex justify-between gap-3"><a href={u(`/products/${p.product.slug}/`)} class={link}>{p.product.name}</a><span class="font-mono text-[11px] text-muted-foreground">{p.count}</span></li>)}
+          </ul>
+        </div>
+      )}
+      <ShareBar url={abs(path)} title={title} context={answer} ask={false} />
+      <p class={mono}><a href={u(index.href)} class="text-muted-foreground hover:text-acid">All {index.label.toLowerCase()} →</a></p>
+    </aside>
+  </div>
+</Base>

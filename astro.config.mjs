@@ -8,6 +8,8 @@ import { readFileSync } from "node:fs";
 // lastmod per story page from the feed, so crawlers re-fetch only what changed.
 const feedData = JSON.parse(readFileSync(new URL("./src/data/items.json", import.meta.url), "utf8"));
 const lastmod = new Map(feedData.items.map((i) => [`/items/${i.id}/`, i.publishDate]));
+// A CVE page is built from its story, so it changes when the story does.
+for (const i of feedData.items) if (i.cve && !(lastmod.get(`/cve/${i.cve}/`) > i.publishDate)) lastmod.set(`/cve/${i.cve}/`, i.publishDate);
 
 // One variable decides where the site lives. On a custom domain it is just the
 // origin; on a GitHub Pages project site it carries the repo path, which

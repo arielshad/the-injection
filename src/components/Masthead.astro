@@ -51,7 +51,7 @@ const sections = [
                 </li>
               ))}
               <li><a href={u("/tools/")} class:list={["block py-4 text-[17px] font-medium", path === "/tools/" ? "text-acid" : "text-ink"]}>Open-source tools directory</a></li>
-              {[["/week/", "Weekly digests"], ["/products/", "Security by product"], ["/learn/", "AI security glossary"], ["/stats/", "AI Security Index"], ["/log/", "Sweep log"]].map(([href, label]) => (
+              {[["/week/", "Weekly digests"], ["/products/", "Security by product"], ["/cve/", "CVE index"], ["/researchers/", "Researchers"], ["/publishers/", "Publishers"], ["/learn/", "AI security glossary"], ["/stats/", "AI Security Index"], ["/log/", "Sweep log"]].map(([href, label]) => (
                 <li><a href={u(href)} class:list={["block py-4 text-[17px] font-medium", path.startsWith(href) ? "text-acid" : "text-ink"]}>{label}</a></li>
               ))}
               <li><a href={u("/exposure/")} class:list={["block py-4 text-[17px] font-medium", path === "/exposure/" ? "text-acid" : "text-ink"]}>Exposure by ecosystem</a></li>

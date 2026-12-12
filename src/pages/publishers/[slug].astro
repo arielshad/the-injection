@@ -1,0 +1,49 @@
+---
+/** One publisher: every story whose primary source it put out, its CVEs and the researchers it credits. */
+import EntityHub from "@/components/EntityHub.astro";
+import { publisherHubs, researcherPath, type EntityHub as Hub } from "@/lib/entities";
+import { CATEGORY_META } from "@/data/categories";
+import { SITE, abs } from "@/site";
+import { fmtDate } from "@/lib/slim";
+
+export function getStaticPaths() {
+  return publisherHubs().map((hub) => ({ params: { slug: hub.slug }, props: { hub } }));
+}
+
+interface Props { hub: Hub }
+const { slug, name, items } = Astro.props.hub;
+const path = `/publishers/${slug}/`;
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const serious = items.filter((i) => i.severity === "critical" || i.severity === "high").length;
+const cves = items.filter((i) => i.cve);
+const first = items[items.length - 1];
+const latest = items[0];
+const byCat = Object.entries(items.reduce<Record<string, number>>((m, i) => ((m[i.categories[0]] = (m[i.categories[0]] ?? 0) + 1), m), {})).sort((a, b) => b[1] - a[1]);
+const catList = byCat.map(([c, n]) => `${CATEGORY_META[c as keyof typeof CATEGORY_META].label.toLowerCase()} ${n}`).join(", ");
+
+const credited = new Map<string, number>();
+for (const it of items) for (const c of new Set(it.credits.map((c) => c.name))) if (c !== name) credited.set(c, (credited.get(c) ?? 0) + 1);
+const related = [...credited.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12).map(([n, count]) => ({ name: n, href: researcherPath(n), count }));
+
+const answer = `${name} is the source of ${plural(items.length, "AI security story", "AI security stories")} on ${SITE.name} since ${fmtDate(first.date)} (${catList})${serious ? `, ${serious} rated high or critical` : ""}${cves.length ? `, ${cves.length} with a CVE` : ""}. The most recent, disclosed ${fmtDate(latest.date)}, is "${latest.title}".`;
+const faq = [
+  { q: `What has ${name} disclosed about AI security?`, a: answer },
+  { q: `What is the latest from ${name}?`, a: `"${latest.title}", disclosed ${fmtDate(latest.date)}. ${latest.summary}` },
+  ...(related.length ? [{ q: `Which researchers does ${name} credit?`, a: `Stories from ${name} on ${SITE.name} most often credit ${related.slice(0, 5).map((r) => r.name).join(", ")}.` }] : []),
+];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `${name}: AI security disclosures`,
+    description: answer,
+    url: abs(path),
+    isPartOf: { "@id": abs("/#website") },
+    about: { "@type": "Organization", name },
+    dateModified: items.map((i) => i.publishDate).sort().pop(),
+    mainEntity: { "@type": "ItemList", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/items/${it.id}/`), name: it.title })) },
+  },
+];
+---
+
+<EntityHub kind="publisher" name={name} path={path} kicker="Publisher" title={`${name}: AI security research and disclosures`} answer={answer} items={items} related={related} relatedLabel="Researchers credited" faq={faq} jsonLd={jsonLd} />
