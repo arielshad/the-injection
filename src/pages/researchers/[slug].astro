@@ -1,0 +1,54 @@
+---
+/** One credited researcher or team: every story that credits them, with their CVEs. */
+import EntityHub from "@/components/EntityHub.astro";
+import { researcherHubs, publisherPath, type ResearcherHub } from "@/lib/entities";
+import { SITE, abs } from "@/site";
+import { fmtDate } from "@/lib/slim";
+
+export function getStaticPaths() {
+  return researcherHubs().map((hub) => ({ params: { slug: hub.slug }, props: { hub } }));
+}
+
+interface Props { hub: ResearcherHub }
+const { slug, name, items, url, orgs, isOrg } = Astro.props.hub;
+const path = `/researchers/${slug}/`;
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const serious = items.filter((i) => i.severity === "critical" || i.severity === "high").length;
+const cves = items.filter((i) => i.cve);
+const first = items[items.length - 1];
+const latest = items[0];
+
+const pubs = new Map<string, number>();
+for (const it of items) pubs.set(it.org, (pubs.get(it.org) ?? 0) + 1);
+const related = [...pubs.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12).map(([n, count]) => ({ name: n, href: publisherPath(n), count }));
+
+const answer = `${name}${orgs.length ? ` (${orgs.slice(0, 2).join(", ")})` : ""} is credited on ${plural(items.length, "AI security story", "AI security stories")} on ${SITE.name} since ${fmtDate(first.date)}${serious ? `, ${serious} rated high or critical` : ""}${cves.length ? `, including ${cves.slice(0, 3).map((i) => i.cve).join(", ")}` : ""}. The most recent, disclosed ${fmtDate(latest.date)}, is "${latest.title}".`;
+const faq = [
+  { q: `What AI security research is ${name} known for?`, a: answer },
+  ...(cves.length ? [{ q: `Which CVEs is ${name} credited with?`, a: `${SITE.name} credits ${name} on ${plural(cves.length, "story", "stories")} with a CVE: ${cves.map((i) => `${i.cve}${i.cvss !== undefined ? ` (CVSS ${i.cvss})` : ""}`).join(", ")}.` }] : []),
+  { q: `Where does ${name} publish?`, a: `Stories crediting ${name} came from ${related.map((r) => `${r.name} (${r.count})`).join(", ")}.` },
+];
+const entity = {
+  "@type": isOrg ? "Organization" : "Person",
+  "@id": abs(`${path}#entity`),
+  name,
+  url: abs(path),
+  ...(url ? { sameAs: [url] } : {}),
+  ...(!isOrg && orgs.length ? { affiliation: orgs.slice(0, 3).map((o) => ({ "@type": "Organization", name: o })) } : {}),
+};
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    name: `${name}: AI security research`,
+    description: answer,
+    url: abs(path),
+    isPartOf: { "@id": abs("/#website") },
+    dateModified: items.map((i) => i.publishDate).sort().pop(),
+    mainEntity: entity,
+    hasPart: items.map((it) => ({ "@type": "NewsArticle", "@id": abs(`/items/${it.id}/#article`), headline: it.title, url: abs(`/items/${it.id}/`), datePublished: it.publishDate })),
+  },
+];
+---
+
+<EntityHub kind="researcher" name={name} path={path} kicker={isOrg ? "Team" : "Researcher"} title={`${name}: AI security research`} answer={answer} items={items} related={related} relatedLabel="Published by" profile={url} faq={faq} jsonLd={jsonLd} />

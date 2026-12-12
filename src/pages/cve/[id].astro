@@ -1,0 +1,199 @@
+---
+/**
+ * One CVE: what it is, how bad, what it affects, what to do, who found it,
+ * and every story that covers or mentions it. Built from the story whose
+ * primary CVE this is; nothing here is written by hand.
+ */
+import Base from "@/layouts/Base.astro";
+import StoryList from "@/components/StoryList.astro";
+import ShareBar from "@/components/ShareBar.astro";
+import { cveHubs, kevLink, publisherPath, researcherPath, cvePath, type CveHub } from "@/lib/entities";
+import { productLinks, productsOf } from "@/lib/hubs";
+import { updatedAt, allItems } from "@/data/feed";
+import { SEVERITY_META } from "@/data/categories";
+import { OG_HEIGHT, OG_WIDTH, itemCardAlt } from "@/lib/og";
+import { SITE, abs, u } from "@/site";
+import { fmtDate } from "@/lib/slim";
+
+export function getStaticPaths() {
+  return cveHubs().map((hub) => ({ params: { id: hub.id }, props: { hub } }));
+}
+
+interface Props { hub: CveHub }
+const { id, items, mentions } = Astro.props.hub;
+const item = items[0];
+const path = `/cve/${id}/`;
+const sev = SEVERITY_META[item.severity].label;
+const affects = item.affected ?? [];
+const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+const kev = kevLink(items);
+const fixFact = (item.quickFacts ?? []).find((f) => /\b(fix|fixed|patch|patched|upgrade)\b/i.test(f.label));
+
+const answer = `${id} is a vulnerability${affects.length ? ` in ${list(affects.slice(0, 3))}` : ""}${item.cvss !== undefined ? ` with a CVSS score of ${item.cvss}` : ""}, disclosed ${fmtDate(item.date)} by ${item.org}. ${SITE.name} rates it ${sev.toLowerCase()} severity. ${item.summary}`;
+
+const credits = item.credits.map((c) => ({ ...c, href: researcherPath(c.name) }));
+const facts: { label: string; value: string; href?: string; external?: boolean }[] = [
+  { label: "CVE ID", value: id },
+  ...(item.cvss !== undefined ? [{ label: "CVSS", value: String(item.cvss) }] : []),
+  { label: "Severity", value: `${sev} (${SITE.name} rating)` },
+  ...(affects.length ? [{ label: "Affects", value: affects.join(", ") }] : []),
+  { label: "Disclosed", value: fmtDate(item.date) },
+  { label: "Published by", value: item.org, href: publisherPath(item.org) },
+  ...(kev ? [{ label: "Known exploited", value: "Listed in CISA's KEV catalog", href: kev.url, external: true }] : []),
+  ...(fixFact ? [{ label: fixFact.label, value: fixFact.value }] : []),
+];
+
+// Other CVE pages for the same products, so a reader checking one flaw finds the rest.
+const mine = new Set(productsOf(item).map((p) => p.slug));
+const related = mine.size
+  ? allItems().filter((i) => i.cve && i.cve !== id && cvePath(i.cve) && productsOf(i).some((p) => mine.has(p.slug))).slice(0, 8)
+  : [];
+const products = productLinks(item);
+
+const faq = [
+  { q: `What is ${id}?`, a: answer },
+  ...(item.explainer.whatToDo ? [{ q: `How do I fix ${id}?`, a: item.explainer.whatToDo }] : []),
+  { q: `Who is affected by ${id}?`, a: item.explainer.whoIsAffected },
+  ...(kev ? [{ q: `Is ${id} exploited in the wild?`, a: `Yes. ${id} is listed in CISA's Known Exploited Vulnerabilities catalog, which CISA keeps for flaws with evidence of active exploitation. The story's sources link CISA's listing.` }] : []),
+  ...(credits.length ? [{ q: `Who found ${id}?`, a: `${SITE.name} credits ${list(credits.map((c) => (c.org && c.org !== c.name ? `${c.name} (${c.org})` : c.name)))}, as named in the original disclosure by ${item.org}.` }] : []),
+];
+
+const lookups = [
+  { label: "NVD", url: `https://nvd.nist.gov/vuln/detail/${id}` },
+  { label: "CVE.org", url: `https://www.cve.org/CVERecord?id=${id}` },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": abs(path),
+    name: `${id}: ${item.title}`,
+    description: answer,
+    url: abs(path),
+    inLanguage: SITE.locale,
+    isPartOf: { "@id": abs("/#website") },
+    publisher: { "@id": abs("/#org") },
+    datePublished: item.publishDate,
+    dateModified: updatedAt(item),
+    about: { "@type": "DefinedTerm", name: id, termCode: id, inDefinedTermSet: "https://www.cve.org/", sameAs: lookups.map((l) => l.url) },
+    mainEntity: { "@id": abs(`/items/${item.id}/#article`) },
+    relatedLink: [abs(`/items/${item.id}/`), ...mentions.map((m) => abs(`/items/${m.id}/`))],
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["#in-short"] },
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE.name, item: abs("/") },
+      { "@type": "ListItem", position: 2, name: "CVEs", item: abs("/cve/") },
+      { "@type": "ListItem", position: 3, name: id, item: abs(path) },
+    ],
+  },
+];
+const card = { path: `/og/${item.id}.png`, alt: itemCardAlt(item), width: OG_WIDTH, height: OG_HEIGHT };
+const mono = "font-mono text-[10.5px] uppercase tracking-[0.06em]";
+const h2 = "border-b border-line pb-2 font-heading text-3xl";
+const link = "underline decoration-ink/30 underline-offset-2 hover:decoration-acid";
+---
+
+<Base
+  title={`${id}${item.cvss !== undefined ? ` (CVSS ${item.cvss})` : ""}: ${affects[0] ?? item.org} vulnerability`}
+  description={answer}
+  path={path}
+  image={card}
+  socialTitle={`${id}: ${item.title}`}
+  labels={[{ label: "Severity", data: `${sev}${item.cvss !== undefined ? ` · CVSS ${item.cvss}` : ""}` }, { label: "Disclosed", data: fmtDate(item.date) }]}
+  jsonLd={jsonLd}
+>
+  <nav aria-label="Breadcrumb" class={`pt-6 ${mono} text-muted-foreground`}><a href={u("/cve/")} class="hover:text-ink">CVEs</a> <span class="mx-1.5">/</span> {id.split("-")[1]}</nav>
+  <header class="border-b border-line pb-8 pt-4" style={`--sev:var(--sev-${item.severity})`}>
+    <h1 class="font-mono text-[clamp(30px,4.4vw,56px)] font-semibold leading-none tracking-tight text-white">{id}</h1>
+    <p class="mt-4 max-w-3xl font-heading text-2xl leading-snug text-ink/90">{item.title}</p>
+    <section id="in-short" aria-labelledby="in-short-h" class="mt-6 max-w-3xl border-l-2 border-acid pl-4">
+      <h2 id="in-short-h" class="font-mono text-[11px] uppercase tracking-wider text-acid">In short</h2>
+      <p class="mt-2 text-[16px] leading-relaxed">{answer}</p>
+    </section>
+  </header>
+
+  <div class="grid gap-10 pt-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
+    <div class="min-w-0 space-y-12">
+      <section id="key-facts" aria-labelledby="key-facts-h" class="rounded-md border border-line bg-card">
+        <h2 id="key-facts-h" class="border-b border-line px-4 py-2 font-mono text-[11px] uppercase tracking-wider">Key facts</h2>
+        <table class="w-full text-left text-sm">
+          <tbody class="divide-y divide-border">
+            {facts.map((f) => (
+              <tr>
+                <th scope="row" class="w-[9.5rem] px-4 py-2.5 align-top font-normal text-muted-foreground">{f.label}</th>
+                <td class="px-4 py-2.5 font-medium [overflow-wrap:anywhere]">{f.href ? <a href={f.external ? f.href : u(f.href)} rel={f.external ? "noopener" : undefined} class={link}>{f.value}{f.external && " ↗"}</a> : f.value}</td>
+              </tr>
+            ))}
+            {credits.length > 0 && (
+              <tr>
+                <th scope="row" class="w-[9.5rem] px-4 py-2.5 align-top font-normal text-muted-foreground">Found by</th>
+                <td class="px-4 py-2.5 font-medium">
+                  {credits.map((c, i) => <>{i > 0 && ", "}{c.href ? <a href={u(c.href)} class={link}>{c.name}</a> : c.name}{c.org && c.org !== c.name && <span class="font-normal text-muted-foreground"> ({c.org})</span>}</>)}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+        <a href={u(`/items/${item.id}/`)} class="block border-t border-line bg-acid px-4 py-2.5 text-center font-mono text-[11px] uppercase tracking-wider text-black hover:bg-white">Read the full story →</a>
+      </section>
+
+      <section id="what-to-do" aria-labelledby="what-to-do-h">
+        <h2 id="what-to-do-h" class={h2}>What should you do?</h2>
+        <p class="mt-4 max-w-prose text-[17px] leading-relaxed">{item.explainer.whatToDo ?? "The original disclosure does not list a fix or a workaround yet. Follow the story for updates."}</p>
+        <h3 class="mt-8 font-heading text-xl">Who is affected?</h3>
+        <p class="mt-2 max-w-prose leading-relaxed text-muted-foreground">{item.explainer.whoIsAffected}</p>
+      </section>
+
+      <section id="sources" aria-labelledby="sources-h">
+        <h2 id="sources-h" class={h2}>Sources</h2>
+        <ul class="mt-4 space-y-2 text-[15px]">
+          <li><a href={item.url} rel="noopener" class={link}>Original disclosure by {item.org} ↗</a></li>
+          {item.links.filter((l) => l.url !== item.url).map((l) => <li><a href={l.url} rel="noopener" class={link}>{l.label} ↗</a></li>)}
+        </ul>
+        <p class={`mt-5 ${mono} text-muted-foreground`}>
+          Look it up: {lookups.map((l, i) => <>{i > 0 && " · "}<a href={l.url} rel="noopener" class="hover:text-ink">{l.label} ↗</a></>)}
+        </p>
+      </section>
+
+      {mentions.length > 0 && (
+        <section aria-labelledby="mentions-h">
+          <h2 id="mentions-h" class="mb-3 font-heading text-3xl">Also mentioned in</h2>
+          <StoryList items={mentions} summaries={false} />
+        </section>
+      )}
+
+      <section aria-labelledby="faq-h">
+        <h2 id="faq-h" class={h2}>Questions people ask</h2>
+        <dl class="divide-y divide-border">
+          {faq.map((f) => <div class="py-5"><dt class="font-medium">{f.q}</dt><dd class="mt-2 max-w-prose leading-relaxed text-muted-foreground">{f.a}</dd></div>)}
+        </dl>
+      </section>
+    </div>
+
+    <aside class="space-y-8 lg:sticky lg:top-6 lg:self-start">
+      {products.length > 0 && (
+        <div>
+          <p class={`${mono} text-muted-foreground`}>Product history</p>
+          <ul class="mt-2 space-y-1 text-sm">
+            {products.map((p) => <li><a href={u(`/products/${p.slug}/`)} class={link}>{p.name} security</a></li>)}
+          </ul>
+        </div>
+      )}
+      {related.length > 0 && (
+        <div>
+          <p class={`${mono} text-muted-foreground`}>Other CVEs in {products[0]?.name ?? "the same products"}</p>
+          <ul class="mt-2 space-y-1.5 text-sm">
+            {related.map((r) => <li><a href={u(cvePath(r.cve)!)} class={`font-mono text-[12px] ${link}`}>{r.cve}</a><span class="text-muted-foreground">{r.cvss !== undefined && ` · ${r.cvss}`}</span></li>)}
+          </ul>
+        </div>
+      )}
+      <ShareBar url={abs(path)} title={`${id}: ${item.title}`} context={`${id}, ${sev.toLowerCase()} severity${item.cvss !== undefined ? `, CVSS ${item.cvss}` : ""}. Affects: ${affects.slice(0, 4).join(", ") || item.org}.`} question={`Am I affected by ${id}, and what exactly should I do about it?`} />
+      <p class={mono}><a href={u("/cve/")} class="text-muted-foreground hover:text-acid">All CVEs →</a></p>
+    </aside>
+  </div>
+</Base>

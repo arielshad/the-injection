@@ -17,6 +17,7 @@ import ShareBar from "@/components/ShareBar.astro";
 import { isTopicTag } from "@/data/tags";
 import { GLOSSARY, whatIs } from "@/data/glossary";
 import { isoWeek, productLinks, weekOf } from "@/lib/hubs";
+import { cvePath, isTeam, publisherPath, researcherPath } from "@/lib/entities";
 
 export function getStaticPaths() {
   return allItems().map((item) => ({ params: { id: item.id }, props: { item } }));
@@ -42,11 +43,11 @@ const published = item.publishDate;
 const modified = updatedAt(item);
 const wasUpdated = modified.slice(0, 10) !== published.slice(0, 10);
 
-const facts = [
+const facts: { label: string; value: string; href?: string }[] = [
   { label: "Severity", value: SEVERITY_META[item.severity].label },
   { label: "Disclosed", value: fmtDate(item.date) },
-  { label: "Published by", value: item.org },
-  ...(item.cve ? [{ label: "CVE", value: item.cve }] : []),
+  { label: "Published by", value: item.org, href: publisherPath(item.org) },
+  ...(item.cve ? [{ label: "CVE", value: item.cve, href: cvePath(item.cve) }] : []),
   ...(item.cvss !== undefined ? [{ label: "CVSS", value: String(item.cvss) }] : []),
   ...(item.affected?.length ? [{ label: "Affects", value: item.affected.join(", ") }] : []),
 ];
@@ -60,7 +61,6 @@ const askContext = `${SEVERITY_META[item.severity].label}-severity ${primary.lab
 const tagHref = (t: string) => (isTopicTag(t) ? u(`/learn/${t}/`) : u(`/?q=${encodeURIComponent(t)}`));
 
 /** Credits that name a team or company rather than a person. */
-const isTeam = (name: string) => /\b(team|lab|labs|research|security|inc|group|institute|university|project)\b/i.test(name);
 
 const card = { path: `/og/${item.id}.png`, alt: itemCardAlt(item), width: OG_WIDTH, height: OG_HEIGHT };
 
@@ -89,7 +89,8 @@ const article = {
     "@type": isTeam(c.name) ? "Organization" : "Person",
     name: c.name,
     ...(c.org && !isTeam(c.name) ? { affiliation: { "@type": "Organization", name: c.org } } : {}),
-    ...(c.url ? { url: c.url } : {}),
+    ...(researcherPath(c.name) ? { url: abs(researcherPath(c.name)!) } : c.url ? { url: c.url } : {}),
+    ...(researcherPath(c.name) && c.url ? { sameAs: [c.url] } : {}),
   })),
   publisher: { "@id": abs("/#org") },
   isBasedOn: item.url,
@@ -166,11 +167,11 @@ const faqLd = item.faq?.length
         <h1 class="mt-5 font-heading text-[clamp(34px,4.6vw,60px)] font-semibold leading-[1.0] text-white">{item.title}</h1>
         <p id="tagline" class="mt-5 text-xl leading-relaxed text-ink/80">{item.explainer.tagline}</p>
         <p class="mt-6 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-          Disclosed <time datetime={item.date}>{fmtDate(item.date)}</time> · {item.org} · Research by{" "}
+          Disclosed <time datetime={item.date}>{fmtDate(item.date)}</time> · {publisherPath(item.org) ? <a href={u(publisherPath(item.org)!)} class="text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink">{item.org}</a> : item.org} · Research by{" "}
           {item.credits.map((c, i) => (
             <>
               {i > 0 && ", "}
-              {c.url ? <a href={c.url} rel="noopener" class="text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink">{c.name}</a> : <span class="text-ink">{c.name}</span>}
+              {researcherPath(c.name) ? <a href={u(researcherPath(c.name)!)} class="text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink">{c.name}</a> : c.url ? <a href={c.url} rel="noopener" class="text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink">{c.name}</a> : <span class="text-ink">{c.name}</span>}
               {c.org && c.org !== item.org && <span> ({c.org})</span>}
             </>
           ))}
@@ -204,7 +205,7 @@ const faqLd = item.faq?.length
             {facts.map((f) => (
               <tr>
                 <th scope="row" class="w-[9.5rem] px-4 py-2.5 align-top font-normal text-muted-foreground">{f.label}</th>
-                <td class="px-4 py-2.5 font-medium [overflow-wrap:anywhere]">{f.value}</td>
+                <td class="px-4 py-2.5 font-medium [overflow-wrap:anywhere]">{f.href ? <a href={u(f.href)} class="underline decoration-ink/30 underline-offset-2 hover:decoration-acid">{f.value}</a> : f.value}</td>
               </tr>
             ))}
           </tbody>
