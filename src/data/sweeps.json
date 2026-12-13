@@ -23992,6 +23992,86 @@
         "talk-scan.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261213t103035z",
+      "timestamp": "2026-12-13T10:30:35.273Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories and the advisories API, NVD-sourced MCP advisories, MSRC and the Microsoft Security blog, CISA KEV, Anthropic, OpenAI, AISI, OWASP GenAI, AIR Security, Zenity Labs, Check Point, Unit 42, Trail of Bits, StepSecurity, Socket, JFrog, HiddenLayer, ReversingLabs, NCC Group, Lakera, Invariant Labs, Embrace The Red, Simon Willison, Hugging Face (blog, posts, model hub), paper-scan (51 arXiv candidates, none with two signals), repo-scan (7 candidates, 13 queries), GitHub trending, talk-scan (39 videos) and Hacker News. One item qualified: PostHog's 11 December incident report, where a bug in its MCP server began a chain that took 329 customer AI provider keys. Several in-window GitHub advisory entries for MCP servers (CircleCI, FrontMCP, deja-vu) were dropped because the original repository advisories were published in July and August 2026 and only the CVE and database records are new.",
+      "counts": {
+        "added": 1,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "posthog-mcp-server-ai-key-theft",
+          "title": "PostHog: an MCP server bug started a chain that took 329 AI keys",
+          "category": "incident",
+          "severity": "high",
+          "note": "PostHog's own 11 December report confirms a real, contained intrusion that began at its hosted MCP server and ended in theft of 329 customer AI provider keys, and customers who stored keys in AI Observability must rotate them themselves."
+        }
+      ],
+      "updated": [
+        {
+          "id": "searchlight-nemesiis",
+          "title": "NemesIIS: pre-auth code execution in IIS, found with OpenAI's models",
+          "note": "Microsoft shipped an out-of-band Windows update on 10 December 2026 for CVE-2026-105519, a separate exploited IIS flaw, and says the 8 December .NET Framework package does not contain that fix, so the item's fix advice was incomplete. CISA added CVE-2026-105519 to its Known Exploited Vulnerabilities catalog on 10 December with a 13 December 2026 due date."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "api.github.com advisories",
+        "github.com/trending (daily and weekly)",
+        "repo-scan.json",
+        "paper-scan (arXiv + Hugging Face Daily Papers)",
+        "talk-scan (YouTube conference and security channels)",
+        "arXiv",
+        "Hacker News front page and Algolia API",
+        "MSRC blog and Security Update Guide CVRF API",
+        "Microsoft Security blog",
+        "CISA Known Exploited Vulnerabilities catalog",
+        "anthropic.com/news",
+        "openai.com/index",
+        "aisi.gov.uk",
+        "genai.owasp.org",
+        "air.security/blog",
+        "labs.zenity.io",
+        "research.checkpoint.com",
+        "unit42.paloaltonetworks.com",
+        "blog.trailofbits.com",
+        "stepsecurity.io/blog",
+        "socket.dev/blog",
+        "jfrog.com/blog",
+        "hiddenlayer.com/innovation-hub",
+        "reversinglabs.com/blog",
+        "nccgroup.com/research-blog",
+        "lakera.ai/blog",
+        "invariantlabs.ai/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "huggingface.co/posts",
+        "huggingface.co/models",
+        "adversa.ai/blog",
+        "cyera.com/research",
+        "posthog.com",
+        "npm registry"
+      ],
+      "windowDays": 7
     }
   ]
 }

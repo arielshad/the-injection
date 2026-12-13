@@ -1,7 +1,107 @@
 {
-  "generatedAt": "2026-12-12T23:39:17.011Z",
+  "generatedAt": "2026-12-13T10:30:35.273Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "posthog-mcp-server-ai-key-theft",
+      "categories": [
+        "incident"
+      ],
+      "title": "PostHog: an MCP server bug started a chain that took 329 AI keys",
+      "org": "PostHog",
+      "date": "2026-12-11",
+      "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "summary": "PostHog says an attacker chained a bug in its MCP server into internal services from 6 to 8 December 2026 and took 329 AI provider keys. Customers who stored keys in AI Observability must replace them: PostHog cannot revoke them.",
+      "severity": "high",
+      "tags": [
+        "credential-theft",
+        "data-exfiltration",
+        "mcp",
+        "agent-security",
+        "posthog"
+      ],
+      "affected": [
+        "PostHog",
+        "PostHog MCP Server"
+      ],
+      "credits": [
+        {
+          "name": "PostHog security team",
+          "org": "PostHog"
+        }
+      ],
+      "explainer": {
+        "tagline": "PostHog reports an attacker used a bug in its hosted MCP server as the first step into internal systems and took 329 AI provider keys.",
+        "whatHappened": "PostHog's security team published a full account on 11 December 2026 of an attack that ran from 6 to 8 December 2026. The attacker was after AI provider keys, took 329 of them, and viewed the names and email addresses of 321 customers. PostHog says an AI-driven log investigation tool raised the alert, and that it found no evidence that analytics events or session recordings were downloaded.",
+        "howItWorks": "The chain began with a bug in PostHog's MCP server that let the attacker send requests to internal services, which PostHog does not describe in further detail. Those requests read internal metrics and logs, which led to a deprecated internal endpoint carrying a SQL injection bug, used to run 32 queries against the US database. A separate flaw in validation logic then raised the attacker's own account access level, which opened PostHog's internal project and a data warehouse server. On that server the attacker searched 14 days of query logs and internal AI traces for secrets, ran commands and read settings and credentials.",
+        "whoIsAffected": "Fewer than 0.5% of PostHog organizations were affected. PostHog emailed 760 people whose projects had sent an exposed key to PostHog, giving the provider and the last four characters of each key, and 2,365 owners and admins of organizations that had saved AI provider keys in AI Observability settings. Keys reached PostHog in plain text through LLM traces, AI chats and SQL queries.",
+        "whatToDo": "Replace any AI provider key stored in PostHog AI Observability settings, because PostHog says it cannot revoke those keys itself. Follow the steps in any email PostHog sent, review and delete unused personal API keys, and remove organization members and connected services you no longer use. PostHog also advises keeping secrets out of prompts, events and traces."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "PostHog US and EU cloud, under 0.5% of organizations"
+        },
+        {
+          "label": "Keys taken",
+          "value": "329 AI provider keys: 250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI"
+        },
+        {
+          "label": "Entry point",
+          "value": "A bug in PostHog's MCP server, used to send requests to internal services"
+        },
+        {
+          "label": "Attack window",
+          "value": "6 December 2026 19:35 UTC to 8 December 2026 05:56 UTC"
+        },
+        {
+          "label": "Disclosed",
+          "value": "11 December 2026"
+        },
+        {
+          "label": "Found by",
+          "value": "An AI-driven log investigation tool, per PostHog"
+        },
+        {
+          "label": "Status",
+          "value": "Contained on 8 December 2026; PostHog worked with each provider to revoke the exposed inference keys"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need to rotate my AI provider keys after the PostHog attack?",
+          "a": "Customers who saved AI provider keys in PostHog's AI Observability settings must replace those keys themselves, because PostHog says it cannot revoke them. PostHog emailed 2,365 owners and admins in that group, and separately emailed 760 people whose projects had sent a key to PostHog in plain text. PostHog worked with each provider to revoke the 329 inference keys it knows were taken."
+        },
+        {
+          "q": "Was PostHog product data such as session recordings taken?",
+          "a": "PostHog says there is no evidence that analytics events, session recordings or other product data were downloaded. The attacker viewed names and email addresses for 321 customers, which PostHog says contained no secrets. PostHog also notes that its logs do not capture every action, so it treats data it cannot rule out, including encrypted keys in AI Observability settings, as exposed."
+        },
+        {
+          "q": "How did PostHog stop the attack?",
+          "a": "PostHog limited elevated account access, closed the deprecated endpoint, blocked its MCP server from reaching internal systems and cut internet connections to its data warehouse servers on 8 December 2026. PostHog then signed out every user in the US and EU, revoked connected app tokens, and changed server passwords. The attacker's final attempts with old credentials failed."
+        },
+        {
+          "q": "What is PostHog changing to prevent a repeat?",
+          "a": "PostHog says it now strips keys and passwords from AI events before storage, redacting LLM traces, scrubbing query logs and masking secrets in internal settings. PostHog has moved to default-deny internal networking, so each service reaches only the systems it needs, and gave each internal service a database credential limited to the tables it uses. Feature work is paused while engineers harden systems."
+        }
+      ],
+      "links": [
+        {
+          "label": "PostHog Incident Report",
+          "url": "https://posthog.com/blog/posthog-attack-dec-2026"
+        },
+        {
+          "label": "PostHog MCP Docs",
+          "url": "https://posthog.com/docs/model-context-protocol"
+        }
+      ],
+      "image": {
+        "url": "https://res.cloudinary.com/dmukukwp6/image/upload/posthog_got_attacked_here_s_what_we_re_doing_about_it_0ab2baaf74.png",
+        "alt": "PostHog cover graphic for its report on the December 2026 attack",
+        "credit": "PostHog"
+      },
+      "publishDate": "2026-12-13T10:30:35.273Z"
+    },
     {
       "id": "owasp-genai-data-security-v2-part-4",
       "categories": [
@@ -2088,7 +2188,7 @@
       "org": "Searchlight Cyber",
       "date": "2026-12-08",
       "url": "https://www.slcyber.io/research/nemesiis",
-      "summary": "NemesIIS is a pre-authentication code execution flaw in Microsoft IIS running ASP.NET Framework, reachable with one HTTP request. Unit 42 reports exploitation in the wild from 9 December 2026. Apply Microsoft's update and reboot.",
+      "summary": "NemesIIS is a pre-authentication code execution flaw in Microsoft IIS running ASP.NET Framework, reachable with one HTTP request. Unit 42 reports exploitation in the wild from 9 December 2026. Apply both Microsoft updates and reboot.",
       "severity": "critical",
       "cve": "CVE-2026-142748",
       "tags": [
@@ -2125,7 +2225,7 @@
         "whatHappened": "Searchlight Cyber published NemesIIS on 8 December 2026, a pre-authentication remote code execution flaw in Microsoft IIS and the ASP.NET Framework. Adam Kues, a security researcher at Searchlight Cyber, found it with the company's research team, and OpenAI says he used Codex and OpenAI's Daybreak models to do it. Searchlight Cyber and OpenAI reported the flaw jointly to Microsoft on 2 December 2026, and OpenAI says CISA was notified.",
         "howItWorks": "The flaw is a chain of logic errors in the platform rather than memory corruption, so one HTTP request is enough to reach it. Searchlight Cyber says no custom ASP.NET application, non-default setting or prior access to the server is needed, and confirmed exploitation on a fresh Windows install with IIS and ASP.NET enabled and the default website configuration unchanged. OpenAI describes the affected code as shared by Exchange Server and SharePoint Server, which is why both products are exposed.",
         "whoIsAffected": "IIS instances running the ASP.NET Framework on Windows Server 2012 through Windows Server 2025 are affected, which Searchlight Cyber describes as all current versions. In OpenAI's lab tests an unauthenticated attacker could run code on an Exchange server, while SharePoint needed an account allowed to add or edit site content. OpenAI says Microsoft's later update indicates the problem reaches beyond those two products.",
-        "whatToDo": "Apply Microsoft's 8 December 2026 .NET Framework security updates and reboot affected servers, which Unit 42 calls the immediate action, and use WAF rules or disable legacy path handling only as temporary cover. Unit 42 also advises auditing web logs for overlong URIs with multi-dot traversal segments, cookieless session tokens and encoded Unicode delimiters aimed at WinSxS paths, noting that exploitation can succeed even when IIS logs an HTTP 500, and watching w3wp.exe for unexpected vbc.exe calls, child shells and unusual file writes."
+        "whatToDo": "Apply Microsoft's 8 December 2026 .NET Framework security updates and reboot affected servers, which Unit 42 calls the immediate action, and use WAF rules or disable legacy path handling only as temporary cover. Microsoft released a second, out-of-band Windows update on 10 December 2026 for a separate exploited IIS flaw, CVE-2026-105519, says the 8 December package does not contain that fix, and warns that each server must restart because recycling application pools or restarting IIS is not enough. Unit 42 also advises auditing web logs for overlong URIs with multi-dot traversal segments, cookieless session tokens and encoded Unicode delimiters aimed at WinSxS paths, noting that exploitation can succeed even when IIS logs an HTTP 500, and watching w3wp.exe for unexpected vbc.exe calls, child shells and unusual file writes."
       },
       "quickFacts": [
         {
@@ -2154,13 +2254,13 @@
         },
         {
           "label": "Status",
-          "value": "Microsoft security update available; apply and reboot"
+          "value": "Two updates needed, then a restart: .NET Framework on 8 December and the out-of-band Windows update for CVE-2026-105519 on 10 December"
         }
       ],
       "faq": [
         {
           "q": "Is there a patch for NemesIIS?",
-          "a": "Microsoft shipped .NET Framework security updates for CVE-2026-142748 on 8 December 2026, and Unit 42 advises applying them and rebooting affected servers immediately. Unit 42 says WAF rules or disabling legacy path handling should be treated as temporary cover only, not as a fix. Searchlight Cyber earlier shared mitigation options with Cloudflare and Akamai as a first line of defence."
+          "a": "Microsoft shipped .NET Framework security updates for CVE-2026-142748 on 8 December 2026, and Unit 42 advises applying them and rebooting affected servers immediately. Microsoft released a second, out-of-band Windows update on 10 December for a separate exploited IIS flaw, CVE-2026-105519, and says the 8 December package does not contain that fix, so both updates and a restart are required."
         },
         {
           "q": "Which Windows versions does NemesIIS affect?",
@@ -2191,6 +2291,10 @@
         {
           "label": "Microsoft Advisory",
           "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+        },
+        {
+          "label": "Second IIS Update",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
         },
         {
           "label": "Microsoft Guidance",
