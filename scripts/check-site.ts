@@ -187,6 +187,33 @@ for (const { id, cve } of cveItems) {
   check(ld.some((o) => o["@type"] === "FAQPage") && ld.some((o) => o["@type"] === "BreadcrumbList"), `${p}: FAQPage and BreadcrumbList JSON-LD`);
   check(sm.includes(`/cve/${cve}/</loc><lastmod>`), `${p}: in the sitemap with lastmod`);
 }
+// CISA KEV: KEV-listed CVEs that stories only mention have pages too, every
+// KEV page says so, and /cve/exploited/ lists them all.
+const kevIds = new Set(Object.keys((JSON.parse(readFileSync(new URL("../src/data/kev.json", import.meta.url), "utf8")) as { entries: Record<string, unknown> }).entries));
+const primary = new Set(cveItems.map((i) => i.cve));
+const exploited = existsSync(join(DIST, "cve/exploited/index.html")) ? read("cve/exploited/index.html") : "";
+check(exploited, "cve/exploited/: index exists");
+const cvePages = existsSync(join(DIST, "cve")) ? readdirSync(join(DIST, "cve")).filter((d) => /^CVE-/.test(d)) : [];
+for (const cve of cvePages) {
+  const p = `cve/${cve}/index.html`;
+  const html = read(p);
+  if (kevIds.has(cve)) {
+    check(html.includes("Exploited in the wild · CISA KEV") && html.includes('id="cisa"'), `${p}: shows the CISA KEV listing`);
+    check(exploited.includes(`/cve/${cve}/"`), `cve/exploited/: links ${cve}`);
+  }
+  if (primary.has(cve)) continue;
+  check(kevIds.has(cve), `${p}: a CVE without its own story has a page only when CISA lists it`);
+  check((html.match(/<h1[\s>]/g) ?? []).length === 1 && new RegExp(`<h1[^>]*>${cve}</h1>`).test(html), `${p}: one <h1>, the CVE ID`);
+  check(new RegExp(`<link rel="canonical" href="[^"]*/cve/${cve}/"`).test(html), `${p}: canonical is itself`);
+  check(html.indexOf('id="in-short"') > 0 && html.indexOf('id="in-short"') < html.indexOf('id="key-facts"'), `${p}: in-short before key-facts`);
+  const stories = [...new Set([...html.matchAll(/href="\/items\/([^/"]+)\/"/g)].map((m) => m[1]))];
+  check(stories.length >= 1, `${p}: links at least one story`);
+  for (const id of stories) check(read(`items/${id}/index.html`).includes(`/cve/${cve}/"`), `items/${id}/: links back to /cve/${cve}/`);
+  check(cveIndex.includes(`/cve/${cve}/"`), `cve/: links ${cve}`);
+  check(jsonLd(html).some((o) => o["@type"] === "WebPage" && o.about?.termCode === cve), `${p}: WebPage JSON-LD about the CVE`);
+  check(sm.includes(`/cve/${cve}/</loc><lastmod>`), `${p}: in the sitemap with lastmod`);
+}
+check(sm.includes("/cve/exploited/</loc><lastmod>"), "cve/exploited/: in the sitemap with lastmod");
 for (const kind of ["publishers", "researchers"]) {
   const idx = existsSync(join(DIST, `${kind}/index.html`)) ? read(`${kind}/index.html`) : "";
   hubPage(`${kind}/index.html`, kind);
@@ -205,7 +232,7 @@ for (const kind of ["publishers", "researchers"]) {
     check(kb(p) < 400, `${p}: under 400 KB (got ${kb(p)} KB)`);
   }
 }
-check(llms.includes("/cve/") && llms.includes("/researchers/") && llms.includes("/publishers/"), "llms.txt: lists the CVE, researcher and publisher indexes");
+check(llms.includes("/cve/exploited/") && llms.includes("/researchers/") && llms.includes("/publishers/"), "llms.txt: lists the CVE, researcher and publisher indexes");
 
 // About page states the policies the Organization JSON-LD points at.
 const about = read("about/index.html");

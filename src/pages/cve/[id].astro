@@ -2,12 +2,16 @@
 /**
  * One CVE: what it is, how bad, what it affects, what to do, who found it,
  * and every story that covers or mentions it. Built from the story whose
- * primary CVE this is; nothing here is written by hand.
+ * primary CVE this is, or, for a CVE stories only mention, from CISA's KEV
+ * entry; nothing here is written by hand.
  */
 import Base from "@/layouts/Base.astro";
 import StoryList from "@/components/StoryList.astro";
 import ShareBar from "@/components/ShareBar.astro";
-import { cveHubs, kevLink, publisherPath, researcherPath, cvePath, type CveHub } from "@/lib/entities";
+import { cveHubs, cvePath, kevLink, kevProduct, leadItem, newestPublish, publisherPath, researcherPath, type CveHub } from "@/lib/entities";
+import { kevSources, kevUrl } from "@/data/kev";
+import { hubImage } from "@/lib/hub-cards";
+import type { Item } from "@/data/schema";
 import { productLinks, productsOf } from "@/lib/hubs";
 import { updatedAt, allItems } from "@/data/feed";
 import { SEVERITY_META } from "@/data/categories";
@@ -20,65 +24,101 @@ export function getStaticPaths() {
 }
 
 interface Props { hub: CveHub }
-const { id, items, mentions } = Astro.props.hub;
-const item = items[0];
+const hub = Astro.props.hub;
+const { id, items, mentions, kev } = hub;
 const path = `/cve/${id}/`;
-const sev = SEVERITY_META[item.severity].label;
-const affects = item.affected ?? [];
+/** The story this CVE is the primary subject of. Absent for a KEV-listed CVE that stories only mention. */
+const item = items[0] as Item | undefined;
+const lead = leadItem(hub);
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
-const kev = kevLink(items);
-const fixFact = (item.quickFacts ?? []).find((f) => /\b(fix|fixed|patch|patched|upgrade)\b/i.test(f.label));
+const stories = (n: number) => `${n} ${n === 1 ? "story" : "stories"}`;
+const sev = item ? SEVERITY_META[item.severity].label : undefined;
+const affects = item?.affected ?? [];
+const product = kev ? kevProduct(kev) : undefined;
+const kevAt = kevLink(hub);
+const ransom = kev?.knownRansomwareCampaignUse === "Known";
+const fixFact = (item?.quickFacts ?? []).find((f) => /\b(fix|fixed|patch|patched|upgrade)\b/i.test(f.label));
 
-const answer = `${id} is a vulnerability${affects.length ? ` in ${list(affects.slice(0, 3))}` : ""}${item.cvss !== undefined ? ` with a CVSS score of ${item.cvss}` : ""}, disclosed ${fmtDate(item.date)} by ${item.org}. ${SITE.name} rates it ${sev.toLowerCase()} severity. ${item.summary}`;
+const kevSentence = kev
+  ? `CISA added it to its Known Exploited Vulnerabilities catalog on ${fmtDate(kev.dateAdded)}${ransom ? " and reports its use in ransomware campaigns" : ""}.`
+  : "";
+const answer = item
+  ? `${id} is a vulnerability${affects.length ? ` in ${list(affects.slice(0, 3))}` : ""}${item.cvss !== undefined ? ` with a CVSS score of ${item.cvss}` : ""}, disclosed ${fmtDate(item.date)} by ${item.org}. ${SITE.name} rates it ${sev!.toLowerCase()} severity.${kev ? ` ${kevSentence}` : ""} ${item.summary}`
+  : `${id} is an exploited vulnerability in ${product}. ${kevSentence} ${kev!.shortDescription} It comes up in ${mentions.length === 1 ? `one ${SITE.name} story, "${mentions[0].title}"` : `${stories(mentions.length)} on ${SITE.name}, most recently "${mentions[0].title}"`}.`;
+const subtitle = item ? item.title : kev!.vulnerabilityName;
+const pageTitle = item
+  ? `${id}${item.cvss !== undefined ? ` (CVSS ${item.cvss})` : ""}: ${kev ? "exploited " : ""}${affects[0] ?? item.org} vulnerability`
+  : `${id}: ${kev!.vulnerabilityName} (exploited)`;
 
-const credits = item.credits.map((c) => ({ ...c, href: researcherPath(c.name) }));
+const credits = (item?.credits ?? []).map((c) => ({ ...c, href: researcherPath(c.name) }));
 const facts: { label: string; value: string; href?: string; external?: boolean }[] = [
   { label: "CVE ID", value: id },
-  ...(item.cvss !== undefined ? [{ label: "CVSS", value: String(item.cvss) }] : []),
-  { label: "Severity", value: `${sev} (${SITE.name} rating)` },
-  ...(affects.length ? [{ label: "Affects", value: affects.join(", ") }] : []),
-  { label: "Disclosed", value: fmtDate(item.date) },
-  { label: "Published by", value: item.org, href: publisherPath(item.org) },
-  ...(kev ? [{ label: "Known exploited", value: "Listed in CISA's KEV catalog", href: kev.url, external: true }] : []),
+  ...(item?.cvss !== undefined ? [{ label: "CVSS", value: String(item.cvss) }] : []),
+  ...(sev ? [{ label: "Severity", value: `${sev} (${SITE.name} rating)` }] : []),
+  ...(affects.length ? [{ label: "Affects", value: affects.join(", ") }] : product ? [{ label: "Affects", value: product }] : []),
+  ...(item ? [{ label: "Disclosed", value: fmtDate(item.date) }, { label: "Published by", value: item.org, href: publisherPath(item.org) }] : []),
+  ...(kev
+    ? [
+        { label: "Known exploited", value: `Yes, in CISA's KEV catalog since ${fmtDate(kev.dateAdded)}`, href: kevAt!.url, external: true },
+        { label: "CISA deadline", value: `${fmtDate(kev.dueDate)} (US federal agencies)` },
+        { label: "Ransomware use", value: ransom ? "Known" : "None known to CISA" },
+        ...(kev.cwes?.length ? [{ label: "Weakness", value: kev.cwes.join(", ") }] : []),
+      ]
+    : kevAt
+      ? [{ label: "Known exploited", value: "Listed in CISA's KEV catalog", href: kevAt.url, external: true }]
+      : []),
   ...(fixFact ? [{ label: fixFact.label, value: fixFact.value }] : []),
+  ...(!item ? [{ label: "Our coverage", value: stories(mentions.length) }] : []),
 ];
 
 // Other CVE pages for the same products, so a reader checking one flaw finds the rest.
-const mine = new Set(productsOf(item).map((p) => p.slug));
+const mine = new Set(item ? productsOf(item).map((p) => p.slug) : []);
 const related = mine.size
   ? allItems().filter((i) => i.cve && i.cve !== id && cvePath(i.cve) && productsOf(i).some((p) => mine.has(p.slug))).slice(0, 8)
   : [];
-const products = productLinks(item);
+const products = item ? productLinks(item) : [];
+const otherExploited = kev ? cveHubs().filter((h) => h.kev && h.id !== id).slice(0, 8) : [];
 
+const whatToDo = item?.explainer.whatToDo ?? (kev ? `CISA's required action: ${kev.requiredAction}` : undefined);
 const faq = [
   { q: `What is ${id}?`, a: answer },
-  ...(item.explainer.whatToDo ? [{ q: `How do I fix ${id}?`, a: item.explainer.whatToDo }] : []),
-  { q: `Who is affected by ${id}?`, a: item.explainer.whoIsAffected },
-  ...(kev ? [{ q: `Is ${id} exploited in the wild?`, a: `Yes. ${id} is listed in CISA's Known Exploited Vulnerabilities catalog, which CISA keeps for flaws with evidence of active exploitation. The story's sources link CISA's listing.` }] : []),
-  ...(credits.length ? [{ q: `Who found ${id}?`, a: `${SITE.name} credits ${list(credits.map((c) => (c.org && c.org !== c.name ? `${c.name} (${c.org})` : c.name)))}, as named in the original disclosure by ${item.org}.` }] : []),
+  ...(whatToDo ? [{ q: `How do I fix ${id}?`, a: whatToDo }] : []),
+  ...(item ? [{ q: `Who is affected by ${id}?`, a: item.explainer.whoIsAffected }] : []),
+  ...(kev
+    ? [{ q: `Is ${id} exploited in the wild?`, a: `Yes. CISA added ${id} to its Known Exploited Vulnerabilities catalog on ${fmtDate(kev.dateAdded)}, which it does only with evidence of active exploitation. US federal civilian agencies must fix it by ${fmtDate(kev.dueDate)}.` },
+       { q: `Is ${id} used in ransomware attacks?`, a: ransom ? `Yes. CISA's catalog marks ${id} as known to be used in ransomware campaigns.` : `CISA's catalog does not list any known ransomware use of ${id}. That can change; check the catalog entry.` }]
+    : kevAt
+      ? [{ q: `Is ${id} exploited in the wild?`, a: `Yes. ${id} is listed in CISA's Known Exploited Vulnerabilities catalog, which CISA keeps for flaws with evidence of active exploitation. The story's sources link CISA's listing.` }]
+      : []),
+  ...(!item ? [{ q: `Why does ${SITE.name} cover ${id}?`, a: `${SITE.name} covers AI security. ${id} comes up in ${stories(mentions.length)} here: ${list(mentions.slice(0, 3).map((m) => `"${m.title}"`))}.` }] : []),
+  ...(credits.length ? [{ q: `Who found ${id}?`, a: `${SITE.name} credits ${list(credits.map((c) => (c.org && c.org !== c.name ? `${c.name} (${c.org})` : c.name)))}, as named in the original disclosure by ${item!.org}.` }] : []),
 ];
 
 const lookups = [
+  ...(kev ? [{ label: "CISA KEV", url: kevUrl(id) }] : []),
   { label: "NVD", url: `https://nvd.nist.gov/vuln/detail/${id}` },
   { label: "CVE.org", url: `https://www.cve.org/CVERecord?id=${id}` },
 ];
+const seen = new Set([item?.url, ...(item?.links ?? []).map((l) => l.url), ...lookups.map((l) => l.url)]);
+const cisaSources = kev ? kevSources(kev).filter((url) => !seen.has(url)) : [];
 
+const covering = [...items, ...mentions];
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": abs(path),
-    name: `${id}: ${item.title}`,
+    name: `${id}: ${subtitle}`,
     description: answer,
     url: abs(path),
     inLanguage: SITE.locale,
     isPartOf: { "@id": abs("/#website") },
     publisher: { "@id": abs("/#org") },
-    datePublished: item.publishDate,
-    dateModified: updatedAt(item),
+    datePublished: item?.publishDate ?? covering.map((i) => i.publishDate).sort()[0],
+    dateModified: item ? updatedAt(item) : newestPublish(covering),
     about: { "@type": "DefinedTerm", name: id, termCode: id, inDefinedTermSet: "https://www.cve.org/", sameAs: lookups.map((l) => l.url) },
-    mainEntity: { "@id": abs(`/items/${item.id}/#article`) },
-    relatedLink: [abs(`/items/${item.id}/`), ...mentions.map((m) => abs(`/items/${m.id}/`))],
+    ...(item ? { mainEntity: { "@id": abs(`/items/${item.id}/#article`) } } : {}),
+    relatedLink: covering.map((m) => abs(`/items/${m.id}/`)),
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["#in-short"] },
   },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
@@ -92,25 +132,30 @@ const jsonLd = [
     ],
   },
 ];
-const card = { path: `/og/${item.id}.png`, alt: itemCardAlt(item), width: OG_WIDTH, height: OG_HEIGHT };
+const card = item ? { path: `/og/${item.id}.png`, alt: itemCardAlt(item), width: OG_WIDTH, height: OG_HEIGHT } : hubImage("cve/exploited");
+const severityVar = item?.severity ?? "high";
 const mono = "font-mono text-[10.5px] uppercase tracking-[0.06em]";
 const h2 = "border-b border-line pb-2 font-heading text-3xl";
 const link = "underline decoration-ink/30 underline-offset-2 hover:decoration-acid";
 ---
 
 <Base
-  title={`${id}${item.cvss !== undefined ? ` (CVSS ${item.cvss})` : ""}: ${affects[0] ?? item.org} vulnerability`}
+  title={pageTitle}
   description={answer}
   path={path}
   image={card}
-  socialTitle={`${id}: ${item.title}`}
-  labels={[{ label: "Severity", data: `${sev}${item.cvss !== undefined ? ` · CVSS ${item.cvss}` : ""}` }, { label: "Disclosed", data: fmtDate(item.date) }]}
+  socialTitle={`${id}: ${subtitle}`}
+  labels={[
+    item ? { label: "Severity", data: `${sev}${item.cvss !== undefined ? ` · CVSS ${item.cvss}` : ""}` } : { label: "Affects", data: product! },
+    kev ? { label: "Exploited", data: `CISA KEV since ${fmtDate(kev.dateAdded)}` } : { label: "Disclosed", data: fmtDate(item!.date) },
+  ]}
   jsonLd={jsonLd}
 >
-  <nav aria-label="Breadcrumb" class={`pt-6 ${mono} text-muted-foreground`}><a href={u("/cve/")} class="hover:text-ink">CVEs</a> <span class="mx-1.5">/</span> {id.split("-")[1]}</nav>
-  <header class="border-b border-line pb-8 pt-4" style={`--sev:var(--sev-${item.severity})`}>
+  <nav aria-label="Breadcrumb" class={`pt-6 ${mono} text-muted-foreground`}><a href={u("/cve/")} class="hover:text-ink">CVEs</a> <span class="mx-1.5">/</span> {kev ? <a href={u("/cve/exploited/")} class="hover:text-ink">Exploited</a> : id.split("-")[1]}</nav>
+  <header class="border-b border-line pb-8 pt-4" style={`--sev:var(--sev-${severityVar})`}>
     <h1 class="font-mono text-[clamp(30px,4.4vw,56px)] font-semibold leading-none tracking-tight text-white">{id}</h1>
-    <p class="mt-4 max-w-3xl font-heading text-2xl leading-snug text-ink/90">{item.title}</p>
+    <p class="mt-4 max-w-3xl font-heading text-2xl leading-snug text-ink/90">{subtitle}</p>
+    {kev && <p class={`mt-3 inline-block rounded-sm bg-acid px-2 py-1 ${mono} text-black`}>Exploited in the wild · CISA KEV</p>}
     <section id="in-short" aria-labelledby="in-short-h" class="mt-6 max-w-3xl border-l-2 border-acid pl-4">
       <h2 id="in-short-h" class="font-mono text-[11px] uppercase tracking-wider text-acid">In short</h2>
       <p class="mt-2 text-[16px] leading-relaxed">{answer}</p>
@@ -139,28 +184,53 @@ const link = "underline decoration-ink/30 underline-offset-2 hover:decoration-ac
             )}
           </tbody>
         </table>
-        <a href={u(`/items/${item.id}/`)} class="block border-t border-line bg-acid px-4 py-2.5 text-center font-mono text-[11px] uppercase tracking-wider text-black hover:bg-white">Read the full story →</a>
+        <a href={u(`/items/${lead.id}/`)} class="block border-t border-line bg-acid px-4 py-2.5 text-center font-mono text-[11px] uppercase tracking-wider text-black hover:bg-white">{item ? "Read the full story →" : "Read the latest story →"}</a>
       </section>
+
+      {!item && (
+        <section aria-labelledby="stories-h">
+          <h2 id="stories-h" class="mb-3 font-heading text-3xl">Stories that mention {id}</h2>
+          <StoryList items={mentions} summaries />
+        </section>
+      )}
 
       <section id="what-to-do" aria-labelledby="what-to-do-h">
         <h2 id="what-to-do-h" class={h2}>What should you do?</h2>
-        <p class="mt-4 max-w-prose text-[17px] leading-relaxed">{item.explainer.whatToDo ?? "The original disclosure does not list a fix or a workaround yet. Follow the story for updates."}</p>
-        <h3 class="mt-8 font-heading text-xl">Who is affected?</h3>
-        <p class="mt-2 max-w-prose leading-relaxed text-muted-foreground">{item.explainer.whoIsAffected}</p>
+        <p class="mt-4 max-w-prose text-[17px] leading-relaxed">{whatToDo ?? "The original disclosure does not list a fix or a workaround yet. Follow the story for updates."}</p>
+        {item && (
+          <>
+            <h3 class="mt-8 font-heading text-xl">Who is affected?</h3>
+            <p class="mt-2 max-w-prose leading-relaxed text-muted-foreground">{item.explainer.whoIsAffected}</p>
+          </>
+        )}
       </section>
+
+      {kev && (
+        <section id="cisa" aria-labelledby="cisa-h">
+          <h2 id="cisa-h" class={h2}>What CISA says</h2>
+          <blockquote cite={kevUrl(id)} class="mt-4 max-w-prose border-l-2 border-line pl-4 text-[16px] leading-relaxed">
+            <p>{kev.shortDescription}</p>
+            {item && <p class="mt-3"><span class="text-muted-foreground">Required action:</span> {kev.requiredAction}</p>}
+          </blockquote>
+          <p class={`mt-3 ${mono} text-muted-foreground`}>
+            <a href={kevUrl(id)} rel="noopener" class="hover:text-ink">{kev.vulnerabilityName}, CISA KEV ↗</a>
+          </p>
+        </section>
+      )}
 
       <section id="sources" aria-labelledby="sources-h">
         <h2 id="sources-h" class={h2}>Sources</h2>
         <ul class="mt-4 space-y-2 text-[15px]">
-          <li><a href={item.url} rel="noopener" class={link}>Original disclosure by {item.org} ↗</a></li>
-          {item.links.filter((l) => l.url !== item.url).map((l) => <li><a href={l.url} rel="noopener" class={link}>{l.label} ↗</a></li>)}
+          {item && <li><a href={item.url} rel="noopener" class={link}>Original disclosure by {item.org} ↗</a></li>}
+          {item?.links.filter((l) => l.url !== item.url).map((l) => <li><a href={l.url} rel="noopener" class={link}>{l.label} ↗</a></li>)}
+          {cisaSources.map((url) => <li><a href={url} rel="noopener" class={link}>{new URL(url).hostname.replace(/^www\./, "")} ↗</a> <span class="text-muted-foreground">(cited by CISA)</span></li>)}
         </ul>
         <p class={`mt-5 ${mono} text-muted-foreground`}>
           Look it up: {lookups.map((l, i) => <>{i > 0 && " · "}<a href={l.url} rel="noopener" class="hover:text-ink">{l.label} ↗</a></>)}
         </p>
       </section>
 
-      {mentions.length > 0 && (
+      {item && mentions.length > 0 && (
         <section aria-labelledby="mentions-h">
           <h2 id="mentions-h" class="mb-3 font-heading text-3xl">Also mentioned in</h2>
           <StoryList items={mentions} summaries={false} />
@@ -192,7 +262,16 @@ const link = "underline decoration-ink/30 underline-offset-2 hover:decoration-ac
           </ul>
         </div>
       )}
-      <ShareBar url={abs(path)} title={`${id}: ${item.title}`} context={`${id}, ${sev.toLowerCase()} severity${item.cvss !== undefined ? `, CVSS ${item.cvss}` : ""}. Affects: ${affects.slice(0, 4).join(", ") || item.org}.`} question={`Am I affected by ${id}, and what exactly should I do about it?`} />
+      {otherExploited.length > 0 && (
+        <div>
+          <p class={`${mono} text-muted-foreground`}>Other exploited CVEs</p>
+          <ul class="mt-2 space-y-1.5 text-sm">
+            {otherExploited.map((h) => <li><a href={u(`/cve/${h.id}/`)} class={`font-mono text-[12px] ${link}`}>{h.id}</a><span class="text-muted-foreground"> · {kevProduct(h.kev!)}</span></li>)}
+          </ul>
+          <p class={`mt-2 ${mono}`}><a href={u("/cve/exploited/")} class="text-muted-foreground hover:text-acid">All exploited →</a></p>
+        </div>
+      )}
+      <ShareBar url={abs(path)} title={`${id}: ${subtitle}`} context={item ? `${id}, ${sev!.toLowerCase()} severity${item.cvss !== undefined ? `, CVSS ${item.cvss}` : ""}. Affects: ${affects.slice(0, 4).join(", ") || item.org}.${kev ? " Listed in CISA KEV." : ""}` : `${id}, ${kev!.vulnerabilityName}. Listed in CISA KEV since ${kev!.dateAdded}.`} question={`Am I affected by ${id}, and what exactly should I do about it?`} />
       <p class={mono}><a href={u("/cve/")} class="text-muted-foreground hover:text-acid">All CVEs →</a></p>
     </aside>
   </div>

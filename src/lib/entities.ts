@@ -6,6 +6,7 @@
  */
 import { allItems } from "@/data/feed";
 import type { Item } from "@/data/schema";
+import { kevEntry, kevUrl, type KevEntry } from "@/data/kev";
 
 /** A publisher or researcher needs this many stories before it gets a page. */
 export const MIN_ENTITY_STORIES = 2;
@@ -47,37 +48,43 @@ const storyText = (i: Item): string =>
 
 export interface CveHub {
   id: string;
-  /** The story whose primary CVE this is. Newest first if there is more than one. */
+  /** Stories whose primary CVE this is, newest first. Empty for a CVE that stories only mention. */
   items: Item[];
-  /** Other stories that mention the CVE in their text. */
+  /** Other stories that mention the CVE in their text, newest first. */
   mentions: Item[];
+  /** CISA's KEV entry, when CISA lists the CVE as exploited. */
+  kev?: KevEntry;
 }
 
+/** The story a CVE page is dated and sorted by: its own story, else the newest mention. */
+export const leadItem = (h: CveHub): Item => h.items[0] ?? h.mentions[0];
+
 /**
- * A CVE gets a page when at least one story names it as its primary `cve`.
- * CVEs only mentioned in passing do not: the page would have no verified
- * facts to show, only a link.
+ * A CVE gets a page when at least one story names it as its primary `cve`,
+ * or when stories mention it and CISA lists it as exploited: the KEV entry
+ * gives that page verified facts. Other CVEs mentioned in passing get no
+ * page; it would have nothing to show but a link.
  */
 export const cveHubs = memo((): CveHub[] => {
   const items = allItems();
   const m = new Map<string, CveHub>();
+  const hub = (id: string) => {
+    if (!m.has(id)) m.set(id, { id, items: [], mentions: [], kev: kevEntry(id) });
+    return m.get(id)!;
+  };
+  for (const it of items) if (it.cve) hub(it.cve).items.push(it);
   for (const it of items) {
-    if (!it.cve) continue;
-    if (!m.has(it.cve)) m.set(it.cve, { id: it.cve, items: [], mentions: [] });
-    m.get(it.cve)!.items.push(it);
-  }
-  for (const it of items) {
-    const found = new Set(storyText(it).match(CVE_RE) ?? []);
-    for (const id of found) {
-      const hub = m.get(id);
-      if (hub && !hub.items.includes(it)) hub.mentions.push(it);
+    for (const id of new Set(storyText(it).match(CVE_RE) ?? [])) {
+      if (!m.has(id) && !kevEntry(id)) continue;
+      const h = hub(id);
+      if (!h.items.includes(it)) h.mentions.push(it);
     }
   }
   for (const h of m.values()) {
     h.items.sort(byDate);
     h.mentions.sort(byDate);
   }
-  return [...m.values()].sort((a, b) => byDate(a.items[0], b.items[0]) || a.id.localeCompare(b.id));
+  return [...m.values()].sort((a, b) => byDate(leadItem(a), leadItem(b)) || a.id.localeCompare(b.id));
 });
 
 const cveIds = memo(() => new Set(cveHubs().map((h) => h.id)));
@@ -163,11 +170,29 @@ export const researcherPath = (name: string): string | undefined => (researcherS
 export const newestPublish = (items: Item[]): string => items.map((i) => i.publishDate).sort().pop()!;
 
 /**
- * CISA's Known Exploited Vulnerabilities listing, when a story's own (fetched)
- * sources link to it: the CVE's catalog entry first, then CISA's "adds to
- * catalog" alert, then the catalog itself.
+ * Where to see a CVE listed in CISA's Known Exploited Vulnerabilities
+ * catalog: the catalog entry when the KEV snapshot has it, else a CISA link
+ * from the story's own sources (the CVE's catalog entry, then CISA's "adds to
+ * catalog" alert, then the catalog itself).
  */
-export const kevLink = (items: Item[]) => {
-  const links = items.flatMap((i) => i.links).filter((l) => /cisa\.gov\/.*known-exploited-vulnerabilities/i.test(l.url));
+export const kevLink = (h: Pick<CveHub, "id" | "items" | "kev">): { label: string; url: string } | undefined => {
+  if (h.kev) return { label: "CISA KEV catalog", url: kevUrl(h.id) };
+  const links = h.items.flatMap((i) => i.links).filter((l) => /cisa\.gov\/.*known-exploited-vulnerabilities/i.test(l.url));
   return links.find((l) => /field_cve=/i.test(l.url)) ?? links.find((l) => /\/alerts\//i.test(l.url)) ?? links[0];
+};
+
+/** CVE pages for the KEV-listed CVEs a story mentions but is not about. */
+export const exploitedMentions = (item: Item): CveHub[] =>
+  cveHubs().filter((h) => h.kev && h.id !== item.cve && h.mentions.includes(item));
+
+/**
+ * Vendor and product without repeats: "Linux Kernel", "Palo Alto Networks
+ * PAN-OS", but "Langflow" (Langflow / Langflow), "PHP" (PHP Group / PHP) and
+ * "MONAI Label" (Project MONAI / MONAI Label).
+ */
+export const kevProduct = (e: KevEntry): string => {
+  if (/^multiple products$/i.test(e.product)) return `multiple ${e.vendorProject} products`;
+  const first = e.product.split(/\s+/)[0].toLowerCase();
+  const repeats = e.vendorProject.split(/\s+/).some((w) => w.length >= 3 && w.toLowerCase() === first);
+  return repeats || e.product.toLowerCase().startsWith(e.vendorProject.toLowerCase()) ? e.product : `${e.vendorProject} ${e.product}`;
 };

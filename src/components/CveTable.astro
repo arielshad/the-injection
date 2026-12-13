@@ -3,6 +3,7 @@
 import type { Item } from "@/data/schema";
 import { SEVERITY_META } from "@/data/categories";
 import { cvePath } from "@/lib/entities";
+import { kevEntry } from "@/data/kev";
 import { u } from "@/site";
 
 interface Props {
@@ -32,7 +33,7 @@ const mono = "font-mono text-[10.5px] uppercase tracking-[0.06em]";
         const href = cvePath(i.cve);
         return (
           <tr>
-            <th scope="row" class="py-2 pr-4 font-mono text-[12px] font-normal whitespace-nowrap">{href ? <a href={u(href)} class="underline decoration-ink/30 underline-offset-2 hover:decoration-acid">{i.cve}</a> : i.cve}</th>
+            <th scope="row" class="py-2 pr-4 font-mono text-[12px] font-normal whitespace-nowrap">{href ? <a href={u(href)} class="underline decoration-ink/30 underline-offset-2 hover:decoration-acid">{i.cve}</a> : i.cve}{kevEntry(i.cve) && <span title="Listed in CISA's Known Exploited Vulnerabilities catalog" class="ml-1.5 rounded-sm bg-acid px-1 text-[9.5px] uppercase tracking-wider text-black">KEV</span>}</th>
             <td class="py-2 pr-4 font-mono text-[12px]">{i.cvss ?? "–"}</td>
             <td class="py-2 pr-4">{SEVERITY_META[i.severity].label}</td>
             {affects && <td class="py-2 pr-4 text-muted-foreground">{(i.affected ?? []).slice(0, 2).join(", ") || i.org}</td>}

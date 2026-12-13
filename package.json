@@ -13,6 +13,7 @@
     "sweep:verify": "tsx scripts/verify-draft.ts",
     "sweep:finalize": "tsx scripts/finalize-sweep.ts",
     "indexnow": "tsx scripts/ping-indexnow.ts",
+    "kev": "tsx scripts/kev-sync.ts",
     "preview": "astro preview",
     "astro": "astro",
     "test": "tsx scripts/check-feed.ts && tsx scripts/check-tools.ts && tsx scripts/check-site.ts"

@@ -9,7 +9,19 @@ import { readFileSync } from "node:fs";
 const feedData = JSON.parse(readFileSync(new URL("./src/data/items.json", import.meta.url), "utf8"));
 const lastmod = new Map(feedData.items.map((i) => [`/items/${i.id}/`, i.publishDate]));
 // A CVE page is built from its story, so it changes when the story does.
-for (const i of feedData.items) if (i.cve && !(lastmod.get(`/cve/${i.cve}/`) > i.publishDate)) lastmod.set(`/cve/${i.cve}/`, i.publishDate);
+const bump = (path, date) => {
+  if (!(lastmod.get(path) > date)) lastmod.set(path, date);
+};
+for (const i of feedData.items) if (i.cve) bump(`/cve/${i.cve}/`, i.publishDate);
+// CISA KEV facts (src/data/kev.json) change CVE pages too, and a KEV-listed CVE
+// that stories only mention has a page dated by its newest mention.
+const kevData = JSON.parse(readFileSync(new URL("./src/data/kev.json", import.meta.url), "utf8"));
+for (const [id, e] of Object.entries(kevData.entries)) {
+  const path = `/cve/${id}/`;
+  for (const i of feedData.items) if (JSON.stringify(i).includes(id)) bump(path, i.publishDate);
+  if (lastmod.has(path)) bump(path, `${e.dateAdded}T00:00:00.000Z`);
+}
+lastmod.set("/cve/exploited/", kevData.dateReleased);
 
 // One variable decides where the site lives. On a custom domain it is just the
 // origin; on a GitHub Pages project site it carries the repo path, which
