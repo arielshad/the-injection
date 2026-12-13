@@ -17,7 +17,8 @@ import ShareBar from "@/components/ShareBar.astro";
 import { isTopicTag } from "@/data/tags";
 import { GLOSSARY, whatIs } from "@/data/glossary";
 import { isoWeek, productLinks, weekOf } from "@/lib/hubs";
-import { cvePath, isTeam, publisherPath, researcherPath } from "@/lib/entities";
+import { cvePath, exploitedMentions, isTeam, publisherPath, researcherPath } from "@/lib/entities";
+import { kevEntry } from "@/data/kev";
 
 export function getStaticPaths() {
   return allItems().map((item) => ({ params: { id: item.id }, props: { item } }));
@@ -43,17 +44,21 @@ const published = item.publishDate;
 const modified = updatedAt(item);
 const wasUpdated = modified.slice(0, 10) !== published.slice(0, 10);
 
-const facts: { label: string; value: string; href?: string }[] = [
+const kev = kevEntry(item.cve);
+const exploited = exploitedMentions(item);
+const facts: { label: string; value: string; href?: string; links?: { label: string; href: string }[] }[] = [
   { label: "Severity", value: SEVERITY_META[item.severity].label },
   { label: "Disclosed", value: fmtDate(item.date) },
   { label: "Published by", value: item.org, href: publisherPath(item.org) },
   ...(item.cve ? [{ label: "CVE", value: item.cve, href: cvePath(item.cve) }] : []),
   ...(item.cvss !== undefined ? [{ label: "CVSS", value: String(item.cvss) }] : []),
+  ...(kev ? [{ label: "Known exploited", value: `Yes, CISA KEV since ${fmtDate(kev.dateAdded)}`, href: cvePath(item.cve) }] : []),
   ...(item.affected?.length ? [{ label: "Affects", value: item.affected.join(", ") }] : []),
 ];
 // The item's own quick facts, minus any that repeat a row above (e.g. a second "Disclosed").
 const builtIn = new Set(facts.map((f) => f.label.toLowerCase()));
 facts.push(...(item.quickFacts ?? []).filter((f) => !builtIn.has(f.label.trim().toLowerCase())));
+if (exploited.length) facts.push({ label: "Exploited CVEs named", value: "", links: exploited.map((h) => ({ label: h.id, href: `/cve/${h.id}/` })) });
 
 const products = productLinks(item);
 const week = isoWeek(item.date);
@@ -205,7 +210,7 @@ const faqLd = item.faq?.length
             {facts.map((f) => (
               <tr>
                 <th scope="row" class="w-[9.5rem] px-4 py-2.5 align-top font-normal text-muted-foreground">{f.label}</th>
-                <td class="px-4 py-2.5 font-medium [overflow-wrap:anywhere]">{f.href ? <a href={u(f.href)} class="underline decoration-ink/30 underline-offset-2 hover:decoration-acid">{f.value}</a> : f.value}</td>
+                <td class="px-4 py-2.5 font-medium [overflow-wrap:anywhere]">{f.links ? f.links.map((l, i) => <>{i > 0 && ", "}<a href={u(l.href)} class="font-mono text-[12.5px] underline decoration-ink/30 underline-offset-2 hover:decoration-acid">{l.label}</a></>) : f.href ? <a href={u(f.href)} class="underline decoration-ink/30 underline-offset-2 hover:decoration-acid">{f.value}</a> : f.value}</td>
               </tr>
             ))}
           </tbody>

@@ -21,6 +21,7 @@ import { ITEMS_PATH, ROOT, SWEEPS_PATH, readJson } from "./lib/common.ts";
 
 const KEY = "0fee53cce59a8207084ece1518580740";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
+const KEV_PATH = resolve(ROOT, "src/data/kev.json");
 
 const site = (process.env.SITE_URL ?? "").trim().replace(/\/+$/, "");
 if (!site) {
@@ -38,10 +39,14 @@ try {
   const last = log.sweeps.at(-1);
   const ids = [...(last?.added ?? []), ...(last?.updated ?? [])].map((a) => a.id);
   changed = ids.map((id) => `${site}/items/${id}/`);
-  // Every story with a CVE has a page at /cve/<id>/ built from it, so it changed too.
+  // Every story with a CVE has a page at /cve/<id>/ built from it, so it changed too,
+  // as do the pages of CISA KEV-listed CVEs the story mentions.
   const feed = readJson<Feed>(ITEMS_PATH);
-  const cves = feed.items.filter((i) => ids.includes(i.id) && i.cve).map((i) => `${site}/cve/${i.cve}/`);
-  if (cves.length) changed.push(...cves, `${site}/cve/`);
+  const kev = existsSync(KEV_PATH) ? Object.keys(readJson<{ entries: Record<string, unknown> }>(KEV_PATH).entries) : [];
+  const touched = feed.items.filter((i) => ids.includes(i.id));
+  const cves = new Set(touched.flatMap((i) => [...(i.cve ? [i.cve] : []), ...kev.filter((id) => JSON.stringify(i).includes(id))]));
+  if (cves.size) changed.push(...[...cves].map((id) => `${site}/cve/${id}/`), `${site}/cve/`);
+  if ([...cves].some((id) => kev.includes(id))) changed.push(`${site}/cve/exploited/`);
 } catch {
   /* no sweep log yet */
 }

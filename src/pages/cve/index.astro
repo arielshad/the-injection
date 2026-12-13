@@ -1,21 +1,24 @@
 ---
 import Base from "@/layouts/Base.astro";
 import CveTable from "@/components/CveTable.astro";
-import { cveHubs, kevLink } from "@/lib/entities";
+import { cveHubs, kevLink, kevProduct } from "@/lib/entities";
 import { hubImage } from "@/lib/hub-cards";
-import { SITE, abs } from "@/site";
+import { SITE, abs, u } from "@/site";
 import { fmtDate } from "@/lib/slim";
 
 const hubs = cveHubs();
-const items = hubs.map((h) => h.items[0]);
+const own = hubs.filter((h) => h.items.length);
+const items = own.map((h) => h.items[0]);
+// KEV-listed CVEs that stories mention but are not about.
+const mentioned = hubs.filter((h) => !h.items.length);
 const critical = items.filter((i) => i.severity === "critical").length;
 const high = items.filter((i) => i.severity === "high").length;
-const kev = hubs.filter((h) => kevLink(h.items)).length;
+const kev = hubs.filter((h) => kevLink(h)).length;
 const oldest = [...items].sort((a, b) => (a.date < b.date ? -1 : 1))[0];
 const scored = items.filter((i) => i.cvss !== undefined).map((i) => i.cvss!).sort((a, b) => a - b);
 const median = scored.length ? scored[Math.floor(scored.length / 2)] : undefined;
 
-const answer = `${SITE.name} has tracked ${hubs.length} CVEs in AI software, agents and their tooling since ${fmtDate(oldest.date)}. ${critical} are rated critical and ${high} high${median !== undefined ? `; the median CVSS score is ${median}` : ""}${kev ? `, and ${kev} are in CISA's Known Exploited Vulnerabilities catalog` : ""}. Each CVE has its own page with the affected products, the fix and the researchers who found it.`;
+const answer = `${SITE.name} has tracked ${own.length} CVEs in AI software, agents and their tooling since ${fmtDate(oldest.date)}. ${critical} are rated critical and ${high} high${median !== undefined ? `; the median CVSS score is ${median}` : ""}. ${kev} CVEs in our stories are in CISA's Known Exploited Vulnerabilities catalog, ${mentioned.length} of them from coverage of other attacks. Each CVE has its own page with the affected products, the fix and the researchers who found it.`;
 
 const jsonLd = [
   {
@@ -48,6 +51,18 @@ const mono = "font-mono text-[10.5px] uppercase tracking-[0.06em]";
   </header>
   <section aria-labelledby="all-h" class="pt-8">
     <h2 id="all-h" class="font-heading text-3xl">Every CVE, newest first</h2>
+    <p class={`mt-2 ${mono} text-muted-foreground`}><a href={u("/cve/exploited/")} class="hover:text-acid">Only the {kev} known exploited →</a></p>
     <CveTable items={items} affects />
   </section>
+  {mentioned.length > 0 && (
+    <section aria-labelledby="mentioned-h" class="pt-12">
+      <h2 id="mentioned-h" class="font-heading text-3xl">Exploited CVEs that come up in our stories</h2>
+      <p class="mt-2 max-w-prose text-muted-foreground">Not the subject of a story here, but named in one, and listed by CISA as exploited in the wild.</p>
+      <ul class="mt-4 divide-y divide-line text-sm">
+        {mentioned.map((h) => (
+          <li class="py-2"><a href={u(`/cve/${h.id}/`)} class="font-mono text-[12px] underline decoration-ink/30 underline-offset-2 hover:decoration-acid">{h.id}</a> <span class="text-muted-foreground">· {kevProduct(h.kev!)} · {h.kev!.vulnerabilityName}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>

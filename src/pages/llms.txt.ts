@@ -37,6 +37,7 @@ export function GET() {
     `- [Exposure by ecosystem](${abs("/exposure/")}): the last 30 days of stories, grouped by ecosystem`,
     `- [Security by product](${abs("/products/")}): every story, CVE and technique for each AI product (Claude Code, GitHub Copilot, Codex, Gemini CLI and more)`,
     `- [CVE index](${abs("/cve/")}): every CVE in AI software tracked here, one page each at ${abs("/cve/<CVE-ID>/")} with CVSS, affected products, the fix and who found it`,
+    `- [Exploited CVEs](${abs("/cve/exploited/")}): every CVE in our stories that CISA's Known Exploited Vulnerabilities catalog lists, with the date added, federal deadline and ransomware use`,
     `- [Researchers](${abs("/researchers/")}) and [publishers](${abs("/publishers/")}): every credited researcher or team and every disclosing organization, with their stories and CVEs`,
     `- [AI security glossary](${abs("/learn/")}): plain-English definitions (prompt injection, tool poisoning, sandbox escape...), each with every real case`,
     `- [AI Security Index](${abs("/stats/")}): live statistics with ready-made citations`,
