@@ -1,7 +1,353 @@
 {
-  "generatedAt": "2026-12-14T02:09:18.349Z",
+  "generatedAt": "2026-12-14T16:43:14.318Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "infrawatch-artex-nemesiis-government-campaign",
+      "categories": [
+        "incident",
+        "attack"
+      ],
+      "title": "ARTEX: an agent backdoored 81 US government servers in under 13 hours",
+      "org": "Infrawatch",
+      "date": "2026-12-11",
+      "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+      "summary": "Infrawatch traced working web shells on 81 US government servers to a Chinese-speaking actor it says almost certainly used ARTEX, exploiting the NemesIIS flaw in IIS. Patch, then rotate ASP.NET machine keys.",
+      "severity": "high",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "rce",
+        "artex",
+        "iis",
+        "microsoft"
+      ],
+      "affected": [
+        "ARTEX",
+        "Microsoft IIS",
+        "ASP.NET Framework"
+      ],
+      "credits": [
+        {
+          "name": "Lloyd Davies",
+          "org": "Infrawatch"
+        },
+        {
+          "name": "Christy Quinn",
+          "org": "Infrawatch"
+        },
+        {
+          "name": "Infrawatch research team",
+          "org": "Infrawatch"
+        }
+      ],
+      "explainer": {
+        "tagline": "ARTEX, an agentic offensive framework, was used to plant web shells on 81 US government servers in under 13 hours, Infrawatch reports.",
+        "whatHappened": "Infrawatch published the campaign on 11 December 2026 after the operator's staging folder briefly became publicly readable. Lloyd Davies, Christy Quinn and the Infrawatch research team collected that folder, which held the web shell register, access keys, deployment scripts and command histories, and attribute the intrusions to a Chinese-speaking actor that almost certainly used ARTEX or a fork. Infrawatch says it reported the findings to CISA and other defenders before publishing.",
+        "howItWorks": "The actor built a request harness around public proof-of-concept code, with 23 variants shaped to slip past web application firewalls and load balancers, and sent more than 363 HTTP requests per target. An LLM inside the framework customised the off-the-shelf exploit tooling. The planted web shells can list, read and write files, run commands with a key, and extract the ASP.NET machine keys that encrypt user sessions. Privilege escalation used the public tools EfsPotato and PrintSpoofer.",
+        "whoIsAffected": "Internet-facing IIS servers running the classic ASP.NET Framework are the exposed population: Infrawatch counted 510,000 of them on 11 December 2026, about 110,000 in the United States, and cautions that a version number alone does not confirm a server is vulnerable. Confirmed victims are the 65 US government bodies broken down below. Attempts against a defence contractor, two federal health agencies and at least 1,386 US military servers failed.",
+        "whatToDo": "Apply Microsoft's 8 December update to IIS servers running .NET Framework 3.5 or 4.6.2 to 4.8.1, then rotate ASP.NET machine keys even where no web shell was found, because stolen keys allow session hijacking after cleanup. Hunt for unexpected file writes, outbound connections and child processes from w3wp.exe, and for unfamiliar ASPX files, including the .q7x extension. Rejected requests appear in HTTP.sys error logs rather than site logs."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Internet-facing Microsoft IIS on the classic ASP.NET Framework"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-142748, patched by Microsoft on 8 December 2026"
+        },
+        {
+          "label": "Victims",
+          "value": "65 US government bodies, 81 servers, 31 with full system control"
+        },
+        {
+          "label": "Breakdown",
+          "value": "10 federal agencies and courts, 10 state agencies, 45 cities, counties and towns"
+        },
+        {
+          "label": "Attack window",
+          "value": "9 to 10 December 2026, 12 hours 45 minutes from first to last record"
+        },
+        {
+          "label": "Framework activity",
+          "value": "928 recorded tasks in about 13 hours"
+        },
+        {
+          "label": "Status",
+          "value": "Reported to CISA before publication; staging folder recovered by Infrawatch"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is my IIS server exposed to the ARTEX NemesIIS campaign?",
+          "a": "Internet-facing IIS servers running the classic ASP.NET Framework are the exposed population. Infrawatch counted 510,000 of them on 11 December 2026, about 110,000 in the United States, and cautions that version numbers alone do not confirm a server is vulnerable. Microsoft's 8 December update covers .NET Framework 3.5 and 4.6.2 through 4.8.1."
+        },
+        {
+          "q": "Does patching NemesIIS remove the ARTEX web shells?",
+          "a": "Patching alone does not. Infrawatch says the web shells could extract the ASP.NET machine keys that encrypt user sessions, so an operator who already took them can hijack sessions after a server is cleaned. Infrawatch recommends rotating machine keys even on servers where no web shell was found, and searching web folders for unexpected ASPX files."
+        },
+        {
+          "q": "How did Infrawatch attribute the campaign to ARTEX?",
+          "a": "Infrawatch cites three pieces of evidence: the actor's task records are called intents, which is ARTEX's own term, the staging folder structure matches ARTEX's official container image, and helper script names had been seen in unrelated ARTEX intrusions. Infrawatch assesses that the actor almost certainly used ARTEX or a fork, and describes the operator as Chinese-speaking."
+        },
+        {
+          "q": "How fast was this campaign compared with earlier AI-assisted intrusions?",
+          "a": "Infrawatch recorded 928 tasks in roughly 13 hours, more than one a minute, and reached 65 government bodies in half a day. Its earlier research on 128 AI-assisted intrusions found that the average intrusion lasted four days. The first exploit attempt on Infrawatch sensors came about 23 hours after Microsoft shipped the patch."
+        }
+      ],
+      "links": [
+        {
+          "label": "Infrawatch Report",
+          "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+        },
+        {
+          "label": "Unit 42 Exploitation",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+        },
+        {
+          "label": "Microsoft ARTEX Guidance",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
+        }
+      ],
+      "image": {
+        "url": "https://framerusercontent.com/images/8UBeqbazm8TeqiomJ1w8iSxzEaw.png?width=1200&height=630",
+        "alt": "Infrawatch cover image for its report on the ARTEX NemesIIS campaign",
+        "credit": "Infrawatch"
+      },
+      "publishDate": "2026-12-14T16:43:14.318Z"
+    },
+    {
+      "id": "vector35-hdcp-2x-firmware-keys",
+      "categories": [
+        "research",
+        "vulnerability"
+      ],
+      "title": "HDCP 2.x: an AI agent found 12 private keys in public monitor firmware",
+      "org": "Vector 35",
+      "date": "2026-12-10",
+      "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
+      "summary": "Xusheng Li directed an AI agent through 814 public monitor firmware images and recovered 12 HDCP 2.x receiver private keys plus the LC128 global secret. Pixio and LG confirmed the exposure. The cryptography was not broken.",
+      "severity": "medium",
+      "tags": [
+        "cyber-capability",
+        "binary-ninja",
+        "hdcp"
+      ],
+      "affected": [
+        "HDCP 2.x",
+        "Pixio PX278 Wave",
+        "Samsung U32J590"
+      ],
+      "credits": [
+        {
+          "name": "Xusheng Li",
+          "org": "Vector 35",
+          "url": "https://github.com/xusheng6"
+        }
+      ],
+      "explainer": {
+        "tagline": "Xusheng Li of Vector 35 directed an AI agent through 814 public monitor firmware images and came out with 12 working HDCP 2.x private keys.",
+        "whatHappened": "Vector 35 published part one of Breaking HDCP 2.x on its Binary Ninja blog on 10 December 2026. Xusheng Li found a receiver certificate and a matching private key inside one public monitor firmware update, then set an AI agent to search exhaustively for more. The agent collected and inspected 814 firmware images covering 303 monitor models from 31 brands, among them 71 Samsung and 68 LG models.",
+        "howItWorks": "Monitor vendors shipped RSA-1024 HDCP receiver private keys inside firmware images they publish for download, so recovering one needs unpacking rather than cryptanalysis. The agent unpacked compressed layers and decrypted an MStar secure-store record using an AES constant found elsewhere in the same image. Li also recovered LC128, the global secret shared across HDCP 2.x devices, byte by byte through an oracle in a TEE command, at most 256 guesses per byte across 16 bytes.",
+        "whoIsAffected": "Owners and vendors of the 303 monitor models in Li's firmware set are exposed, though only a few were tested live. A Pixio PX278 Wave and a Samsung U32J590 presented leaked identities during real HDCP handshakes, and all 12 recovered private keys authenticated against a MacBook Pro. LG says its production keys are separate from the firmware key, and Li confirmed that an LG 27GR83Q-B presented a different certificate.",
+        "whatToDo": "Li's recommendations are aimed at vendors and standards bodies rather than end users: keep private keys out of public firmware, require authenticated firmware updates instead of CRC32 checks, use a key that ordinary firmware cannot export, and consider per-device secrets so one compromise does not expose a whole fleet."
+      },
+      "quickFacts": [
+        {
+          "label": "Firmware searched",
+          "value": "814 images, 303 monitor models, 31 brands"
+        },
+        {
+          "label": "Keys recovered",
+          "value": "12 receiver identities with matching private keys"
+        },
+        {
+          "label": "Global secret",
+          "value": "LC128 found in 627 firmware files, with the DCP public key following it in 262"
+        },
+        {
+          "label": "Demonstrated",
+          "value": "A custom receiver on a ZCU104 board decrypted protected HDMI video"
+        },
+        {
+          "label": "Vendor response",
+          "value": "Pixio confirmed on 16 November 2026, LG on 25 November 2026; DCP referred it to legal and compliance"
+        },
+        {
+          "label": "Revocation",
+          "value": "DCP's published HDCP 2.x list contains no revoked receiver IDs"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Did the AI agent break HDCP 2.x cryptography?",
+          "a": "No cryptography was broken. Li's write-up states that the keys were left in public firmware and the hardware honoured them, so recovery needed unpacking and analysis rather than cryptanalysis. HDCP 2.x still uses RSA-1024 receiver keys, which Li recommends moving beyond, and the exposure comes from vendors shipping those keys inside images anyone can download."
+        },
+        {
+          "q": "Which monitors presented the leaked HDCP identities?",
+          "a": "Live tests showed a Pixio PX278 Wave and a Samsung U32J590 presenting leaked identities during HDCP handshakes. Pixio's security team confirmed on 16 November 2026 that the exposed identity and private key are the ones its monitor uses. An LG 27GR83Q-B presented a different certificate, and LG says its production keys are separate from the firmware key."
+        },
+        {
+          "q": "Can the leaked HDCP keys be revoked?",
+          "a": "Revocation is possible in theory through signed System Renewability Messages, but DCP's published HDCP 2.x list holds no revoked receiver IDs. Li notes that blocking a leaked identity would break playback for legitimate owners of monitors that use it, including Netflix and macOS compatibility, and that embedded or rarely updated sources may not receive new messages promptly."
+        }
+      ],
+      "links": [
+        {
+          "label": "Binary Ninja Part 1",
+          "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html"
+        },
+        {
+          "label": "AEON R2 Plugin",
+          "url": "https://github.com/xusheng6/aeon-r2-architecture"
+        },
+        {
+          "label": "HDCP Specifications",
+          "url": "https://www.digital-cp.com/hdcp-specifications"
+        }
+      ],
+      "image": {
+        "url": "https://binary.ninja/blog/images/hdcp-2x/aeon-lc128-assembly.png",
+        "alt": "Binary Ninja disassembly view of AEON code that handles the LC128 secret",
+        "credit": "Vector 35"
+      },
+      "publishDate": "2026-12-14T16:43:14.318Z"
+    },
+    {
+      "id": "anthropic-risk-report-updates",
+      "categories": [
+        "lab-safety"
+      ],
+      "title": "Anthropic: automated AI R&D risk is now uncertain, citing weight theft",
+      "org": "Anthropic",
+      "date": "2026-12-10",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "summary": "Anthropic raised its catastrophic risk rating for automating AI research and development from low to uncertain, and says no frontier developer currently has security strong enough to stop well-resourced actors stealing model weights.",
+      "severity": "info",
+      "tags": [
+        "evals",
+        "anthropic"
+      ],
+      "affected": [
+        "Anthropic frontier models"
+      ],
+      "credits": [
+        {
+          "name": "Anthropic",
+          "org": "Anthropic"
+        }
+      ],
+      "explainer": {
+        "tagline": "Anthropic now rates the catastrophic risk from automating AI R&D as uncertain, up from low in its August 2026 Risk Report.",
+        "whatHappened": "Two updates to the August 2026 Risk Report were published by Anthropic on 10 December 2026. The rating for catastrophic risk from automating AI research and development moved from low to uncertain, which the company defines as no longer being able to say confidently that the risk is low, while declining to call it medium or high. The misalignment rating stayed at low but increased, where August's evidence had suggested very low.",
+        "howItWorks": "Security drives the new AI R&D rating. Anthropic writes that it does not think any frontier model developer currently has strong enough security measures to stop the most sophisticated, well-resourced threat actors from stealing model weights, and that the consequences of theft grow as models become more capable. The misalignment change is tied to the greater capability of its current best model, which it calls Model 7, rather than to any internal incident or specific observation. Anthropic says the assessment partly relies on subjective judgments.",
+        "whoIsAffected": "Anthropic's own frontier development is what these ratings cover, not customer deployments. Pretraining of the next frontier model is delayed until January, and the company says the delay could extend if security and alignment progress is unsatisfactory. Smaller-scale research, experimental pretraining runs and post-training of existing base models continue.",
+        "whatToDo": "Treat the weight-theft statement as a claim about the whole frontier industry, not only about Anthropic, when assessing how much a model provider's security underwrites your own. Anthropic describes two mitigations already in place: highly restricted computing clusters, now required for training and running its most capable models, and a 14-day waiting period it is testing before new frontier models are used for capabilities research."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "10 December 2026"
+        },
+        {
+          "label": "Automated AI R&D",
+          "value": "Raised from low to uncertain"
+        },
+        {
+          "label": "Misalignment",
+          "value": "Stays low, increased from August's very low"
+        },
+        {
+          "label": "Stated reason",
+          "value": "No frontier developer can currently stop sophisticated actors stealing model weights"
+        },
+        {
+          "label": "Mitigation",
+          "value": "Next frontier model's pretraining delayed until January"
+        }
+      ],
+      "links": [
+        {
+          "label": "Risk Report Updates",
+          "url": "https://www.anthropic.com/news/risk-report-updates"
+        },
+        {
+          "label": "Scaling Policy",
+          "url": "https://www.anthropic.com/responsible-scaling-policy"
+        }
+      ],
+      "publishDate": "2026-12-14T16:43:14.318Z"
+    },
+    {
+      "id": "aisi-frontier-technical-best-practices",
+      "categories": [
+        "lab-safety"
+      ],
+      "title": "AISI: first technical best practices for frontier AI developers",
+      "org": "AI Security Institute",
+      "date": "2026-12-10",
+      "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
+      "summary": "The UK AI Security Institute published its first three technical best practices for frontier AI developers: monitoring of high-risk internal deployments, transparency on AI R&D automation, and risk documentation. All three are drafts.",
+      "severity": "info",
+      "tags": [
+        "detection",
+        "evals",
+        "aisi"
+      ],
+      "affected": [
+        "Frontier AI developers"
+      ],
+      "credits": [
+        {
+          "name": "AI Security Institute"
+        }
+      ],
+      "explainer": {
+        "tagline": "The UK AI Security Institute published draft technical best practices asking frontier AI developers to make safety claims precise enough to be proven false.",
+        "whatHappened": "AISI, a research organisation inside the UK Cabinet Office, released the first versions of three technical best practices on 10 December 2026, as drafts for discussion. The three cover monitoring of high-risk internal deployments, transparency on AI R&D automation, and risk documentation for high-stakes frontier AI activities. AISI says they are designed to support existing commitments such as the White House Accord on Super Intelligence.",
+        "howItWorks": "A common structure runs through the three documents: state a safety claim precisely enough that the claim could be shown to be false, back it with evidence, and give independent experts and governments access to check that evidence. The monitoring practice asks a developer to show that harmful AI activity would be detected and stopped in time even if the system tried to avoid detection. The risk documentation practice asks for an independently reviewed assessment before a high-stakes activity starts, with a named senior person accountable for accepting the risk.",
+        "whoIsAffected": "Frontier AI developers are the intended audience, with governments, independent experts and the public as secondary readers. Nothing here binds a company that only deploys AI products. The AI R&D practice asks developers to publish consistent measures of how fast capabilities are improving, how much of their AI research is automated, and how they would respond to faster progress.",
+        "whatToDo": "Read the three documents if you negotiate security or assurance terms with a frontier model provider, because they set out what evidence AISI thinks a developer should be able to produce. AISI has published them as drafts and is inviting discussion before they are finalised."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "10 December 2026"
+        },
+        {
+          "label": "Publisher",
+          "value": "UK AI Security Institute, a research organisation in the Cabinet Office"
+        },
+        {
+          "label": "Documents",
+          "value": "Monitoring, AI R&D automation transparency, risk documentation"
+        },
+        {
+          "label": "Status",
+          "value": "First versions, released as drafts for discussion"
+        },
+        {
+          "label": "Core ask",
+          "value": "Safety claims stated precisely enough that they could be shown to be false"
+        }
+      ],
+      "links": [
+        {
+          "label": "AISI Blog Post",
+          "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices"
+        },
+        {
+          "label": "Monitoring Practice",
+          "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b1a8f3e7d6b797ca98761b3_Technical_Best_Practice_for_Monitoring_of_Frontier_AI_Systems.pdf"
+        },
+        {
+          "label": "AI R&D Transparency",
+          "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b1a8f3e77a06ee974ed4f01_Technical_Best_Practice_for_Transparency_into_AI_RD_Automation.pdf"
+        }
+      ],
+      "publishDate": "2026-12-14T16:43:14.318Z"
+    },
     {
       "id": "nextcloud-mcp-server-december-advisory-wave",
       "categories": [
@@ -4593,6 +4939,10 @@
         {
           "label": "Socket Threat Research",
           "url": "https://socket.dev/blog/github-mops-stealer"
+        },
+        {
+          "label": "StepSecurity Detection",
+          "url": "https://www.stepsecurity.io/blog/mops-stealer-detection-claude-developer-machines"
         }
       ],
       "publishDate": "2026-12-05T21:11:55.019Z"

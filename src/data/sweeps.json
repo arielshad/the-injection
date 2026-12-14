@@ -24148,6 +24148,89 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261214t164314z",
+      "timestamp": "2026-12-14T16:43:14.318Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, MSRC and CISA KEV follow-ups, Anthropic, OpenAI, AISI, AIR Security, Zenity Labs, Embrace The Red, Unit 42, Socket, StepSecurity, Infrawatch, Cyera, Hugging Face, arXiv via paper-scan (53 candidates, none with two scanned signals), repo-scan (12 candidates), GitHub trending, talk-scan (38 videos) and Hacker News. Added four items: the ARTEX campaign against 81 US government servers, an AI agent recovering HDCP 2.x keys from public monitor firmware, Anthropic's risk report update, and AISI's first technical best practices.",
+      "counts": {
+        "added": 4,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "infrawatch-artex-nemesiis-government-campaign",
+          "title": "ARTEX: an agent backdoored 81 US government servers in under 13 hours",
+          "category": "incident",
+          "severity": "high",
+          "note": "First named-victim accounting of an agentic framework campaign, recovered from the operator's own staging folder, and distinct from the NemesIIS flaw disclosure already in the feed."
+        },
+        {
+          "id": "vector35-hdcp-2x-firmware-keys",
+          "title": "HDCP 2.x: an AI agent found 12 private keys in public monitor firmware",
+          "category": "research",
+          "severity": "medium",
+          "note": "A named researcher's AI agent did real reverse engineering at scale, recovered 12 live private keys and built a working receiver, with two vendors confirming the exposure."
+        },
+        {
+          "id": "anthropic-risk-report-updates",
+          "title": "Anthropic: automated AI R&D risk is now uncertain, citing weight theft",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "A frontier lab states that no developer in the industry can currently stop sophisticated actors from stealing model weights, and delays its next pretraining run."
+        },
+        {
+          "id": "aisi-frontier-technical-best-practices",
+          "title": "AISI: first technical best practices for frontier AI developers",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "A government AI security institute's first technical best practices set out what evidence frontier developers should be able to produce about monitoring and AI R&D automation."
+        }
+      ],
+      "updated": [
+        {
+          "id": "jfrog-hugging-face-spaces-cheat-lures",
+          "title": "Hugging Face: 3,501 Spaces pushed fake game cheats and a stealer",
+          "note": "StepSecurity published Defender XDR hunting queries and network indicators for Mops Stealer on 8 December 2026, crediting Socket, AIR Security, STEALINT and f4n6 for the original research. Adds detection detail for the AI tool folder theft this item already describes."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "infrawatch.com",
+        "binary.ninja (Vector 35)",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "aisi.gov.uk",
+        "air.security/blog",
+        "labs.zenity.io",
+        "embracethered.com",
+        "unit42.paloaltonetworks.com",
+        "socket.dev",
+        "stepsecurity.io",
+        "cyera.com/research",
+        "huggingface.co/blog",
+        "arXiv cs.CR via paper-scan",
+        "repo-scan.json",
+        "github.com/trending",
+        "talk-scan",
+        "Hacker News front page and Algolia"
+      ],
+      "windowDays": 7
     }
   ]
 }
