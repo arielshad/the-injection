@@ -1,7 +1,329 @@
 {
-  "generatedAt": "2026-12-13T10:30:35.273Z",
+  "generatedAt": "2026-12-14T02:09:18.349Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "nextcloud-mcp-server-december-advisory-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "nextcloud-mcp-server: a web page can drive it, plus seven more advisories",
+      "org": "Nextcloud MCP Server",
+      "date": "2026-12-11",
+      "url": "https://github.com/cbcoutinho/nextcloud-mcp-server/security/advisories/GHSA-5cvw-hfjj-2qxp",
+      "summary": "nextcloud-mcp-server published eight advisories on 11 and 12 December 2026. The worst lets any web page a victim visits start an MCP session and call write tools, because CORS allows credentials from any origin and host checks are off.",
+      "severity": "high",
+      "cvss": 8.1,
+      "tags": [
+        "mcp",
+        "agent-security",
+        "data-exfiltration",
+        "nextcloud"
+      ],
+      "affected": [
+        "Nextcloud MCP Server",
+        "nextcloud-mcp-server (PyPI)",
+        "Nextcloud"
+      ],
+      "credits": [
+        {
+          "name": "Chris Coutinho",
+          "org": "nextcloud-mcp-server",
+          "url": "https://github.com/cbcoutinho"
+        },
+        {
+          "name": "zachary-satterly"
+        },
+        {
+          "name": "bferd"
+        }
+      ],
+      "explainer": {
+        "tagline": "nextcloud-mcp-server shipped defaults that let any web page a victim visits read and write their Nextcloud data through the MCP server.",
+        "whatHappened": "The nextcloud-mcp-server project published eight security advisories on 11 and 12 December 2026, one critical, two high, three moderate and two low. Chris Coutinho, the maintainer, published them; zachary-satterly reported the OAuth bypass and bferd reported the dependency issue. Fixes landed across releases 0.259.1 to 0.264.0.",
+        "howItWorks": "GHSA-5cvw-hfjj-2qxp is the default configuration problem: in single-user BasicAuth mode the /mcp endpoint has no client authentication, CORS allows any origin with credentials and exposes all headers, and DNS rebinding protection is off. A page in the victim's browser can therefore open an MCP session, read the session ID header and call any tool. GHSA-98wv-hmmw-hq35 is separate: with dynamic client registration on, /oauth/authorize accepts an unregistered client_id and an attacker-controlled redirect_uri, so a crafted link sends the authorization code to the attacker.",
+        "whoIsAffected": "Every single-user BasicAuth deployment on 0.263.0 or earlier running default settings is exposed to the browser-driven case, and restricting the server to a trusted network does not help because the victim's own browser is the path in. The OAuth case needs ENABLE_DCR=true, which is not the default. The critical advisory, a transitive orjson dependency with unpatched flaws, affects every install, though the reporter has not confirmed that untrusted data reaches orjson.",
+        "whatToDo": "Upgrade to 0.264.0 or later, which covers all eight advisories. If you cannot upgrade now, the reporter confirmed that turning on DNS rebinding protection and setting allowed hosts and origins to values that match nothing blocks browser-origin requests while leaving non-browser MCP clients working. Review whether ENABLE_DCR is on, since the default of false avoids the OAuth redirect case entirely."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "nextcloud-mcp-server (PyPI) 0.263.0 and earlier"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.264.0 covers all eight; individual fixes from 0.259.1"
+        },
+        {
+          "label": "Advisories",
+          "value": "Eight: 1 critical, 2 high, 3 moderate, 2 low"
+        },
+        {
+          "label": "Worst case",
+          "value": "GHSA-5cvw-hfjj-2qxp, CVSS 8.1, browser-driven tool calls"
+        },
+        {
+          "label": "CVE",
+          "value": "None assigned to the December advisories"
+        },
+        {
+          "label": "Found by",
+          "value": "zachary-satterly, bferd, and the maintainer"
+        },
+        {
+          "label": "Disclosed",
+          "value": "11 and 12 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected if my nextcloud-mcp-server is only reachable on a private network?",
+          "a": "Yes, for GHSA-5cvw-hfjj-2qxp. The advisory states that restricting the server to trusted networks does not prevent the attack, because the browser is the attack vehicle: a page loaded on any machine that can reach the server starts the MCP session. DNS rebinding also works, since neither Host nor Origin is validated by default. Browser Local Network Access prompts reduce but do not remove the risk."
+        },
+        {
+          "q": "Which nextcloud-mcp-server version should I upgrade to?",
+          "a": "Upgrade to 0.264.0 or later. That release fixes GHSA-5cvw-hfjj-2qxp, the last of the eight December advisories, and the earlier fixes shipped in 0.259.1, 0.262.1, 0.262.2, 0.262.3, 0.263.0 and 0.251.1. Because the fixes are spread across several releases, a partial upgrade leaves some of the wave open; 0.264.0 is the first version that covers all eight."
+        },
+        {
+          "q": "What can an attacker reach through the browser-driven flaw?",
+          "a": "GHSA-5cvw-hfjj-2qxp gives an attacker-controlled page read and write access to the configured Nextcloud account through whichever tools are exposed. The advisory names Talk messages, files, calendar, contacts, mail drafts and Deck, and says the attacker can read the results back. The victim only needs to visit the page; no credentials are phished and no client authentication is required."
+        },
+        {
+          "q": "Is the critical orjson advisory exploitable in nextcloud-mcp-server?",
+          "a": "Unconfirmed. GHSA-4cp4-cfhh-fjr3 flags a transitive dependency on orjson 3.13.0, pulled in through langchain-text-splitters, langchain-core and langsmith, which carries unpatched critical flaws. The reporter states they have not confirmed whether untrusted data actually reaches orjson in this project, so real-world exploitability is unverified. The dependency was excluded in 0.259.1."
+        }
+      ],
+      "links": [
+        {
+          "label": "Insecure Defaults",
+          "url": "https://github.com/cbcoutinho/nextcloud-mcp-server/security/advisories/GHSA-5cvw-hfjj-2qxp"
+        },
+        {
+          "label": "OAuth DCR Bypass",
+          "url": "https://github.com/cbcoutinho/nextcloud-mcp-server/security/advisories/GHSA-98wv-hmmw-hq35"
+        },
+        {
+          "label": "orjson Dependency",
+          "url": "https://github.com/cbcoutinho/nextcloud-mcp-server/security/advisories/GHSA-4cp4-cfhh-fjr3"
+        },
+        {
+          "label": "All Advisories",
+          "url": "https://github.com/cbcoutinho/nextcloud-mcp-server/security/advisories"
+        }
+      ],
+      "publishDate": "2026-12-14T02:09:18.349Z"
+    },
+    {
+      "id": "zdi-stable-baselines3-deserialization-0day",
+      "categories": [
+        "vulnerability",
+        "supply-chain"
+      ],
+      "title": "Stable Baselines3: four unpatched load flaws the maintainers dispute",
+      "org": "Zero Day Initiative",
+      "date": "2026-12-08",
+      "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1215/",
+      "summary": "Zero Day Initiative published four Stable Baselines3 advisories as 0-days on 8 December 2026, each a saved agent or stats file that deserializes into code execution. DLR-RM told ZDI the reported behavior is not a vulnerability.",
+      "severity": "high",
+      "cvss": 7.8,
+      "tags": [
+        "rce",
+        "model-supply-chain",
+        "stable-baselines3"
+      ],
+      "affected": [
+        "Stable Baselines3"
+      ],
+      "credits": [
+        {
+          "name": "Bongeun Koo"
+        }
+      ],
+      "explainer": {
+        "tagline": "Stable Baselines3 has four published code execution flaws and no fix, each reached through a saved reinforcement learning agent or normalization file.",
+        "whatHappened": "Zero Day Initiative published four Stable Baselines3 advisories on 8 December 2026, ZDI-26-1215 to ZDI-26-1218, all marked 0-day. Bongeun Koo reported all four on 18 June 2026. DLR-RM, the German Aerospace Center group that maintains the library, acknowledged receipt the next day and then told ZDI on 4 November 2026 that the reported behavior is not a vulnerability. ZDI supplied further technical evidence on 19 November and published anyway.",
+        "howItWorks": "All four deserialize untrusted data without validating it first, so a crafted file runs code in the process that loaded it. The four entry points are the json_to_data function, the VecNormalize.load method, the load_from_pkl function and the BaseModel.load method. The first three read saved training state and normalization statistics, and the fourth reads a saved policy or agent.",
+        "whoIsAffected": "Anyone loading a Stable Baselines3 agent, normalization file or saved training state that an attacker could have supplied is exposed, including pretrained agents downloaded from a model hub or a research repository. All four score CVSS 7.8 with a local vector and required user interaction. No version range is given and no patched release is named.",
+        "whatToDo": "Load Stable Baselines3 agents and VecNormalize statistics only from artifact stores you control, because no fix exists and the maintainers dispute that one is needed. Zero Day Initiative lists restricting interaction with the product as the only mitigation."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Stable Baselines3, no version range given"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fix; all four published as 0-day"
+        },
+        {
+          "label": "CVE",
+          "value": "None assigned on any of the four advisories"
+        },
+        {
+          "label": "CVSS",
+          "value": "7.8 for all four"
+        },
+        {
+          "label": "Entry points",
+          "value": "json_to_data, VecNormalize.load, load_from_pkl, BaseModel.load"
+        },
+        {
+          "label": "Found by",
+          "value": "Bongeun Koo, reported 2026-06-18"
+        },
+        {
+          "label": "Vendor response",
+          "value": "DLR-RM says the reported behavior is not a vulnerability"
+        },
+        {
+          "label": "Attack type",
+          "value": "Deserialization of untrusted saved agent and statistics files"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there a Stable Baselines3 release that fixes these four flaws?",
+          "a": "No. Zero Day Initiative published all four Stable Baselines3 advisories as 0-days on 8 December 2026 and names no fixed version. DLR-RM told ZDI on 4 November 2026 that the reported behavior is not a vulnerability, so no patch is expected from the dispute. The practical control is loading saved agents and statistics only from stores you trust."
+        },
+        {
+          "q": "Which Stable Baselines3 functions do the advisories name?",
+          "a": "The Stable Baselines3 advisories name json_to_data in ZDI-26-1215, VecNormalize.load in ZDI-26-1216, load_from_pkl in ZDI-26-1217 and BaseModel.load in ZDI-26-1218. Each fails to validate user-supplied data before deserializing it, which executes code in the loading process. Every one requires the target to open a malicious file, such as a downloaded pretrained agent."
+        },
+        {
+          "q": "Why do these Stable Baselines3 advisories have no CVE?",
+          "a": "None of the four Stable Baselines3 advisories lists a CVE identifier. Zero Day Initiative published them after DLR-RM disputed that the behavior is a vulnerability, and a disputed report does not produce an agreed CVE record from the maintainer. Defenders should track them by their ZDI identifiers, ZDI-26-1215 through ZDI-26-1218, rather than waiting for CVE numbers."
+        },
+        {
+          "q": "How does this compare to the DeepSpeed checkpoint advisories?",
+          "a": "Both are Zero Day Initiative 0-day waves against Python machine learning libraries that deserialize saved training artifacts, and both score CVSS 7.8. The DeepSpeed set, published 24 November 2026, followed no maintainer reply across four requests. The Stable Baselines3 set differs in that DLR-RM answered and rejected the finding, so the disagreement is explicit rather than silent."
+        }
+      ],
+      "links": [
+        {
+          "label": "ZDI-26-1215 Advisory",
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1215/"
+        },
+        {
+          "label": "ZDI-26-1216 Advisory",
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1216/"
+        },
+        {
+          "label": "ZDI-26-1218 Advisory",
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1218/"
+        }
+      ],
+      "publishDate": "2026-12-14T02:09:18.349Z"
+    },
+    {
+      "id": "zdi-mlflow-model-loader-code-injection",
+      "categories": [
+        "vulnerability",
+        "supply-chain"
+      ],
+      "title": "MLflow: eight model-loading paths run code from the model itself",
+      "org": "Zero Day Initiative",
+      "date": "2026-12-07",
+      "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1201/",
+      "summary": "Zero Day Initiative published eight MLflow code injection advisories on 7 December 2026, CVE-2026-133997 to CVE-2026-134004. Loading an untrusted model runs its code. Upgrade to 3.18.0 and set MLFLOW_ALLOW_MODEL_CODE_EXECUTION to false.",
+      "severity": "high",
+      "cve": "CVE-2026-133997",
+      "cvss": 7.8,
+      "tags": [
+        "rce",
+        "model-supply-chain",
+        "mlflow"
+      ],
+      "affected": [
+        "MLflow"
+      ],
+      "credits": [
+        {
+          "name": "Mat Powell",
+          "org": "TrendAI Zero Day Initiative"
+        },
+        {
+          "name": "Bongeun Koo"
+        }
+      ],
+      "explainer": {
+        "tagline": "MLflow has eight published code injection flaws, each reached by loading a model whose own files name the Python code that MLflow then runs.",
+        "whatHappened": "Zero Day Initiative published eight MLflow advisories on 7 December 2026, ZDI-26-1201 to ZDI-26-1208, carrying CVE-2026-133997 through CVE-2026-134004. Mat Powell of TrendAI Zero Day Initiative reported five and Bongeun Koo reported three, between 25 March and 15 April 2026. All eight were released on the same coordinated date and all score CVSS 7.8.",
+        "howItWorks": "Each advisory is the same pattern in a different model flavor: MLflow reads a string out of the model's own artifact files and uses it to import a module or build a Python class without validating it first. A crafted model therefore names the code that runs, in the process that loaded it. The eight affected loading paths are listed below.",
+        "whoIsAffected": "Anyone who loads an MLflow model they did not produce is exposed, including models pulled from a shared registry, a public hub or a colleague's experiment run. The CVSS vectors are local with required user interaction, meaning the target has to open the malicious model. Upgrading alone does not close these paths, because MLflow still permits model code execution by default.",
+        "whatToDo": "Upgrade to MLflow 3.18.0 or later, then set MLFLOW_ALLOW_MODEL_CODE_EXECUTION to false in every process that loads models you do not fully trust, which is the mitigation Zero Day Initiative names. That setting makes MLflow refuse pickle and cloudpickle models, models logged with a code directory, Models From Code, models stored on the Python path, and models loaded through mlflow.pyfunc.load_model. Setting MLFLOW_ALLOW_PICKLE_DESERIALIZATION to false does not cover these issues."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "MLflow, no version range given in the advisories"
+        },
+        {
+          "label": "Fixed in",
+          "value": "3.18.0, plus MLFLOW_ALLOW_MODEL_CODE_EXECUTION=false"
+        },
+        {
+          "label": "CVEs",
+          "value": "CVE-2026-133997 to CVE-2026-134004"
+        },
+        {
+          "label": "CVSS",
+          "value": "7.8 for all eight"
+        },
+        {
+          "label": "Loading paths",
+          "value": "PyFunc loader_module, PyFunc _load_context_model_and_signature, LlamaIndex load_model, Spark _load_spark_connect_model, TensorFlow keras_module (two), XGBoost model_class, PyTorch pickle_module_info"
+        },
+        {
+          "label": "Found by",
+          "value": "Mat Powell (five), Bongeun Koo (three)"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-07, reported from 2026-03-25"
+        },
+        {
+          "label": "Attack type",
+          "value": "Code injection through an unvalidated string in model artifacts"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is upgrading MLflow to 3.18.0 enough to fix CVE-2026-133997?",
+          "a": "No. Zero Day Initiative tells MLflow users to upgrade to 3.18.0 or later and also set MLFLOW_ALLOW_MODEL_CODE_EXECUTION to false in every process that loads untrusted models. MLflow 3.18.0 added that control as a breaking change, but model code execution stays permitted unless the variable is set. Upgrading without setting it leaves the loading paths reachable."
+        },
+        {
+          "q": "Which MLflow model flavors do the eight advisories cover?",
+          "a": "The MLflow advisories cover PyFunc twice, through loader_module and _load_context_model_and_signature, plus LlamaIndex load_model, Spark _load_spark_connect_model, TensorFlow keras_module in two separate advisories, XGBoost model_class, and PyTorch pickle_module_info. Each reads a string from the model artifact and uses it to import a module or construct a Python class without validating it, so the model chooses the code that executes."
+        },
+        {
+          "q": "Does MLFLOW_ALLOW_PICKLE_DESERIALIZATION=false protect against these flaws?",
+          "a": "No. Zero Day Initiative states explicitly that setting MLFLOW_ALLOW_PICKLE_DESERIALIZATION to false does not address these issues. MLflow 3.18.0 deprecated that variable while keeping its pickle-only behavior. The control that covers these eight advisories is MLFLOW_ALLOW_MODEL_CODE_EXECUTION set to false, which also blocks code directories, Models From Code and pyfunc loading of untrusted artifacts."
+        },
+        {
+          "q": "How long did MLflow have before the advisories went public?",
+          "a": "Zero Day Initiative reported the eight MLflow issues between 25 March and 15 April 2026, and released all of them on 7 December 2026, roughly eight months later. MLflow 3.18.0, the release the advisories point to, shipped on 4 November 2026 with the model code execution control. The timelines record a coordinated public release rather than a 0-day publication."
+        }
+      ],
+      "links": [
+        {
+          "label": "ZDI-26-1201 Advisory",
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1201/"
+        },
+        {
+          "label": "ZDI-26-1204 Advisory",
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1204/"
+        },
+        {
+          "label": "ZDI-26-1208 Advisory",
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1208/"
+        },
+        {
+          "label": "MLflow 3.18.0 Release",
+          "url": "https://github.com/mlflow/mlflow/releases/tag/v3.18.0"
+        }
+      ],
+      "publishDate": "2026-12-14T02:09:18.349Z"
+    },
     {
       "id": "posthog-mcp-server-ai-key-theft",
       "categories": [
