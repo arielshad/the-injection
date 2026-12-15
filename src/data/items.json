@@ -1,7 +1,331 @@
 {
-  "generatedAt": "2026-12-14T16:43:14.318Z",
+  "generatedAt": "2026-12-15T13:14:25.098Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "artex-0-7-2-advisory-batch",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "ARTEX 0.7.2: 27 advisories, and the earlier RCE fix was incomplete",
+      "org": "BaaRai",
+      "date": "2026-12-14",
+      "url": "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.2",
+      "summary": "ARTEX 0.7.2, released on 2026-12-14, resolves 27 published security advisories in the agentic pentest platform. One Critical advisory shows that the sandbox escape patched in 0.7.1 had a second tool path the fix missed.",
+      "severity": "high",
+      "tags": [
+        "sandbox-escape",
+        "indirect-prompt-injection",
+        "agent-security",
+        "artex"
+      ],
+      "affected": [
+        "ARTEX",
+        "Norma"
+      ],
+      "credits": [
+        {
+          "name": "anagnorisis2peripeteia",
+          "url": "https://github.com/anagnorisis2peripeteia"
+        },
+        {
+          "name": "garrettsutula",
+          "url": "https://github.com/garrettsutula"
+        },
+        {
+          "name": "cray4367",
+          "url": "https://github.com/cray4367"
+        },
+        {
+          "name": "fizzbeom",
+          "url": "https://github.com/fizzbeom"
+        }
+      ],
+      "explainer": {
+        "tagline": "ARTEX 0.7.2 closes 27 reported flaws in the agentic pentest platform, including a sandbox escape its own 0.7.1 patch missed.",
+        "whatHappened": "BaaRai published ARTEX 0.7.2 on 2026-12-14 and, in its release notes, states that the release resolves 27 published security advisories. The notes thank 17 people for the reports, and the individual advisory pages name the reporter for each finding. At least four of the 27 are recorded as incomplete fixes of earlier ARTEX advisories.",
+        "howItWorks": "The Critical finding in the batch, GHSA-cwmr-cqr4-9f2p, comes from how ARTEX builds its Norma agent sessions: it never disables background tasks, so Norma adds a Monitor tool that runs shell commands in the ARTEX panel process rather than in the per-task worker container. A worker model that calls Monitor therefore steps outside the sandbox. Other advisories in the batch cover a check-then-open symlink race in the Workspace File API, a world-readable traffic index holding captured credentials and cookies, and argv deny rules that fail open on wrapper commands.",
+        "whoIsAffected": "ARTEX 0.7.1 and earlier are affected, in the Go module github.com/Autumn-27/artex. Operators who run the self-hosted panel are exposed, including those who set ARTEX_SANDBOX to required: the Monitor path is not wrapped by the sandbox, and the panel runs as root in its container.",
+        "whatToDo": "Upgrade to ARTEX 0.7.2. Rotate any credentials that were declared to earlier engagements, because the reporter of GHSA-cwmr-cqr4-9f2p says cross-task transcripts and a task archive exposed secrets including the panel's JWT signing key."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "ARTEX 0.7.1 and earlier"
+        },
+        {
+          "label": "Fixed in",
+          "value": "ARTEX 0.7.2, released 2026-12-14"
+        },
+        {
+          "label": "Advisories",
+          "value": "27 resolved by this release"
+        },
+        {
+          "label": "Highest severity",
+          "value": "Critical, GHSA-cwmr-cqr4-9f2p"
+        },
+        {
+          "label": "Found by",
+          "value": "17 reporters thanked in the release notes"
+        },
+        {
+          "label": "Earlier fix",
+          "value": "GHSA-9fqx-7xv3-gj58, patched in 0.7.1, now shown incomplete"
+        },
+        {
+          "label": "Status",
+          "value": "Patched"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected if I already upgraded ARTEX to 0.7.1?",
+          "a": "ARTEX 0.7.1 is still affected. Advisory GHSA-cwmr-cqr4-9f2p states that 0.7.1 and earlier carry the Monitor tool path, which the 0.7.1 patch for the earlier prompt-injection escape did not cover. Three further advisories in the batch are also recorded as incomplete fixes of earlier ARTEX advisories. Only 0.7.2 resolves the set."
+        },
+        {
+          "q": "Does running ARTEX with ARTEX_SANDBOX set to required protect me?",
+          "a": "Required-sandbox mode does not stop the Critical finding. The advisory explains that agent Bash commands do run in a per-task worker container, but ARTEX creates its worker, planner, chat and main-agent Norma sessions without disabling background tasks. Norma then adds a Monitor tool that executes in the unsandboxed panel process, so a worker model can reach other tasks' workspaces."
+        },
+        {
+          "q": "Which credentials should I rotate after upgrading ARTEX?",
+          "a": "Rotate secrets that passed through the panel. The reporter of GHSA-cwmr-cqr4-9f2p describes cross-task credential disclosure from transcripts and a chained attack that recovered the panel's JWT signing key from a task archive. Advisory GHSA-7c4v-2522-f6rj separately reports a world-readable traffic index holding captured credentials, cookies and request bodies, so capture data counts too."
+        },
+        {
+          "q": "How does the 0.7.2 batch compare with the ARTEX flaw Endor Labs reported?",
+          "a": "Endor Labs reported GHSA-9fqx-7xv3-gj58, where a scanned website's page text made the agent run shell commands in the panel container; BaaRai patched that in 0.7.1 on 2026-12-01. The 0.7.2 batch is broader, covering 27 advisories, and one of them reuses the same premise through a different tool path that the first patch left open."
+        }
+      ],
+      "links": [
+        {
+          "label": "ARTEX 0.7.2 Release",
+          "url": "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.2"
+        },
+        {
+          "label": "Critical Advisory",
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-cwmr-cqr4-9f2p"
+        },
+        {
+          "label": "Symlink Race Advisory",
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-hcmg-76vw-8c4v"
+        },
+        {
+          "label": "Traffic Index Advisory",
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-7c4v-2522-f6rj"
+        }
+      ],
+      "publishDate": "2026-12-15T13:14:25.098Z"
+    },
+    {
+      "id": "microsoft-deutz-serdia-agentic-supply-chain",
+      "categories": [
+        "incident",
+        "supply-chain"
+      ],
+      "title": "SerDia: a hijacked updater stole credentials from over a thousand devices",
+      "org": "Microsoft",
+      "date": "2026-12-14",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "summary": "SerDia, DEUTZ AG's engine-diagnostic software, had its update channel hijacked to push credential stealers to over a thousand devices at hundreds of enterprises. Microsoft assesses an agentic offensive framework ran it.",
+      "severity": "high",
+      "tags": [
+        "ai-enabled-offense",
+        "credential-theft",
+        "threat-intel",
+        "artex"
+      ],
+      "affected": [
+        "DEUTZ SerDia",
+        "Microsoft Windows"
+      ],
+      "credits": [
+        {
+          "name": "Suriyaraj Natarajan",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Geoff McDonald",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Caroline Royster",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Microsoft Security Research",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Field Effect Security Intelligence Team",
+          "org": "Field Effect"
+        }
+      ],
+      "explainer": {
+        "tagline": "A compromised DEUTZ update channel delivered credential stealers to over a thousand devices, with naming patterns Microsoft links to an agentic framework.",
+        "whatHappened": "Microsoft Threat Intelligence published its analysis of the SerDia supply chain attack on 2026-12-14, after Field Effect first reported the activity on 2026-12-04. Attackers breached the hosting service behind the deutz-diagnose[.]de update channel and used DeutzUpdateTool.exe to deliver a series of malicious updates. First beacons appeared on 2026-12-02 at 19:00 UTC, and wide distribution followed hours later.",
+        "howItWorks": "The hijacked updater writes scripts and a shortcut to the all-users Startup folder and to a Group Policy startup path, so Windows Script Host and PowerShell run the payloads at the next sign-in. The collector harvests browser credentials, Windows credential stores, SSH and cloud keys, remote-access tools, VPN configuration and SerDia license files, stages them under C:\\ProgramData\\zz9911probe\\ and uploads them over HTTPS POST to /zz9911b/c.php.",
+        "whoIsAffected": "Organizations running DEUTZ AG's SerDia engine-diagnostic software on Windows are exposed, which Microsoft says reached over a thousand devices across hundreds of enterprises. Microsoft states that the official deutz[.]com domain showed no sign of impact.",
+        "whatToDo": "Isolate confirmed-infected devices and block the affected updater until DEUTZ provides verified recovery guidance. Remove persistence from the Startup folder, the staging folder and the Group Policy startup path, then rotate privileged credentials, browser-stored passwords, cloud keys, Git and SSH keys and remote-access secrets from a clean administrative device."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "DEUTZ SerDia, through DeutzUpdateTool.exe on Windows"
+        },
+        {
+          "label": "Scale",
+          "value": "Over a thousand devices across hundreds of enterprises"
+        },
+        {
+          "label": "First beacons",
+          "value": "2026-12-02, 19:00 UTC"
+        },
+        {
+          "label": "Collector",
+          "value": "deutz-diagnose[.]de, path /zz9911b/c.php"
+        },
+        {
+          "label": "Staging path",
+          "value": "C:\\ProgramData\\zz9911probe\\"
+        },
+        {
+          "label": "Attribution",
+          "value": "Agentic offensive framework, potentially an ARTEX derivative (low confidence)"
+        },
+        {
+          "label": "Status",
+          "value": "No vendor recovery guidance cited at publication"
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the evidence that an AI agent ran the SerDia attack?",
+          "a": "Microsoft lists a numeric identifier resembling an ARTEX Intent ID, 9911, inside folder names, script names and the collector path, task descriptors such as probe and beacon in file names, and versioned scripts zz9911v8.vbs through zz9911v14.vbs revised and redelivered seven times in under two hours. Microsoft cautions that iterative scripts and naming patterns alone do not prove an agentic framework directed the operation."
+        },
+        {
+          "q": "Which framework does Microsoft name, and how confident is the attribution?",
+          "a": "Microsoft assesses that the operation used an agentic offensive framework, potentially an ARTEX derivative, and states lower confidence in attributing it to a specific framework. ARTEX is a formerly open-source framework that multiple unrelated actors use, so Microsoft notes that its presence does not tie the operation to any one actor or group."
+        },
+        {
+          "q": "How do I check whether my SerDia machines received the payloads?",
+          "a": "Review devices that received updates even without recorded execution, because the scripts run at a later sign-in. Microsoft recommends checking the all-users Startup folder, the C:\\ProgramData\\zz9911probe\\ staging folder and the Group Policy startup path, plus proxy logs for POSTs to the collector path. Microsoft warns against treating domain contacts or done10.txt as proof of data loss."
+        },
+        {
+          "q": "Is SerDia patched, and can I keep using the updater?",
+          "a": "Microsoft's guidance is to block or disable the affected updater until DEUTZ AG provides verified recovery guidance, and to restore it only from a validated release. The post does not cite a vendor fix or a clean update published at the time of writing, so organizations should rebuild or restore compromised endpoints rather than rely on the update channel."
+        }
+      ],
+      "links": [
+        {
+          "label": "Microsoft Analysis",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+        },
+        {
+          "label": "Field Effect Report",
+          "url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz"
+        }
+      ],
+      "publishDate": "2026-12-15T13:14:25.098Z"
+    },
+    {
+      "id": "google-mcp-toolbox-authrequired-bypass",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Google MCP Toolbox: 25 tools ignored the authRequired setting",
+      "org": "Google",
+      "date": "2026-12-14",
+      "url": "https://github.com/advisories/GHSA-9fp9-43mj-jp2w",
+      "summary": "Google MCP Toolbox 0.26.0 through 1.14.0 did not enforce authRequired on 25 tools, so unauthenticated callers could run privileged tools and change downstream Google Cloud resources. Google published the CVE on 2026-12-14.",
+      "severity": "high",
+      "cve": "CVE-2026-115487",
+      "cvss": 9.5,
+      "tags": [
+        "mcp",
+        "agent-security",
+        "google"
+      ],
+      "affected": [
+        "Google MCP Toolbox"
+      ],
+      "credits": [
+        {
+          "name": "MCP Toolbox maintainers",
+          "org": "Google",
+          "url": "https://github.com/googleapis/mcp-toolbox"
+        }
+      ],
+      "explainer": {
+        "tagline": "Google MCP Toolbox accepted a configured authRequired setting but did not enforce it on 25 tools, leaving privileged tools open to unauthenticated callers.",
+        "whatHappened": "Google published CVE-2026-115487 on 2026-12-14 for a missing authentication flaw in MCP Toolbox, its open-source server for exposing databases and cloud services to AI agents. The advisory rates the flaw Critical with a CVSS v4.0 base score of 9.5 and names versions 0.26.0 through 1.14.0. The code fix had shipped nearly two months earlier.",
+        "howItWorks": "The weakness is CWE-306, missing authentication for a critical function. Pull request 4254 records that 25 tools overrode the Tool interface's Authorized() method to always return true, so a configured authRequired appeared in the tool manifest but was never checked. The fix removes Authorized() from the interface and from BaseTool, and server handlers now call tools.IsAuthorized instead, so the check happens in one central place.",
+        "whoIsAffected": "Servers running MCP Toolbox 0.26.0 through 1.14.0 are affected when UseClientOAuth is disabled, per the advisory. Anyone whose deployment is pinned below 1.15.0 had no security notice before 2026-12-14, because the change shipped as an ordinary bug fix in the changelog.",
+        "whatToDo": "Upgrade MCP Toolbox to 1.15.0 or later. Until then, treat any tool with authRequired set as unauthenticated, and restrict network access to the server so that only trusted callers can reach it."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Google MCP Toolbox 0.26.0 through 1.14.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.15.0, changelog dated 2026-10-22"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-115487"
+        },
+        {
+          "label": "CVSS",
+          "value": "9.5 (CVSS v4.0), published by Google"
+        },
+        {
+          "label": "Condition",
+          "value": "UseClientOAuth disabled"
+        },
+        {
+          "label": "Weakness",
+          "value": "CWE-306, missing authentication for critical function"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-14, about two months after the fix"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which MCP Toolbox version do I need to be safe from CVE-2026-115487?",
+          "a": "Upgrade to MCP Toolbox 1.15.0 or later. The advisory names 0.26.0 through 1.14.0 as affected, and the 1.15.0 changelog carries the bug fix that removes Authorized() from the Tool interface so the authRequired check is centralized. Pull request 4254 merged on 2026-10-12, and the release changelog is dated 2026-10-22."
+        },
+        {
+          "q": "Why does a CVE published in December cover a flaw fixed in October?",
+          "a": "Google shipped the change as a routine bug fix in MCP Toolbox 1.15.0 without a security advisory, then published CVE-2026-115487 on 2026-12-14. Operators pinned to an earlier version therefore had no security notice for roughly two months. The December record is the first public statement that the gap was a critical authentication bypass."
+        },
+        {
+          "q": "How do I check whether my MCP Toolbox deployment is exposed?",
+          "a": "Check the running version against 1.15.0, then check whether UseClientOAuth is enabled, since the advisory ties exposure to that setting being disabled. Review which tools have authRequired configured, because those are the ones whose enforcement was missing, and check whether the server is reachable from untrusted networks."
+        },
+        {
+          "q": "What could an attacker do through this MCP Toolbox flaw?",
+          "a": "The advisory states that unauthenticated remote attackers could execute privileged tools and modify downstream Google Cloud resources. Attack vector is network, complexity low, no privileges and no user interaction required, with high impact to confidentiality and integrity. Impact in any given deployment depends on which tools the server exposes and what credentials they hold."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-9fp9-43mj-jp2w"
+        },
+        {
+          "label": "Fix Pull Request",
+          "url": "https://github.com/googleapis/mcp-toolbox/pull/4254"
+        },
+        {
+          "label": "Release 1.15.0",
+          "url": "https://github.com/googleapis/mcp-toolbox/releases/tag/v1.15.0"
+        }
+      ],
+      "publishDate": "2026-12-15T13:14:25.098Z"
+    },
     {
       "id": "infrawatch-artex-nemesiis-government-campaign",
       "categories": [
@@ -5179,7 +5503,11 @@
         },
         {
           "label": "CVE",
-          "value": "None assigned"
+          "value": "CVE-2026-151911, published 2026-12-14"
+        },
+        {
+          "label": "CVSS",
+          "value": "9.4 (CVSS v4.0), published by NVD"
         },
         {
           "label": "Advisory",
@@ -5194,8 +5522,8 @@
           "value": "Indirect prompt injection to command execution"
         },
         {
-          "label": "Tested against",
-          "value": "ARTEX 0.7.0, Norma 0.4.11, OpenAI gpt-4.1"
+          "label": "Status",
+          "value": "0.7.1 fix shown incomplete, fully fixed in 0.7.2"
         }
       ],
       "faq": [
@@ -5228,6 +5556,14 @@
         {
           "label": "ARTEX 0.7.1 Release",
           "url": "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.1"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-x8pr-m63j-63q3"
+        },
+        {
+          "label": "Incomplete Fix",
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-cwmr-cqr4-9f2p"
         }
       ],
       "image": {
@@ -5235,7 +5571,9 @@
         "alt": "ARTEX vulnerability: prompt injection to RCE in an AI pentest agent",
         "credit": "Endor Labs"
       },
-      "publishDate": "2026-12-05T13:00:23.543Z"
+      "publishDate": "2026-12-05T13:00:23.543Z",
+      "cve": "CVE-2026-151911",
+      "cvss": 9.4
     },
     {
       "id": "aws-madpot-ai-exploit-attempts",

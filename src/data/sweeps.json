@@ -24231,6 +24231,91 @@
         "Hacker News front page and Algolia"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261215t131425z",
+      "timestamp": "2026-12-15T13:14:25.098Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (dated queries for MCP, agent and prompt injection), the ARTEX repository advisories, NVD and CISA KEV, Microsoft MSRC and the Microsoft Security blog, OpenAI, Anthropic and red.anthropic.com, AISI, OWASP GenAI, AIR Security, Trail of Bits, Wiz, Unit 42, Check Point, JFrog, Socket, StepSecurity, Field Effect, Embrace The Red, Simon Willison, Hugging Face blog, paper-scan (62 arXiv candidates, none with two scanned signals), repo-scan (11 candidates, 13 queries), GitHub trending and talk-scan (22 videos). Added three items: the ARTEX 0.7.2 release resolving 27 security advisories, Microsoft's analysis of the hijacked DEUTZ SerDia updater, and Google's critical MCP Toolbox authentication CVE.",
+      "counts": {
+        "added": 3,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "artex-0-7-2-advisory-batch",
+          "title": "ARTEX 0.7.2: 27 advisories, and the earlier RCE fix was incomplete",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A single release resolving 27 published advisories in a platform that 15 existing feed items already cover, including a Critical escape the earlier patch missed."
+        },
+        {
+          "id": "microsoft-deutz-serdia-agentic-supply-chain",
+          "title": "SerDia: a hijacked updater stole credentials from over a thousand devices",
+          "category": "incident",
+          "severity": "high",
+          "note": "An in-the-wild supply chain compromise with over a thousand infected devices, plus Microsoft's reasoning and caveats on agentic-framework attribution."
+        },
+        {
+          "id": "google-mcp-toolbox-authrequired-bypass",
+          "title": "Google MCP Toolbox: 25 tools ignored the authRequired setting",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "The first public security notice for a critical authentication gap in a widely deployed Google MCP server, affecting anyone pinned below 1.15.0."
+        }
+      ],
+      "updated": [
+        {
+          "id": "endor-artex-prompt-injection-rce",
+          "title": "ARTEX: a scanned website could run commands on the pentest server",
+          "note": "NVD published CVE-2026-151911 for this flaw on 2026-12-14 with a CVSS v4.0 base score of 9.4, and ARTEX advisory GHSA-cwmr-cqr4-9f2p shows the 0.7.1 fix missed a second tool path."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "incident",
+        "research",
+        "benchmark",
+        "tool",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "github.com/BaaRai/ARTEX/security/advisories",
+        "NVD",
+        "CISA Known Exploited Vulnerabilities catalog",
+        "Microsoft Security Blog",
+        "openai.com/news/security",
+        "anthropic.com/news",
+        "anthropic.com/research/team/frontier-red-team",
+        "aisi.gov.uk/work",
+        "genai.owasp.org/resources",
+        "air.security/blog",
+        "blog.trailofbits.com",
+        "wiz.io/blog",
+        "unit42.paloaltonetworks.com",
+        "research.checkpoint.com",
+        "research.jfrog.com",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "fieldeffect.com/blog",
+        "embracethered.com/blog",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "huggingface.co/papers",
+        "arXiv via paper-scan",
+        "repo-scan.json",
+        "github.com/trending",
+        "talk-scan",
+        "Hacker News (Algolia search)"
+      ],
+      "windowDays": 7
     }
   ]
 }
