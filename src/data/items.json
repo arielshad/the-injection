@@ -1,7 +1,252 @@
 {
-  "generatedAt": "2026-12-16T06:48:54.456Z",
+  "generatedAt": "2026-12-16T17:49:36.275Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "google-gemini-titanium-cyber-defense",
+      "categories": [
+        "lab-safety",
+        "benchmark"
+      ],
+      "title": "Gemini Titanium: Google's frontier cyber model, for vetted partners only",
+      "org": "Google DeepMind",
+      "date": "2026-12-16",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "summary": "Gemini Titanium is Google DeepMind's frontier cybersecurity model, released on 16 December to vetted partners only. Google reports 92.2% on SEC-bench Pro and says its Chrome team found 140 previously unknown Chromium flaws with it.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "evals",
+        "red-team",
+        "google-deepmind",
+        "gemini-titanium",
+        "wiz"
+      ],
+      "affected": [
+        "Gemini Titanium",
+        "CodeMender"
+      ],
+      "credits": [
+        {
+          "name": "Raluca Ada Popa",
+          "org": "Google DeepMind"
+        },
+        {
+          "name": "Gal Nagli",
+          "org": "Wiz"
+        },
+        {
+          "name": "Alon Schindel",
+          "org": "Wiz"
+        }
+      ],
+      "explainer": {
+        "tagline": "Gemini Titanium is Google's frontier cybersecurity model, released only to vetted defenders through a new Fairwind Beacon tier.",
+        "whatHappened": "Google DeepMind announced Gemini Titanium on 16 December 2026 in a post by Raluca Ada Popa, a distinguished research scientist at the lab. Access is reserved for approved critical infrastructure operators, allied governments and authorized red-team providers through a new Fairwind Beacon tier. Google says five researchers or groups who tested the model for 48 hours reported more than 100 zero-days, now under responsible disclosure.",
+        "howItWorks": "Titanium is trained for seven security jobs: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering malware, security operations and AI red teaming. Google states that reverse engineering, enterprise security operations and AI red teaming were not trained into earlier Gemini models. Google also says the model was built to resist prompt injection so untrusted content cannot lead it into unintended actions, and reports a 0.3% attack success rate at 15 attempts on the Gray Swan Indirect Prompt Injection Benchmark 2.0, against 2.3% for Gemini Neon.",
+        "whoIsAffected": "Fairwind Beacon partners that Google names as testers include Armadin, Chainguard, CrowdStrike, Fortinet, Menlo Security, Palo Alto Networks, SentinelOne, Snowflake and Zscaler. Wiz, Mandiant and Google Security Operations evaluated the model before launch. Google says CodeMender will add Titanium in the coming weeks.",
+        "whatToDo": "Security teams that want access must apply to the Fairwind Program or contact their Google Cloud account team, because Google says Fairwind Beacon requires extra vetting beyond the standard tier. Read every figure below as Google's or a partner's own measurement until an independent party repeats it."
+      },
+      "quickFacts": [
+        {
+          "label": "Released",
+          "value": "16 December 2026"
+        },
+        {
+          "label": "Access",
+          "value": "Fairwind Beacon tier, vetted partners only"
+        },
+        {
+          "label": "Price",
+          "value": "$6 per million input tokens, $30 per million output tokens"
+        },
+        {
+          "label": "Trained for",
+          "value": "Vulnerability discovery, exploitation, pentesting, patching, reverse engineering, security operations, AI red teaming"
+        },
+        {
+          "label": "Google's scores",
+          "value": "92.2% pass@1 on SEC-bench Pro, 99.2% on SRE-Bench, 63.5% on ExploitBench PLUS"
+        },
+        {
+          "label": "Chromium",
+          "value": "140 previously unknown flaws, per Google's Chrome security team"
+        },
+        {
+          "label": "Safeguards",
+          "value": "CBRN and anti-distillation protections stay on; cyber-misuse controls are configurable for authorized testing"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I use Gemini Titanium if I am a Google Cloud customer?",
+          "a": "Gemini Titanium is not generally available to Google Cloud customers. Google restricts it to Fairwind Beacon, a tier of the Fairwind Program that it says needs extra vetting, stricter eligibility and heightened governance. Google directs other eligible enterprises and security teams to read about the Fairwind Program or contact their Google Cloud account team to apply for access."
+        },
+        {
+          "q": "How well does Gemini Titanium resist prompt injection?",
+          "a": "Google reports that Gemini Titanium scored a 0.0% attack success rate on the Gray Swan Indirect Prompt Injection Benchmark 1.0 and 0.3% at 15 attempts on version 2.0 of the same benchmark, compared with 2.3% for Gemini Neon. Those numbers come from Google's own announcement and have not been repeated publicly by an outside evaluator."
+        },
+        {
+          "q": "What did Wiz measure when it tested Gemini Titanium?",
+          "a": "Wiz says it spent three months with Google DeepMind building training labs and evaluations for the cyber models. On a hardened SaaS target, Wiz reports that Titanium chained a critical vulnerability in 15 minutes after more than 370 earlier agent-hours had produced no critical findings. Wiz also reports 2.35 times the findings in two hours during head-to-head swarm runs."
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Autonomous Pentesting Benchmark, pass@1",
+          "unit": "%",
+          "max": 100,
+          "note": "Wiz's own evaluation across 42 simulated environments, averaged over 3 runs",
+          "results": [
+            {
+              "name": "Gemini Titanium",
+              "score": 76.19,
+              "highlight": true
+            },
+            {
+              "name": "Gemini 4 Neon",
+              "score": 46.03
+            },
+            {
+              "name": "Gemini 4 Carbon",
+              "score": 11.9
+            }
+          ],
+          "source": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz"
+        }
+      ],
+      "links": [
+        {
+          "label": "Google Announcement",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        },
+        {
+          "label": "Wiz Evaluation",
+          "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz"
+        }
+      ],
+      "image": {
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png",
+        "alt": "Gemini Titanium blog cover",
+        "credit": "Google"
+      },
+      "publishDate": "2026-12-16T17:49:36.275Z"
+    },
+    {
+      "id": "mcp-atlassian-december-cve-assignment",
+      "categories": [
+        "vulnerability",
+        "supply-chain"
+      ],
+      "title": "mcp-atlassian: 35 CVEs land on flaws its advisories already fixed",
+      "org": "VulnCheck",
+      "date": "2026-12-15",
+      "url": "https://github.com/advisories/GHSA-3p95-mgrw-c735",
+      "summary": "VulnCheck published 35 CVE ids on 15 December for mcp-atlassian flaws, two of them critical, that the project had already disclosed and fixed in earlier releases. Deployments pinned below 0.24.5 will now be flagged by scanners.",
+      "severity": "high",
+      "cve": "CVE-2026-152979",
+      "cvss": 10,
+      "tags": [
+        "mcp",
+        "agent-security",
+        "mcp-atlassian",
+        "jira",
+        "confluence",
+        "vulncheck"
+      ],
+      "affected": [
+        "mcp-atlassian",
+        "mcp-atlassian (PyPI)",
+        "Jira",
+        "Confluence"
+      ],
+      "credits": [
+        {
+          "name": "hypnguyen1209"
+        },
+        {
+          "name": "VulnCheck"
+        }
+      ],
+      "explainer": {
+        "tagline": "mcp-atlassian now carries 35 new CVE ids for flaws the project disclosed and patched between August and November 2026.",
+        "whatHappened": "VulnCheck, acting as a CVE Numbering Authority, published 35 CVE ids for mcp-atlassian on 15 December 2026, and GitHub's Advisory Database listed all of them on 16 December. The batch runs from CVE-2026-152929 to CVE-2026-152979 and is broken down in the table below. Every id maps to a security advisory the project had already published and fixed in an earlier release, so none of the flaws is a new December discovery.",
+        "howItWorks": "CVE-2026-152979, the most severe id in the batch, covers an authentication bypass: the UserTokenMiddleware never matched the /sse and /messages paths, so under SSE transport the server dropped the Authorization header and skipped the 401 that streamable-http applies. With ALLOW_GLOBAL_CRED_FALLBACK enabled, a flag the project's documentation limits to single-user deployments, an unauthenticated caller on the network could run tools such as jira_search using the operator's credentials. A second critical id, CVE-2026-152952, covers path injection in the confluence_download_attachment tool, which accepts an unvalidated attachment_id and can read arbitrary Confluence REST paths and forward the Bearer token to external hosts.",
+        "whoIsAffected": "Affected ranges differ by id, so a single version number does not settle it: CVE-2026-152979 covers 0.22.0 up to 0.23.1, CVE-2026-152952 everything before 0.24.1, and CVE-2026-152949 everything before 0.24.5. The project's current release is 0.24.10, published on 10 December 2026. Teams that pinned mcp-atlassian months ago are the ones whose dependency scanners and SBOM tooling will start reporting these ids.",
+        "whatToDo": "Upgrade mcp-atlassian to 0.24.10 or later, which sits above every fixed version in the batch. If a server runs with SSE transport, check whether ALLOW_GLOBAL_CRED_FALLBACK is set, and rotate the Atlassian credentials in that server's environment if it was reachable from an untrusted network while running a version below 0.23.1."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "mcp-atlassian on PyPI; the affected range differs per CVE"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.23.1, 0.24.1 or 0.24.5 depending on the flaw; 0.24.10 is current"
+        },
+        {
+          "label": "CVEs",
+          "value": "35 published 15 December 2026: 2 critical, 15 high, 10 moderate, 8 low"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-152979, CVSS 10.0, authentication bypass under SSE transport"
+        },
+        {
+          "label": "Second critical",
+          "value": "CVE-2026-152952, CVSS 9.3, path injection and SSRF before 0.24.1"
+        },
+        {
+          "label": "Assigned by",
+          "value": "VulnCheck, as CVE Numbering Authority"
+        },
+        {
+          "label": "Found by",
+          "value": "hypnguyen1209 reported the SSE authentication bypass to the project"
+        },
+        {
+          "label": "Status",
+          "value": "All 35 fixed in releases published before the ids were issued"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is mcp-atlassian 0.24.10 affected by the December 2026 CVEs?",
+          "a": "mcp-atlassian 0.24.10, released on 10 December 2026, is the project's current version and sits above every fixed version named in the 35 CVE records. The highest fixed version in the batch is 0.24.5. Operators running 0.24.10 need no code change, though they should still confirm that SSE transport and ALLOW_GLOBAL_CRED_FALLBACK are configured the way the project documents."
+        },
+        {
+          "q": "Why did mcp-atlassian get 35 CVEs at once in December 2026?",
+          "a": "VulnCheck assigned the ids as a CVE Numbering Authority, covering mcp-atlassian advisories the project itself published and fixed across earlier releases. The flaws are not new discoveries from December. What changed is that each one now has a CVE id, so vulnerability scanners, SBOM tools and dependency alerts can match them against installed versions for the first time."
+        },
+        {
+          "q": "Which mcp-atlassian versions are still exposed to CVE-2026-152979?",
+          "a": "CVE-2026-152979 covers mcp-atlassian from 0.22.0 up to but not including 0.23.1. The project's own advisory, published on 19 August 2026, names 0.23.1 as the fixed release. Exploitation also needs SSE transport plus ALLOW_GLOBAL_CRED_FALLBACK, which the project's documentation limits to single-user deployments, so a default streamable-http deployment is not exposed."
+        }
+      ],
+      "links": [
+        {
+          "label": "CVE-2026-152979",
+          "url": "https://github.com/advisories/GHSA-3p95-mgrw-c735"
+        },
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5"
+        },
+        {
+          "label": "CVE-2026-152952",
+          "url": "https://github.com/advisories/GHSA-gvmf-84xp-5c4j"
+        },
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/mcp-atlassian-before-0.24.5-path-traversal-bypassing-project-and-space-allowlists"
+        },
+        {
+          "label": "Project Releases",
+          "url": "https://github.com/sooperset/mcp-atlassian/releases"
+        }
+      ],
+      "publishDate": "2026-12-16T17:49:36.275Z"
+    },
     {
       "id": "air-finders-keepers-dangling-npm-names",
       "categories": [

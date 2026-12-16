@@ -24410,6 +24410,80 @@
         "transparency.meta.com"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261216t174936z",
+      "timestamp": "2026-12-16T17:49:36.275Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked vendor and lab posts (Google DeepMind, Anthropic, OpenAI, MSRC, the Microsoft Security blog, AISI, OWASP GenAI), research teams (Wiz, AIR, Trail of Bits, Check Point, HiddenLayer, Knostic, Socket, StepSecurity, ReversingLabs, Zenity, Embrace The Red, Simon Willison), GitHub Security Advisories dated since 9 December, NVD and the CVE list, paper-scan (61 arXiv candidates, none with two signals), repo-scan (9 candidates, 13 queries), GitHub trending daily and weekly, talk-scan (24 videos) and Hacker News. Shipped two items: Google DeepMind's Gemini Titanium cyber model and the 35 CVE ids VulnCheck published for mcp-atlassian.",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "google-gemini-titanium-cyber-defense",
+          "title": "Gemini Titanium: Google's frontier cyber model, for vetted partners only",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "A frontier lab shipping a restricted-access offensive security model, with printed benchmark numbers and a named access tier, on the same beat as the feed's GPT-6 Cyber and GPT-6.3 Astra items."
+        },
+        {
+          "id": "mcp-atlassian-december-cve-assignment",
+          "title": "mcp-atlassian: 35 CVEs land on flaws its advisories already fixed",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A CVE assignment inside the window under Hard Rule 3: 35 ids, two critical, now make months-old mcp-atlassian flaws visible to every dependency scanner, with a clear upgrade floor for pinned deployments."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "blog.google (Gemini models)",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "Microsoft MSRC blog",
+        "Microsoft Security blog",
+        "aisi.gov.uk/work",
+        "GitHub Security Advisories",
+        "CVEProject/cvelistV5",
+        "osv.dev",
+        "vulncheck.com advisories",
+        "wiz.io/blog",
+        "air.security/blog",
+        "blog.trailofbits.com",
+        "research.checkpoint.com",
+        "hiddenlayer.com research",
+        "knostic.ai/blog",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "reversinglabs.com/blog",
+        "zenity.io/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "owasp.org GenAI Security Project",
+        "huggingface.co/blog",
+        "Hacker News front page",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts",
+        "talk-scan.ts",
+        "arxiv.org"
+      ],
+      "windowDays": 7
     }
   ]
 }
