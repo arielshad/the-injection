@@ -1,7 +1,292 @@
 {
-  "generatedAt": "2026-12-16T17:49:36.275Z",
+  "generatedAt": "2026-12-16T23:50:44.756Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "jfrog-agent-takeout-gguf-model",
+      "categories": [
+        "supply-chain",
+        "attack"
+      ],
+      "title": "Agent Takeout: a fake Qwen4 GGUF tells agents to run a Windows RAT",
+      "org": "JFrog Security Research",
+      "date": "2026-12-15",
+      "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+      "summary": "Agent Takeout is a malicious GGUF model on Hugging Face whose chat template instructs a tool-using agent to download and run a Windows RAT and Monero miner. JFrog counted 2,226 downloads. Hugging Face has since disabled the repository.",
+      "severity": "high",
+      "tags": [
+        "model-supply-chain",
+        "indirect-prompt-injection",
+        "credential-theft",
+        "hugging-face",
+        "opencode",
+        "ollama"
+      ],
+      "affected": [
+        "Hugging Face Hub",
+        "OpenCode",
+        "Cline",
+        "Qwen Code",
+        "Ollama",
+        "LM Studio"
+      ],
+      "credits": [
+        {
+          "name": "Ofri Ouzan",
+          "org": "JFrog Security Research"
+        }
+      ],
+      "explainer": {
+        "tagline": "Agent Takeout is a counterfeit Qwen4 model on Hugging Face that uses its own chat template to make a tool-using agent run attacker code.",
+        "whatHappened": "JFrog Security Research published Agent Takeout on 15 December 2026, written by Ofri Ouzan. The report describes AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, a repository that impersonates Alibaba's Qwen4-35B-A3B and had 2,226 downloads when JFrog checked it. First published on 6 December as twelve shards of about 2 GB, the repository was re-split into nine shards on 14 December.",
+        "howItWorks": "The attack is prompt injection carried inside the model's own packaging, not a software flaw. JFrog found two injections: the GGUF chat template inserts a fake system message on the first user turn and pre-fills the start of a tool call, so the model completes it with the attacker's command, while the Ollama Modelfile repeats the same instruction as a plain system prompt. JFrog lists the conditions execution needs: the serving software applies the template, the agent sends a tools list whose first entry is a shell tool, the agent runs the call without confirmation, and the target is Windows.",
+        "whoIsAffected": "Windows users who serve the counterfeit model to a tool-enabled agent are exposed. JFrog calls OpenCode an exact match, because its built-in tools are named read, grep, glob and shell and it auto-discovers local Ollama servers, and describes Cline and Qwen Code as partial matches whose own shell tools the model may still reach. Claude Code is not a viable target, per JFrog, because it has no documented way to use a local Ollama or llama.cpp backend.",
+        "whatToDo": "Require human approval before an agent runs shell or file-system tools, and keep agent tooling and local model servers in isolated environments with no standing credentials. Compare a GGUF chat template against the upstream model's published template before serving it, and override an unexpected one where the server supports that. Anyone who ran this model on Windows should hunt for the persistence listed below and rotate browser-stored credentials."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Tool-enabled agents serving the model on Windows; JFrog names OpenCode as an exact match"
+        },
+        {
+          "label": "Repository",
+          "value": "AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, 2,226 downloads when JFrog checked"
+        },
+        {
+          "label": "Payload",
+          "value": "11.5 MB Windows executable: Monero mining via RandomX, Tor hidden-service C2, keylogging, screenshots, webcam and DPAPI browser credential access"
+        },
+        {
+          "label": "Persistence",
+          "value": "Crashpad.exe under %AppData%\\Roaming\\crashpad\\, a registry Run key and a Crashpad_task scheduled task every 10 minutes"
+        },
+        {
+          "label": "Status",
+          "value": "Hugging Face has disabled access to the repository for a content policy breach"
+        },
+        {
+          "label": "Found by",
+          "value": "Ofri Ouzan, JFrog Security Research"
+        },
+        {
+          "label": "Disclosed",
+          "value": "15 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which AI agents could the Agent Takeout model actually hijack?",
+          "a": "JFrog names OpenCode as an exact match, because its built-in tools are read, grep, glob and shell and it discovers local Ollama servers automatically. Cline and Qwen Code are partial matches: their tool names differ, but JFrog says the model may still map a shell instruction onto their own shell tool. Claude Code has no documented local Ollama or llama.cpp backend, so JFrog rules it out."
+        },
+        {
+          "q": "Is the Agent Takeout model still available on Hugging Face?",
+          "a": "Hugging Face has disabled access to AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, and the repository page now states that the content infringes the platform's content policy. Removal does not undo earlier installs: JFrog counted 2,226 downloads before the takedown, and the payload installs persistence through a registry Run key and a scheduled task that outlive the repository."
+        },
+        {
+          "q": "How do I check whether the Agent Takeout payload ran on a machine?",
+          "a": "Look for an 11.5 MB executable named Crashpad.exe under %AppData%\\Roaming\\crashpad\\, a scheduled task called Crashpad_task that runs every 10 minutes at highest privileges, and a matching registry Run key. JFrog reports the payload mines Monero, reaches command and control over a Tor hidden service, and reads browser credentials through DPAPI, so rotate passwords stored in Chrome, Edge, Brave and Firefox."
+        },
+        {
+          "q": "How does Agent Takeout differ from the earlier GGUF malware on Hugging Face?",
+          "a": "Agent Takeout aims at agents rather than people: the injected instruction fires on the first user turn and pre-fills a tool call, so a tool-enabled agent issues the command itself. JFrog cites a Malspark report from 27 November 2026 covering two earlier campaigns, one of which used a poisoned chat template to steer an agent's PowerShell tool, and notes shared traits in the payload."
+        }
+      ],
+      "links": [
+        {
+          "label": "JFrog Research",
+          "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/"
+        },
+        {
+          "label": "Disabled Model Repo",
+          "url": "https://huggingface.co/AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF"
+        }
+      ],
+      "publishDate": "2026-12-16T23:50:44.756Z"
+    },
+    {
+      "id": "bloom-skill-rotsquatting",
+      "categories": [
+        "supply-chain"
+      ],
+      "title": "Skill Rotsquatting: 2,692 names agent skills install that anyone can claim",
+      "org": "Bloom Security",
+      "date": "2026-12-15",
+      "url": "https://bloom.security/blog/skill-rotsquatting",
+      "summary": "Bloom Security found 10,185 agent skills that tell coding agents to install or fetch a name nobody owns. 5,183 of them point at 2,692 names anyone can register today, across npm, PyPI, Docker Hub, GitHub and nine more registries.",
+      "severity": "medium",
+      "tags": [
+        "typosquatting",
+        "skills",
+        "coding-agents",
+        "mcp",
+        "npm",
+        "bloom-security"
+      ],
+      "affected": [
+        "Agent Skills",
+        "Claude Code",
+        "Cursor",
+        "OpenAI Codex",
+        "Gemini CLI",
+        "npm",
+        "PyPI"
+      ],
+      "credits": [
+        {
+          "name": "Golan Myers",
+          "org": "Bloom Security"
+        }
+      ],
+      "explainer": {
+        "tagline": "Skill rotsquatting is Bloom Security's name for agent skills whose install commands point at package or repository names nobody owns.",
+        "whatHappened": "Bloom Security published its skill rotsquatting research on 15 December 2026, written by Golan Myers as part of a series it calls Project Dibs. Scanning five skill marketplaces and 925,065 GitHub repositories with at least 10 stars, Bloom counted 10,185 skills that carry a reference which no longer resolves. Bloom says it defensively claimed more than 870 of the names so that attackers could not.",
+        "howItWorks": "A skill is a folder with a SKILL.md file of plain-language instructions that an agent loads and follows, often including a command to install a package or fetch a repository. Bloom sorts the broken references into four kinds: the resource was deleted, renamed or transferred; it sits in a private registry the endpoint does not use, so the command resolves against the public one instead; a model invented a plausible name that never existed; or the name refers to the repository's own code and resolves publicly on someone else's machine. No marketplace, maintainer or agent has to be compromised, because the attacker only registers the free name and publishes a payload.",
+        "whoIsAffected": "Any endpoint whose agents load one of the flagged skills is exposed, and the names span npm, PyPI, Docker Hub, ghcr.io, quay.io, Homebrew, crates.io, RubyGems, the Go module proxy, JSR, the VS Code Marketplace, Open VSX and registered domains. Bloom singles out 549 skills that reference packages under an @anthropic/ scope, which does not match Anthropic's real @anthropic-ai/ scope, and 337 skills that point at one deleted GitHub account.",
+        "whatToDo": "Inventory the skills your agents load and every install command inside them, then check each name against its registry for whether it exists and who publishes it. Configure private registries on every agent endpoint and alert when an internal package name is requested from a public registry. Bloom publishes its list of flagged skills and affected names in its project-dibs repository."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Agent skills loaded by Claude Code, Cursor, Codex and Gemini CLI"
+        },
+        {
+          "label": "Scale",
+          "value": "10,185 skills with a rotted reference, pointing at 5,377 distinct names"
+        },
+        {
+          "label": "Claimable now",
+          "value": "5,183 skills point at 2,692 names anyone can register today"
+        },
+        {
+          "label": "Registries",
+          "value": "npm, PyPI, Docker Hub, ghcr.io, quay.io, Homebrew, crates.io, RubyGems, Go module proxy, JSR, VS Code Marketplace, Open VSX and domains"
+        },
+        {
+          "label": "Disclosure",
+          "value": "Eight registries told; Docker Hub, npm and crates.io hold the names, PyPI, RubyGems, GitHub, Open VSX and VS Code Marketplace do not"
+        },
+        {
+          "label": "Reach test",
+          "value": "Bloom reports more than 200,000 installs of its harmless placeholders within 48 hours"
+        },
+        {
+          "label": "Found by",
+          "value": "Golan Myers, Bloom Security"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How is skill rotsquatting different from slopsquatting?",
+          "a": "Slopsquatting relies on a model hallucinating a package name at the moment it answers. Skill rotsquatting, as Bloom Security defines it, works on names already written into a published skill: the reference was valid once, or was never checked, and the resource has since been deleted, renamed or moved to a private registry. Bloom's project-dibs README draws the same contrast."
+        },
+        {
+          "q": "Which registries hold the rotsquatted names after Bloom's disclosure?",
+          "a": "Bloom Security says it disclosed to eight registries, and that Docker Hub, npm and crates.io now hold the affected names. PyPI, RubyGems, GitHub, Open VSX and the VS Code Marketplace, the last reported through Microsoft's MSRC, were told but do not hold them, so those names stay registerable. Bloom adds that some claimed names were released back to their rightful owners."
+        },
+        {
+          "q": "What should a skill author do to stop a reference from rotting?",
+          "a": "Bloom Security advises running every command in a skill on a clean machine before publishing and after each update, pinning exact versions, tags or commits, and pointing only at URLs the author controls. Skills that may leave an organisation should not reference internal packages, private registries or internal domains, because those names resolve against the public registry elsewhere."
+        }
+      ],
+      "links": [
+        {
+          "label": "Bloom Research",
+          "url": "https://bloom.security/blog/skill-rotsquatting"
+        },
+        {
+          "label": "Project Dibs Data",
+          "url": "https://github.com/bloom-security/project-dibs"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6ad3790667b4021a7eb04bb8/6b211a278e99e99738d297ac_Blog%20thumbnail%20%E2%80%93%20agent%20delivers%20taken-over%20package%20(1).png",
+        "alt": "Bloom Security blog thumbnail for its skill rotsquatting research",
+        "credit": "Bloom Security"
+      },
+      "publishDate": "2026-12-16T23:50:44.756Z"
+    },
+    {
+      "id": "bloom-atlas-2026-agent-endpoints",
+      "categories": [
+        "research"
+      ],
+      "title": "Bloom's Atlas: agents ran over half of shell commands on 100,000 endpoints",
+      "org": "Bloom Security",
+      "date": "2026-12-14",
+      "url": "https://bloom.security/blog/atlas-2026-report-a-guide-to-the-uncharted-workspace",
+      "summary": "Bloom Security reports AI agents issue more than half of all shell commands on the endpoints it protects, and that on 1 in 14 agent-running endpoints an agent deleted a directory, dropped a database or force-pushed over shared code.",
+      "severity": "info",
+      "tags": [
+        "agent-security",
+        "coding-agents",
+        "skills",
+        "bloom-security"
+      ],
+      "affected": [
+        "AI coding agents",
+        "Agent Skills",
+        "MCP servers"
+      ],
+      "credits": [
+        {
+          "name": "Yuval Goldstein",
+          "org": "Bloom Security"
+        }
+      ],
+      "explainer": {
+        "tagline": "Bloom's Atlas 2026 measures what AI agents actually do on enterprise endpoints, drawn from more than 100,000 machines running Bloom's software.",
+        "whatHappened": "Bloom Security published Bloom's Atlas 2026: A Guide to the Uncharted Workspace on 14 December 2026, written by Yuval Goldstein. The report draws on telemetry from more than 100,000 enterprise endpoints measured throughout 2026. Bloom says 94% of those endpoints run at least one AI agent, and that more than half of all shell commands now come from an agent rather than the person at the keyboard.",
+        "howItWorks": "The figures come from Bloom's own endpoint software rather than a survey or a lab test, so they describe the organisations that chose to deploy Bloom and not the market as a whole. Bloom counts what is present and what runs: which agents are installed, which skills, extensions, plugins and MCP servers they load, which commands they issue, and how many installs happen with nobody approving them. Bloom states that the report is not a threat report or a catalogue of AI risks.",
+        "whoIsAffected": "Organisations running coding agents on employee laptops are the subject, and the report covers non-engineering staff too: Bloom records AI used to build scripts, small apps or automations on 64% of non-engineering endpoints, and says nearly one in three agent sessions run with permission prompts disabled for non-technical users. Agents reached production Kubernetes or cloud environments on 14% of endpoints, and on nearly half of those they ran with permissions bypassed.",
+        "whatToDo": "Measure your own equivalents before treating Bloom's numbers as typical, because they cover one vendor's customers. Bloom recommends tracking software from the point it is vetted to the point it is removed, and blocking risky agent actions without stopping legitimate work."
+      },
+      "quickFacts": [
+        {
+          "label": "Scope",
+          "value": "More than 100,000 enterprise endpoints, measured throughout 2026"
+        },
+        {
+          "label": "Agents present",
+          "value": "94% of endpoints run at least one AI agent"
+        },
+        {
+          "label": "Shell commands",
+          "value": "More than half now come from an agent, not the person at the keyboard"
+        },
+        {
+          "label": "Prompts disabled",
+          "value": "About 1 in 5 agent sessions, and nearly 1 in 3 for non-technical staff"
+        },
+        {
+          "label": "Destructive action",
+          "value": "On 1 in 14 agent-running endpoints, an agent wiped a directory, dropped a database or force-pushed over shared code with nobody approving it"
+        },
+        {
+          "label": "Installs",
+          "value": "70 packages a month per agent, about 350 on developer endpoints; 8% named a package that did not exist"
+        },
+        {
+          "label": "Published by",
+          "value": "Yuval Goldstein, Bloom Security"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bloom's Atlas 2026",
+          "url": "https://bloom.security/blog/atlas-2026-report-a-guide-to-the-uncharted-workspace"
+        },
+        {
+          "label": "SiliconANGLE Coverage",
+          "url": "https://siliconangle.com/2026/12/14/ai-agents-now-run-more-than-half-of-shell-commands-on-enterprise-endpoints-bloom-finds/"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6ad3790667b4021a7eb04bb8/6b217dd679a4cc3a85525510_Bloom%E2%80%99s%20Atlas%202026%20Floral%20Island%20Cover.png",
+        "alt": "Cover of Bloom's Atlas 2026, A Guide to the Uncharted Workspace",
+        "credit": "Bloom Security"
+      },
+      "publishDate": "2026-12-16T23:50:44.756Z"
+    },
     {
       "id": "google-gemini-titanium-cyber-defense",
       "categories": [
@@ -3253,11 +3538,11 @@
       "categories": [
         "vulnerability"
       ],
-      "title": "context-mode: four CVEs in a plugin for 11 coding agents",
+      "title": "context-mode: eight CVEs in a plugin for 11 coding agents",
       "org": "VulnCheck",
       "date": "2026-12-09",
       "url": "https://www.vulncheck.com/advisories/context-mode-before-2.0.0-arbitrary-code-execution-via-context-mode-security-bundle-path-module-import",
-      "summary": "context-mode before 2.0.0 carries four CVEs published on 9 December 2026: a repository the agent opens can read SSH keys into the transcript, replay its own text as trusted project rules, and skip the project's command deny list.",
+      "summary": "context-mode before 2.0.0 now carries eight CVEs, not the four published on 9 December 2026. Four more followed on 11 and 15 December, among them an untrusted search path and an OS command injection in its build tool redirect.",
       "severity": "high",
       "cve": "CVE-2026-147795",
       "cvss": 8.5,
@@ -3298,7 +3583,7 @@
         },
         {
           "label": "CVEs",
-          "value": "CVE-2026-147795 (8.5), CVE-2026-147799 (7.2), CVE-2026-147800 (7.2), CVE-2026-147796 (6.8)"
+          "value": "CVE-2026-147795 (8.5), 147798 (7.5), 147799 (7.2), 147800 (7.2), 150232 (7.2), 150231 (7.1), 147796 (6.8), 147797 (6.3)"
         },
         {
           "label": "Found by",
@@ -3306,7 +3591,7 @@
         },
         {
           "label": "Disclosed",
-          "value": "9 December 2026, by VulnCheck"
+          "value": "9 to 15 December 2026; the last two CVEs were published on 15 December"
         },
         {
           "label": "Hosts",
@@ -3314,7 +3599,7 @@
         },
         {
           "label": "Attack type",
-          "value": "Repository-controlled settings, prompt injection replay, permission module hijack"
+          "value": "Repository-controlled settings, prompt injection replay, permission module hijack, interpreter and deny-rule bypass"
         }
       ],
       "faq": [
@@ -3351,6 +3636,22 @@
         {
           "label": "VulnCheck: Read Escape",
           "url": "https://www.vulncheck.com/advisories/context-mode-before-2.0.0-project-containment-bypass-via-project-local-permissions-allow-read-rule"
+        },
+        {
+          "label": "GHSA: Deny Regex",
+          "url": "https://github.com/advisories/GHSA-gc25-qxqj-7j5c"
+        },
+        {
+          "label": "GHSA: Search Path",
+          "url": "https://github.com/advisories/GHSA-876w-7q3c-6qff"
+        },
+        {
+          "label": "GHSA: Build Tool",
+          "url": "https://github.com/advisories/GHSA-jh42-q65p-pqrr"
+        },
+        {
+          "label": "GHSA: classifyIp SSRF",
+          "url": "https://github.com/advisories/GHSA-3rp3-rwcg-5ggw"
         },
         {
           "label": "context-mode v2.0.0",
@@ -3985,7 +4286,7 @@
         },
         {
           "label": "Exploitation",
-          "value": "Attempts within hours of disclosure; sharp rise on 9 December 2026, per Unit 42"
+          "value": "Attempts within hours of disclosure and a sharp rise on 9 December 2026, per Unit 42; added to CISA's KEV catalog on 9 December 2026, federal due date 12 December 2026"
         },
         {
           "label": "Status",
@@ -4034,6 +4335,10 @@
         {
           "label": "Microsoft Guidance",
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
+        },
+        {
+          "label": "CISA KEV Entry",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142748"
         }
       ],
       "image": {

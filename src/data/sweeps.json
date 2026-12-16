@@ -24484,6 +24484,101 @@
         "arxiv.org"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261216t235044z",
+      "timestamp": "2026-12-16T23:50:44.756Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (pip, npm and MCP queries), VulnCheck, ZDI, NVD-sourced entries, CISA alerts and KEV, MSRC, Microsoft Security, Anthropic, OpenAI, Google, AISI, OWASP GenAI, AIR Security, Bloom Security, JFrog, HiddenLayer, Knostic, StepSecurity, Socket, Snyk, Check Point, Trail of Bits, Lakera, NCC Group, Wiz, Embrace The Red, Simon Willison, Hugging Face blog and models, Hacker News, r/netsec, repo-scan (9 candidates), github.com/trending, paper-scan (66 papers) and talk-scan (22 channels). Added three items: JFrog's Agent Takeout malicious GGUF model, Bloom's skill rotsquatting research and Bloom's Atlas 2026 endpoint telemetry. Most of this window's GitHub advisory traffic was database curation of older disclosures (hermes-agent, network-ai, MONAILabel, Windows-MCP), so it stayed out under the original-disclosure-date rule.",
+      "counts": {
+        "added": 3,
+        "updated": 2,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "jfrog-agent-takeout-gguf-model",
+          "title": "Agent Takeout: a fake Qwen4 GGUF tells agents to run a Windows RAT",
+          "category": "supply-chain",
+          "severity": "high",
+          "note": "A live malicious model aimed at tool-enabled agents rather than people, with 2,226 downloads and a verified Hugging Face takedown; distinct from the Malspark GGUF campaign already in the feed, which JFrog cites as separate and earlier."
+        },
+        {
+          "id": "bloom-skill-rotsquatting",
+          "title": "Skill Rotsquatting: 2,692 names agent skills install that anyone can claim",
+          "category": "supply-chain",
+          "severity": "medium",
+          "note": "Independent research from a different team to AIR's Finders Keepers, published a day apart on the same weakness class. Kept separate because it covers 13 registries plus GitHub and domains rather than npm alone, uses its own corpus of 925,065 repositories, and publishes its own dataset and registry disclosure outcomes. A human may prefer to merge the two."
+        },
+        {
+          "id": "bloom-atlas-2026-agent-endpoints",
+          "title": "Bloom's Atlas: agents ran over half of shell commands on 100,000 endpoints",
+          "category": "research",
+          "severity": "info",
+          "note": "Measured prevalence numbers a defender can benchmark against, from more than 100,000 endpoints. Vendor telemetry from one vendor's customers, which the item states; the primary page says more than 100,000 endpoints where press coverage said more than 10,000, and the primary figure is the one used."
+        }
+      ],
+      "updated": [
+        {
+          "id": "searchlight-nemesiis",
+          "title": "NemesIIS: pre-auth code execution in IIS, found with OpenAI's models",
+          "note": "CISA added CVE-2026-142748 to the Known Exploited Vulnerabilities catalog on 9 December 2026 with a 12 December federal due date, a fact the item did not carry. Folded into the existing Exploitation row to stay within the 7-row quickFacts limit, and added the KEV entry as a link."
+        },
+        {
+          "id": "context-mode-v2-advisory-wave",
+          "title": "context-mode: eight CVEs in a plugin for 11 coding agents",
+          "note": "Four more context-mode CVEs reached the GitHub Advisory Database after the item was written: CVE-2026-147797 and CVE-2026-147798 on 11 December, then CVE-2026-150231 and CVE-2026-150232 on 15 December. The title and the CVE row said four, which is now wrong."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "VulnCheck advisories",
+        "Zero Day Initiative advisories",
+        "CISA alerts and KEV catalog",
+        "Microsoft MSRC blog",
+        "Microsoft Security blog",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "aisi.gov.uk/blog",
+        "genai.owasp.org/news",
+        "air.security/blog",
+        "bloom.security/blog",
+        "research.jfrog.com",
+        "hiddenlayer.com research",
+        "knostic.ai/blog",
+        "stepsecurity.io/blog",
+        "socket.dev/blog",
+        "snyk.io security research",
+        "research.checkpoint.com",
+        "blog.trailofbits.com",
+        "lakera.ai/blog",
+        "nccgroup.com research",
+        "wiz.io/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "huggingface.co/models (guard and injection search)",
+        "Hacker News front page, newest and Show HN",
+        "r/netsec weekly top",
+        "repo-scan.json",
+        "github.com/trending (daily and weekly)",
+        "paper-scan.ts (arXiv and HF Daily Papers)",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }
