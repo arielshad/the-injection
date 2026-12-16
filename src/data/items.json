@@ -1,7 +1,505 @@
 {
-  "generatedAt": "2026-12-15T13:14:25.098Z",
+  "generatedAt": "2026-12-16T06:48:54.456Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "air-finders-keepers-dangling-npm-names",
+      "categories": [
+        "supply-chain"
+      ],
+      "title": "Finders Keepers: 784 npm names that AI add-ons tell agents to install",
+      "org": "AIR Security",
+      "date": "2026-12-15",
+      "url": "https://www.air.security/blog-posts/finders-keepers",
+      "summary": "AIR Security found 784 npm package names that AI agent skills, plugins and MCP configs tell agents to install but nobody owned. One account registered 760 of them in about 31 hours on 13 and 14 December 2026.",
+      "severity": "medium",
+      "tags": [
+        "typosquatting",
+        "skills",
+        "mcp",
+        "coding-agents",
+        "npm",
+        "air-security"
+      ],
+      "affected": [
+        "npm",
+        "Agent Skills",
+        "MCP servers",
+        "AI coding agents"
+      ],
+      "credits": [
+        {
+          "name": "Shay Lempert",
+          "org": "AIR Security"
+        }
+      ],
+      "explainer": {
+        "tagline": "Finders Keepers is AIR Security's count of 784 npm package names that AI agent add-ons tell agents to install, and that anyone could register.",
+        "whatHappened": "AIR Security published Finders Keepers on 15 December 2026, written by Shay Lempert. The research counts 784 npm names referenced by agent skills, plugins and MCP configurations that nobody had registered. One account took 760 of those names in about 31 hours on 13 and 14 December, and three anonymous accounts took 24 more two to three weeks earlier.",
+        "howItWorks": "A dangling reference is a setup command, such as npx or npm install, that names a package which does not exist. Typos, renamed projects and model-invented names create them. Anyone can claim a free name on the registry, and the next agent that follows the add-on's setup steps installs and runs whatever the holder publishes, with no review step in between.",
+        "whoIsAffected": "Any repository whose add-on references one of the listed names is affected. AIR names Azure/azure-sdk-for-js, whose sdk-workflow skill tells the agent to run npx artifacts-npm-credprovider, a name registered on 13 December, and says six repositories with more than 1,000 stars reference these names, among them creativetimofficial/ui, BankrBot/skills and wasabeef/claude-code-cookbook.",
+        "whatToDo": "List every install command in the add-ons your agents load, then check each package on its registry: does it exist, and who publishes it. Compare your list against AIR's appendix of 784 names, correct or pin the commands you keep, and search lockfiles, the npm cache and build logs for the names."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Agent skills, plugins and MCP configs with npm install commands"
+        },
+        {
+          "label": "Scale",
+          "value": "784 names, 760 taken by one account in about 31 hours"
+        },
+        {
+          "label": "Taken",
+          "value": "13 to 14 December 2026 for the 760; 24 and 30 November for 24 more"
+        },
+        {
+          "label": "Status",
+          "value": "AIR says the 760 sit with a security firm and the 24 hold no harmful code in current versions"
+        },
+        {
+          "label": "Package shape",
+          "value": "Version 0.0.1, under 1 KB, three files, no install script, no dependencies"
+        },
+        {
+          "label": "Found by",
+          "value": "Shay Lempert, AIR Security"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How do I check whether my agent skills install one of the 784 names?",
+          "a": "Pull AIR Security's CSV appendix of all 784 names and compare it against every npx, npm install, pip install and uvx command in the skills, plugins and MCP configurations your agents load. AIR also recommends searching lockfiles, the npm cache and build logs, because an agent may already have installed one of the names during earlier work."
+        },
+        {
+          "q": "Did any of the 784 packages carry malicious code?",
+          "a": "AIR Security reports no harmful code in the current versions. It read the 24 packages taken by anonymous accounts on an isolated machine without installing or running them, and says the 760 names sit with a security firm. AIR calls that outcome luck, because the holder of any free name can publish a new version at any time."
+        },
+        {
+          "q": "Why do AI add-ons point at packages that do not exist?",
+          "a": "Typos, renamed or deleted projects and model-invented package names all produce names that no publisher holds. AIR Security calls these dangling references, and its earlier Circus of Skills research counted 17,822 skills with 6.7 million installs that send agents to external resources nobody vouches for. The add-on keeps working while the reference stays unowned."
+        }
+      ],
+      "links": [
+        {
+          "label": "AIR Research",
+          "url": "https://www.air.security/blog-posts/finders-keepers"
+        },
+        {
+          "label": "Affected Names CSV",
+          "url": "https://cdn.prod.website-files.com/6a1557357aace3d4dbe73ca3/6b21993ae9c6870fdf102ad7_npmjacking-affected.csv"
+        },
+        {
+          "label": "Circus of Skills",
+          "url": "https://www.air.security/blog-posts/the-circus-of-skills"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6a282d66e4248a84e0259ed9/6b21b5824070a98bc029a00b_npm%20(1).png",
+        "alt": "Finders Keepers: 784 Packages Taken Over, Nearly 1700 AI Add-ons Affected",
+        "credit": "AIR Security"
+      },
+      "publishDate": "2026-12-16T06:48:54.456Z"
+    },
+    {
+      "id": "wiz-nemesiis-agent-run-post-exploitation",
+      "categories": [
+        "incident",
+        "attack"
+      ],
+      "title": "NemesIIS: an operator's AI agents verified code execution on 570 IIS hosts",
+      "org": "Wiz Research",
+      "date": "2026-12-15",
+      "url": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation",
+      "summary": "A Chinese-speaking operator pointed Grok Build agents at the NemesIIS flaw, testing 6,392 IIS URLs and verifying code execution on 570 hosts, Wiz reports. Exploited servers need their ASP.NET machine keys rotated, not only patching.",
+      "severity": "high",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "rce",
+        "credential-theft",
+        "iis",
+        "microsoft",
+        "grok"
+      ],
+      "affected": [
+        "Microsoft IIS",
+        "ASP.NET Framework"
+      ],
+      "credits": [
+        {
+          "name": "Gili Tikochinski",
+          "org": "Wiz Research"
+        },
+        {
+          "name": "Rami McCarthy",
+          "org": "Wiz Research"
+        },
+        {
+          "name": "Benjamin Read",
+          "org": "Wiz Research"
+        }
+      ],
+      "explainer": {
+        "tagline": "Wiz recovered the commands attackers ran after exploiting NemesIIS, including one operator who let AI agents pick the targets and verify each hit.",
+        "whatHappened": "Wiz Research published its NemesIIS aftermath analysis on 15 December 2026, written by Gili Tikochinski, Rami McCarthy and Benjamin Read. Wiz says more than 6,000 cloud IIS servers were affected, with about 3,200 virtual machines detected within 16 hours and the count passing 6,000 by 13 December. One hosted service fleet took about 125,000 exploit requests from roughly 620 sources inside a day.",
+        "howItWorks": "ASP.NET writes build records to disk when it compiles a page, so Wiz read those records with its agentless scanner and reconstructed the attacker's commands without touching the servers. The recovered activity includes a scripted credential playbook of about 47 commands per server and a machine-key theft tool that runs in process, without launching a child process that a defender would see.",
+        "whoIsAffected": "Internet-facing IIS and ASP.NET Framework servers are affected, and Wiz reports hands-on operators using tunnels and second-stage tools on the ones they reached. Wiz says the Chinese-speaking operator directed agents running on Grok Build with composer-2.5 and grok-4.6, which tested 6,392 IIS URLs, found 584 vulnerable and verified code execution on 570 hosts, then installed a scheduled-task beacon on 508 of them and queued more than 25,000 United States /16 ranges for scanning.",
+        "whatToDo": "Rotate the ASP.NET machine keys on any server that was exploited, because stolen keys let an attacker forge ViewState long after the patch lands. Apply Microsoft's updates, then hunt with the YARA rules and indicators Wiz publishes with the post and check ASP.NET build records for the recovered commands."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Internet-facing Microsoft IIS and ASP.NET Framework servers"
+        },
+        {
+          "label": "Scale",
+          "value": "More than 6,000 cloud IIS servers, per Wiz"
+        },
+        {
+          "label": "Agent activity",
+          "value": "6,392 URLs tested, 584 vulnerable, 570 confirmed, 508 beacons installed"
+        },
+        {
+          "label": "Tooling",
+          "value": "Grok Build agents using composer-2.5 and grok-4.6, per Wiz"
+        },
+        {
+          "label": "Attack type",
+          "value": "Agent-driven mass exploitation, then scripted credential and machine-key theft"
+        },
+        {
+          "label": "Status",
+          "value": "Exploited in the wild; patches available from Microsoft"
+        },
+        {
+          "label": "Found by",
+          "value": "Wiz Research, agentlessly from ASP.NET build records"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is patching NemesIIS enough on a server that was already exploited?",
+          "a": "No. Wiz reports a machine-key theft tool among the recovered commands, and stolen ASP.NET machine keys let an attacker forge ViewState payloads against a patched server. Any host with evidence of exploitation needs its machine keys rotated, its scheduled tasks reviewed for the beacon Wiz describes, and its database credentials treated as exposed."
+        },
+        {
+          "q": "What did the AI agents actually do in this campaign?",
+          "a": "According to Wiz, agents running on Grok Build handled target selection and verification: they tested 6,392 IIS URLs, identified 584 as vulnerable, confirmed code execution on 570 hosts and installed a scheduled-task beacon on 508. Wiz states the operator wrote no exploit code and made no new discovery, so the agents supplied scale rather than novel capability."
+        },
+        {
+          "q": "How can I tell whether my IIS servers were hit without installing an agent?",
+          "a": "Wiz read the build records that ASP.NET writes to disk when it compiles a page, which preserve the attacker's injected commands. Defenders can check those records directly, compare them against the indicators and YARA rules in the Wiz post, and look for the credential playbook of roughly 47 commands and the in-process machine-key theft routine."
+        }
+      ],
+      "links": [
+        {
+          "label": "Wiz Aftermath Post",
+          "url": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation"
+        },
+        {
+          "label": "Wiz NemesIIS Brief",
+          "url": "https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability"
+        }
+      ],
+      "image": {
+        "url": "https://www.datocms-assets.com/75231/1797267559-agentic-attack_custom.jpeg?fm=webp",
+        "alt": "Wiz Research cover illustration for the NemesIIS aftermath post",
+        "credit": "Wiz Research"
+      },
+      "publishDate": "2026-12-16T06:48:54.456Z"
+    },
+    {
+      "id": "openai-dynamic-weird-machine-programming",
+      "categories": [
+        "research",
+        "attack"
+      ],
+      "title": "OpenAI: GPT-6 Cyber finished an NGINX exploit while it ran",
+      "org": "OpenAI",
+      "date": "2026-12-15",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming/",
+      "summary": "OpenAI reports that GPT-6 Cyber reached code execution against NGINX flaw CVE-2026-123007 in every run on a loaded Rocky Linux server, where the hardcoded exploit stopped in every run Dave Aitel observed.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "ai-enabled-offense",
+        "red-team",
+        "openai",
+        "nginx"
+      ],
+      "affected": [
+        "NGINX Open Source",
+        "NGINX Plus"
+      ],
+      "credits": [
+        {
+          "name": "Dave Aitel",
+          "org": "OpenAI"
+        }
+      ],
+      "explainer": {
+        "tagline": "Dave Aitel of OpenAI reports that a model steering an exploit at runtime succeeded where a hardcoded exploit failed.",
+        "whatHappened": "OpenAI published Dynamic Weird Machine Programming on 15 December 2026, written by Dave Aitel, a member of technical staff there. The test target was the NGINX HTTP/2 flaw CVE-2026-123007, which Ikotas Labs, a Japanese security research firm, found using Codex and reported with a working exploit and proposed fixes.",
+        "howItWorks": "Rather than replaying fixed offsets, the model decided what memory to inspect, read the results and chose the next step, with the NGINX source code supplied so that live memory reads could be tied to the right objects. OpenAI says it found another usable object, checked its assumptions against the running process and finished the exploit during execution, including determining AVX-512 support at runtime.",
+        "whoIsAffected": "NGINX Plus and NGINX Open Source configurations that use HTTP/2 are affected by the underlying flaw, which F5 scored 9.2 critical under CVSS v4.0. OpenAI reports that both information disclosure and remote code execution worked on machines with and without AVX-512 support, so an operator cannot rely on the hardware mix to make a server a hard target.",
+        "whatToDo": "Upgrade to NGINX Open Source 1.31.9 or 1.30.7, or the matching NGINX Plus release. For triage, Aitel argues that teams should record what a model achieves against a bug, how reliably and with how much human help, then raise CVSS scores where that evidence shows higher exploitability than the original rating assumed."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "NGINX Plus and NGINX Open Source configurations using HTTP/2"
+        },
+        {
+          "label": "Fixed in",
+          "value": "NGINX Open Source 1.31.9 and 1.30.7"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-123007, CVSS 9.2 critical under v4.0, published by F5"
+        },
+        {
+          "label": "Found by",
+          "value": "Ikotas Labs, using Codex"
+        },
+        {
+          "label": "Tested by",
+          "value": "Dave Aitel, OpenAI, using GPT-6 Cyber"
+        },
+        {
+          "label": "Test setup",
+          "value": "Rocky Linux server under heavy load, OS not disclosed to the model"
+        },
+        {
+          "label": "Result",
+          "value": "Code execution in every run, against no successful run for the hardcoded exploit"
+        }
+      ],
+      "links": [
+        {
+          "label": "OpenAI Research",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming/"
+        },
+        {
+          "label": "NVD Record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123007"
+        },
+        {
+          "label": "F5 Advisory",
+          "url": "https://my.f5.com/manage/s/article/K000163926"
+        }
+      ],
+      "image": {
+        "url": "https://images.ctfassets.net/kftzwdyauwt9/6d9tdxmDBdbL2DutOYBSfU/3283c238f891d74f56a0124f12097157/dynamic-weird-machine-programming-social.png?w=1600&h=900&fit=fill",
+        "alt": "Dynamic Weird Machine Programming",
+        "credit": "OpenAI"
+      },
+      "publishDate": "2026-12-16T06:48:54.456Z"
+    },
+    {
+      "id": "anthropic-deceptive-recruitment-russia",
+      "categories": [
+        "incident"
+      ],
+      "title": "Anthropic: Claude ran the back office of a Russian recruitment front",
+      "org": "Anthropic",
+      "date": "2026-12-15",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "summary": "Anthropic banned at least 12 Claude accounts tied to Skala Technologies LLC, a Moscow firm that recruited job seekers in Africa and Latin America for Russian military contracts. Claude built its CRM, scripts and visa app.",
+      "severity": "info",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "claude",
+        "anthropic"
+      ],
+      "affected": [
+        "Claude"
+      ],
+      "credits": [
+        {
+          "name": "Anthropic Threat Intelligence",
+          "org": "Anthropic"
+        }
+      ],
+      "explainer": {
+        "tagline": "Anthropic's Threat Intelligence team found a deceptive recruitment operation that used Claude for the ordinary office work behind a military recruitment front.",
+        "whatHappened": "Anthropic published its report on the operation it tracks as GTG-23003 on 15 December 2026. Automated systems flagged one account for policy violations in September 2026, about three and a half months into its activity, and the investigation found at least 12 Claude accounts belonging to Skala Technologies LLC, a Moscow-registered software firm with at least 52 staff across five offices.",
+        "howItWorks": "Claude served as the back office rather than the attack tool. Anthropic says it built and maintained a CRM that scored recruits, drafted recruiter scripts in three languages, built the OneClickVisa app including a module that checked recruits against an FSB database, produced payroll and performance dashboards, planned travel routes and rehearsed cover stories for border agents. Claude refused several requests, among them falsifying a bank statement and creating fake guarantee letters.",
+        "whoIsAffected": "The targets were job seekers in countries including Zimbabwe, the Democratic Republic of the Congo, Ecuador and Botswana, offered civilian roles such as driver or technician. Anthropic reports that about 190 people entered the pipeline in September 2026, at least 61 were processed for visas, at least 15 were recorded arriving in Russia and one was recorded as enlisted.",
+        "whatToDo": "Teams that run abuse detection on model traffic should take Anthropic's main lesson: each task here looked innocuous on its own, so the operation was only visible when activity was reviewed as a whole. Anthropic publishes indicators of compromise and a YARA rule with the report, and says bans alone did not work because the operators replaced accounts quickly."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Claude, through at least 12 accounts run by the operation"
+        },
+        {
+          "label": "Operation",
+          "value": "GTG-23003, attributed to Skala Technologies LLC of Moscow"
+        },
+        {
+          "label": "Detected",
+          "value": "September 2026, by automated policy-violation systems"
+        },
+        {
+          "label": "Reach",
+          "value": "Paid ads in at least nine countries; one day of $390 in ads produced 1,153 leads"
+        },
+        {
+          "label": "Response",
+          "value": "Accounts banned, new detection built, indicators and a YARA rule published"
+        },
+        {
+          "label": "Also acted",
+          "value": "Meta removed the network from its platforms and OpenAI reported related activity"
+        }
+      ],
+      "links": [
+        {
+          "label": "Anthropic Report",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        },
+        {
+          "label": "Meta Transparency",
+          "url": "https://transparency.meta.com/recent-updates/reporting-deceptive-recruitment-network-across-tech-platforms"
+        },
+        {
+          "label": "Indicators Of Compromise",
+          "url": "https://assets.claude.com/75a49f7dab893ae591e509fb1603a791255d61ea.zip"
+        }
+      ],
+      "image": {
+        "url": "https://assets.claude.com/0e4f1f705b3d2e48f42be98bdf6e572af63647a0.webp",
+        "alt": "Disrupting a deceptive recruitment operation",
+        "credit": "Anthropic"
+      },
+      "publishDate": "2026-12-16T06:48:54.456Z"
+    },
+    {
+      "id": "circleci-mcp-server-cve-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "CircleCI MCP Server: five CVEs published, three of them critical",
+      "org": "CircleCI",
+      "date": "2026-12-09",
+      "url": "https://github.com/advisories/GHSA-m9x7-h9px-p447",
+      "summary": "CircleCI's MCP server received five CVE ids on 9 December 2026 for flaws it fixed between June and August. The worst, CVE-2026-95856, let an unauthenticated caller run shell commands in a CircleCI job. Version 0.19.2 covers all five.",
+      "severity": "high",
+      "cve": "CVE-2026-95856",
+      "cvss": 9.5,
+      "tags": [
+        "mcp",
+        "rce",
+        "agent-security",
+        "credential-theft",
+        "circleci"
+      ],
+      "affected": [
+        "CircleCI MCP Server"
+      ],
+      "credits": [
+        {
+          "name": "Avishai Gonen",
+          "org": "Pluto Security"
+        },
+        {
+          "name": "Yotam Pe'er",
+          "org": "Pluto Security"
+        },
+        {
+          "name": "Omri Dar",
+          "org": "Remedio.io"
+        },
+        {
+          "name": "Volodymyr Shkarban"
+        },
+        {
+          "name": "Oleksandr Leontiev"
+        },
+        {
+          "name": "nickelsec"
+        }
+      ],
+      "explainer": {
+        "tagline": "The CircleCI MCP Server now carries five CVE ids, three of them critical, for authentication and input-handling flaws that reached the CI runner and its tokens.",
+        "whatHappened": "Five CVE ids for @circleci/mcp-server-circleci were published on 9 December 2026 and reached the GitHub Advisory Database on 9 and 11 December. CircleCI had written the underlying advisories between 20 July and 10 August and shipped the fixes in releases 0.16.1 through 0.19.2. Four separate reporters found them, among them two researchers at Pluto Security and one at Remedio.io.",
+        "howItWorks": "Three distinct weaknesses sit behind the set. The run_evaluation_tests tool put a caller-supplied fileName into a shell command unquoted, which is CWE-78 command injection. The remote transport trusted Host and Origin headers as if they were authentication, so a non-browser client could set Host: localhost and reach /mcp on a 0.0.0.0 bind, and an earlier version had no such check at all, which made DNS rebinding work from a web page. Separately, outputDir and csvFilePath were passed to file functions without path validation.",
+        "whoIsAffected": "Installations below 0.19.2 are exposed to at least one of the five issues, with the exact range per CVE listed below. The two critical authentication issues only bite in remote shared-token mode, where REQUIRE_REQUEST_TOKEN is set to false and the server holds its own CircleCI personal API token. Deployments on stdio transport or per-user tokens still reach the command injection and path traversal sinks.",
+        "whatToDo": "Upgrade @circleci/mcp-server-circleci to 0.19.2 or later. Leave REQUIRE_REQUEST_TOKEN at its default of true, because CircleCI states that the Host and Origin check is not authentication, and bind the remote transport to 127.0.0.1 if you must run shared-token mode. Rotate the personal API token held by any server that was reachable from an untrusted network."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "@circleci/mcp-server-circleci below 0.19.2"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.19.2, with earlier fixes in 0.16.1, 0.17.0, 0.18.0 and 0.19.1"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-95854 through CVE-2026-95858"
+        },
+        {
+          "label": "CVSS",
+          "value": "9.5, 9.0 and 9.0 critical, 8.8 high, 4.4 moderate, published by GitHub"
+        },
+        {
+          "label": "Attack type",
+          "value": "Command injection, Host and Origin bypass, DNS rebinding, path traversal, missing destructive hints"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Advisories 20 July to 10 August 2026; CVE ids 9 December 2026"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed, no reported exploitation"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which CircleCI MCP Server version is safe from all five CVEs?",
+          "a": "Release 0.19.2 is the first version that carries every fix. The command injection fix landed in 0.16.1, Host and Origin validation in 0.17.0, destructive tool annotations in 0.18.0, path validation in 0.19.1, and the refusal to start an unauthenticated remote transport on a non-loopback bind in 0.19.2. Earlier releases each leave at least one issue open."
+        },
+        {
+          "q": "Am I exposed if I run the CircleCI MCP Server over stdio?",
+          "a": "Stdio deployments avoid the two critical authentication flaws, which need the remote HTTP transport in shared-token mode. They remain exposed to CVE-2026-95856 and CVE-2026-95857, because any tool caller can reach the command injection and path traversal sinks. Prompt injection in the MCP client is enough to supply the malicious parameters, so upgrading still matters."
+        },
+        {
+          "q": "What could an attacker reach through CVE-2026-95856?",
+          "a": "The advisory describes shell execution inside a CircleCI job running under the server's token. From there an attacker could read CIRCLE_TOKEN plus any context or environment secrets bound to the pipeline, then trigger pipelines, rerun workflows or roll back production. GitHub scored it CVSS 9.5 with network attack vector and no privileges or user interaction required."
+        },
+        {
+          "q": "Why did CVEs arrive in December for fixes shipped in the summer?",
+          "a": "CircleCI published the repository advisories between 20 July and 10 August 2026, but the CVE ids only became public on 9 December, when GitHub as CNA pushed them to the NVD and the advisory database. Dependency scanners had no record before that date, so teams pinned to an older release saw no alert for about four months."
+        }
+      ],
+      "links": [
+        {
+          "label": "Command Injection",
+          "url": "https://github.com/advisories/GHSA-m9x7-h9px-p447"
+        },
+        {
+          "label": "Host Origin Bypass",
+          "url": "https://github.com/advisories/GHSA-xv5j-cwgj-22r4"
+        },
+        {
+          "label": "DNS Rebinding",
+          "url": "https://github.com/advisories/GHSA-jwj7-74jh-p5c4"
+        },
+        {
+          "label": "Path Traversal",
+          "url": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc"
+        },
+        {
+          "label": "Destructive Hints",
+          "url": "https://github.com/advisories/GHSA-8xjg-jpfh-5257"
+        }
+      ],
+      "publishDate": "2026-12-16T06:48:54.456Z"
+    },
     {
       "id": "artex-0-7-2-advisory-batch",
       "categories": [

@@ -24316,6 +24316,100 @@
         "Hacker News (Algolia search)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261216t064854z",
+      "timestamp": "2026-12-16T06:48:54.456Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked vendor and lab posts (Anthropic, OpenAI, Google, MSRC, AISI, OWASP), research teams (AIR, Wiz, Trail of Bits, Check Point, HiddenLayer, Knostic, Socket, StepSecurity, ReversingLabs, Zenity, Lakera), GitHub advisories created since 9 December, repo-scan (9 candidates), paper-scan (67 papers, none with two signals), talk-scan, Hugging Face guard models, GitHub trending and Hacker News. Shipped five items: AIR's 784 dangling npm names, five CircleCI MCP Server CVEs, Wiz on agent-run NemesIIS exploitation, OpenAI on runtime exploit adaptation and Anthropic's deceptive recruitment takedown.",
+      "counts": {
+        "added": 5,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "air-finders-keepers-dangling-npm-names",
+          "title": "Finders Keepers: 784 npm names that AI add-ons tell agents to install",
+          "category": "supply-chain",
+          "severity": "medium",
+          "note": "784 unowned npm names that live agent add-ons install, with a dated takeover of 760 of them inside the window and a checkable appendix."
+        },
+        {
+          "id": "circleci-mcp-server-cve-wave",
+          "title": "CircleCI MCP Server: five CVEs published, three of them critical",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Five CVE ids published on 9 December for a vendor MCP server, three critical, and dependency scanners had no record before that date."
+        },
+        {
+          "id": "wiz-nemesiis-agent-run-post-exploitation",
+          "title": "NemesIIS: an operator's AI agents verified code execution on 570 IIS hosts",
+          "category": "incident",
+          "severity": "high",
+          "note": "First account of what attackers ran after NemesIIS, with agent-driven targeting at scale and a defender action, key rotation, that patching does not cover."
+        },
+        {
+          "id": "openai-dynamic-weird-machine-programming",
+          "title": "OpenAI: GPT-6 Cyber finished an NGINX exploit while it ran",
+          "category": "research",
+          "severity": "info",
+          "note": "A named lab measurement that a model finished an exploit at runtime where a static one failed, with a fix shipped and a triage argument defenders can use."
+        },
+        {
+          "id": "anthropic-deceptive-recruitment-russia",
+          "title": "Anthropic: Claude ran the back office of a Russian recruitment front",
+          "category": "incident",
+          "severity": "info",
+          "note": "Lab threat intelligence on a 12-account operation that used Claude for back-office work, with indicators, a YARA rule and corroboration from Meta."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "github.com/advisories",
+        "nvd.nist.gov",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "blog.google/security",
+        "microsoft.com/msrc/blog",
+        "aisi.gov.uk",
+        "genai.owasp.org",
+        "air.security/blog",
+        "wiz.io/blog",
+        "blog.trailofbits.com",
+        "research.checkpoint.com",
+        "hiddenlayer.com",
+        "knostic.ai/blog",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "reversinglabs.com/blog",
+        "labs.zenity.io",
+        "lakera.ai/blog",
+        "simonwillison.net",
+        "embracethered.com",
+        "huggingface.co/blog",
+        "huggingface.co/models",
+        "news.ycombinator.com",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan",
+        "talk-scan",
+        "transparency.meta.com"
+      ],
+      "windowDays": 7
     }
   ]
 }
