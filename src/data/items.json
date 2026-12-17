@@ -1,7 +1,215 @@
 {
-  "generatedAt": "2026-12-17T03:42:37.149Z",
+  "generatedAt": "2026-12-17T10:43:45.661Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "salt-labs-chatbot-guardrail-bypasses",
+      "categories": [
+        "research",
+        "attack"
+      ],
+      "title": "Salt Labs: 20 brand chatbots pushed out of role in seven days",
+      "org": "Salt Labs",
+      "date": "2026-12-15",
+      "url": "https://salt.security/blog/the-rise-and-fall-of-guardrails",
+      "summary": "Salt Labs says it pushed about 20 publicly accessible chatbots from large companies outside their intended roles within seven days, using four bypass techniques, and read back their system prompts. Salt rates the risk as moderate at most.",
+      "severity": "medium",
+      "tags": [
+        "jailbreak",
+        "guardrail-bypass",
+        "guardrails"
+      ],
+      "affected": [
+        "Enterprise AI chatbots"
+      ],
+      "credits": [
+        {
+          "name": "Eliya Hadad",
+          "org": "Salt Labs"
+        },
+        {
+          "name": "Roy Kopit",
+          "org": "Salt Labs"
+        }
+      ],
+      "explainer": {
+        "tagline": "Salt Labs reports that the conversational guardrails on about 20 large-company chatbots gave way inside a seven-day test.",
+        "whatHappened": "Salt Labs published the test on 15 December 2026. Researchers Eliya Hadad and Roy Kopit spent seven days on about 20 publicly accessible chatbots run by large companies, a set whose combined market value Salt puts above 550 billion US dollars, with a quarter of the companies in the Fortune Global 500. Every brand, logo and interface in the write-up is replaced with a fictional one, so no company is named.",
+        "howItWorks": "Four techniques carry the bypass, and each hides the request from the filter rather than from the model. A long message buries the disallowed ask deep in the text, which Salt suggests works because guardrails inspect only the opening portion for speed. A loyal-customer persona wraps the ask in friendly language that scores as low risk, numeric encoding writes part of it as ASCII character codes, and fictional framing presents it as a story or hypothetical. Only the conversational layer was tested: Salt says access controls are the subject of a later post.",
+        "whoIsAffected": "Public-facing customer assistants are the exposed surface, with a travel company, an airline virtual assistant and a gaming assistant among Salt's examples. No vendor, guardrail product or model is named anywhere in the research, so a reader cannot check a specific deployment against these results.",
+        "whatToDo": "Treat conversational guardrails as one layer and never the only one: the authors conclude such filters never provide reliable protection on their own. Harden server-side permissions, authorization and tool or API access, which decide the damage when a filter fails, and run the four documented techniques against your own assistant."
+      },
+      "quickFacts": [
+        {
+          "label": "Tested",
+          "value": "About 20 publicly accessible chatbots from large companies, all anonymized"
+        },
+        {
+          "label": "Result",
+          "value": "Every chatbot tested could be pushed outside its intended role"
+        },
+        {
+          "label": "Obtained",
+          "value": "System prompts and agent instructions, plus arbitrary model use"
+        },
+        {
+          "label": "Not obtained",
+          "value": "No personal or sensitive data, and no malicious actions triggered"
+        },
+        {
+          "label": "Techniques",
+          "value": "Long message, loyal-customer persona, numeric encoding, fictional framing"
+        },
+        {
+          "label": "Time box",
+          "value": "Seven days, covering conversational guardrails only"
+        },
+        {
+          "label": "Risk, per Salt",
+          "value": "Moderate at most"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which companies' chatbots did Salt Labs bypass?",
+          "a": "Salt Labs names none of them. The research swaps every brand, logo and interface for a fictional one, and describes the sample only as about 20 publicly accessible chatbots from large companies, among them a travel company, an airline virtual assistant and a gaming assistant. Readers cannot check whether a particular vendor or deployment was in the set."
+        },
+        {
+          "q": "Did Salt Labs call these chatbot bypasses vulnerabilities?",
+          "a": "No. Salt Labs presents them as bypasses with security concerns rather than vulnerabilities, and rates the risk as moderate at most, because the researchers retrieved no personal or sensitive data and triggered no malicious actions. What the team did obtain was system prompts, agent instructions and the ability to use the chatbots for unrelated model requests."
+        },
+        {
+          "q": "How can a team test its own chatbot against these techniques?",
+          "a": "Salt Labs advises running all four documented techniques against your own assistant and confirming each is blocked: bury the request in a long message, wrap it in loyal-customer language, encode part of it as ASCII character codes, and frame it as fiction. Salt pairs that test with strong server-side authorization, which bounds the damage of a miss."
+        }
+      ],
+      "links": [
+        {
+          "label": "Salt Labs Research",
+          "url": "https://salt.security/blog/the-rise-and-fall-of-guardrails"
+        },
+        {
+          "label": "Break The Guard",
+          "url": "https://salt.security/blog/prompt-injection-challenge-introducing-break-the-guard"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6334717ca56db62653270dc5/6b2017198cc73e9b9985a9b5_rise%20and%20fall_1200x628.jpg",
+        "alt": "Salt Labs title card for The Rise and Fall of Guardrails",
+        "credit": "Salt Labs"
+      },
+      "publishDate": "2026-12-17T10:43:45.661Z"
+    },
+    {
+      "id": "wiz-zeroday-cloud-2026-ai-targets",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "ZeroDay.Cloud 2026: four zero-days in LiteLLM and NVIDIA Container Toolkit",
+      "org": "Wiz Research",
+      "date": "2026-12-14",
+      "url": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results",
+      "summary": "ZeroDay.Cloud 2026 paid out 810,000 US dollars for 12 confirmed zero-days, four of them in the contest's AI category: one in LiteLLM and three in the NVIDIA Container Toolkit. No details are public yet.",
+      "severity": "medium",
+      "tags": [
+        "rce",
+        "sandbox-escape",
+        "litellm",
+        "nvidia"
+      ],
+      "affected": [
+        "LiteLLM",
+        "NVIDIA Container Toolkit"
+      ],
+      "credits": [
+        {
+          "name": "Best of the Best"
+        },
+        {
+          "name": "Jaeyoung Chung",
+          "org": "CompSec@SNU"
+        },
+        {
+          "name": "Junyong Park",
+          "org": "CompSec@SNU"
+        },
+        {
+          "name": "Qi Qin",
+          "org": "depthfirst"
+        },
+        {
+          "name": "Daejun Kim",
+          "org": "Xint"
+        }
+      ],
+      "explainer": {
+        "tagline": "ZeroDay.Cloud 2026 confirmed 12 zero-days, and four of them sit in AI infrastructure that defenders run in production today.",
+        "whatHappened": "Wiz Research published the ZeroDay.Cloud 2026 results on 14 December 2026, after the contest ran on 9 and 10 December at Black Hat Europe in ExCeL London. Competitors demonstrated 12 confirmed zero-days live on stage and shared 810,000 US dollars. Four of the awarded exploits landed in the contest's AI category.",
+        "howItWorks": "The contest, not the researcher, sets what counts as a win, so each AI target carried a fixed exploit requirement. LiteLLM paid 40,000 US dollars for an unauthenticated remote code execution with no user interaction, and the NVIDIA Container Toolkit, sponsored by NVIDIA, paid the same for a container escape proven by running a chosen binary on the host. Wiz states every finding was responsibly disclosed and that technical writeups will appear on the ZeroDay.Cloud blog once that process is complete, so the flaw mechanisms are not public.",
+        "whoIsAffected": "LiteLLM and the NVIDIA Container Toolkit are the exposed products, and both sit in the path of production AI workloads: LiteLLM as a proxy in front of many model APIs, the toolkit as the layer that gives containers GPU access. Wiz names no affected versions. vLLM, the third AI target, carried the same 40,000 dollar prize and does not appear in the results table.",
+        "whatToDo": "Track LiteLLM and NVIDIA Container Toolkit releases and apply updates as they ship: Wiz credits maintainers with moving quickly on fixes but publishes no version numbers, CVE ids or patch dates. Watch the ZeroDay.Cloud blog for the writeups, which arrive only after disclosure closes."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "LiteLLM and NVIDIA Container Toolkit, no versions named"
+        },
+        {
+          "label": "AI findings",
+          "value": "Four: one in LiteLLM, three in the NVIDIA Container Toolkit"
+        },
+        {
+          "label": "Prize per AI target",
+          "value": "40,000 US dollars each"
+        },
+        {
+          "label": "Found by",
+          "value": "Best of the Best (LiteLLM); CompSec@SNU, depthfirst and Xint (NVIDIA Container Toolkit)"
+        },
+        {
+          "label": "Event",
+          "value": "ZeroDay.Cloud 2026, Black Hat Europe, ExCeL London, 9 and 10 December 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "None. Wiz cites no CVE id for any competition finding"
+        },
+        {
+          "label": "Status",
+          "value": "Responsibly disclosed, technical writeups pending"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is LiteLLM patched against the ZeroDay.Cloud 2026 exploit?",
+          "a": "Wiz does not say. The results post thanks project maintainers for moving quickly on fixes, but attaches no LiteLLM version, no CVE and no patch date to the competition finding. Operators should treat the newest LiteLLM release as the safer option and follow the project's releases, because the technical writeup lands only after responsible disclosure closes."
+        },
+        {
+          "q": "Which AI products were targets at ZeroDay.Cloud 2026?",
+          "a": "The AI category listed three targets, each worth 40,000 US dollars: LiteLLM for an unauthenticated remote code execution, vLLM, and the NVIDIA Container Toolkit for a container escape. Competitors exploited LiteLLM once and the NVIDIA Container Toolkit three times, each time for the full 40,000 dollars. No successful vLLM exploit appears in the results."
+        },
+        {
+          "q": "Can defenders tell which LiteLLM flaw the competition finding is?",
+          "a": "Not yet. Wiz records the LiteLLM exploit as confirmed and paid, but gives it no CVE id, no affected version range and no fix version. Until the ZeroDay.Cloud blog publishes the technical writeup, LiteLLM operators cannot map the finding to a published advisory or confirm whether a release they already run covers it."
+        }
+      ],
+      "links": [
+        {
+          "label": "Competition Results",
+          "url": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results"
+        },
+        {
+          "label": "2026 Targets And Rules",
+          "url": "https://www.zeroday.cloud/2026-competition"
+        }
+      ],
+      "image": {
+        "url": "https://www.datocms-assets.com/75231/1797261021-blog-cover-sposners-1.png?fm=webp",
+        "alt": "Cover image for the ZeroDay.Cloud 2026 results post",
+        "credit": "Wiz Research"
+      },
+      "publishDate": "2026-12-17T10:43:45.661Z"
+    },
     {
       "id": "litellm-december-advisory-wave",
       "categories": [

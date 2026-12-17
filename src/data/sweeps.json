@@ -24640,6 +24640,83 @@
         "whitehouse.gov presidential actions"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261217t104345z",
+      "timestamp": "2026-12-17T10:43:45.661Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (newest, MCP and vllm queries), CISA KEV, MSRC, Anthropic, OpenAI, Google, AISI, OWASP GenAI, Wiz, AIR Security, Bloom, Zenity, Unit 42, JFrog, Socket, StepSecurity, Knostic, Check Point, Trail of Bits, HiddenLayer, Lakera, ReversingLabs, Embrace The Red, Simon Willison, Hugging Face blog and guard models, Hacker News and Show HN, github.com/trending, repo-scan (6 candidates), paper-scan (68 candidates, none with two scanned signals) and talk-scan. Added two items: the AI-category zero-days at ZeroDay.Cloud 2026 and Salt Labs' guardrail bypasses across about 20 brand chatbots. Left out: JFrog's asyn-scan pickle loader and CVE-2026-126533 (no AI link), Unit 42's 16 Open VSX extensions (no AI IDE or agent link in the post), ReversingLabs on NVIDIA OpenShell (a product integration, not a disclosure), the Plumb 0-day agent repo (788 stars but the only other signal, its write-up blog, served no content), magpie-armor (an alignment-bypass plugin), Decepticon (created June 2025), a Defused Cyber report of an agent-driven NetScaler intrusion (no primary source would load), and the 16 December vllm and Google Cloud CLI MCP advisories (fixes predate the window).",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "wiz-zeroday-cloud-2026-ai-targets",
+          "title": "ZeroDay.Cloud 2026: four zero-days in LiteLLM and NVIDIA Container Toolkit",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "Four of the 12 confirmed zero-days hit named AI infrastructure, LiteLLM and the NVIDIA Container Toolkit, with named teams and verified prize amounts from Wiz's own results post."
+        },
+        {
+          "id": "salt-labs-chatbot-guardrail-bypasses",
+          "title": "Salt Labs: 20 brand chatbots pushed out of role in seven days",
+          "category": "research",
+          "severity": "medium",
+          "note": "A measured seven-day result against about 20 production chatbots from named researchers, with defender guidance the post states directly."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "CISA Known Exploited Vulnerabilities catalog",
+        "Microsoft MSRC blog",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "aisi.gov.uk",
+        "OWASP GenAI Security Project",
+        "wiz.io/blog",
+        "air.security/blog",
+        "bloom.security/blog",
+        "zenity.io/blog",
+        "unit42.paloaltonetworks.com",
+        "research.jfrog.com",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "knostic.ai/blog",
+        "research.checkpoint.com",
+        "blog.trailofbits.com",
+        "hiddenlayer.com",
+        "lakera.ai/blog",
+        "reversinglabs.com/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "salt.security/blog",
+        "zeroday.cloud",
+        "huggingface.co/blog",
+        "huggingface.co/models (prompt-injection, guard)",
+        "Hacker News newest and Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv and Hugging Face Daily Papers)",
+        "talk-scan.ts",
+        "arxiv.org"
+      ],
+      "windowDays": 7
     }
   ]
 }
