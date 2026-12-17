@@ -1,7 +1,309 @@
 {
-  "generatedAt": "2026-12-17T17:14:43.261Z",
+  "generatedAt": "2026-12-17T21:09:53.542Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "aws-kiro-cli-tar-approval-bypass",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Kiro CLI: a trusted tar command ran programs with no approval",
+      "org": "Amazon Web Services",
+      "date": "2026-12-16",
+      "url": "https://aws.amazon.com/security/security-bulletins/2026-221-aws/",
+      "summary": "CVE-2026-152905 let content a Kiro CLI agent processed run programs with no approval prompt, on any machine where a user had trusted the tar command. AWS published the bulletin on 16 December 2026; the fix shipped in Kiro CLI 2.18.1.",
+      "severity": "low",
+      "tags": [
+        "approval-bypass",
+        "indirect-prompt-injection",
+        "coding-agents",
+        "kiro",
+        "aws"
+      ],
+      "affected": [
+        "Kiro CLI"
+      ],
+      "cve": "CVE-2026-152905",
+      "cvss": 7.3,
+      "credits": [
+        {
+          "name": "denali999"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-152905 is an approval bypass in Kiro CLI: trusting tar was enough to let agent input run other programs.",
+        "whatHappened": "AWS disclosed CVE-2026-152905 in security bulletin 2026-221 on 16 December 2026, crediting denali999 through coordinated disclosure. The bulletin covers Kiro CLI, the AWS coding agent for the terminal, and names 2.18.1 as the release that carries the fix.",
+        "howItWorks": "Kiro CLI keeps a list of command options that still require approval even when the base command is trusted. The entry for tar left out the options that hand work to an external program, so a broad allowedCommands pattern covered them too. Anyone able to place content the agent reads could then have a program run as the local user, with no approval prompt.",
+        "whoIsAffected": "Installs of Kiro CLI before 2.18.1 that trusted tar are exposed, per the AWS bulletin, along with any forked or derivative code that still carries the old option list. The Kiro changelog shows the CLI has since moved through its 3.x series.",
+        "whatToDo": "Upgrade to Kiro CLI 2.18.1 or later, and patch forks that copied the approval list. If an upgrade has to wait, AWS says to remove broad tar patterns such as \"^tar .*\" from allowedCommands, which makes tar prompt again."
+      },
+      "quickFacts": [
+        {
+          "label": "CVE",
+          "value": "CVE-2026-152905"
+        },
+        {
+          "label": "CVSS 4.0",
+          "value": "7.3, High (NVD)"
+        },
+        {
+          "label": "Affected",
+          "value": "Kiro CLI before 2.18.1, with tar in allowedCommands"
+        },
+        {
+          "label": "Fixed in",
+          "value": "Kiro CLI 2.18.1; the current series is 3.12.0"
+        },
+        {
+          "label": "Found by",
+          "value": "denali999, through coordinated disclosure"
+        },
+        {
+          "label": "Disclosed",
+          "value": "16 December 2026, AWS bulletin 2026-221"
+        },
+        {
+          "label": "Workaround",
+          "value": "Remove broad tar patterns from allowedCommands"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Kiro CLI 3.x affected by CVE-2026-152905?",
+          "a": "Kiro CLI 3.x is not affected. AWS bulletin 2026-221 lists every version before 2.18.1 as vulnerable and names 2.18.1 as the fixed release. The Kiro changelog shows the CLI has since moved through the 3.x series, reaching 3.12.0 on 17 December 2026, so a current install already carries the fix."
+        },
+        {
+          "q": "How do I check whether my Kiro CLI config trusts tar?",
+          "a": "Open the Kiro CLI allowedCommands setting and look for broad tar entries such as \"^tar .*\". AWS gives removing those patterns as the workaround for anyone who cannot upgrade, because tar commands then require approval before they run. A build at 2.18.1 or later carries the fix whatever the config says."
+        },
+        {
+          "q": "Does the same risk apply to other commands on an agent allowlist?",
+          "a": "Any allowlisted command that can hand work to another program raises the same question, which is what CVE-2026-152905 shows for tar in Kiro CLI. AWS does not extend the bulletin beyond Kiro CLI, so treat this as a pattern worth checking rather than a confirmed flaw elsewhere, and review allowlist entries for options that launch external programs."
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS Bulletin",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-221-aws/"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-f4c6-g5qj-x48f"
+        },
+        {
+          "label": "NVD Entry",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152905"
+        },
+        {
+          "label": "Kiro CLI Changelog",
+          "url": "https://kiro.dev/changelog/cli/"
+        }
+      ],
+      "publishDate": "2026-12-17T21:09:53.542Z"
+    },
+    {
+      "id": "agent-infra-mcp-filesystem-prefix-bypass",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "agent-infra MCP filesystem: a prefix check leaks sibling folders",
+      "org": "Alessio Della Libera",
+      "date": "2026-12-15",
+      "url": "https://gist.github.com/dellalibera/7f83e62bca2f217a3a318ad4877a0db7",
+      "summary": "CVE-2026-150238 lets an MCP client read files from any folder whose name starts with the name of an allowed folder, in @agent-infra/mcp-server-filesystem. Alessio Della Libera published a proof of concept on 15 December 2026. No fix exists.",
+      "severity": "medium",
+      "tags": [
+        "mcp",
+        "agent-security",
+        "bytedance",
+        "ui-tars-desktop"
+      ],
+      "affected": [
+        "@agent-infra/mcp-server-filesystem",
+        "UI-TARS-desktop"
+      ],
+      "cve": "CVE-2026-150238",
+      "cvss": 5.9,
+      "credits": [
+        {
+          "name": "Alessio Della Libera",
+          "org": "Numyra",
+          "url": "https://github.com/dellalibera"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-150238 turns one string comparison in an MCP filesystem server into a read of the folder next door.",
+        "whatHappened": "Alessio Della Libera published a proof of concept on 15 December 2026 for a path traversal flaw in @agent-infra/mcp-server-filesystem, the filesystem MCP server from ByteDance's UI-TARS-desktop project. He first reported it through GitHub in July 2025 and went public after the repository was archived with the latest npm release still vulnerable. NVD and the GitHub Advisory Database issued CVE-2026-150238 on 17 December 2026.",
+        "howItWorks": "The server's validatePath() compares a requested path with the allowed directories using String.prototype.startsWith(), and never requires a path separator at the boundary. A folder whose name begins with an allowed folder's name therefore passes: with /home/ubuntu/folder allowed, a read_file call for /home/ubuntu/folder_backup/test_backup.txt returns the file. Paths that do not share the prefix are denied, and ordinary ../ traversal still fails.",
+        "whoIsAffected": "Deployments of @agent-infra/mcp-server-filesystem up to and including 1.2.29, which npm still serves as the latest version, are exposed wherever a folder beside an allowed one shares its name as a prefix. Della Libera reproduced the read through an MCP client IDE and through MCP Inspector.",
+        "whatToDo": "Treat this server as unfixed: ByteDance archived the UI-TARS-desktop repository that holds the code, and no patched release exists. Until it is replaced, point it only at directories whose names no neighbouring folder repeats as a prefix, and keep sensitive paths out of the same parent directory."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "@agent-infra/mcp-server-filesystem through 1.2.29"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fix; the project is archived"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-150238"
+        },
+        {
+          "label": "CVSS 4.0",
+          "value": "5.9, Moderate (NVD)"
+        },
+        {
+          "label": "Found by",
+          "value": "Alessio Della Libera, Numyra"
+        },
+        {
+          "label": "Reported",
+          "value": "July 2025, through GitHub"
+        },
+        {
+          "label": "Disclosed",
+          "value": "15 December 2026, after the repository was archived"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is @agent-infra/mcp-server-filesystem patched?",
+          "a": "No patched release exists. The GitHub advisory for CVE-2026-150238 lists no fixed version, npm still serves 1.2.29 as the latest release, and ByteDance has archived the UI-TARS-desktop repository that holds the code. Anyone running this MCP server has to replace it or limit which directories it is allowed to reach."
+        },
+        {
+          "q": "Which paths can an agent reach through CVE-2026-150238?",
+          "a": "Only paths beginning with an allowed directory's full name as a text prefix. In the published proof of concept, /home/ubuntu/folder_backup is readable when /home/ubuntu/folder is allowed, while /home/ubuntu/another_folder is denied and ../ traversal is blocked. Read access to file contents, not write access, is the impact NVD scores."
+        },
+        {
+          "q": "Does the allowed-directories setting still contain an MCP filesystem server?",
+          "a": "The setting still blocks ordinary traversal, but it does not hold where names collide. Della Libera's report shows that --allowed-directories accepts any path whose text starts with an allowed directory's name, so a backup or archive folder sitting beside a shared directory becomes readable. Check the real paths an agent can reach rather than trusting the flag."
+        }
+      ],
+      "links": [
+        {
+          "label": "Proof Of Concept",
+          "url": "https://gist.github.com/dellalibera/7f83e62bca2f217a3a318ad4877a0db7"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-gfx5-pwxj-c2j7"
+        },
+        {
+          "label": "NVD Entry",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150238"
+        },
+        {
+          "label": "Vulnerable Code",
+          "url": "https://github.com/bytedance/UI-TARS-desktop/blob/f479be81a2b197b12450413cbff4778013542f49/packages/agent-infra/mcp-servers/filesystem/src/server.ts#L75-L77"
+        },
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/agent-infra-mcp-server-filesystem-through-1.2.29-path-validation-bypass-via-colliding-directory-prefix"
+        }
+      ],
+      "publishDate": "2026-12-17T21:09:53.542Z"
+    },
+    {
+      "id": "axonhub-cross-project-request-read",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "AxonHub: any account could read another project's stored prompts",
+      "org": "AxonHub",
+      "date": "2026-12-13",
+      "url": "https://github.com/looplj/axonhub/security/advisories/GHSA-mhgh-8mjg-q657",
+      "summary": "AxonHub let any authenticated user or service account read other projects' stored request and response bodies through its admin GraphQL endpoint. The AI gateway's maintainer disclosed the flaw on 13 December 2026 and fixed it in 1.0.0-rc.6.",
+      "severity": "medium",
+      "tags": [
+        "privilege-escalation",
+        "agent-security",
+        "axonhub"
+      ],
+      "affected": [
+        "AxonHub"
+      ],
+      "cve": "CVE-2026-154377",
+      "cvss": 7.1,
+      "credits": [
+        {
+          "name": "Ic-arbon",
+          "url": "https://github.com/Ic-arbon"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-154377 let any AxonHub account count through record ids and read the prompts other projects had stored.",
+        "whatHappened": "AxonHub's maintainer published advisory GHSA-mhgh-8mjg-q657 on 13 December 2026, credited Ic-arbon as the reporter, and shipped the fix in release 1.0.0-rc.6 the same day. NVD and the GitHub Advisory Database added CVE-2026-154377 for the flaw on 16 December 2026. AxonHub is an open-source gateway that puts many model APIs behind one interface and can store request and response bodies for tracing.",
+        "howItWorks": "The RequestExecution record has no Policy() method in AxonHub's Ent schema, yet the /admin/graphql endpoint exposes it through the Query.node field using sequential integer ids. The resolver loads the stored bodies as the host, without checking whether the caller is authorized for the parent record, so counting ids upward walks from one project into the next. A service account API key without the read_requests scope was enough.",
+        "whoIsAffected": "Releases 1.0.0-rc.4 and 1.0.0-rc.5 are affected, in multi-user or multi-project deployments that have body storage turned on. Readable content includes prompts, system instructions, tool data and model responses belonging to other users and projects, per the advisory.",
+        "whatToDo": "Upgrade to AxonHub 1.0.0-rc.6. Where bodies were stored before the upgrade, treat them as having been readable by every account on the deployment, including anything sensitive that travelled in a request body or header, and review admin GraphQL access for node queries."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "AxonHub 1.0.0-rc.4 and 1.0.0-rc.5"
+        },
+        {
+          "label": "Fixed in",
+          "value": "AxonHub 1.0.0-rc.6, 13 December 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-154377"
+        },
+        {
+          "label": "CVSS",
+          "value": "7.1 CVSS 4.0, High (NVD); the project rated it 6.5, Moderate"
+        },
+        {
+          "label": "Found by",
+          "value": "Ic-arbon"
+        },
+        {
+          "label": "Disclosed",
+          "value": "13 December 2026, GHSA-mhgh-8mjg-q657"
+        },
+        {
+          "label": "Condition",
+          "value": "Multi-project deployments with body storage on"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which AxonHub versions need the update for CVE-2026-154377?",
+          "a": "Releases 1.0.0-rc.4 and 1.0.0-rc.5 need it. The project advisory lists that range as affected and names 1.0.0-rc.6 as the release carrying the fix, and the GitHub Advisory Database records every version before 1.0.0-rc.6 as vulnerable. Upgrading to 1.0.0-rc.6 or later closes the gap."
+        },
+        {
+          "q": "What data could another AxonHub project read?",
+          "a": "Stored upstream request bodies, response bodies and response chunks, which for an AI gateway means prompts, system instructions, tool data and model responses. The advisory says any authenticated user outside the target project, or any service account key lacking the read_requests scope, could reach them. A deployment that does not store bodies holds nothing to read."
+        },
+        {
+          "q": "Was CVE-2026-154377 exploited before the fix?",
+          "a": "AxonHub's advisory states the flaw was not publicly disclosed before 13 December 2026 and is not known to have been exploited. That is the maintainer's assessment rather than a guarantee. An operator who stored bodies in a shared deployment cannot confirm it from the advisory alone, so checking admin GraphQL logs for Query.node requests is the safer step."
+        }
+      ],
+      "links": [
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/looplj/axonhub/security/advisories/GHSA-mhgh-8mjg-q657"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-fjv8-xg8v-8c8g"
+        },
+        {
+          "label": "NVD Entry",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154377"
+        },
+        {
+          "label": "Fixed Release",
+          "url": "https://github.com/looplj/axonhub/releases/tag/v1.0.0-rc.6"
+        }
+      ],
+      "publishDate": "2026-12-17T21:09:53.542Z"
+    },
     {
       "id": "adversa-grok-build-deny-rule-bypass",
       "categories": [
@@ -5172,6 +5474,10 @@
         {
           "label": "CISA KEV Entry",
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142748"
+        },
+        {
+          "label": "Censys Exposure Data",
+          "url": "https://censys.com/blog/nemesiis-cve-2026-142748-technical-analysis/"
         }
       ],
       "image": {

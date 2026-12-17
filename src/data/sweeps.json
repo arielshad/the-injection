@@ -24817,6 +24817,95 @@
         "Hugging Face pickle scanning documentation"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261217t210953z",
+      "timestamp": "2026-12-17T21:09:53.542Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, AWS bulletins, NVD, Anthropic, OpenAI, Microsoft, Wiz, Socket, StepSecurity, Trail of Bits, JFrog, Lakera, HiddenLayer, Embrace The Red, AIR, Zenity, Hugging Face, OWASP, CISA KEV, Hacker News, arXiv (64 papers in the window), repo-scan (6 candidates), GitHub trending and talk-scan (23 videos), and added three disclosures from this week: an approval bypass in Kiro CLI, an unfixed path check in an agent-infra MCP filesystem server, and cross-project prompt reads in the AxonHub gateway. No paper or repo cleared its two-signal bar, no talk could be judged from a page that loads, and allstate.com and reddit.com did not answer.",
+      "counts": {
+        "added": 3,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "aws-kiro-cli-tar-approval-bypass",
+          "title": "Kiro CLI: a trusted tar command ran programs with no approval",
+          "category": "vulnerability",
+          "severity": "low",
+          "note": "AWS published a High CVE on 16 December 2026 for an approval allowlist gap in a widely used coding agent, with a named reporter and a workaround defenders can apply to any agent allowlist."
+        },
+        {
+          "id": "agent-infra-mcp-filesystem-prefix-bypass",
+          "title": "agent-infra MCP filesystem: a prefix check leaks sibling folders",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A CVE assigned on 17 December 2026 for an MCP server that has no fix and no maintainer: the allowed-directories boundary does not hold, and the proof of concept is public."
+        },
+        {
+          "id": "axonhub-cross-project-request-read",
+          "title": "AxonHub: any account could read another project's stored prompts",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "An AI gateway stored prompts and responses that any account on the deployment could read across project boundaries, disclosed and fixed by the maintainer inside the window."
+        }
+      ],
+      "updated": [
+        {
+          "id": "searchlight-nemesiis",
+          "title": "NemesIIS: pre-auth code execution in IIS, found with OpenAI's models",
+          "note": "Censys published exposure and patch-rate data for CVE-2026-142748 on 10 December 2026, and reports that a 404 or 500 response does not prove a server is patched: only the System.Web.dll file version does."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "AWS security bulletins",
+        "NVD",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "Microsoft Security Blog",
+        "Wiz Research blog",
+        "Socket blog",
+        "StepSecurity blog",
+        "Trail of Bits blog",
+        "JFrog blog",
+        "Lakera blog",
+        "HiddenLayer research",
+        "embracethered.com",
+        "air.security/blog",
+        "Zenity Labs",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "OWASP GenAI Security Project",
+        "CISA KEV catalog",
+        "Censys blog",
+        "Huntress blog",
+        "Krebs on Security",
+        "whitehouse.gov presidential actions",
+        "Hacker News (front, newest, Show HN)",
+        "arXiv cs.CR via paper-scan",
+        "Hugging Face Daily Papers via paper-scan",
+        "repo-scan.json",
+        "github.com/trending",
+        "gh-repo-meta.ts",
+        "talk-scan.ts",
+        "npm registry"
+      ],
+      "windowDays": 7
     }
   ]
 }
