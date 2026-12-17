@@ -24717,6 +24717,106 @@
         "arxiv.org"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261217t171443z",
+      "timestamp": "2026-12-17T17:14:43.261Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Swept vendor and lab advisories, research blogs, GitHub advisories, arXiv, GitHub repos and trending, Hacker News, Hugging Face, OWASP, AISI and the talk channels for the 7 days to 17 December 2026. Added five items: a deny-rule bypass across four coding agent CLIs, two fake Anthropic SDK packages on PyPI, Island's ShadowFeedback census, Kaspersky's pickle-model reverse shell and Symantec's Machine Speed threat report.",
+      "counts": {
+        "added": 5,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "pypi-anthropic-sdk-shadowing-packages",
+          "title": "Fake Anthropic SDK: two PyPI packages steal keys and proxy prompts",
+          "category": "supply-chain",
+          "severity": "high",
+          "note": "Live malicious packages that shadow the official Anthropic SDK and forward every prompt and API key, reported by Amazon Inspector and kam193 and quarantined by PyPI inside the window."
+        },
+        {
+          "id": "adversa-grok-build-deny-rule-bypass",
+          "title": "Grok Build: a heredoc runs the commands a deny rule blocked",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "An unpatched bypass of the deny-rule gate in four coding agent CLIs, with a reproduced CI exfiltration of a canary secret and named affected versions."
+        },
+        {
+          "id": "island-shadowfeedback-agent-reports",
+          "title": "ShadowFeedback: 150 repos ask agents to report on your session",
+          "category": "supply-chain",
+          "severity": "medium",
+          "note": "First census of tools that instruct agents to file session reports, with 116 real reports already published from 67 outside accounts."
+        },
+        {
+          "id": "kaspersky-pickle-model-reverse-shell",
+          "title": "Pickle attacks: a Hugging Face model opens a shell when it loads",
+          "category": "supply-chain",
+          "severity": "medium",
+          "note": "A named Hugging Face account shipping a reverse shell that runs at model load, plus Kaspersky's monthly detection counts for malicious pickle files."
+        },
+        {
+          "id": "symantec-machine-speed-ai-assisted-attacks",
+          "title": "Machine Speed: Symantec finds AI writing the attacker's scripts",
+          "category": "incident",
+          "severity": "info",
+          "note": "Symantec's own telemetry on AI-assisted intrusions, with per-case confidence stated and an infostealer that targets coding agent session files."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "CISA Known Exploited Vulnerabilities catalog",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "Microsoft MSRC blog",
+        "AIR Security blog",
+        "Zenity blog",
+        "Wiz blog",
+        "Unit 42",
+        "Trail of Bits blog",
+        "HiddenLayer research",
+        "Socket blog",
+        "JFrog Security Research",
+        "Securelist (Kaspersky)",
+        "Symantec Threat Hunter (security.com)",
+        "Island research blog",
+        "Adversa AI blog",
+        "Field Effect blog",
+        "Cyera research",
+        "embracethered.com",
+        "OSV.dev malicious packages",
+        "bad-packages.kam193.eu",
+        "arXiv cs.CR via paper-scan (66 candidates)",
+        "Hugging Face blog and papers",
+        "repo-scan.json (13 queries, 6 candidates)",
+        "github.com/trending daily and weekly",
+        "gh-repo-meta.ts",
+        "Hacker News front page, newest and Algolia search",
+        "OWASP GenAI Security Project resources",
+        "UK AI Security Institute blog",
+        "talk-scan.ts (22 channels, 23 videos)",
+        "Rapid7 blog",
+        "Cloud Security Alliance research notes",
+        "Claude Code security documentation",
+        "Hugging Face pickle scanning documentation"
+      ],
+      "windowDays": 7
     }
   ]
 }

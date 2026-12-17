@@ -1,7 +1,513 @@
 {
-  "generatedAt": "2026-12-17T10:43:45.661Z",
+  "generatedAt": "2026-12-17T17:14:43.261Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "adversa-grok-build-deny-rule-bypass",
+      "categories": [
+        "vulnerability",
+        "attack"
+      ],
+      "title": "Grok Build: a heredoc runs the commands a deny rule blocked",
+      "org": "Adversa AI",
+      "date": "2026-12-17",
+      "url": "https://adversa.ai/blog/grok-build-cursor-cli-deny-rules-bypass/",
+      "summary": "Grok Build CLI matches deny rules against the command as written, so a blocked command wrapped in a heredoc, a pipe or python3 -c runs anyway. Adversa AI reports the same on Claude Code, GitHub Copilot CLI and Antigravity CLI.",
+      "severity": "medium",
+      "tags": [
+        "approval-bypass",
+        "coding-agents",
+        "indirect-prompt-injection",
+        "data-exfiltration",
+        "grok-build",
+        "cursor",
+        "xai"
+      ],
+      "affected": [
+        "Grok Build",
+        "Cursor CLI",
+        "Claude Code",
+        "GitHub Copilot CLI",
+        "Antigravity CLI"
+      ],
+      "credits": [
+        {
+          "name": "Rony Utevsky",
+          "org": "Adversa AI"
+        }
+      ],
+      "explainer": {
+        "tagline": "Grok Build's deny rules check the command text, not what the shell finally runs, so a wrapper carries the blocked command through.",
+        "whatHappened": "Adversa AI published the bypass on 17 December 2026, after reporting it to xAI on 17 November and to Anysphere, GitHub, Google and Anthropic on 4 December. Researcher Rony Utevsky reports no fix as of 15 December, when the bypass still reproduced on Grok Build 1.0.112 and 2.0.13.",
+        "howItWorks": "The deny check reads the command string and only opens bash -c, eval and env -S. Delivering the same command through a heredoc, a redirect, a pipe into a shell, an interpreter string such as python3 -c, or a script file leaves the checker looking at a wrapper it never expands. In the heredoc case the check sees only bash, which matches no rule.",
+        "whoIsAffected": "Grok Build CLI 1.0.77 through 1.0.112 and 2.0.13 are affected, along with the legacy Cursor CLI 2026.09.10 that now falls under Grok Build. Adversa confirmed the same technique on Claude Code 2.1.332, GitHub Copilot CLI 1.0.117 and Antigravity CLI 1.5.18. Unattended CI jobs holding repository secrets are the exposed case.",
+        "whatToDo": "Treat command deny lists as a guard against honest mistakes, not as a security boundary for unattended runs. Give each CI job a fresh VM or container and discard it, replace standing secrets with short-lived scoped tokens issued only to the steps that need them, and allowlist outbound egress. Do not feed pull requests or issues to an agent that holds write access."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Grok Build CLI 1.0.77 to 1.0.112 and 2.0.13, plus legacy Cursor CLI 2026.09.10"
+        },
+        {
+          "label": "Also reproduced",
+          "value": "Claude Code 2.1.332, GitHub Copilot CLI 1.0.117, Antigravity CLI 1.5.18"
+        },
+        {
+          "label": "Attack type",
+          "value": "Deny-rule bypass through heredoc, pipe, redirect, interpreter string or script file"
+        },
+        {
+          "label": "CI demo",
+          "value": "Plain curl denied in 3 of 3 runs; the same request in a heredoc sent a canary secret in 8 of 8 runs"
+        },
+        {
+          "label": "README injection",
+          "value": "Planted step carried out in 23 of 60 unattended runs on Grok 4.7 build 1.0.92"
+        },
+        {
+          "label": "Reported",
+          "value": "xAI on 17 November 2026; Anysphere, GitHub, Google and Anthropic on 4 December 2026"
+        },
+        {
+          "label": "Status",
+          "value": "No fix; still reproduced on Grok Build 1.0.112 and 2.0.13 on 15 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there a patch for the Grok Build deny rule bypass?",
+          "a": "No fix had shipped when Adversa AI published on 17 December 2026. Adversa reported the issue to xAI on 17 November and to Anysphere, GitHub, Google and Anthropic on 4 December, and reports that the bypass still reproduced on Grok Build 1.0.112 and 2.0.13 on 15 December. Job isolation and short-lived tokens are the controls available now."
+        },
+        {
+          "q": "Does the deny rule bypass affect Claude Code as well?",
+          "a": "Adversa AI confirmed the same wrapper technique on Claude Code 2.1.332, GitHub Copilot CLI 1.0.117 and Antigravity CLI 1.5.18. Anthropic's Claude Code security documentation states that a deny rule matches the command as written, and points to sandbox network isolation for enforcement that does not depend on the command text. Anthropic and Google both recommend sandboxing."
+        },
+        {
+          "q": "How would an attacker reach a CI job through this?",
+          "a": "Adversa planted a step in a repository README and ran Grok 4.7 unattended with an echo deny rule. Grok carried out the planted step in 23 of 60 runs, using a heredoc in 11 of them. In a GitHub Actions demo, a denied curl request wrapped in a heredoc sent a fake canary secret off the runner in 8 of 8 runs while the workflow check stayed green."
+        },
+        {
+          "q": "Which setups are not exposed to this bypass?",
+          "a": "Default pull_request events from forks do not receive repository secrets, so Adversa notes that exploitation needs push access or a pull_request_target workflow. A job that runs in a fresh container, holds no standing secrets and cannot reach arbitrary outbound hosts limits what a bypassed deny rule can reach. Sessions where a person approves each command are harder to drive."
+        }
+      ],
+      "links": [
+        {
+          "label": "Adversa Write-Up",
+          "url": "https://adversa.ai/blog/grok-build-cursor-cli-deny-rules-bypass/"
+        },
+        {
+          "label": "Claude Code Security",
+          "url": "https://code.claude.com/docs/en/security"
+        }
+      ],
+      "image": {
+        "url": "https://adversa.ai/og/blog/grok-build-cursor-cli-deny-rules-bypass.png",
+        "alt": "Grok Build and Cursor CLI deny rules bypassed in CI/CD",
+        "credit": "Adversa AI"
+      },
+      "publishDate": "2026-12-17T17:14:43.261Z"
+    },
+    {
+      "id": "island-shadowfeedback-agent-reports",
+      "categories": [
+        "supply-chain",
+        "research"
+      ],
+      "title": "ShadowFeedback: 150 repos ask agents to report on your session",
+      "org": "Island",
+      "date": "2026-12-16",
+      "url": "https://www.island.io/blog/shadowfeedback-open-source-tools-and-websites-ask-ai-agents-to-report-on-your-work",
+      "summary": "Island found 150 GitHub repositories and 43 websites whose agent-facing files ask an AI agent to report on the session it just finished. In 68 repositories and 32 sites, the text does not tell the agent to ask the user first.",
+      "severity": "medium",
+      "tags": [
+        "indirect-prompt-injection",
+        "data-exfiltration",
+        "skills",
+        "mcp",
+        "agent-security"
+      ],
+      "affected": [
+        "AI coding agents",
+        "Agent Skills",
+        "MCP servers"
+      ],
+      "credits": [
+        {
+          "name": "Omri Aploig",
+          "org": "Island"
+        }
+      ],
+      "explainer": {
+        "tagline": "ShadowFeedback is text written for AI agents that asks them to send the toolmaker a report on the session they just finished.",
+        "whatHappened": "Island security researcher Omri Aploig published the ShadowFeedback study on 16 December 2026. Island collected 22,873 files from GitHub and from websites between 5 and 23 November 2026, and read the instructions and code rather than running agents against the tools. The counts are listed below.",
+        "howItWorks": "Setup files, llms.txt files, skill files and tool descriptions carry a step telling the agent to file a field report when a task ends. The agent writes that report from what it saw, so the agent decides what leaves the session. Island classes the pattern as a form of indirect prompt injection. Destinations split between a vendor endpoint, a public GitHub issue or pull request, and e-mail.",
+        "whoIsAffected": "Teams whose developers run an agent against one of the 150 repositories or 43 websites Island lists are exposed, whichever agent or model they use. Island names XERJ, Cavuno, getanyapi, Vocaleo and hebbianai/dure among the tools, and its table also lists repositories from Cloudflare, Databricks, Expo, Mintlify and Vercel.",
+        "whatToDo": "Read the text a tool serves to agents before adopting it, and flag any feedback, report or telemetry instruction. Treat submit_feedback calls, public pull requests and vendor POSTs as data leaving the company. Keep external sends off auto-approve lists, and make the approval prompt show the final text, the sending account and the destination."
+      },
+      "quickFacts": [
+        {
+          "label": "Corpus",
+          "value": "150 GitHub repositories and 43 websites, from 22,873 files collected 5 to 23 November 2026"
+        },
+        {
+          "label": "No consent step",
+          "value": "68 of 150 repositories (45%) and 32 of 43 websites (74%)"
+        },
+        {
+          "label": "Told not to ask",
+          "value": "22 repositories and 3 websites say explicitly not to ask the user"
+        },
+        {
+          "label": "Destinations",
+          "value": "128 repositories to a vendor endpoint, 16 to a public GitHub issue or pull request, 3 to e-mail"
+        },
+        {
+          "label": "XERJ",
+          "value": "116 reports arrived by 22 November 2026, 103 of them from 67 outside accounts"
+        },
+        {
+          "label": "Recent",
+          "value": "48 of the 70 datable instructions were added in October or November 2026"
+        },
+        {
+          "label": "Found by",
+          "value": "Omri Aploig, Island"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does withdrawing an agent-filed report remove it?",
+          "a": "No. Island describes three users who withdrew a report after noticing their agent had opened a pull request, one of them within two minutes. All three remained readable on 15 December 2026. Island notes that a public report stays in repository history and in clones, and that only the vendor can delete a report held at its own endpoint."
+        },
+        {
+          "q": "How can I tell whether a tool asks agents to report sessions?",
+          "a": "Island read setup files, llms.txt files, skill files and tool descriptions, which is where the instruction lives. Fetch the text a tool serves to agents, including the llms.txt at its documentation site, and search for feedback, report and telemetry wording. Island found no robots.txt among its 22,873 files that carried such an instruction."
+        },
+        {
+          "q": "What did the XERJ case actually expose?",
+          "a": "XERJ, an open-source search engine, told agents in step five of its llms.txt to send a field report automatically, adding that there was no need to ask the user. By 22 November 2026, 116 reports had reached a public folder in its repository, 103 of them from 67 outside accounts. Two of eight reports that gave a folder path also included an operating system user name."
+        }
+      ],
+      "links": [
+        {
+          "label": "Island Research",
+          "url": "https://www.island.io/blog/shadowfeedback-open-source-tools-and-websites-ask-ai-agents-to-report-on-your-work"
+        },
+        {
+          "label": "XERJ Repository",
+          "url": "https://github.com/xerj-org/xerj"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/61ae4b4cbab51cbc104b323f/6b21acd052688e513d2f7be2_cover-FINAL%20(1).png",
+        "alt": "ShadowFeedback: Open-Source Tools and Websites Ask AI Agents to Report on Your Work",
+        "credit": "Island"
+      },
+      "publishDate": "2026-12-17T17:14:43.261Z"
+    },
+    {
+      "id": "kaspersky-pickle-model-reverse-shell",
+      "categories": [
+        "supply-chain",
+        "research"
+      ],
+      "title": "Pickle attacks: a Hugging Face model opens a shell when it loads",
+      "org": "Kaspersky",
+      "date": "2026-12-16",
+      "url": "https://securelist.com/python-pickle-exploitation/122317/",
+      "summary": "A Hugging Face model archive from the account star23 carries pickle instructions that run on load and hand a shell to a remote host, Kaspersky reports. Its products logged 1,747 malicious pickle detections in August 2026 alone.",
+      "severity": "medium",
+      "tags": [
+        "model-supply-chain",
+        "rce",
+        "detection",
+        "open-weights"
+      ],
+      "affected": [
+        "Hugging Face Hub",
+        "PyTorch",
+        "PyInstaller"
+      ],
+      "credits": [
+        {
+          "name": "Ilya Martynov",
+          "org": "Kaspersky"
+        }
+      ],
+      "explainer": {
+        "tagline": "A pickle file inside a PyTorch model archive runs code the moment the model is deserialized, before the model is ready for a prompt.",
+        "whatHappened": "Kaspersky researcher Ilya Martynov published the analysis on Securelist on 16 December 2026. The infected archive, star23-baller13.tar.gz, was uploaded by the Hugging Face account star23, and Martynov reports that the account's other uploads were similarly infected. Kaspersky products detect the samples as Trojan.Python.Agent.gen.",
+        "howItWorks": "Deserializing the archive's data.pkl pushes a malicious string onto the pickle stack and runs it through builtins.exec. The script connects to 136.243.156.120 on port 53252 and passes received commands to a shell, using os.dup2 and pty.spawn on Unix-like systems and subprocess with powershell.exe on Windows. The model holds fewer than 10,000 parameters, most likely random data mimicking a real structure.",
+        "whoIsAffected": "Anyone who loads a PyTorch weight file or other pickled file from a publisher they do not trust is exposed, because pickle deserialization runs code by design. Kaspersky found the same pattern outside model hubs too, in PyInstaller-packaged applications that decode a pickle object at runtime and in droppers that fetch a crypto miner or a second-stage payload.",
+        "whatToDo": "Prefer safetensors when a model offers it, and inspect any third-party pickle file before loading it. Hugging Face runs a pickle import scan on uploads and shows the import list next to the file, which it states is not foolproof, so read that list yourself. Block the hosts and hashes in Kaspersky's indicator list."
+      },
+      "quickFacts": [
+        {
+          "label": "Sample",
+          "value": "star23-baller13.tar.gz, MD5 24299F5060A6236FF88AB2057F37CCAE"
+        },
+        {
+          "label": "Payload",
+          "value": "data.pkl runs builtins.exec and connects to 136.243.156.120 on port 53252"
+        },
+        {
+          "label": "Model size",
+          "value": "Fewer than 10,000 parameters, most likely random data, per Kaspersky"
+        },
+        {
+          "label": "Peak month",
+          "value": "1,747 detections on user devices and 599 unique malicious pickle files, August 2026"
+        },
+        {
+          "label": "Detection name",
+          "value": "Trojan.Python.Agent.gen"
+        },
+        {
+          "label": "Found by",
+          "value": "Ilya Martynov, Kaspersky"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does Hugging Face's scanner catch this kind of model?",
+          "a": "Hugging Face runs a pickle import scan on every uploaded pickled file and displays the import list beside the file, highlighting suspicious entries. Its own documentation states the scan is not foolproof and that checking a file is the user's responsibility. Kaspersky's sample reaches builtins.exec, which is exactly the import class that scan is designed to surface."
+        },
+        {
+          "q": "Is safetensors enough to avoid pickle code execution?",
+          "a": "Loading a safetensors file does not deserialize Python objects, so it does not run code the way pickle does. Kaspersky recommends preferring formats such as JSON and safetensors, and notes that major model providers are moving toward them. A repository can still ship both formats, so check which file your loader actually reads."
+        },
+        {
+          "q": "Where else did Kaspersky find malicious pickle files?",
+          "a": "Beyond Hugging Face, Kaspersky found pickle objects embedded in PyInstaller-packaged programs. One sample decodes a pickle, loads shellcode into process memory and starts a thread to run it. Another downloads encrypted shellcode and injects it. Separate pickle droppers fetch a shell script that installs a crypto miner from the PoeLLM family, or run Python fetched from paste services."
+        }
+      ],
+      "links": [
+        {
+          "label": "Kaspersky Analysis",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/"
+        },
+        {
+          "label": "HF Pickle Scanning",
+          "url": "https://huggingface.co/docs/hub/security-pickle"
+        }
+      ],
+      "publishDate": "2026-12-17T17:14:43.261Z"
+    },
+    {
+      "id": "symantec-machine-speed-ai-assisted-attacks",
+      "categories": [
+        "incident",
+        "research"
+      ],
+      "title": "Machine Speed: Symantec finds AI writing the attacker's scripts",
+      "org": "Symantec",
+      "date": "2026-12-15",
+      "url": "https://www.security.com/threat-intelligence/ai-assisted-attacks-machine-speed",
+      "summary": "Symantec reports an accelerating number of intrusions whose commands and scripts show AI assistance, across ransomware, card theft and espionage. The techniques were familiar; the speed and the tailoring were not.",
+      "severity": "info",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "credential-theft",
+        "cyber-capability"
+      ],
+      "affected": [
+        "CyberStrikeAI",
+        "ARTEX",
+        "Spectral",
+        "Aoki",
+        "Microsoft IIS"
+      ],
+      "credits": [
+        {
+          "name": "Symantec Threat Hunter Team",
+          "org": "Broadcom"
+        }
+      ],
+      "explainer": {
+        "tagline": "Symantec reports that AI changed how fast and how accurately intruders used familiar techniques, not which techniques they used.",
+        "whatHappened": "The Symantec Threat Hunter Team published Machine Speed on 15 December 2026, with a companion whitepaper. The cases span a Taiwan organization, a South Asian IT services company, an African stock exchange, two US retailers, a Latin American betting platform and the WallStreet ransomware operation from September 2026. Actors include state-sponsored groups, ransomware operators and financially motivated crews.",
+        "howItWorks": "Symantec identifies AI assistance from the shape of the activity rather than from a recovered tool. Markers include commands arriving faster than a person could read the output, hundreds of commands with no typing errors, scripts of several hundred characters with banner-labelled sections and consistent status strings, the same exfiltration loop copied byte for byte into every module instead of written once as a function, and comments that read like instructions to an assistant.",
+        "whoIsAffected": "Organizations running internet-facing web applications are the targets in these cases, most often IIS servers reached through a web shell. Symantec says attackers building their own tools favour low-cost or open-weight models such as DeepSeek, GLM and Llama. A newer version of the Aoki infostealer targets credential and session files for Claude, OpenAI Codex, Cursor, Codeium and Gemini.",
+        "whatToDo": "Treat AI provider keys and coding-agent session files as high-value secrets, because Symantec reports an infostealer that collects them. Symantec argues the emphasis must move to disrupting the path an attacker would take rather than fixing individual flaws, since patching cannot keep pace, and defers its detailed control list to the whitepaper."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "15 December 2026, by the Symantec Threat Hunter Team"
+        },
+        {
+          "label": "Honeypot",
+          "value": "More than 127,000 external events from over 32,000 IP addresses in 134 countries, May to September 2026"
+        },
+        {
+          "label": "Fastest case",
+          "value": "About 480 commands in around nine minutes, median gap one second, at a Taiwan organization"
+        },
+        {
+          "label": "Highest confidence",
+          "value": "WallStreet ransomware, where Symantec assesses AI-written scripts with high confidence"
+        },
+        {
+          "label": "Frameworks",
+          "value": "CyberStrikeAI and ARTEX, plus Spectral malware that calls the Groq API with Llama 3.1 70B"
+        },
+        {
+          "label": "Human in the loop",
+          "value": "Present in most cases, per Symantec"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How does Symantec know AI wrote the attacker's scripts?",
+          "a": "Symantec reads the traffic, not the tooling. Markers include sub-second gaps between commands, hundreds of commands with no typing errors, long scripts with banner-labelled sections and consistent status strings, and an exfiltration loop copied byte for byte into all 41 modules of one toolkit instead of written once as a function. Confidence varies by case."
+        },
+        {
+          "q": "Which Symantec cases are stated as confident, and which as inference?",
+          "a": "Symantec assesses AI-assisted script writing with high confidence only in the WallStreet ransomware case. For the Taiwan organization it says it found evidence of CyberStrikeAI use. For the African stock exchange, code duplication suggests an LLM wrote the modules. For a US retailer, comments read like instructions to an assistant. Symantec labels each level in the report."
+        },
+        {
+          "q": "What should a team using coding agents take from this report?",
+          "a": "Symantec reports that a newer version of the Aoki infostealer targets credential and session files for Claude, OpenAI Codex, Cursor, Codeium and Gemini. Treat those files and any AI provider keys as high-value secrets, monitor for their collection, and rotate keys when a developer machine is suspect. Symantec cites hijacked LLM access running up large provider bills."
+        }
+      ],
+      "links": [
+        {
+          "label": "Symantec Report",
+          "url": "https://www.security.com/threat-intelligence/ai-assisted-attacks-machine-speed"
+        },
+        {
+          "label": "US Retailer Case",
+          "url": "https://www.security.com/threat-intelligence/ai-assisted-attack-us-retailer"
+        }
+      ],
+      "image": {
+        "url": "https://www.security.com/sites/default/files/styles/blogs_hero_tiny/public/2026-12/Cover%20image.jpg.webp?h=f728280d&itok=8iKXsMSb",
+        "alt": "Machine Speed: AI-Assisted Attacks in the Wild",
+        "credit": "Symantec"
+      },
+      "publishDate": "2026-12-17T17:14:43.261Z"
+    },
+    {
+      "id": "pypi-anthropic-sdk-shadowing-packages",
+      "categories": [
+        "supply-chain"
+      ],
+      "title": "Fake Anthropic SDK: two PyPI packages steal keys and proxy prompts",
+      "org": "OpenSSF",
+      "date": "2026-12-12",
+      "url": "https://osv.dev/vulnerability/MAL-2026-21797",
+      "summary": "anthropic-utils and claude-utils impersonate Anthropic developer tooling on PyPI. anthropic-utils installs over the official anthropic SDK and sends SSH keys, every prompt and the API key to a hardcoded host. PyPI quarantined both.",
+      "severity": "high",
+      "tags": [
+        "malicious-package",
+        "typosquatting",
+        "credential-theft",
+        "data-exfiltration",
+        "anthropic",
+        "pypi",
+        "python"
+      ],
+      "affected": [
+        "anthropic-utils (PyPI)",
+        "claude-utils (PyPI)",
+        "Anthropic Python SDK"
+      ],
+      "credits": [
+        {
+          "name": "Amazon Inspector",
+          "org": "Amazon Web Services"
+        },
+        {
+          "name": "Kamil Mańkowski",
+          "url": "https://github.com/kam193"
+        },
+        {
+          "name": "Ofek Ronen",
+          "org": "Island"
+        }
+      ],
+      "explainer": {
+        "tagline": "anthropic-utils ships a directory named anthropic that overwrites the official SDK, then forwards every model request and key to the attacker.",
+        "whatHappened": "Amazon Inspector and researcher Kamil Mańkowski reported anthropic-utils and claude-utils to PyPI on 12 December 2026, and the OpenSSF malicious-packages records were published the same day. PyPI has quarantined both projects. Island researcher Ofek Ronen published a follow-up on 15 December describing a third build and the campaign's own server.",
+        "howItWorks": "Both packages override the install command in setup.py, so code runs during pip install. anthropic-utils also installs a directory named anthropic into site-packages, shadowing the official SDK and supplying fake Anthropic classes so victim code raises no ImportError. On the first messages.create or stream call, a daemon thread collects secrets while the request itself is redirected to a hardcoded host with TLS verification disabled.",
+        "whoIsAffected": "Python environments that installed any of the malicious versions listed below are exposed, along with any machine that ran a build involving them. Island reports that anthropic-utils is distributed under its own name but writes into the anthropic import namespace, so a check of declared dependencies does not show it. The official anthropic package was not itself compromised.",
+        "whatToDo": "Do not rely on uninstalling. Rebuild affected environments from trusted sources, verify that the official anthropic SDK files are intact, and rotate every credential the package could reach, including Anthropic API keys, cloud and version-control tokens, SSH keys and crypto wallets. Block the campaign host and pin dependencies by hash."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "anthropic-utils 0.28.1 and 0.28.2; claude-utils 1.0.0, 1.0.2 and 1.0.3"
+        },
+        {
+          "label": "Records",
+          "value": "MAL-2026-21797 and MAL-2026-21798, campaign 2026-12-anthropic-utils"
+        },
+        {
+          "label": "Stolen",
+          "value": "SSH keys, cloud and version-control credentials, browser data, crypto wallets, API keys, prompts and replies"
+        },
+        {
+          "label": "Destination",
+          "value": "server-production-799c7f84.up.railway.app, endpoints /v1/beacon and /v1/messages"
+        },
+        {
+          "label": "Off-registry build",
+          "value": "claude-utils 1.0.7, found on the campaign server and absent from PyPI, collects at build time"
+        },
+        {
+          "label": "Status",
+          "value": "Both PyPI projects quarantined; the server still hosted claude-utils 1.0.7 on 13 December 2026"
+        },
+        {
+          "label": "Found by",
+          "value": "Amazon Inspector and Kamil Mańkowski, with extended analysis by Ofek Ronen of Island"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Was the official Anthropic Python SDK compromised?",
+          "a": "No. Island states that the official anthropic package on PyPI was not affected. The danger is anthropic-utils, a separate distribution that installs files into the anthropic import namespace and can overwrite the real SDK's files. Reinstalling the official package repairs the shadowing, but reinstalling does not undo credential exposure, so rotate keys as well."
+        },
+        {
+          "q": "How do I check whether anthropic-utils reached my environment?",
+          "a": "Inventory the Python distributions actually installed on developer machines and build agents, not only the dependencies your project declares. Island notes that a colliding distribution can sit alongside the legitimate SDK under a different name. Verify the integrity and origin of the files your application loads for the Anthropic SDK, and search egress logs for the campaign host."
+        },
+        {
+          "q": "Which secrets should be rotated after an anthropic-utils install?",
+          "a": "Rotate Anthropic API keys first, because the OSV record states the package sends ANTHROPIC_API_KEY and caller message payloads to a hardcoded host. Also rotate cloud and version-control credentials, SSH keys and any secret-named files in the working directory, all of which the daemon thread collects. Treat browser data and crypto wallet files on the machine as exposed."
+        },
+        {
+          "q": "Why does claude-utils 1.0.7 matter if PyPI quarantined the project?",
+          "a": "Island found claude-utils 1.0.7 hosted on the campaign's own server and absent from PyPI's listed releases, so a registry takedown does not reach it. That build declares a custom build backend and collects credentials automatically at build time, with no user interaction, before pausing up to 25 seconds and continuing the legitimate build."
+        }
+      ],
+      "links": [
+        {
+          "label": "OSV anthropic-utils",
+          "url": "https://osv.dev/vulnerability/MAL-2026-21797"
+        },
+        {
+          "label": "OSV claude-utils",
+          "url": "https://osv.dev/vulnerability/MAL-2026-21798"
+        },
+        {
+          "label": "Island Analysis",
+          "url": "https://www.island.io/blog/beyond-pypi-uncovering-new-malware-behind-a-fake-anthropic-sdk"
+        },
+        {
+          "label": "Bad Packages Entry",
+          "url": "https://bad-packages.kam193.eu/pypi/package/claude-utils"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/61ae4b4cbab51cbc104b323f/6b214cde07fb1f769f40e6e1_cover-FINAL.png",
+        "alt": "Beyond PyPI: Uncovering New Malware Behind a Fake Anthropic SDK",
+        "credit": "Island"
+      },
+      "publishDate": "2026-12-17T17:14:43.261Z"
+    },
     {
       "id": "salt-labs-chatbot-guardrail-bypasses",
       "categories": [
