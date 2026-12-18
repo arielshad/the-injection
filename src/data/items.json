@@ -1,7 +1,193 @@
 {
-  "generatedAt": "2026-12-18T00:10:56.841Z",
+  "generatedAt": "2026-12-18T05:34:19.759Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "huntio-agentic-offensive-framework-exposure",
+      "categories": [
+        "research"
+      ],
+      "title": "Hunt.io: exposed AI attack consoles leak API keys and run logs",
+      "org": "Hunt.io",
+      "date": "2026-12-16",
+      "url": "https://hunt.io/blog/hunting-ai-offensive-frameworks",
+      "summary": "Hunt.io published fingerprints for 15 agentic offensive frameworks and found live hosts leaking a HexStrike API key file, agent run directories and a LiteLLM master key. Keep agent dashboards and MCP servers off the public internet.",
+      "severity": "info",
+      "tags": [
+        "threat-intel",
+        "ai-enabled-offense",
+        "detection",
+        "credential-theft",
+        "artex",
+        "hexstrike"
+      ],
+      "affected": [
+        "ARTEX",
+        "CyberStrikeAI",
+        "HexStrike AI",
+        "PentAGI",
+        "Cairn",
+        "Strix"
+      ],
+      "credits": [
+        {
+          "name": "Hunt.io"
+        }
+      ],
+      "explainer": {
+        "tagline": "Hunt.io's field guide shows how to find agentic offensive frameworks on the internet, and what their exposed hosts give away.",
+        "whatHappened": "Hunt.io published a field guide on 16 December 2026 that maps 15 named agentic offensive frameworks, among them ARTEX, CyberStrikeAI, PentAGI, HexStrike AI, Strix and Cairn. Each framework comes with search queries and with what Hunt.io found on live hosts, including an exposed HexStrike API key file and staged agent run directories. The post names no individual author and credits Hunt.io.",
+        "howItWorks": "Fingerprinting is the method. Self-signed TLS certificates carry framework names in the subject and issuer, such as CyberStrikeAI and a PentAGI CA, while dashboards keep static page titles and default ports. Open directories then expose staged run artifacts: Strix hosts left a .state/agents.db and findings.sarif behind, and one host's agent logs held a LiteLLM master key. Hunt.io argues that framework names change quickly, so the durable signals are behavioural: run directories, skill folders, prompt strings and LLM egress.",
+        "whoIsAffected": "Defenders watching for these frameworks inside their own networks are the audience, along with the red teams and researchers whose consoles turned up exposed. Hunt.io stresses that the tools are dual-use, so a hit shows that a framework is present on a host, not who operates it or why.",
+        "whatToDo": "Keep agent dashboards and MCP servers off the public internet, turn off directory listings, and store credentials outside web-accessible folders. Alert on the TLS issuers, page titles and open-directory filenames the guide lists, and watch for outbound MCP traffic and new agent control planes inside your own environment."
+      },
+      "quickFacts": [
+        {
+          "label": "Frameworks mapped",
+          "value": "15 named, including ARTEX, CyberStrikeAI, PentAGI, HexStrike AI, Strix, Cairn, BugTraceAI and Hermes"
+        },
+        {
+          "label": "ARTEX reach",
+          "value": "14,500 distinct IP addresses and 3.2 million observations, as of 16 December 2026"
+        },
+        {
+          "label": "Exposed secrets",
+          "value": "A .hexstrike_api_key file, a LiteLLM master key in agent logs, and a console with 90 engagements"
+        },
+        {
+          "label": "Signals used",
+          "value": "TLS certificate subjects and issuers, static page titles, default ports, open-directory filenames, code and prompt strings"
+        },
+        {
+          "label": "Skip-permissions runs",
+          "value": "1,784 files carrying the dangerously-skip-permissions flag"
+        },
+        {
+          "label": "Caveat",
+          "value": "Hunt.io says a hit shows a framework is present, not who runs it"
+        }
+      ],
+      "links": [
+        {
+          "label": "Hunt.io Field Guide",
+          "url": "https://hunt.io/blog/hunting-ai-offensive-frameworks"
+        },
+        {
+          "label": "Hunt.io ARTEX Report",
+          "url": "https://hunt.io/blog/artex-south-korea-bank-infrastructure"
+        }
+      ],
+      "publishDate": "2026-12-18T05:34:19.759Z"
+    },
+    {
+      "id": "letta-compose-postgres-superuser",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Letta: the shipped compose file leaves its agent database open",
+      "org": "VulnCheck",
+      "date": "2026-12-12",
+      "url": "https://www.vulncheck.com/advisories/letta-through-0.16.8-default-postgresql-superuser-credentials-exposed-via-compose-yaml",
+      "summary": "CVE-2026-150649 covers Letta's shipped compose.yaml, which publishes its PostgreSQL superuser on port 5432 with default letta/letta credentials. Anyone who can reach that port reads every tenant's agents, messages and secrets.",
+      "severity": "high",
+      "cve": "CVE-2026-150649",
+      "cvss": 9.3,
+      "tags": [
+        "agent-security",
+        "credential-theft",
+        "rce",
+        "agent-memory",
+        "letta"
+      ],
+      "affected": [
+        "Letta"
+      ],
+      "credits": [
+        {
+          "name": "Noy Pearl"
+        },
+        {
+          "name": "Michael Sromin"
+        },
+        {
+          "name": "Ophir Dror"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-150649 exposes the PostgreSQL superuser behind Letta's stateful agents to anyone who can reach port 5432.",
+        "whatHappened": "VulnCheck published CVE-2026-150649 on 12 December 2026 and scored it 9.3 under CVSS 4.0. The advisory credits Noy Pearl, Michael Sromin and Ophir Dror, and the technical write-up sits in Lasso Security's vulnerability database. A second CVE from the same compose file, CVE-2026-77936, was published in October for the unauthenticated REST API.",
+        "howItWorks": "Default credentials are the mechanism. Letta's compose.yaml starts an ankane/pgvector database whose POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_DB all fall back to letta when the matching LETTA_PG_ variables are unset, and it maps container port 5432 to the host. A remote caller who reaches that port logs in as the database superuser, reads and changes every tenant's agents, messages and secrets, and can run operating system commands on the database container through COPY FROM PROGRAM.",
+        "whoIsAffected": "Letta up to and including 0.16.8 is affected when it is self-hosted with the project's own compose.yaml, per VulnCheck. Letta's README says the current source has moved to the letta-ai/letta-code repository and that the archive branch of letta-ai/letta holds the retired V1 API server, so 0.16.8 is the last release of the affected server.",
+        "whatToDo": "Stop publishing port 5432 to the host, set LETTA_PG_USER and LETTA_PG_PASSWORD to values of your own, and rotate any API keys or tokens the Letta database held. Lasso Security also recommends requiring authentication, because the shipped compose file does not set LETTA_SERVER_SECURE and the server then loads no password middleware."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Letta up to and including 0.16.8, self-hosted with the project's compose.yaml"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fixed version listed; 0.16.8 is the last release of the retired V1 API server"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-150649, CVSS 4.0 base score 9.3"
+        },
+        {
+          "label": "Default credentials",
+          "value": "POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_DB all fall back to letta"
+        },
+        {
+          "label": "Exposed port",
+          "value": "Container port 5432 mapped to the host by default"
+        },
+        {
+          "label": "Found by",
+          "value": "Noy Pearl, Michael Sromin and Ophir Dror"
+        },
+        {
+          "label": "Disclosed",
+          "value": "12 December 2026, by VulnCheck"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected if I run Letta from the project's compose.yaml?",
+          "a": "Letta deployments started from the project's own compose.yaml are affected up to and including version 0.16.8, because that file sets the PostgreSQL user, password and database all to letta and maps container port 5432 to the host. Anyone who can reach that host port logs in as the database superuser. Deployments that override LETTA_PG_USER and LETTA_PG_PASSWORD and do not publish the port are not."
+        },
+        {
+          "q": "Is there a patched version of Letta for CVE-2026-150649?",
+          "a": "No fixed version is listed for CVE-2026-150649 in either the VulnCheck advisory or the GitHub advisory. Letta's README says the current source now lives in the letta-ai/letta-code repository and that the archive branch of letta-ai/letta holds the retired V1 API server, so 0.16.8 is the last release of the affected code. Operators have to change the configuration themselves."
+        },
+        {
+          "q": "What can an attacker do after reaching the Letta database?",
+          "a": "An attacker who logs in with the default letta credentials reads and modifies every tenant's agents, messages and secrets, according to the VulnCheck advisory. Because the database role is a superuser, the same attacker can run operating system commands on the database container through COPY FROM PROGRAM. Rotate every API key or token that the Letta database held."
+        },
+        {
+          "q": "How does CVE-2026-150649 relate to CVE-2026-77936?",
+          "a": "Both CVE records describe insecure defaults in the same Letta compose.yaml. CVE-2026-77936, published on 20 October 2026, covers the unauthenticated REST API that the file leaves open because it omits LETTA_SERVER_SECURE, including the endpoint that runs Python in the server container. CVE-2026-150649, published on 12 December 2026, covers the separate PostgreSQL superuser exposure. Changing one setting does not close the other."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/letta-through-0.16.8-default-postgresql-superuser-credentials-exposed-via-compose-yaml"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-fq5f-jfwg-3452"
+        },
+        {
+          "label": "Lasso Security Write-up",
+          "url": "https://www.lasso.security/vulnerability-database/cve-2026-77936"
+        },
+        {
+          "label": "Affected compose.yaml",
+          "url": "https://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/compose.yaml"
+        }
+      ],
+      "publishDate": "2026-12-18T05:34:19.759Z"
+    },
     {
       "id": "michaelcgood-state-of-mcp-security",
       "categories": [
@@ -8908,7 +9094,8 @@
       ],
       "credits": [
         {
-          "name": "Bryan Porras Blanch"
+          "name": "Bryan Porras Blanch",
+          "org": "Elastic Security Labs"
         }
       ],
       "explainer": {
@@ -8956,6 +9143,10 @@
         {
           "label": "GitHub Advisory",
           "url": "https://github.com/advisories/GHSA-vwq6-4j3w-7rgx"
+        },
+        {
+          "label": "Elastic Write-up",
+          "url": "https://www.elastic.co/security-labs/threat-command/aws-healthomics-mcp-code-execution-cve-2026-142134"
         }
       ],
       "publishDate": "2026-12-04T16:10:50.848Z"

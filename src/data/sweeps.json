@@ -24973,6 +24973,83 @@
         "talk-scan.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261218t053419z",
+      "timestamp": "2026-12-18T05:34:19.759Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories, NVD and OSV, AWS, Microsoft MSRC, Anthropic, OpenAI, Google, Wiz, Unit 42, Check Point Research, Trail of Bits, Socket, Koi, Elastic Security Labs, HiddenLayer, Hunt.io, AIR Security, Zenity, Simon Willison, OWASP GenAI, UK AISI, Hugging Face, Hacker News, github.com/trending, repo-scan (13 queries, 5 candidates), paper-scan (9 queries, none with two scanned signals) and talk-scan (22 channels). Added two items: CVE-2026-150649 for Letta's shipped compose.yaml and Hunt.io's field guide to exposed agentic offensive frameworks. Most of the window was already covered by the 21 items in the feed.",
+      "counts": {
+        "added": 2,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "letta-compose-postgres-superuser",
+          "title": "Letta: the shipped compose file leaves its agent database open",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A Critical CVE published inside the window for an unfixed default-credentials exposure in a widely used stateful-agent platform, with named finders and an official CNA advisory."
+        },
+        {
+          "id": "huntio-agentic-offensive-framework-exposure",
+          "title": "Hunt.io: exposed AI attack consoles leak API keys and run logs",
+          "category": "research",
+          "severity": "info",
+          "note": "First internet-wide fingerprint set for the agentic offensive frameworks the feed has been tracking, with concrete detection signals and exposed-secret findings a defender can act on this week."
+        }
+      ],
+      "updated": [
+        {
+          "id": "aws-healthomics-mcp-linter-search-path",
+          "title": "AWS HealthOmics MCP Server: a workflow bundle could hijack its linter",
+          "note": "Elastic Security Labs published the finder's own write-up of CVE-2026-142134 on 14 December 2026, says it found and privately reported the flaw, and names Bryan Porras Blanch as the author. Added the write-up to links and his org to the credit."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD",
+        "OSV.dev",
+        "VulnCheck advisories",
+        "Lasso Security vulnerability database",
+        "CISA Known Exploited Vulnerabilities catalog",
+        "hunt.io/blog",
+        "air.security/blog",
+        "zenity.io/blog",
+        "research.checkpoint.com",
+        "wiz.io/blog",
+        "blog.trailofbits.com",
+        "socket.dev/blog",
+        "elastic.co/security-labs",
+        "hiddenlayer.com",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "microsoft.com/msrc/blog",
+        "simonwillison.net",
+        "genai.owasp.org",
+        "aisi.gov.uk",
+        "huggingface.co/blog",
+        "Hacker News front page and Algolia search",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv and Hugging Face Daily Papers)",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }
