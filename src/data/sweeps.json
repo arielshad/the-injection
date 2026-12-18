@@ -25177,6 +25177,80 @@
         "talk-scan (YouTube channels)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261218t210831z",
+      "timestamp": "2026-12-18T21:08:31.437Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, CISA KEV, MSRC and NVD, Anthropic, OpenAI, Google, Hugging Face, AIR, Zenity, Simon Willison, Check Point, OWASP GenAI, Hacker News, r/netsec, repo-scan (5 candidates), github.com/trending, paper-scan (63 papers, none with two signals) and talk-scan (23 videos). Added the Lupovis _sw_rpc campaign stealing AI coding agent credentials through the exploited Vite flaw, and the 18 December LiteLLM batch whose CVSS 9.9 parser flaw hands the master key to any virtual key.",
+      "counts": {
+        "added": 2,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "lupovis-vite-sw-rpc-agent-credentials",
+          "title": "Vite dev servers: a backdoor steals Claude Code and Codex logins",
+          "category": "incident",
+          "severity": "high",
+          "note": "Exploitation confirmed inside the window: CISA added CVE-2026-140097 to KEV on 11 December and Lupovis documented a new implant on 12 to 13 December that reads Claude Code, Codex and Antigravity credential files."
+        },
+        {
+          "id": "vero-litellm-content-type-master-key",
+          "title": "LiteLLM: a mixed-case header lets any key read the master key",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A separate disclosure event from the 16 December LiteLLM batch already in the feed: different GHSA ids, two Critical ratings and a later fix line, with the researcher's own write-up published the same day."
+        }
+      ],
+      "updated": [
+        {
+          "id": "cato-releak-m365-copilot-exfiltration",
+          "title": "ReLeak: three zero-click ways Microsoft 365 Copilot leaked tenant data",
+          "note": "Microsoft published the two remaining ReLeak CVEs on 17 December 2026, so the quickFacts row saying they were absent from the public CVE record is now out of date."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "github.com/BerriAI/litellm/security/advisories",
+        "github.com/advisories/GHSA-p4f5-76q4-ffq7",
+        "CISA Known Exploited Vulnerabilities catalog",
+        "MSRC Security Update Guide API",
+        "NVD API",
+        "cveawg.mitre.org CVE records",
+        "lupovis.io/blog",
+        "vero.security/blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "huggingface.co/blog",
+        "simonwillison.net",
+        "research.checkpoint.com",
+        "catonetworks.com/blog",
+        "genai.owasp.org",
+        "Hacker News (newest, Algolia search)",
+        "r/netsec",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + Hugging Face Daily Papers)",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }

@@ -1,7 +1,240 @@
 {
-  "generatedAt": "2026-12-18T17:06:09.999Z",
+  "generatedAt": "2026-12-18T21:08:31.437Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "vero-litellm-content-type-master-key",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "LiteLLM: a mixed-case header lets any key read the master key",
+      "org": "Vero Security",
+      "date": "2026-12-18",
+      "url": "https://www.vero.security/blog/litellm-api-key-to-rce-on-every-coding-agent",
+      "summary": "LiteLLM published five proxy advisories on 18 December 2026 and fixed them the same day. The worst, rated CVSS 9.9, lets any holder of a valid virtual key read the proxy's master key and provider API keys.",
+      "severity": "high",
+      "tags": [
+        "credential-theft",
+        "privilege-escalation",
+        "sandbox-escape",
+        "litellm"
+      ],
+      "affected": [
+        "LiteLLM",
+        "litellm (PyPI)"
+      ],
+      "cvss": 9.9,
+      "credits": [
+        {
+          "name": "Dor Benjamin",
+          "org": "Vero Security"
+        },
+        {
+          "name": "paulm-ant",
+          "org": "Anthropic",
+          "url": "https://github.com/paulm-ant"
+        }
+      ],
+      "explainer": {
+        "tagline": "A mixed-case Content-Type header splits LiteLLM's authentication checks from its request handlers, so any valid key reaches the proxy's secrets.",
+        "whatHappened": "LiteLLM published five security advisories on 18 December 2026 and shipped the fixes the same day. Two are Critical: a request-parsing flaw rated CVSS 9.9, which Dor Benjamin of Vero Security reported on 7 October 2026, and an unauthenticated route into a spend-log injection rated 9.8, reported by paulm-ant of Anthropic. Vero published its own write-up alongside the advisories, after a two-week embargo.",
+        "howItWorks": "LiteLLM reads the request body twice: once during authentication, to apply a key's field restrictions, and again in the route handler. The proxy lowercases the Content-Type header to choose a parser, but Starlette compares it case-sensitively, so a header such as Multipart/Form-data makes authentication see an empty body while the handler parses the real fields. The banned parameters api_base and user_config then pass through, which resolves environment variables and redirects outbound provider calls.",
+        "whoIsAffected": "Deployments below 1.108.33, from 1.109.0 below 1.112.9, from 1.113.0 below 1.113.7, and 1.114.0 are affected, and Vero says no special configuration is needed to be exposed. The two spend-log advisories additionally need a database with default spend or error logging, and the MCP flaw needs an OAuth MCP server that relies on discovery. Private registry images from v1.108.23-lts-enterprise.1 and v1.112.1-enterprise.1 already carried the fix.",
+        "whatToDo": "Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1 on your release line. Where an upgrade must wait, reject requests whose form Content-Type is not exactly lowercase at a reverse proxy or WAF, and leave general_settings.parse_request_body_like_route at its default. Rotate the master key, provider API keys and the other secrets in the proxy's environment if you suspect compromise."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "litellm below 1.108.33, 1.109.0 to 1.112.8, 1.113.0 to 1.113.6, and 1.114.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.108.33, 1.112.9, 1.113.7 and 1.114.1, all released 18 December 2026"
+        },
+        {
+          "label": "Advisories",
+          "value": "Five: two Critical at CVSS 9.9 and 9.8, three High at 8.8, 8.2 and 7.5"
+        },
+        {
+          "label": "CVE",
+          "value": "None. Each of the five advisories records no known CVE id"
+        },
+        {
+          "label": "Found by",
+          "value": "Dor Benjamin (Vero Security), paulm-ant (Anthropic), allenxdNZ, shino-337 and ongteckwu"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Reported to BerriAI on 7 October 2026, answered on 2 November, published 18 December"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed. The advisories report no exploitation"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which LiteLLM versions fix the 18 December 2026 advisories?",
+          "a": "LiteLLM fixed all five advisories in versions 1.108.33, 1.112.9, 1.113.7 and 1.114.1, released on 18 December 2026. Every advisory in the batch gives the same affected ranges: below 1.108.33, 1.109.0 to 1.112.8, 1.113.0 to 1.113.6, and 1.114.0. Operators who moved to 1.114.0 for the earlier December batch still need 1.114.1."
+        },
+        {
+          "q": "Can a LiteLLM virtual key limited to one model still read the master key?",
+          "a": "A virtual key restricted to a single model is enough, according to advisory GHSA-6g5v-v6mm-qqfv. Key restrictions are enforced in the authentication layer, which the mixed-case Content-Type header makes read an empty body, so the limits never see the real request fields. Vero reports reading LITELLM_MASTER_KEY, DATABASE_URL and AWS_SECRET_ACCESS_KEY starting from one low-privilege key."
+        },
+        {
+          "q": "Can the LiteLLM Content-Type flaw be blocked without upgrading?",
+          "a": "Vero and the LiteLLM advisory both suggest rejecting requests at a reverse proxy, load balancer or WAF when the form Content-Type is not exactly lowercase multipart/form-data or application/x-www-form-urlencoded. Operators should treat that as temporary cover. Setting general_settings.parse_request_body_like_route to false restores the old parsing behaviour and reintroduces the flaw, so leave it at the default."
+        },
+        {
+          "q": "How do these flaws differ from the 22 LiteLLM advisories published on 16 December?",
+          "a": "The 18 December batch is five separate advisories with different GHSA ids, fixed in 1.114.1 rather than 1.114.0, and two of them are Critical, where the 16 December batch topped out at CVSS 8.5. The newer set turns any valid virtual key, and in two cases no key at all, into proxy admin and exposes the credentials the proxy stores."
+        },
+        {
+          "q": "What should a LiteLLM operator check in logs after upgrading?",
+          "a": "Vero recommends checking edge logs from a reverse proxy, load balancer, WAF or CDN for form content types that are not fully lowercase, LiteLLM spend logs for unrecognised api_base values and unusual call_type activity on rerank or search endpoints, and the Enterprise audit log for logging callbacks, success callbacks or always-on guardrails that nobody added."
+        }
+      ],
+      "links": [
+        {
+          "label": "Vero Write-Up",
+          "url": "https://www.vero.security/blog/litellm-api-key-to-rce-on-every-coding-agent"
+        },
+        {
+          "label": "Content-Type Advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+        },
+        {
+          "label": "Spend-Log Advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534"
+        },
+        {
+          "label": "Guardrail Escape",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg"
+        },
+        {
+          "label": "LiteLLM 1.114.1",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.114.1"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.sanity.io/images/z72heqjv/production/d7d60f658fb1236068bd34305d2749b7bf16be3e-2800x1575.png?rect=0,53,2800,1470&w=1200&h=630&fm=jpg&q=85&fit=crop",
+        "alt": "Vero Security cover for its write-up on taking over LiteLLM",
+        "credit": "Vero Security"
+      },
+      "publishDate": "2026-12-18T21:08:31.437Z"
+    },
+    {
+      "id": "lupovis-vite-sw-rpc-agent-credentials",
+      "categories": [
+        "incident",
+        "attack"
+      ],
+      "title": "Vite dev servers: a backdoor steals Claude Code and Codex logins",
+      "org": "Lupovis",
+      "date": "2026-12-13",
+      "url": "https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity",
+      "summary": "A backdoor called _sw_rpc hides an RPC endpoint inside network-exposed Vite dev servers and steals Claude Code, Codex and Antigravity logins. Lupovis recorded three payload versions in about seven hours on 12 December 2026.",
+      "severity": "high",
+      "tags": [
+        "credential-theft",
+        "coding-agents",
+        "rce",
+        "vite",
+        "claude-code",
+        "openai-codex"
+      ],
+      "affected": [
+        "Vite",
+        "vite-plus",
+        "Claude Code",
+        "OpenAI Codex",
+        "Antigravity",
+        "Gemini CLI"
+      ],
+      "cve": "CVE-2026-140097",
+      "cvss": 9.1,
+      "credits": [
+        {
+          "name": "Xavier Bellekens",
+          "org": "Lupovis"
+        }
+      ],
+      "explainer": {
+        "tagline": "_sw_rpc is a backdoor that hides an RPC endpoint inside an exposed Vite dev server and harvests AI coding agent credentials.",
+        "whatHappened": "Lupovis reported a second exploitation campaign against CVE-2026-140097 on 13 December 2026, in a write-up by Xavier Bellekens. Its sensors logged the first _sw_rpc request at 15:41 UTC on 12 December, then three payload versions within about seven hours, the largest wave being 258 requests from 14 relays in 128 seconds. CISA had marked the flaw as actively exploited two days earlier.",
+        "howItWorks": "The implant patches Node's HTTP and HTTPS Server.prototype.emit so that any POST to a path ending in /_sw_rpc runs as JavaScript inside the dev server process. Nothing is written to disk for that step, and results come back inside the same HTTP exchange, which removes the outbound callback defenders usually look for. The code then reads AI coding tool credential files, escalates through passwordless sudo or the Docker socket, and adds the operator's SSH key to authorized_keys for the user and root.",
+        "whoIsAffected": "Only Vite dev servers reachable over the network are exposed, meaning projects started with vite --host or with server.host set. Lupovis lists affected releases as 4.0.0 to 6.4.5, 7.0.0 to 7.3.7, 8.0.0 to 8.1.6, 8.2.0 to 8.2.4 and 8.3.0 to 8.3.6, plus vite-plus up to 1.5.0. Production builds are not affected.",
+        "whatToDo": "Upgrade to a fixed Vite release and bind dev servers to localhost or put them behind a VPN or authenticating proxy. On any host that was exposed, revoke and reissue Claude, Codex and Google credentials, treat every SSH private key on the machine as stolen, and rotate secrets held in .env files and process environments."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Vite 4.0.0 to 6.4.5, 7.0.0 to 7.3.7, 8.0.0 to 8.1.6, 8.2.0 to 8.2.4, 8.3.0 to 8.3.6; vite-plus up to 1.5.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7; vite-plus 1.5.1"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-140097, CVSS 9.1, published by Vite on 10 November 2026"
+        },
+        {
+          "label": "Status",
+          "value": "Added to CISA's Known Exploited Vulnerabilities catalog on 11 December 2026, with a 14 December federal deadline"
+        },
+        {
+          "label": "Credentials read",
+          "value": "~/.claude/.credentials.json, ~/.claude.json, the macOS Claude Code-credentials keychain item, ~/.codex/auth.json, and Antigravity's state.vscdb"
+        },
+        {
+          "label": "Infrastructure",
+          "value": "48 relay addresses on 39 networks in 20 countries; 16 of them sent POST /_sw_rpc"
+        },
+        {
+          "label": "Hunt for",
+          "value": "POST requests to /_sw_rpc, and log entries with /@id/__vite-browser-external: or __vite-optional-peer-dep: followed by a backtick"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is a Vite project affected if the dev server only listens on localhost?",
+          "a": "Vite projects whose dev server binds to localhost are not exposed to this campaign, because CVE-2026-140097 needs an attacker to reach the dev server over the network. Lupovis limits exposure to servers started with vite --host or with server.host set, and says production builds are unaffected. Teams should still upgrade, because one command-line flag is enough to expose a server."
+        },
+        {
+          "q": "Which credentials should I rotate after a Vite dev server was exposed?",
+          "a": "Operators of an exposed Vite dev server should revoke and reissue the Claude Code, OpenAI Codex and Google credentials used by Antigravity and Gemini CLI, because the _sw_rpc implant reads those files directly. Lupovis also advises treating every SSH private key on the host as stolen, rotating secrets in .env files and process environments, and removing app access at myaccount.google.com/permissions."
+        },
+        {
+          "q": "How does the _sw_rpc backdoor differ from the earlier Vite campaign?",
+          "a": "The _sw_rpc kit adds privilege escalation, SSH persistence and a sudoers file to what LILITH_VITE_V3, the family Lupovis tracked from 15 November, was already doing. Both exploit CVE-2026-140097 and both target AI coding tool credentials. Lupovis counted 48 relay addresses behind the newer kit, against 27 behind the older one."
+        },
+        {
+          "q": "How do I tell whether a developer machine ran the _sw_rpc implant?",
+          "a": "Defenders can hunt for POST requests to any path ending in /_sw_rpc in edge and dev-server logs, and for entries containing /@id/__vite-browser-external: or __vite-optional-peer-dep: followed by a backtick. Lupovis notes the implant lives only in memory and ignores SIGINT, SIGTERM and SIGHUP, so a dev server that stops only with kill -9 is another signal."
+        }
+      ],
+      "links": [
+        {
+          "label": "Lupovis Write-Up",
+          "url": "https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity"
+        },
+        {
+          "label": "Vite Advisory",
+          "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7"
+        },
+        {
+          "label": "CISA KEV Catalog",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6a61ed4e13603cf2baa63e9f/6b2416d3f8aca2d1f3550562_6b241691e5c7de15ef5b3c2d_vite-sw-rpc-backdoor-claude-codex-antigr-card-1600.jpeg",
+        "alt": "Lupovis cover card for its report on the _sw_rpc Vite backdoor",
+        "credit": "Lupovis"
+      },
+      "publishDate": "2026-12-18T21:08:31.437Z"
+    },
     {
       "id": "xiao-coding-agent-hook-integrity",
       "categories": [
@@ -7493,7 +7726,7 @@
         },
         {
           "label": "CVE",
-          "value": "CVE-2026-78501 published; CVE-2026-124115 and CVE-2026-124132 not in the public CVE record"
+          "value": "All three now published: CVE-2026-78501, plus CVE-2026-124115 (CVSS 8.6) and CVE-2026-124132 (CVSS 8.2), both released by Microsoft on 17 December 2026"
         },
         {
           "label": "Fixed in",
@@ -7538,6 +7771,10 @@
         {
           "label": "CVE Record",
           "url": "https://www.cve.org/CVERecord?id=CVE-2026-78501"
+        },
+        {
+          "label": "CVE-2026-124115 Record",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-124115"
         }
       ],
       "image": {
