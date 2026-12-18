@@ -25050,6 +25050,68 @@
         "talk-scan.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261218t113742z",
+      "timestamp": "2026-12-18T11:37:42.165Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked vendor and lab advisories, research-group blogs, GitHub advisories, repo-scan (5 candidates), paper-scan (71 arXiv papers, none with two signals), talk-scan (22 channels), GitHub trending and Hacker News for the 7-day window to 2026-12-18; nothing new met the bar. The closest candidates all dated outside the window: Microsoft FORGE Lab's Project Hyenas write-up on ksmbd (CVE-2026-89788 was published 2026-09-16 and is already fixed upstream), Cato's DuneSlide Cursor flaws (July 2026), NebuSec's Meta Muse sandbox escape (2026-11-20), Booz Allen's Cyber Defense Index (2026-12-09), vLLM's main advisory batch (2026-12-08) and the network-ai and MONAILabel advisories (July and November 2026, re-indexed this week). Unit 42's Open VSX Ethereum-C2 extensions and JFrog's asyn-scan pickle loader are real supply-chain work but target Solidity developers and pentesters, not AI tooling; ReversingLabs' NVIDIA OpenShell post describes a product gap rather than a disclosed flaw.",
+      "counts": {
+        "added": 0,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "vLLM GitHub Security Advisories",
+        "OSV.dev",
+        "CISA Known Exploited Vulnerabilities Catalog",
+        "Microsoft Security Blog",
+        "MSRC blog",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "AIR Security blog",
+        "Zenity Labs",
+        "Wiz blog",
+        "Unit 42",
+        "HiddenLayer research",
+        "ReversingLabs blog",
+        "JFrog Security Research",
+        "Socket blog",
+        "StepSecurity blog",
+        "Trail of Bits blog",
+        "Check Point Research",
+        "Snyk blog",
+        "Lakera blog",
+        "Adversa AI blog",
+        "simonwillison.net",
+        "OWASP GenAI Security Project",
+        "UK AI Security Institute",
+        "Hugging Face blog",
+        "Hugging Face model hub (prompt-injection, by created)",
+        "arXiv cs.CR via paper-scan",
+        "Hugging Face Daily Papers via paper-scan",
+        "repo-scan.json",
+        "github.com/trending (daily and weekly)",
+        "Hacker News front page and Show HN",
+        "talk-scan (22 conference and security channels)"
+      ],
+      "windowDays": 7
     }
   ]
 }
