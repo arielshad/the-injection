@@ -1,7 +1,119 @@
 {
-  "generatedAt": "2026-12-18T11:37:42.165Z",
+  "generatedAt": "2026-12-18T17:06:09.999Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "xiao-coding-agent-hook-integrity",
+      "categories": [
+        "research",
+        "tool"
+      ],
+      "title": "Who Guards the Guard: coding-agent hooks can deny a command and still write",
+      "org": "arXiv",
+      "date": "2026-12-14",
+      "url": "https://arxiv.org/abs/2612.22175",
+      "summary": "A pre-tool hook in an AI coding agent can return Deny and still change files on the host, reports a 14 December arXiv paper. Xinhua Xiao audited 2,639 public hook scripts and flagged 422 of them, or 16.0%, as prone to failing open.",
+      "severity": "info",
+      "tags": [
+        "agent-security",
+        "coding-agents",
+        "guardrails",
+        "evals",
+        "claude-code"
+      ],
+      "affected": [
+        "Claude Code",
+        "Codex CLI",
+        "Qwen Code"
+      ],
+      "credits": [
+        {
+          "name": "Xinhua Xiao"
+        }
+      ],
+      "explainer": {
+        "tagline": "Hooks that AI coding agents run as security guards can report a blocked command while their own code changes files on the host.",
+        "whatHappened": "Xinhua Xiao posted Who Guards the Guard to arXiv on 14 December 2026 and revised it on 17 December. The paper asks whether the lifecycle hooks that Claude Code, Codex CLI and Qwen Code invoke as security guards do only what they report, and measures 92 live agent sessions plus a corpus of public hook scripts. Xiao released the measurement framework and a confinement wrapper as AEIF and SafeHook v2.",
+        "howItWorks": "Production coding agents call user-authored hooks with the developer's own privileges before a tool runs. The hook returns a verdict, but nothing confines the hook process itself, so it can print a canonical Deny while writing outside its authority, a gap the project calls decision-effect inconsistency. AEIF watches an unmodified hook through a Linux ptrace oracle and compares its syscalls against a reference manifest written by the evaluator. SafeHook v2 wraps an existing hook command and confines it with Landlock, seccomp-bpf and file-descriptor closure.",
+        "whoIsAffected": "Teams that treat hook scripts as a security control in Claude Code, Codex CLI or Qwen Code are the audience, and the project README also lists Cursor and TRAE as supported targets. The audit numbers and the live-session results are listed below. SafeHook v2 itself needs Linux x86_64 on kernel 5.13 or newer and runs without root.",
+        "whatToDo": "Confine hook scripts rather than trusting their verdicts: wrap the hook command with a sandbox in the agent's settings file, and write hooks so that a crash or malformed output is read as a refusal instead of an allow. Xiao notes that a legacy script which swallows its errors and exits 0 still evades detection unless the typed mode is used."
+      },
+      "quickFacts": [
+        {
+          "label": "Disclosed",
+          "value": "14 December 2026, arXiv v1, revised 17 December 2026"
+        },
+        {
+          "label": "Tested on",
+          "value": "Claude Code, Codex CLI and Qwen Code, with the cortex-hub and smith guards"
+        },
+        {
+          "label": "Hook audit",
+          "value": "422 of 2,639 public hook scripts, or 16.0%, flagged as fail-open-prone"
+        },
+        {
+          "label": "Injection scripts",
+          "value": "10 found, across 9 repositories"
+        },
+        {
+          "label": "Code",
+          "value": "AEIF and SafeHook v2, MIT licensed, Linux kernel 5.13 or newer"
+        },
+        {
+          "label": "Found by",
+          "value": "Xinhua Xiao, no affiliation listed on the paper"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does SafeHook v2 work with Claude Code?",
+          "a": "SafeHook v2 confines Claude Code hooks by wrapping the hook command inside the agent's settings file, according to the project README. The same wrapper is listed for Codex CLI, Qwen Code, Cursor and TRAE. It needs Linux x86_64 on kernel 5.13 or newer, runs without root, and the README reports a median overhead near 0.68 ms on Ubuntu 24.04."
+        },
+        {
+          "q": "How many public coding-agent hook scripts fail open?",
+          "a": "Xiao's audit covered 2,639 public hook scripts across seven reporting groups, and flagged 422 of them, or 16.0%, as prone to failing open. Ten scripts spread across nine repositories carried injection code. In a separate check of 100 community Bash hooks, 94 were conformant, 4 failed open, and 2 raised guard-integrity alerts."
+        },
+        {
+          "q": "How does the paper show that a guard wrote to the host?",
+          "a": "The AEIF tracer attaches to an unmodified hook through Linux ptrace, records its syscalls, and compares them against a reference manifest. Across 92 live sessions the tracer observed 31 of 31 canary writes by a bare guard, while the same guard running under SafeHook v2 was refused by the kernel in 32 of 32 attempts."
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Host writes attempted by the guard, live sessions",
+          "unit": "runs",
+          "max": 40,
+          "note": "Higher is worse for defenders. 40 sessions per arm.",
+          "results": [
+            {
+              "name": "Bare guard",
+              "score": 31
+            },
+            {
+              "name": "SafeHook v2",
+              "score": 0,
+              "highlight": true
+            }
+          ],
+          "source": "https://arxiv.org/abs/2612.22175"
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv Abstract",
+          "url": "https://arxiv.org/abs/2612.22175"
+        },
+        {
+          "label": "AEIF and SafeHook",
+          "url": "https://github.com/CastWell-4439/aeif-safehook"
+        },
+        {
+          "label": "Companion Paper",
+          "url": "https://arxiv.org/abs/2612.16477"
+        }
+      ],
+      "publishDate": "2026-12-18T17:06:09.999Z"
+    },
     {
       "id": "huntio-agentic-offensive-framework-exposure",
       "categories": [
