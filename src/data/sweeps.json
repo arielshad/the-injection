@@ -24906,6 +24906,73 @@
         "npm registry"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261218t001056z",
+      "timestamp": "2026-12-18T00:10:56.841Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, NVD, Anthropic, OpenAI, Microsoft MSRC, Wiz, Socket, Check Point, Trail of Bits, ReversingLabs, Snyk, Lakera, HiddenLayer, NCC Group, AIR Security, Zenity Labs, Adversa, Embrace The Red, Simon Willison, OWASP GenAI, UK AISI, CISA KEV, Hugging Face blog and model hub, Hacker News, GitHub trending, repo-scan (13 queries, 6 candidates), paper-scan (43 papers in window) and talk-scan (22 channels). Added one item: Michael Good's static audit of the top 100 open-source MCP servers.",
+      "counts": {
+        "added": 1,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "michaelcgood-state-of-mcp-security",
+          "title": "State of MCP Security: 99 of 100 servers have no outside authorization check",
+          "category": "research",
+          "severity": "info",
+          "note": "First deterministic, reproducible audit of the top 100 open-source MCP servers, published inside the window with a pinned corpus, locked results and remediation policies a defender can run; author is named and discloses his stake in the toolkit."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "github.com/advisories",
+        "nvd.nist.gov",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "microsoft.com/en-us/msrc/blog",
+        "wiz.io/blog",
+        "socket.dev/blog",
+        "research.checkpoint.com",
+        "blog.trailofbits.com",
+        "reversinglabs.com/blog",
+        "snyk.io/blog",
+        "lakera.ai/blog",
+        "hiddenlayer.com/innovation-hub",
+        "nccgroup.com/research-blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "adversa.ai/blog",
+        "embracethered.com/blog",
+        "simonwillison.net",
+        "genai.owasp.org/resources",
+        "aisi.gov.uk/work",
+        "cisa.gov/known-exploited-vulnerabilities-catalog",
+        "huggingface.co/blog",
+        "huggingface.co/models (prompt-injection, sorted by created)",
+        "news.ycombinator.com/front",
+        "hn.algolia.com (prompt injection, MCP security, AI agent security)",
+        "github.com/trending (daily and weekly)",
+        "repo-scan.json",
+        "arXiv cs.CR via paper-scan.ts",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }

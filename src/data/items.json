@@ -1,7 +1,115 @@
 {
-  "generatedAt": "2026-12-17T21:09:53.542Z",
+  "generatedAt": "2026-12-18T00:10:56.841Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "michaelcgood-state-of-mcp-security",
+      "categories": [
+        "research",
+        "benchmark"
+      ],
+      "title": "State of MCP Security: 99 of 100 servers have no outside authorization check",
+      "org": "Michael Good",
+      "date": "2026-12-16",
+      "url": "https://www.michaelcgood.com/research/state-of-mcp-security/",
+      "summary": "Michael Good audited the 100 most-starred open-source MCP servers and found 99 make no authorization decision outside the server, and 45 of 94 combine private data, untrusted input and egress with no per-tool check.",
+      "severity": "info",
+      "tags": [
+        "mcp",
+        "agent-security",
+        "guardrails",
+        "evals"
+      ],
+      "affected": [
+        "MCP servers"
+      ],
+      "credits": [
+        {
+          "name": "Michael Good",
+          "org": "Vector Access Group",
+          "url": "https://github.com/michaelcgood"
+        }
+      ],
+      "explainer": {
+        "tagline": "State of MCP Security is a static audit of 100 open-source MCP servers that finds almost none check a tool call against an outside policy.",
+        "whatHappened": "Michael Good, Principal Architect at Vector Access Group, published State of MCP Security (2026) on December 16. The report audits 100 open-source MCP servers drawn from 94 repositories and covering 5,066 tools, at commits pinned the same day. Good discloses in the report that he co-authors Raivana, the Apache-2.0 toolkit the scanner is built on.",
+        "howItWorks": "Deterministic rules read each server's source as text, without running it, and look for an external policy decision point or a pre-execution hook that can deny a tool call. A second check marks the lethal trifecta: tools that can reach private data, take in untrusted content, and send data out or change state. Six servers register their tools at runtime and are left out of that check, so it covers 94 of the 100.",
+        "whoIsAffected": "Self-hosted deployments of popular open-source MCP servers are in scope. The corpus is public, non-fork repositories with more than 300 stars written in TypeScript, JavaScript, Python or Go, with SDKs, clients, gateways and registries excluded. Good notes the audit sees only what a server enforces by itself, so a hosted gateway, platform OAuth or a network control in front of it is not counted.",
+        "whatToDo": "Good recommends moving tool-call authorization out of each server and into a policy enforcement point that fails closed, requiring audience-bound tokens that expire, mapping every tool to a scope and denying unmapped tools, and replacing shared long-lived keys with short-lived per-user tokens. Rego and Cedar starter policies ship with the benchmark, linked below."
+      },
+      "quickFacts": [
+        {
+          "label": "Scope",
+          "value": "100 MCP servers, 94 repositories, 5,066 tools"
+        },
+        {
+          "label": "No external authorization",
+          "value": "99 of 100"
+        },
+        {
+          "label": "Lethal trifecta",
+          "value": "49 of 94, and 45 of those with no per-tool check"
+        },
+        {
+          "label": "No inbound auth",
+          "value": "24 of 63 remote servers"
+        },
+        {
+          "label": "Static secrets",
+          "value": "61 of 100 read them, 29 with no expiry handling"
+        },
+        {
+          "label": "Unbounded shell",
+          "value": "8 of 100 allow shell or code with no command allowlist"
+        },
+        {
+          "label": "Method",
+          "value": "Static rules only, scanner 1.2.0, commits pinned 2026-12-16"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which MCP servers did the State of MCP Security audit cover?",
+          "a": "State of MCP Security covers 100 open-source MCP servers from 94 public GitHub repositories with more than 300 stars, written in TypeScript, JavaScript, Python or Go. Michael Good excluded SDKs, clients, gateways, proxies, registries and tutorials, and counted the seven servers in the official reference monorepo separately. Commits were pinned on 16 December 2026, and every exclusion is recorded in a curation file."
+        },
+        {
+          "q": "Does the report name individual MCP servers as insecure?",
+          "a": "Michael Good names several repositories as examples of the patterns the audit found, and the report states they are not ranked or singled out. A few are cited as good practice, including one server with per-call policy middleware and others that validate token scopes and claims. The audit measures what each server enforces on its own, not whether any deployment is exploitable."
+        },
+        {
+          "q": "How reliable are the numbers in State of MCP Security?",
+          "a": "Raivana's benchmark README says the figures are not fully reviewed and asks that false positives be recorded before anyone quotes them. Good spot-checked the 15 highest-starred repositories plus three reference servers. The checks are lexical and static, so the report describes what each server's own code enforces at a pinned commit rather than a tested exploit."
+        },
+        {
+          "q": "How can a team run these checks on its own MCP servers?",
+          "a": "Raivana, the Apache-2.0 toolkit behind the scanner, publishes the pinned corpus, the rules and the locked results under benchmarks/mcp-top-100, so a team can rerun the same five checks against its own servers. Michael Good co-authors Raivana and discloses that in the report. The same directory holds Rego and Cedar remediation policies for a fail-closed policy enforcement point."
+        }
+      ],
+      "links": [
+        {
+          "label": "State of MCP Security",
+          "url": "https://www.michaelcgood.com/research/state-of-mcp-security/"
+        },
+        {
+          "label": "White Paper (PDF)",
+          "url": "https://www.michaelcgood.com/research/state-of-mcp-security/state-of-mcp-security-2026.pdf"
+        },
+        {
+          "label": "Benchmark Corpus",
+          "url": "https://github.com/michaelcgood/raivana/tree/main/benchmarks/mcp-top-100"
+        },
+        {
+          "label": "Remediation Policies",
+          "url": "https://github.com/michaelcgood/raivana/tree/main/benchmarks/mcp-top-100/remediation"
+        }
+      ],
+      "image": {
+        "url": "https://www.michaelcgood.com/og/state-of-mcp-security.png",
+        "alt": "State of MCP Security 2026 title card",
+        "credit": "Michael Good"
+      },
+      "publishDate": "2026-12-18T00:10:56.841Z"
+    },
     {
       "id": "aws-kiro-cli-tar-approval-bypass",
       "categories": [
