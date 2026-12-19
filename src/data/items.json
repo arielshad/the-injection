@@ -1,7 +1,202 @@
 {
-  "generatedAt": "2026-12-19T00:15:45.358Z",
+  "generatedAt": "2026-12-19T03:41:49.738Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "anthropic-llm-pretraining-research-blocks",
+      "categories": [
+        "lab-safety"
+      ],
+      "title": "Anthropic: Claude will block LLM pretraining research from the next Opus",
+      "org": "Anthropic",
+      "date": "2026-12-18",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "summary": "Anthropic will block research on LLM pretraining in Claude starting with its next Opus model, Sam McCandlish announced on 18 December 2026, and says released models have been trained to improve more slowly at AI research since Fable 5.2.",
+      "severity": "info",
+      "tags": [
+        "guardrails",
+        "cyber-capability",
+        "anthropic",
+        "claude"
+      ],
+      "affected": [
+        "Claude",
+        "Claude Fable 5.2"
+      ],
+      "credits": [
+        {
+          "name": "Sam McCandlish",
+          "org": "Anthropic"
+        }
+      ],
+      "explainer": {
+        "tagline": "Anthropic is blocking work on LLM pretraining in Claude, starting with its next Opus model.",
+        "whatHappened": "Sam McCandlish, Anthropic's co-founder and Responsible Scaling Officer, published a post on 18 December 2026 that widens the safeguards on using Claude for AI research. Blocks on pretraining research start with Anthropic's next Opus model, and the company says it has also changed how it trains publicly released models since the Claude Fable 5.2 launch in November 2026. Both measures are meant to keep released models from advancing substantially beyond Claude Opus 5.5 in this area.",
+        "howItWorks": "Two separate mechanisms do the work. Request-time blocks cover LLM pretraining data, tokenizers, model architectures, optimizers and scaling at all model sizes, and Anthropic says every block will be visible to the user. The training changes work differently: Anthropic describes them as part of the model itself, always present, limiting what Claude knows rather than how it acts.",
+        "whoIsAffected": "All users are covered by default, which Anthropic explains by saying it often cannot tell who is behind a request. Machine-learning work on models other than LLMs, naming financial models, recommendation systems and fraud prevention tools, is not targeted. Anthropic's internal research models carry none of these limits.",
+        "whatToDo": "Developers building on the API have to opt in to the fallback, which Anthropic says happens automatically only in its own apps. Teams doing LLM training work should expect some legitimate requests to be refused, because Anthropic states the blocks will not be perfect and may flag work it did not mean to block."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "18 December 2026"
+        },
+        {
+          "label": "Author",
+          "value": "Sam McCandlish, Co-Founder and Responsible Scaling Officer"
+        },
+        {
+          "label": "Blocks start with",
+          "value": "Anthropic's next Opus model, not named or dated"
+        },
+        {
+          "label": "Blocked areas",
+          "value": "LLM pretraining data, tokenizers, model architectures, optimizers and scaling, at all model sizes"
+        },
+        {
+          "label": "Not blocked yet",
+          "value": "Most reinforcement learning and kernel work"
+        },
+        {
+          "label": "Fallback",
+          "value": "Automatic to an earlier Claude model in Anthropic's apps, opt-in for API developers"
+        },
+        {
+          "label": "Internal models",
+          "value": "Anthropic's research models have no such limits"
+        },
+        {
+          "label": "Related step",
+          "value": "Next major pretraining run delayed by at least six weeks, mainly for model-weight security and alignment"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Claude models block LLM pretraining research?",
+          "a": "Anthropic says the blocks start with its next Opus model, which the post neither names nor dates. Blocked areas cover LLM pretraining data, tokenizers, model architectures, optimizers and scaling at all model sizes. Most reinforcement learning and kernel work stays unblocked on that model, although Anthropic expects to add further blocks to later models, possibly including reinforcement learning."
+        },
+        {
+          "q": "What happens when Claude blocks an AI research request?",
+          "a": "Anthropic states that blocks will be visible to the user, and that blocked work falls back to an earlier Claude model automatically inside Anthropic's own apps. Developers using the API must opt in to that fallback. Anthropic also warns the blocks will not be perfect and may flag work it did not intend to block, especially work related to LLM training."
+        },
+        {
+          "q": "Do Anthropic's own internal models have the same AI research limits?",
+          "a": "No. Anthropic states that its internal research models carry neither the blocks nor the training changes applied to publicly released models. McCandlish argues the difference is what Anthropic can do about a discovery: when an internal model finds a compute multiplier, Anthropic can guard it, test the models built with it and slow down, none of which it can do for an outside user."
+        },
+        {
+          "q": "Why is Anthropic limiting Claude's AI research abilities?",
+          "a": "Anthropic points to compute multipliers, algorithmic improvements that cut the chips needed to train a model to a given level of capability. McCandlish writes that these are ideas, spreading through papers, leaks, shared code or researchers changing jobs, and once shared they cannot be recalled. Anthropic names three risks: dangerous models spreading, progress outpacing human control, and China closing the gap."
+        }
+      ],
+      "links": [
+        {
+          "label": "Anthropic Post",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        {
+          "label": "Pacing The Frontier 2",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        },
+        {
+          "label": "AI R&D Risk Update",
+          "url": "https://www.anthropic.com/dec-2026-aird-risk-update"
+        }
+      ],
+      "image": {
+        "url": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+        "alt": "Expanding our safeguards on AI research",
+        "credit": "Anthropic"
+      },
+      "publishDate": "2026-12-19T03:41:49.738Z"
+    },
+    {
+      "id": "ap-netherlands-ai-driven-breach-reports",
+      "categories": [
+        "incident"
+      ],
+      "title": "Dutch DPA: AI-driven attacks push breach reports past 500 a week",
+      "org": "Autoriteit Persoonsgegevens",
+      "date": "2026-12-17",
+      "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/ap-veel-meer-datalekken-door-cyberaanvallen",
+      "summary": "Autoriteit Persoonsgegevens counted more than 500 data breach reports from cyberattacks in one week, the Dutch regulator said on 17 December 2026, against almost 2,500 in all of last year, and sees signs the attacks used AI.",
+      "severity": "medium",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "netherlands"
+      ],
+      "credits": [
+        {
+          "name": "Autoriteit Persoonsgegevens"
+        }
+      ],
+      "explainer": {
+        "tagline": "The Dutch data protection authority counts more than 500 data breaches from cyberattacks in one week, and sees AI behind them.",
+        "whatHappened": "Autoriteit Persoonsgegevens, the Dutch data protection authority, published a warning on 17 December 2026 about a fast rise in data breaches caused by cyberattacks. The regulator now counts more than 500 such breach reports in a single week, against almost 2,500 in the whole of last year. The AP says the notifications it receives carry signs that the attacks were run with the help of artificial intelligence.",
+        "howItWorks": "AI agents are programs that can act partly on their own, and the AP describes criminals letting them drive their own software and computers to carry out an attack. Agents can attempt to enter an organisation's IT systems in very fast succession, so one operator reaches more targets and moves faster than before. The announcement names no attack framework, tool or vulnerability.",
+        "whoIsAffected": "Organisations in the Netherlands that hold personal data are the audience, and the AP repeats that the legal duty to secure personal data applies however an attack is run. One notification the AP received last month involved AI agents reading and stealing the data of nearly 3 million people. The AP names neither the organisation nor the data taken.",
+        "whatToDo": "Write down internal plans and agreements for handling a cyberattack before one starts, collect and keep no more personal data than needed, and keep policy for testing and evaluating security measures current as AI develops. The AP also advises a full inventory of applications and software, canary tokens as an early warning signal, and a ready plan for taking systems offline quickly. Its baseline is the Dutch NCSC's basic principles."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "17 December 2026"
+        },
+        {
+          "label": "Publisher",
+          "value": "Autoriteit Persoonsgegevens, the Dutch data protection authority"
+        },
+        {
+          "label": "Reports in one week",
+          "value": "More than 500 data breaches from cyberattacks"
+        },
+        {
+          "label": "Reports last year",
+          "value": "Almost 2,500 data breaches from cyberattacks"
+        },
+        {
+          "label": "Largest case cited",
+          "value": "AI agents read and stole the data of nearly 3 million people, reported last month"
+        },
+        {
+          "label": "Victim named",
+          "value": "No, and the AP does not say which data was taken"
+        },
+        {
+          "label": "Advised measures",
+          "value": "Incident plans, data minimisation, current testing policy, asset inventory, canary tokens, offline plan"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How many data breaches from cyberattacks is the Dutch DPA now receiving?",
+          "a": "Autoriteit Persoonsgegevens counted more than 500 data breach notifications from cyberattacks in a single week, against almost 2,500 from cyberattacks in the whole of last year. The AP published those figures on 17 December 2026 and says the notifications carry signs that the attacks were carried out with artificial intelligence, which lets them run faster and at larger scale."
+        },
+        {
+          "q": "Did the Dutch DPA say which organisation lost the data of 3 million people?",
+          "a": "No. Autoriteit Persoonsgegevens says it received the notification last month, and that criminals used AI agents to view and steal the personal data of nearly 3 million people. The announcement names neither the organisation involved nor the categories of data taken, and describes the attack only as large in scale and clearly AI-driven."
+        },
+        {
+          "q": "What does the Dutch DPA recommend against AI-driven cyberattacks?",
+          "a": "Autoriteit Persoonsgegevens recommends the Dutch NCSC's basic principles plus six measures: record internal plans for handling an attack, collect and retain less personal data, keep testing and evaluation policy current as AI develops, inventory every application and piece of software, deploy canary tokens as an early warning, and prepare a plan for taking systems offline quickly."
+        }
+      ],
+      "links": [
+        {
+          "label": "AP Announcement",
+          "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/ap-veel-meer-datalekken-door-cyberaanvallen"
+        },
+        {
+          "label": "NCSC Basic Principles",
+          "url": "https://www.ncsc.nl/basisprincipes"
+        },
+        {
+          "label": "AP On AI Agents",
+          "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/ap-waarschuwt-voor-grote-beveiligingsrisicos-bij-ai-agents-zoals-openclaw"
+        }
+      ],
+      "publishDate": "2026-12-19T03:41:49.738Z"
+    },
     {
       "id": "jetbrains-ide-mcp-claude-hook-code-execution",
       "categories": [
