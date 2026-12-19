@@ -25399,6 +25399,77 @@
         "arXiv cs.CR"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261219t094938z",
+      "timestamp": "2026-12-19T09:49:38.322Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked vendor and lab advisories (MSRC, Google Cloud bulletins, Anthropic, OpenAI, AISI), GitHub Security Advisories for MCP, agent, copilot and LLM packages, research blogs (AIR, Zenity, Check Point, Trail of Bits, HiddenLayer, Lakera, ReversingLabs, Socket, JFrog, Wiz, Embrace The Red, Simon Willison), repo-scan (13 queries, 4 candidates), GitHub trending, paper-scan (59 papers in window, none with two scanned signals), talk-scan (23 uploads) and Hacker News. Added two newly disclosed cloud AI platform flaws: three Microsoft 365 Copilot CVEs and a Vertex AI custom training privilege escalation. Dropped Plumb (862 stars but its launch write-up would not load, so only one verified signal), Decepticon (old repo, new stars), the HiddenLayer, Socket and Check Point write-ups (all dated before the window) and the Wiz and ReversingLabs posts (product marketing).",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "microsoft-m365-copilot-december-cve-trio",
+          "title": "M365 Copilot: three High information disclosure CVEs, fixed server side",
+          "category": "vulnerability",
+          "severity": "low",
+          "note": "Three new High-scoring CVEs for a widely used AI assistant, published by the vendor inside the window, with the vendor's own records confirming scope, scores and fix status."
+        },
+        {
+          "id": "google-vertex-ai-training-service-agent-credentials",
+          "title": "Vertex AI: a custom training job could take the project's service agent keys",
+          "category": "vulnerability",
+          "severity": "low",
+          "note": "A first-party Google Cloud bulletin inside the window disclosing a Critical-scored privilege escalation in Vertex AI custom training, with a named external reporter in the CVE record."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "Microsoft MSRC blog and Security Update Guide",
+        "Google Cloud security bulletins",
+        "GitHub Security Advisories",
+        "NVD",
+        "MITRE CVE records",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "aisi.gov.uk",
+        "air.security/blog",
+        "labs.zenity.io",
+        "research.checkpoint.com",
+        "blog.trailofbits.com",
+        "hiddenlayer.com/research",
+        "lakera.ai/blog",
+        "reversinglabs.com/blog",
+        "socket.dev/blog",
+        "jfrog.com/blog",
+        "wiz.io/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "genai.owasp.org",
+        "repo-scan.json",
+        "github.com/trending",
+        "paper-scan.ts (arXiv + Hugging Face Daily Papers)",
+        "talk-scan.ts",
+        "Hacker News front page and Show HN"
+      ],
+      "windowDays": 7
     }
   ]
 }

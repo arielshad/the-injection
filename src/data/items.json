@@ -1,7 +1,195 @@
 {
-  "generatedAt": "2026-12-19T03:41:49.738Z",
+  "generatedAt": "2026-12-19T09:49:38.322Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "microsoft-m365-copilot-december-cve-trio",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "M365 Copilot: three High information disclosure CVEs, fixed server side",
+      "org": "Microsoft",
+      "date": "2026-12-17",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124115",
+      "summary": "Microsoft published three High-scoring Microsoft 365 Copilot CVEs on December 17, all rated information disclosure over a network. Microsoft says it fixed all three in the service and that customers need take no action.",
+      "severity": "low",
+      "tags": [
+        "data-exfiltration",
+        "microsoft-365-copilot",
+        "microsoft"
+      ],
+      "affected": [
+        "Microsoft 365 Copilot"
+      ],
+      "cve": "CVE-2026-124115",
+      "cvss": 8.6,
+      "credits": [
+        {
+          "name": "Microsoft Security Response Center",
+          "org": "Microsoft"
+        }
+      ],
+      "explainer": {
+        "tagline": "Microsoft 365 Copilot received three High information disclosure CVEs on December 17, all already mitigated in the service.",
+        "whatHappened": "Microsoft published CVE-2026-124115, CVE-2026-124132 and CVE-2026-125457 for Microsoft 365 Copilot in its December 17, 2026 release. The Microsoft Security Response Center records all three as information disclosure, and lists no outside acknowledgement for any of them. Microsoft also records each one as neither publicly disclosed nor exploited.",
+        "howItWorks": "Microsoft describes no mechanism for any of the three Copilot flaws and gives only a weakness class for each, listed below. Every CVSS vector Microsoft published records a network attack vector, low attack complexity and no privileges required. Two of the three, CVE-2026-124115 and CVE-2026-124132, also carry a scope change, meaning Microsoft judged the flaw to reach past the component it started in. Microsoft set exploit code maturity to proof-of-concept on those same two.",
+        "whoIsAffected": "Microsoft 365 Copilot is the affected product in all three records, and the CVE-2026-124115 record adds Microsoft 365 Copilot's Business Chat. Microsoft lists no versions for CVE-2026-124115 or CVE-2026-124132 and tags both as an exclusively hosted service, while CVE-2026-125457 carries an affected range below build 2.20261110.59.0. Tenants on the current service are no longer exposed, by Microsoft's account.",
+        "whatToDo": "No customer action is required, per Microsoft's record for each of the three CVEs. Tenants that retain Copilot audit logs can still review earlier activity for unexpected data access, because Microsoft does not publish when any of the three flaws became reachable."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Microsoft 365 Copilot, Business Chat"
+        },
+        {
+          "label": "CVEs",
+          "value": "CVE-2026-124115 (CWE-138, CVSS 8.6), CVE-2026-124132 (CWE-77, CVSS 8.2), CVE-2026-125457 (CWE-200, CVSS 8.1)"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-17, Microsoft's December release"
+        },
+        {
+          "label": "Found by",
+          "value": "No outside acknowledgement listed"
+        },
+        {
+          "label": "Status",
+          "value": "Mitigated in the service, no customer action"
+        },
+        {
+          "label": "Exploited",
+          "value": "Not exploited and not publicly disclosed, per Microsoft"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do Microsoft 365 Copilot tenants need to install anything for CVE-2026-124115?",
+          "a": "No. Microsoft records customer action as not required for CVE-2026-124115 and says the flaw is already fully mitigated in the Microsoft 365 Copilot service. The CVE exists for transparency about cloud service fixes rather than to prompt an update, and the Microsoft Security Response Center entry lists no update links or installation steps for tenants to follow."
+        },
+        {
+          "q": "Are the three December Microsoft 365 Copilot CVEs the same issue as ReLeak?",
+          "a": "No. ReLeak was CVE-2026-78501, research Cato Networks published on December 3 with named exfiltration chains. The three CVEs Microsoft released on December 17 carry different identifiers, were reserved in early November, and list no outside acknowledgement in Microsoft's records. Microsoft publishes no mechanism for any of the three, so the two sets cannot be compared in technical detail."
+        },
+        {
+          "q": "Which of the three Microsoft 365 Copilot CVEs scored highest?",
+          "a": "CVE-2026-124115 scored highest at CVSS 8.6, on a vector that needs no privileges and no user interaction and that records a scope change. CVE-2026-124132 scored 8.2 and CVE-2026-125457 scored 8.1, and both of those require user interaction. Microsoft labels all three Critical in its own severity field, above the High band their CVSS 3.1 base scores fall into."
+        }
+      ],
+      "links": [
+        {
+          "label": "MSRC CVE-2026-124115",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124115"
+        },
+        {
+          "label": "MSRC CVE-2026-124132",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124132"
+        },
+        {
+          "label": "MSRC CVE-2026-125457",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125457"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-q33p-r5q9-vv65"
+        }
+      ],
+      "publishDate": "2026-12-19T09:49:38.322Z"
+    },
+    {
+      "id": "google-vertex-ai-training-service-agent-credentials",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Vertex AI: a custom training job could take the project's service agent keys",
+      "org": "Google Cloud",
+      "date": "2026-12-16",
+      "url": "https://docs.cloud.google.com/gemini/platform/machine-learning/security-bulletins#gcp-2026-099",
+      "summary": "Google Cloud disclosed CVE-2026-137925 on December 16. Before November 9, any authenticated user who could create a Vertex AI custom training job could take the project's Vertex AI Service Agent credentials and act with its permissions.",
+      "severity": "low",
+      "tags": [
+        "privilege-escalation",
+        "credential-theft",
+        "google-cloud",
+        "vertex-ai"
+      ],
+      "affected": [
+        "Google Cloud Vertex AI"
+      ],
+      "cve": "CVE-2026-137925",
+      "cvss": 9.4,
+      "credits": [
+        {
+          "name": "Omer Amiad"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-137925 let a Vertex AI user who could create a custom training job act with the project's service agent permissions.",
+        "whatHappened": "Google Cloud published bulletin GCP-2026-099 on December 16, 2026, disclosing CVE-2026-137925 in Vertex AI custom training jobs. Omer Amiad reported the flaw, which Google Cloud records as an external discovery. Google Cloud fixed it server side on November 9, 2026, and the CVE record reached NVD on December 18.",
+        "howItWorks": "Some Google-provided training container images were misconfigured as internal images. A custom training job built on one of those images ran with the project's Vertex AI Service Agent credentials instead of the service account the caller had specified. An authenticated user allowed to create custom jobs could therefore read those credentials out of their own job and then act with the service agent's elevated permissions. Google Cloud's fix makes affected jobs run as the caller-specified service account or the Vertex AI Custom Code Service Agent.",
+        "whoIsAffected": "Google Cloud projects that ran Vertex AI custom training jobs before November 9, 2026 are the affected scope in the bulletin. Exposure needed an authenticated principal holding permission to create custom jobs in the project. Google Cloud lists no affected product versions, because the change was applied inside the service.",
+        "whatToDo": "No action is required, Google Cloud states. Projects that granted custom-job creation widely before November 9 can still review Vertex AI and service agent activity in Cloud Audit Logs, and narrow who holds that permission."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Google Cloud Vertex AI custom training jobs"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-137925"
+        },
+        {
+          "label": "CVSS",
+          "value": "9.4 Critical, CVSS 4.0, scored by Google Cloud"
+        },
+        {
+          "label": "Found by",
+          "value": "Omer Amiad, recorded as an external report"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-16, bulletin GCP-2026-099"
+        },
+        {
+          "label": "Fixed in",
+          "value": "Server-side change on 2026-11-09"
+        },
+        {
+          "label": "Status",
+          "value": "No customer action required"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Google Cloud Vertex AI still exposed to CVE-2026-137925?",
+          "a": "No. Google Cloud applied the fix server side on November 9, 2026, and bulletin GCP-2026-099 states that no customer action is required. Affected custom training jobs now run as the caller-specified service account or the Vertex AI Custom Code Service Agent rather than the project's Vertex AI Service Agent, so those elevated credentials are no longer reachable from inside a job."
+        },
+        {
+          "q": "Who could exploit CVE-2026-137925 in a Vertex AI project?",
+          "a": "Any authenticated principal with permission to create custom training jobs in the project could exploit CVE-2026-137925, per Google Cloud's bulletin. No outside network access or separate credential theft was needed first. The CVSS 4.0 vector Google Cloud published records low privileges required and no user interaction, which matches an ordinary project member who already held custom-job permissions."
+        },
+        {
+          "q": "Why does CVE-2026-137925 score 9.4 if no action is needed?",
+          "a": "CVSS scores the flaw as it existed, not the current state of the service. Google Cloud's 9.4 Critical rating reflects a low-privilege path to high confidentiality, integrity and availability impact, together with a scope change. Because Google Cloud fixed the issue inside the service on November 9, 2026, well before publishing it, defenders have nothing to patch today."
+        }
+      ],
+      "links": [
+        {
+          "label": "GCP-2026-099 Bulletin",
+          "url": "https://docs.cloud.google.com/gemini/platform/machine-learning/security-bulletins#gcp-2026-099"
+        },
+        {
+          "label": "Support Bulletin",
+          "url": "https://docs.cloud.google.com/support/bulletins#gcp-2026-099"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-hjr4-mh6h-94rf"
+        }
+      ],
+      "publishDate": "2026-12-19T09:49:38.322Z"
+    },
     {
       "id": "anthropic-llm-pretraining-research-blocks",
       "categories": [
