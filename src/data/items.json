@@ -1,7 +1,88 @@
 {
-  "generatedAt": "2026-12-19T15:26:04.888Z",
+  "generatedAt": "2026-12-19T19:15:55.835Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "openai-agent-research-oversight",
+      "categories": [
+        "lab-safety",
+        "research"
+      ],
+      "title": "OpenAI: researchers recalled half of Codex's most important decisions",
+      "org": "OpenAI",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/human-oversight-of-ai-research/",
+      "summary": "OpenAI reports that its own researchers answered 51 percent of comprehension questions correctly about the Codex decisions they rated most important, and were unsure what their agent had done 43 percent of the time.",
+      "severity": "info",
+      "tags": [
+        "coding-agents",
+        "agent-security",
+        "evals",
+        "openai",
+        "codex"
+      ],
+      "affected": [
+        "OpenAI Codex"
+      ],
+      "credits": [
+        {
+          "name": "OpenAI"
+        }
+      ],
+      "explainer": {
+        "tagline": "OpenAI measured how well its researchers could tell what Codex decided for them, and found wide gaps in understanding.",
+        "whatHappened": "OpenAI published the study on 18 December 2026. The company ran a prompted classifier over 150,000 internal context windows from 1 April to 30 November, then surveyed 94 researchers with 540 comprehension questions about their own Codex sessions. A separate quiz went to 201 researchers, and ten employees who make consequential decisions were interviewed.",
+        "howItWorks": "Codex makes research design decisions inside a session and does not always report them. OpenAI found that Codex disclosed just under half of the decisions it made in its final answer, and 60 percent of the decisions researchers rated most important. Researchers who did object mostly objected late: the median gap between a decision and an objection was 1.5 hours, and 35 percent of objections came more than six hours after the decision.",
+        "whoIsAffected": "The study covers OpenAI research staff using Codex on internal work, not customers. OpenAI states that 20 percent of research staff conversations contained at least one agent-driven design decision, and that Codex made 16 times more design decisions in November than in April while traffic grew 8 times.",
+        "whatToDo": "Teams running coding agents on consequential work can reuse the method: sample agent sessions for decisions the agent never surfaced, and check whether the operator can still say what the agent changed. OpenAI says it plans to repeat the survey and to build tools for inspecting experiments and reviewing model-proposed code."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "18 December 2026"
+        },
+        {
+          "label": "Studied",
+          "value": "150,000 internal context windows, 1 April to 30 November"
+        },
+        {
+          "label": "Survey",
+          "value": "94 researchers, 540 comprehension questions"
+        },
+        {
+          "label": "Correct on top-rated decisions",
+          "value": "51 percent of attempted questions, against a 33 percent random baseline"
+        },
+        {
+          "label": "Unsure what the agent did",
+          "value": "43 percent of the time"
+        },
+        {
+          "label": "Disclosed by Codex",
+          "value": "Just under half of all decisions, 60 percent of the most important"
+        },
+        {
+          "label": "Objected to",
+          "value": "About 6 percent of all agent decisions"
+        }
+      ],
+      "links": [
+        {
+          "label": "OpenAI Study",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/"
+        },
+        {
+          "label": "Human Understanding",
+          "url": "https://openai.com/index/preserving-human-understanding/"
+        }
+      ],
+      "image": {
+        "url": "https://images.ctfassets.net/kftzwdyauwt9/d6my0HGaLHZcSrLzN5sml/55b3a7267a1f00e9ed20f8e756e2474b/measuring-human-oversight-of-agent-mediated-ai-research-social.png?w=1600&h=900&fit=fill",
+        "alt": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+        "credit": "OpenAI"
+      },
+      "publishDate": "2026-12-19T19:15:55.835Z"
+    },
     {
       "id": "ncsc-switzerland-ai-threat-report",
       "categories": [

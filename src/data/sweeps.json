@@ -25536,6 +25536,65 @@
         "admin.ch"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261219t191555z",
+      "timestamp": "2026-12-19T19:15:55.835Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (MCP and agent queries), CISA KEV, MSRC, Anthropic, OpenAI, AISI, OWASP GenAI, Hugging Face blog, Embrace The Red, Simon Willison, AIR, Zenity, Wiz, Check Point, Socket, StepSecurity, JFrog, Unit 42, Ironscales, github.com/trending, repo-scan (5 candidates), paper-scan (42 arXiv papers in window, none with a scanned code, venue or upvote signal) and talk-scan (23 videos). Added one item: OpenAI's 18 December study measuring how well its researchers can tell what Codex decided for them. Left out: Plumb, now created inside the window with 869 stars, because its launch blog at 0day-rubbish.com still does not render and its owner is anonymous, so only one repo-bar signal and no usable credit; Ironscales' email prompt-injection taxonomy, which borrows its measurements from third-party research and ends in a pitch for its Agentic Shield product launched the same day; the Docker Sandboxes credential-redirect CVE-2026-136998 and the VS Code MCP elicitation CVE-2026-120779, both disclosed in November; Microsoft's compromised agent-framework PyPI package (17 November); the MONAILabel path traversal, whose CVE-2026-133968 was first published on 20 November; Wiz's NemesIIS aftermath, Gemini Titanium and ZeroDay.Cloud posts and StepSecurity's Vite write-up (all the same stories as existing items); and the Node.js JSON.parse RCE (no AI component). The remaining repo-scan candidates are a cloud architecture framework, a device-testing cloud and two sub-30-star projects from unknown orgs, none clearing two signals. r/netsec could not be fetched from CI, and YouTube watch pages did not render, so no talk was judged on its content.",
+      "counts": {
+        "added": 1,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "openai-agent-research-oversight",
+          "title": "OpenAI: researchers recalled half of Codex's most important decisions",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "A lab publishing measured numbers on how often its own staff cannot say what their coding agent decided, which bears directly on how defenders design approval gates and session review for agents."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "CISA Known Exploited Vulnerabilities Catalog",
+        "Microsoft MSRC blog",
+        "anthropic.com/news",
+        "openai.com/index",
+        "aisi.gov.uk",
+        "genai.owasp.org",
+        "huggingface.co/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "air.security/blog",
+        "wiz.io/blog",
+        "blog.checkpoint.com",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "jfrog.com/blog",
+        "ironscales.com/blog",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan (arXiv + Hugging Face Daily Papers)",
+        "talk-scan (YouTube channels)",
+        "Hacker News"
+      ],
+      "windowDays": 7
     }
   ]
 }
