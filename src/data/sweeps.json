@@ -25470,6 +25470,72 @@
         "Hacker News front page and Show HN"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261219t152604z",
+      "timestamp": "2026-12-19T15:26:04.888Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories, Microsoft Security Blog, Anthropic, OpenAI, AISI, OWASP GenAI, Hugging Face blog, Embrace The Red, AIR, Zenity, Vectra, arXiv via paper-scan (58 candidates, none with two scanned signals), repo-scan (4 candidates), GitHub trending, talk-scan and Hacker News; one item met the bar, the Swiss NCSC's 16 December AI threat report. Left out: Plumb, a new autonomous 0-day agent framework with 865 stars, because only one repo-bar signal could be verified (its launch blog renders client side and its Hacker News post reached 3 points); the suspected AI agent exploiting Citrix NetScaler CVE-2026-141110, whose only primary source is an unpublished X post; ServiceNow CVE-2026-138442, an unauthenticated sandbox escape with no AI component beyond the product name; and Microsoft's Project Hyenas ksmbd write-up, filed as an update because the CVE was published in September. r/netsec and the Google security blog could not be fetched from CI.",
+      "counts": {
+        "added": 1,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "ncsc-switzerland-ai-threat-report",
+          "title": "Swiss NCSC: 101 reports in two weeks, up from 40 a month",
+          "category": "incident",
+          "severity": "medium",
+          "note": "A national cyber security agency published a new report and new national figures inside the window: mandatory reports from critical infrastructure rose from about 40 a month to 101 in two weeks, and the NCSC found over 1,000 incidents involving AI agents and notified 17 Swiss companies."
+        }
+      ],
+      "updated": [
+        {
+          "id": "microsoft-hyenas-repo-vulnerability-discovery",
+          "title": "Hyenas: Microsoft's agents found flaws behind 266 new CVEs",
+          "note": "Microsoft's FORGE Lab published a root-cause write-up on 17 December 2026 showing how Project Hyenas found CVE-2026-89788, a use-after-free in the Linux kernel's ksmbd SMB server. The CVE itself was published on 16 September 2026 and is fixed upstream, so the write-up is new detail on an existing story rather than a new disclosure."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "Microsoft Security Blog",
+        "anthropic.com/news",
+        "openai.com/index",
+        "aisi.gov.uk",
+        "OWASP GenAI Security Project",
+        "huggingface.co/blog",
+        "embracethered.com",
+        "air.security/blog",
+        "zenity.io/blog",
+        "vectra.ai/blog",
+        "ironscales.com",
+        "arXiv cs.CR via paper-scan",
+        "Hugging Face Daily Papers via paper-scan",
+        "repo-scan.json",
+        "github.com/trending",
+        "talk-scan YouTube channels",
+        "Hacker News front page",
+        "Hacker News Algolia search",
+        "cveawg.mitre.org",
+        "services.nvd.nist.gov",
+        "bacs.admin.ch",
+        "admin.ch"
+      ],
+      "windowDays": 7
     }
   ]
 }

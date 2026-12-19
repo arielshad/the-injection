@@ -1,7 +1,104 @@
 {
-  "generatedAt": "2026-12-19T09:49:38.322Z",
+  "generatedAt": "2026-12-19T15:26:04.888Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "ncsc-switzerland-ai-threat-report",
+      "categories": [
+        "incident"
+      ],
+      "title": "Swiss NCSC: 101 reports in two weeks, up from 40 a month",
+      "org": "Swiss National Cyber Security Centre",
+      "date": "2026-12-16",
+      "url": "https://www.bacs.admin.ch/en/26-ki-agenten-2-en",
+      "summary": "Switzerland's NCSC received 101 mandatory incident reports from critical infrastructure in the first two weeks of December, against about 40 a month before, and has found over 1,000 cyber incidents involving AI agents.",
+      "severity": "medium",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "switzerland"
+      ],
+      "credits": [
+        {
+          "name": "Swiss National Cyber Security Centre",
+          "org": "Federal Office for Cybersecurity (BACS)"
+        }
+      ],
+      "explainer": {
+        "tagline": "Switzerland's NCSC reports a steep rise in mandatory incident reports and more than 1,000 cyber incidents involving AI agents.",
+        "whatHappened": "The Swiss National Cyber Security Centre published the report Cyber Threats and Defence in the Age of AI on 16 December 2026, together with a call for companies to act quickly. Mandatory reports from critical infrastructure operators reached 82 in November and 101 in the first two weeks of December. The report draws on a workshop attended by more than 500 representatives of companies and critical infrastructure operators.",
+        "howItWorks": "Agentic offensive frameworks account for most confirmed AI agent attacks in Switzerland, and the NCSC says they run known attack chains faster, at larger scale and at lower cost rather than using new techniques. The agents scan all of an organisation's systems in a short time and find close to every vulnerability, even at mature organisations, with internet-facing systems a common target. According to the NCSC the agents are noisy and set off many alerts, but an attack can succeed before a security team has assessed them.",
+        "whoIsAffected": "Confirmed Swiss cases span public administration, education, IT services, logistics, energy, finance and insurance, telecommunications and transport, and the NCSC sees no clear focus on particular industries. IT systems are the main target so far, and the NCSC expects operational technology to be affected more often. No known attack caused an outage, but there have been data leaks, including personal data.",
+        "whatToDo": "Fix critical vulnerabilities in internet-facing systems within 24 hours at the latest, patching first and fixing later, and restrict public access or take a system offline when that is not possible. Require multi-factor authentication on every internet-facing system, switch off systems and accounts you do not need, and keep IT and OT strictly separate. Arrange an incident response partnership in advance if you have no response team of your own."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "16 December 2026"
+        },
+        {
+          "label": "Publisher",
+          "value": "Swiss National Cyber Security Centre"
+        },
+        {
+          "label": "Report",
+          "value": "Cyber Threats and Defence in the Age of AI"
+        },
+        {
+          "label": "Reports before the rise",
+          "value": "About 40 a month from critical infrastructure operators"
+        },
+        {
+          "label": "AI agent incidents found",
+          "value": "More than 1,000, some involving data theft"
+        },
+        {
+          "label": "Swiss companies notified",
+          "value": "17"
+        },
+        {
+          "label": "New vulnerabilities a day",
+          "value": "132 in 2025, 325 this year, per the MITRE CVE database"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How many AI agent incidents has the Swiss NCSC found?",
+          "a": "The NCSC says its analyses found evidence of more than 1,000 cyber incidents involving AI agents, some of which involved data theft. The NCSC identified 17 affected companies in Switzerland and notified them. The agency runs this analysis on its own large language model clusters, which it keeps isolated from the internet."
+        },
+        {
+          "q": "Which Swiss sectors have confirmed AI agent attacks?",
+          "a": "The NCSC lists confirmed cases in public administration, education, IT services, logistics, energy, finance and insurance, telecommunications and transport. The agency says it sees no clear focus on particular industries. IT systems are the main target for now, and the NCSC expects operational technology to be affected more often as these attacks spread."
+        },
+        {
+          "q": "Have AI agent attacks in Switzerland caused outages?",
+          "a": "No known attack has caused an outage, according to the NCSC. Disruptions happened only where organisations shut systems down as a precaution. The NCSC does report data leaks, including personal data. Specialist incident response providers are near their capacity limits, so the agency tells companies without their own response team to arrange a partnership in advance."
+        },
+        {
+          "q": "What should a Swiss company report to the NCSC?",
+          "a": "The NCSC asks organisations to report suspicious activity and attacks whether or not they succeeded. Critical infrastructure operators should register with the Cyber Security Hub, keep technical contacts current, and feed the NCSC's indicators into their security systems through MISP. Smaller companies and members of the public should report through report.ncsc.admin.ch."
+        }
+      ],
+      "links": [
+        {
+          "label": "NCSC Release",
+          "url": "https://www.bacs.admin.ch/en/26-ki-agenten-2-en"
+        },
+        {
+          "label": "Report PDF",
+          "url": "https://www.bacs.admin.ch/dam/en/sd-web/ZISQRQyrpXjS/20261216_Bericht_Cyberbedrohung-KI-EN.pdf"
+        },
+        {
+          "label": "German Version",
+          "url": "https://www.bacs.admin.ch/de/26-ki-agenten-2-de"
+        },
+        {
+          "label": "Federal Press Release",
+          "url": "https://www.admin.ch/en/newnsb/e49tO-t4z6Nk"
+        }
+      ],
+      "publishDate": "2026-12-19T15:26:04.888Z"
+    },
     {
       "id": "microsoft-m365-copilot-december-cve-trio",
       "categories": [
@@ -7506,6 +7603,10 @@
         {
           "label": "Full Text",
           "url": "https://arxiv.org/html/2612.04546v1"
+        },
+        {
+          "label": "Hyenas on ksmbd",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/"
         }
       ],
       "publishDate": "2026-12-08T08:09:29.252Z"
