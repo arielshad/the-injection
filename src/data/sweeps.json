@@ -25595,6 +25595,87 @@
         "Hacker News"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261219t222010z",
+      "timestamp": "2026-12-19T22:20:10.789Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, MSRC, CISA KEV, NVD, Anthropic, OpenAI, Google, Meta, Hugging Face, Unit 42, Wiz, Socket, Check Point, Trail of Bits, HiddenLayer, Snyk, AISI, OWASP GenAI, AIR, Embrace The Red, Simon Willison, Hacker News, paper-scan (58 arXiv papers, none with two scanned signals), repo-scan (13 queries, 5 candidates) and talk-scan (23 uploads). Added three: Julia's AI-assisted CI secrets compromise, Manifold's Chicane decoy proxy and Meta's AI privacy-flaw pipeline.",
+      "counts": {
+        "added": 3,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "julia-ci-secrets-compromise",
+          "title": "Julia: an AI-assisted intruder took CI secrets and cloud keys",
+          "category": "incident",
+          "severity": "high",
+          "note": "A named ecosystem published a first-hand advisory inside the window describing an AI-assisted intruder taking live CI credentials, with the defensive investigation run by an AI model."
+        },
+        {
+          "id": "manifold-chicane-decoy-proxy",
+          "title": "Chicane: a decoy proxy that feeds AI attack agents fake secrets",
+          "category": "tool",
+          "severity": "info",
+          "note": "New Apache-2.0 repo created 2026-12-17 by a security company, with a launch post that measures it against a real pen-test agent: two repo-bar signals."
+        },
+        {
+          "id": "meta-ai-privacy-vulnerability-discovery",
+          "title": "Meta: an AI pipeline finds privacy flaws at a 76% true-positive rate",
+          "category": "research",
+          "severity": "info",
+          "note": "A named lab team publishes a measured true-positive rate for AI agents finding privacy flaws in production code, and shares the prompts."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories (created:>2026-12-12)",
+        "Microsoft MSRC blog",
+        "CISA Known Exploited Vulnerabilities catalog",
+        "anthropic.com/news",
+        "Anthropic Frontier Red Team",
+        "openai.com/news",
+        "blog.google/security",
+        "Engineering at Meta (Security)",
+        "huggingface.co/blog",
+        "huggingface.co/models?search=prompt-injection",
+        "unit42.paloaltonetworks.com",
+        "wiz.io/blog",
+        "socket.dev blog feed",
+        "research.checkpoint.com",
+        "blog.trailofbits.com",
+        "hiddenlayer.com/research",
+        "snyk.io/blog",
+        "aisi.gov.uk",
+        "genai.owasp.org/news",
+        "air.security/blog",
+        "embracethered.com/blog",
+        "simonwillison.net",
+        "zenity.io/blog",
+        "Hacker News front page and newest",
+        "github.com/trending (weekly)",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + HF Daily Papers)",
+        "talk-scan.ts",
+        "discourse.julialang.org",
+        "manifold.security/blog"
+      ],
+      "windowDays": 7
     }
   ]
 }

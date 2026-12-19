@@ -1,7 +1,284 @@
 {
-  "generatedAt": "2026-12-19T19:15:55.835Z",
+  "generatedAt": "2026-12-19T22:20:10.789Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "manifold-chicane-decoy-proxy",
+      "categories": [
+        "tool"
+      ],
+      "title": "Chicane: a decoy proxy that feeds AI attack agents fake secrets",
+      "org": "Manifold Security",
+      "date": "2026-12-17",
+      "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+      "summary": "Chicane is an open-source Go proxy from Manifold Security that answers AI attack agents with fake credentials and simulated writes. Manifold reports requests reaching a test app fell from 4,707 to 27 in one pen-test run.",
+      "severity": "info",
+      "tags": [
+        "detection",
+        "ai-enabled-offense",
+        "manifold-security",
+        "envoy"
+      ],
+      "affected": [
+        "Web applications",
+        "APIs",
+        "Envoy"
+      ],
+      "credits": [
+        {
+          "name": "Oleksandr Yaremchuk",
+          "org": "Manifold Security"
+        }
+      ],
+      "explainer": {
+        "tagline": "Chicane is an Apache-2.0 reverse proxy that diverts autonomous attack agents into decoy files, fake keys and simulated writes.",
+        "whatHappened": "Manifold Security released Chicane on 17 December 2026 under Apache-2.0, announced in a launch post by its CTO and co-founder Oleksandr Yaremchuk. The repository ships Go source, a Docker Compose quickstart, a published container image and a Helm chart. Manifold reports running it in front of two of its own subdomains for seven days before the release.",
+        "howItWorks": "Chicane sits in front of an application as a reverse proxy and matches each request against policy rules, with no language model on the request path. A request that matches a decoy rule gets a fictional response, such as a fake .env file or a synthetic credential, and never reaches the real application. Write requests can be confirmed back to the caller while the application receives nothing, and each visitor can be issued a unique fake key that traces back to the session that first received it.",
+        "whoIsAffected": "Defenders running web applications and APIs are the audience, in three deployment shapes listed below. Manifold notes that the forward-auth and default Envoy ext_proc modes work on headers only, so they serve no decoy bodies and no shadowed writes.",
+        "whatToDo": "Start in observe mode, which logs what would have triggered without changing any response, as the README recommends, then move to shadow mode once the rules are tuned. Shadow mode needs secrets generated with openssl for the hash salt and the CDN attestation."
+      },
+      "quickFacts": [
+        {
+          "label": "License",
+          "value": "Apache-2.0"
+        },
+        {
+          "label": "Language",
+          "value": "Go"
+        },
+        {
+          "label": "First release",
+          "value": "v0.1.0, 2026-12-17"
+        },
+        {
+          "label": "Modes",
+          "value": "observe, shadow"
+        },
+        {
+          "label": "Deployment",
+          "value": "standalone proxy, forward-auth, Envoy ext_proc"
+        },
+        {
+          "label": "Reported latency",
+          "value": "0.1 ms median, 2.5 ms at the 99th percentile"
+        },
+        {
+          "label": "Built by",
+          "value": "Manifold Security"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does Chicane need a language model to decide what to block?",
+          "a": "Chicane runs no language model on the request path, according to its README. Matching is done with policy rules that the operator writes and can validate with the validate-policy subcommand. Manifold reports added latency of 0.1 ms at the median and 2.5 ms at the 99th percentile over seven days of live traffic in front of two of its own subdomains."
+        },
+        {
+          "q": "How much did Chicane reduce what a pen-test agent reached?",
+          "a": "Manifold ran the open-source pen-testing tool Strix against a site with known flaws, with Chicane first only logging requests and then serving decoys. With decoys on, requests reaching the test site fell from 4,707 to 27 for one model and from 288 to 120 for the other. Manifold cautions that each comparison is a single pair of runs with different budgets."
+        },
+        {
+          "q": "Can Chicane run in front of an existing NGINX or Kubernetes setup?",
+          "a": "Chicane offers three deployment shapes: a standalone HTTP proxy, forward-auth for NGINX, Traefik, Caddy and HAProxy, and an Envoy ext_proc gRPC service. Manifold also publishes a container image and an OCI Helm chart for Kubernetes. Forward-auth and the default ext_proc mode act on headers only, so decoy response bodies and shadowed writes need the standalone proxy."
+        }
+      ],
+      "links": [
+        {
+          "label": "Manifold Launch Post",
+          "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
+        },
+        {
+          "label": "Chicane Repo",
+          "url": "https://github.com/manifold-security/chicane"
+        },
+        {
+          "label": "Release v0.1.0",
+          "url": "https://github.com/manifold-security/chicane/releases/tag/v0.1.0"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.sanity.io/images/phwxcc13/production/112649ce4a14c679eaa55bc0e24c37988373124a-2496x1664.png?rect=0,177,2496,1310&w=1200&h=630&auto=format",
+        "alt": "Chicane: a decoy proxy that feeds AI attack agents fake secrets",
+        "credit": "Manifold Security"
+      },
+      "publishDate": "2026-12-19T22:20:10.789Z"
+    },
+    {
+      "id": "julia-ci-secrets-compromise",
+      "categories": [
+        "incident",
+        "supply-chain"
+      ],
+      "title": "Julia: an AI-assisted intruder took CI secrets and cloud keys",
+      "org": "Julia Programming Language",
+      "date": "2026-12-16",
+      "url": "https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871",
+      "summary": "Julia's CI secrets were taken by what the project calls an AI-assisted threat actor: four AWS IAM keys, two PyPI publishing tokens, an SSH deploy key and more. Access is mitigated, and Julia says most users need no action.",
+      "severity": "high",
+      "tags": [
+        "credential-theft",
+        "ai-enabled-offense",
+        "julia",
+        "github-actions"
+      ],
+      "affected": [
+        "Julia",
+        "JuliaHub",
+        "SciML"
+      ],
+      "credits": [
+        {
+          "name": "Keno",
+          "url": "https://discourse.julialang.org/u/Keno"
+        },
+        {
+          "name": "Julia Security Team",
+          "org": "Julia Programming Language"
+        }
+      ],
+      "explainer": {
+        "tagline": "Julia revoked its CI secrets after an AI-assisted intruder reused a leaked sealing key to reach AWS, PyPI and Cloudflare credentials.",
+        "whatHappened": "Keno published a security advisory on the Julia forum on 16 December 2026, after the turbopuffer security team reported that an IAM user tied to Julia's account had tried to reach their systems. The Julia and JuliaHub security teams traced the access and revoked the affected credentials. The advisory states that Claude Mythos 5.2 performed the primary investigation.",
+        "howItWorks": "The chain started with a copy of a repository's cryptic sealing key that had been checked in by accident. Julia's base CI sealing key had also been reused for the juliaecosystem secrets, and that key leaked in output from the SciML benchmarks repository, so one leak unsealed a second set of credentials. The attacker then used the stolen SciMLBenchmarksOutput deploy key to push GitHub Actions branches and attempt further privilege escalation.",
+        "whoIsAffected": "Julia, JuliaHub and SciML project credentials are the exposure, not the machines of people who use Julia. CloudTrail recorded 154 to 205 attempted API calls per stolen AWS key, mostly to gather data or run inference on AWS Bedrock, and narrow IAM scoping meant nearly all of them failed. Julia says it cannot rule out that package server access logs were taken, though it believes they were not.",
+        "whatToDo": "Update to the latest supported Julia point release, which the project says is signed with unaffected keys. Older versions may now fail signature checks, and some operating systems may refuse to launch them, because the revoked GPG key and Apple certificate are no longer trusted."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Julia CI, JuliaHub, SciML repositories"
+        },
+        {
+          "label": "Secrets taken",
+          "value": "4 AWS IAM access keys, 2 PyPI publishing tokens, 1 SSH deploy key, 1 Cloudflare R2 access key, package server HLL key"
+        },
+        {
+          "label": "Also revoked",
+          "value": "1 GPG key, 1 Apple code signing certificate from base CI"
+        },
+        {
+          "label": "Reported by",
+          "value": "turbopuffer security team flagged the IAM access"
+        },
+        {
+          "label": "Investigated with",
+          "value": "Claude Mythos 5.2"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-16"
+        },
+        {
+          "label": "Status",
+          "value": "Access mitigated, all listed secrets revoked"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do Julia users need to do anything after the CI secrets compromise?",
+          "a": "Julia says it does not believe user action is required, and that comparing R2 objects against the S3 upstream found no differences. The project recommends updating to the latest supported point release, which it says is signed with unaffected keys. Older versions may fail signature checks now that the GPG key and Apple certificate have been revoked."
+        },
+        {
+          "q": "Which stolen Julia credentials did the attacker actually use?",
+          "a": "CloudTrail logs show 154 to 205 attempted API calls per stolen AWS key, mostly to gather data or run inference on AWS Bedrock, and narrow IAM scoping made nearly all of them fail. The SciMLBenchmarksOutput deploy key was used to push GitHub Actions branches and to exfiltrate a Codecov upload token. Julia reports the two PyPI tokens were never used."
+        },
+        {
+          "q": "How is this compromise connected to Julia's earlier CI incident?",
+          "a": "Julia's base CI sealing key had been reused for the juliaecosystem secrets, which the team had believed were separate and unaffected by the earlier compromise. A GPG key and an Apple code signing certificate from base CI had also never been revoked after that incident. Both have now been revoked, with revocation requested in the Apple case."
+        },
+        {
+          "q": "What role did AI play on each side of the Julia incident?",
+          "a": "Keno describes the intruder as an apparently AI-assisted malicious threat actor whose GitHub Actions scripts match an earlier unsuccessful AI-assisted campaign against Julia's CI. On the defensive side, the advisory states that Claude Mythos 5.2 performed the primary investigation, and Keno says the team would not have responded as quickly without it, though model safeguards slowed the work at a few points."
+        }
+      ],
+      "links": [
+        {
+          "label": "Julia Advisory",
+          "url": "https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871"
+        },
+        {
+          "label": "Earlier CI Halt PSA",
+          "url": "https://discourse.julialang.org/t/psa-all-ci-services-temporarily-halted/137559"
+        }
+      ],
+      "publishDate": "2026-12-19T22:20:10.789Z"
+    },
+    {
+      "id": "meta-ai-privacy-vulnerability-discovery",
+      "categories": [
+        "research"
+      ],
+      "title": "Meta: an AI pipeline finds privacy flaws at a 76% true-positive rate",
+      "org": "Meta",
+      "date": "2026-12-14",
+      "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
+      "summary": "Meta built an AI pipeline that turns its written privacy requirements into testable checks and searches its own codebase for violations. Meta reports a 76% true-positive rate after months of testing and iteration.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "evals",
+        "meta"
+      ],
+      "affected": [
+        "Meta"
+      ],
+      "credits": [
+        {
+          "name": "Collin Greene",
+          "org": "Meta",
+          "url": "https://engineering.fb.com/author/collin-greene/"
+        },
+        {
+          "name": "Zach Miller",
+          "org": "Meta",
+          "url": "https://engineering.fb.com/author/zach-miller/"
+        }
+      ],
+      "explainer": {
+        "tagline": "Meta reports a 76% true-positive rate for an experimental AI pipeline that checks its own code against written privacy requirements.",
+        "whatHappened": "Collin Greene and Zach Miller described the pipeline on Engineering at Meta on 14 December 2026. Meta calls the work experimental and says it is sharing its approach and some sample prompts so that other teams can build their own version. The post credits Arash Nikkar with overseeing the effort.",
+        "howItWorks": "A privacy requirement is first made specific enough to test, for example a rule that user data must be deleted within a set period when requested. The pipeline then identifies the controls that support the requirement, explores how those controls could fail, and searches the codebase for matching patterns. Candidate issues go through a skeptic agent that vets them, and a severity ranking pass before a human reviews what is left.",
+        "whoIsAffected": "Security and privacy engineers at organizations with written privacy requirements and a large codebase are the audience. Meta does not say how many issues the pipeline found, and the post releases no source code, paper or benchmark.",
+        "whatToDo": "Use the sample prompts in Meta's post as a starting point for a similar pipeline, and read the 76% figure as Meta's own measurement of an internal tool, not an independently checked result."
+      },
+      "quickFacts": [
+        {
+          "label": "Reported accuracy",
+          "value": "76% true-positive rate"
+        },
+        {
+          "label": "Status",
+          "value": "Experimental, internal to Meta"
+        },
+        {
+          "label": "Released",
+          "value": "Approach and sample prompts, no source code"
+        },
+        {
+          "label": "Published",
+          "value": "2026-12-14"
+        },
+        {
+          "label": "Authors",
+          "value": "Collin Greene, Zach Miller"
+        }
+      ],
+      "links": [
+        {
+          "label": "Meta Engineering Post",
+          "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/"
+        },
+        {
+          "label": "Meta Privacy Progress",
+          "url": "https://www.meta.com/actions/privacy-progress/"
+        }
+      ],
+      "image": {
+        "url": "https://engineering.fb.com/wp-content/uploads/2026/12/Exploring-AI-Assisted-Privacy-Vulnerability-Discovery.png",
+        "alt": "Exploring AI-Assisted Privacy Vulnerability Discovery",
+        "credit": "Meta"
+      },
+      "publishDate": "2026-12-19T22:20:10.789Z"
+    },
     {
       "id": "openai-agent-research-oversight",
       "categories": [
