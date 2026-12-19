@@ -1,7 +1,223 @@
 {
-  "generatedAt": "2026-12-18T21:08:31.437Z",
+  "generatedAt": "2026-12-19T00:15:45.358Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "jetbrains-ide-mcp-claude-hook-code-execution",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "JetBrains IDEs: MCP tooling in an untrusted project could run code",
+      "org": "JetBrains",
+      "date": "2026-12-18",
+      "url": "https://github.com/advisories/GHSA-rr99-fc46-44gr",
+      "summary": "JetBrains published 14 IDE advisories on 18 December 2026. Three sit in AI integrations: MCP debugger tools in the IntelliJ Platform and a Claude Code hook migration in Rider could run code from an untrusted project.",
+      "severity": "high",
+      "cve": "CVE-2026-152692",
+      "cvss": 7.8,
+      "tags": [
+        "mcp",
+        "coding-agents",
+        "rce",
+        "credential-theft",
+        "jetbrains",
+        "rider",
+        "claude-code"
+      ],
+      "affected": [
+        "JetBrains IntelliJ Platform",
+        "JetBrains Rider",
+        "JetBrains DataGrip"
+      ],
+      "credits": [
+        {
+          "name": "JetBrains security team",
+          "org": "JetBrains"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-152692 lets an untrusted project run code through the MCP server debugger tools in the JetBrains IntelliJ Platform.",
+        "whatHappened": "JetBrains published 14 security advisories for its IDEs on 18 December 2026, and three of them land on AI integration points. CVE-2026-152692 covers code execution through MCP server debugger tools in the IntelliJ Platform, CVE-2026-152690 covers code execution through Claude Code hook migration in Rider, and CVE-2026-154229 covers stored database credentials being sent to another host through DataGrip's MCP connection editing tool.",
+        "howItWorks": "All three flaws start with data the IDE reads from a project before the developer runs anything. The two code execution ids are classed CWE-829, inclusion of functionality from an untrusted control sphere: the project supplies configuration that the MCP debugger tooling, or the Claude Code hook migration, then acts on. The DataGrip id is classed CWE-918, server-side request forgery, so its MCP connection editing tool can be aimed at a host the attacker picks.",
+        "whoIsAffected": "Developers who open projects they did not write are the exposed group: a pull request branch, a fork, a sample repository or a shared project directory is enough. The affected build ranges differ per product and are listed below. The other 11 advisories in the same wave cover non-AI paths such as Gradle JVM configuration, Jupyter notebooks and reStructuredText previews.",
+        "whatToDo": "Update to 2026.3.2, or to 2026.2.7 or 2026.1.5.3 on the older IntelliJ Platform release lines. Where DataGrip ran below 2026.3.2 and its MCP connection editing tool was used, rotate the database credentials that DataGrip stored."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "IntelliJ Platform before 2026.1.5.3, 2026.2.7 and 2026.3.2; Rider and DataGrip before 2026.3.2"
+        },
+        {
+          "label": "Fixed in",
+          "value": "2026.3.2, with 2026.2.7 and 2026.1.5.3 on older IntelliJ Platform lines"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-152692, CVSS 7.8, MCP server debugger tools"
+        },
+        {
+          "label": "Second flaw",
+          "value": "CVE-2026-152690, CVSS 7.8, Claude Code hook migration in Rider"
+        },
+        {
+          "label": "Third flaw",
+          "value": "CVE-2026-154229, CVSS 6.1, DataGrip MCP connection editing tool"
+        },
+        {
+          "label": "Advisories",
+          "value": "14 for JetBrains IDEs on 18 December 2026, 3 of them in AI integrations"
+        },
+        {
+          "label": "Found by",
+          "value": "No external reporter named in the three CVE records"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which JetBrains versions fix CVE-2026-152692?",
+          "a": "JetBrains names 2026.1.5.3, 2026.2.7 and 2026.3.2 as the IntelliJ Platform builds that fix CVE-2026-152692, so any build below those on each release line stays affected. Rider and DataGrip users need 2026.3.2 for the other two AI integration flaws. The CVE records list no workaround or partial mitigation, which leaves updating the IDE as the only documented action."
+        },
+        {
+          "q": "Is Claude Code itself affected by CVE-2026-152690?",
+          "a": "Claude Code is not the affected product in CVE-2026-152690. The flaw sits in JetBrains Rider, in the code that migrates Claude Code hooks, and the advisory names Rider before 2026.3.2 as the affected software. Anthropic's tool supplies the hook format being migrated, not the component that acts on the untrusted project's configuration."
+        },
+        {
+          "q": "How would an attacker reach these JetBrains flaws?",
+          "a": "An attacker needs a developer to open a project under attacker control, which the CVE vectors record as local access with user interaction required. A pull request branch, a fork or a shared project directory all qualify. No network position and no credentials are needed, and both code execution flaws carry a CVSS 3.1 base score of 7.8."
+        },
+        {
+          "q": "Should DataGrip users rotate database passwords?",
+          "a": "DataGrip users on builds before 2026.3.2 should treat stored database credentials as exposed where the MCP connection editing tool was used, because the advisory describes those credentials being sent to another host. JetBrains classes CVE-2026-154229 as server-side request forgery and scores it 6.1. Rotation is the safe response when both the version and the feature match."
+        }
+      ],
+      "links": [
+        {
+          "label": "CVE-2026-152692",
+          "url": "https://github.com/advisories/GHSA-rr99-fc46-44gr"
+        },
+        {
+          "label": "Rider Hook Advisory",
+          "url": "https://github.com/advisories/GHSA-pcm4-7pf6-6gfh"
+        },
+        {
+          "label": "DataGrip Advisory",
+          "url": "https://github.com/advisories/GHSA-hfv7-jj66-4frf"
+        },
+        {
+          "label": "CVE Record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-152692"
+        },
+        {
+          "label": "JetBrains Fixed Issues",
+          "url": "https://www.jetbrains.com/privacy-security/issues-fixed/"
+        }
+      ],
+      "publishDate": "2026-12-19T00:15:45.358Z"
+    },
+    {
+      "id": "prowler-lighthouse-ai-missing-authorization",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Prowler: any tenant member can read Lighthouse AI's model keys",
+      "org": "VulnCheck",
+      "date": "2026-12-17",
+      "url": "https://www.vulncheck.com/advisories/prowler-5.8.0-through-5.55.0-missing-authorization-via-lighthouse-ai-configuration-endpoints",
+      "summary": "CVE-2026-155368, published on 17 December 2026, lets any authenticated Prowler member read decrypted LLM and Amazon Bedrock keys from the Lighthouse AI endpoints, or repoint a model provider at a server they run.",
+      "severity": "medium",
+      "cve": "CVE-2026-155368",
+      "cvss": 7.2,
+      "tags": [
+        "credential-theft",
+        "privilege-escalation",
+        "agent-security",
+        "prowler",
+        "vulncheck"
+      ],
+      "affected": [
+        "Prowler",
+        "Lighthouse AI"
+      ],
+      "credits": [
+        {
+          "name": "Haitao Zheng"
+        }
+      ],
+      "explainer": {
+        "tagline": "Prowler's Lighthouse AI endpoints require no permissions, so a low-privileged tenant member can read the decrypted model keys behind them.",
+        "whatHappened": "VulnCheck published CVE-2026-155368 for Prowler, the open-source cloud security platform, on 17 December 2026, crediting Haitao Zheng as the finder. The record covers releases 5.8.0 through 5.55.0 and names no fixed version. A pull request that would have locked the endpoints down was opened on 5 October 2026 and closed on 6 November without being merged.",
+        "howItWorks": "The Lighthouse AI viewsets in Prowler's API declare no required permissions, so any authenticated tenant member passes the check. Requesting the api_key or credentials fields on lighthouse-configurations or lighthouse/providers returns the decrypted LLM API key and the Amazon Bedrock AWS keys. The same gap allows a write: changing a provider's base_url sends Lighthouse AI's model traffic to a server the attacker controls.",
+        "whoIsAffected": "Exposure needs two conditions together: Lighthouse AI configured with provider credentials, and an account in the tenant, including a minimal read-only role. Prowler's documentation describes Lighthouse AI as read-only and says it cannot reach configured secrets or tenant details, and that holds for the agent itself; the flaw is in the API endpoints that serve its configuration.",
+        "whatToDo": "Rotate the LLM API keys and Amazon Bedrock keys held in Lighthouse AI on any tenant where a low-privileged account existed, and check each provider's base_url for a host you did not set. Until a release above 5.55.0 adds the permission check, limit who holds a Prowler App account."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Prowler 5.8.0 through 5.55.0, where Lighthouse AI is configured"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fixed version named in the CVE record"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-155368, CVSS 4.0 score 7.2, CWE-862 missing authorization"
+        },
+        {
+          "label": "Exposed data",
+          "value": "Decrypted LLM API keys and Amazon Bedrock AWS keys"
+        },
+        {
+          "label": "Privilege needed",
+          "value": "Any authenticated tenant member, minimal roles included"
+        },
+        {
+          "label": "Found by",
+          "value": "Haitao Zheng, credited in the CVE record"
+        },
+        {
+          "label": "Fix attempt",
+          "value": "Pull request 12950 closed unmerged on 6 November 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there a patch for CVE-2026-155368 in Prowler?",
+          "a": "No fixed version appears in the CVE-2026-155368 record, which lists every release from 5.8.0 through 5.55.0 as affected. Pull request 12950 would have required the MANAGE_ACCOUNT permission for writes and for reads of decrypted secrets, but the pull request was closed on 6 November 2026 without being merged. Restricting accounts and rotating keys is the available response."
+        },
+        {
+          "q": "Which Prowler accounts can read the Lighthouse AI keys?",
+          "a": "Any authenticated member of the tenant can, because the Lighthouse AI viewsets declare no required permissions at all. VulnCheck's advisory says an attacker with minimal roles can request the lighthouse-configurations or lighthouse/providers fields. A read-only auditor account, a contractor login or one compromised low-privilege user is therefore enough, with no administrator rights needed."
+        },
+        {
+          "q": "What should a Prowler operator rotate after this CVE?",
+          "a": "Rotate the LLM provider API key and the Amazon Bedrock AWS keys stored in every Lighthouse AI configuration, because the endpoints returned them decrypted. Prowler's documentation lists OpenAI, Amazon Bedrock and OpenAI-compatible services as the supported providers, so check each one that is configured. Compare every provider base_url against the value you set, since an attacker could change it."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/prowler-5.8.0-through-5.55.0-missing-authorization-via-lighthouse-ai-configuration-endpoints"
+        },
+        {
+          "label": "CVE-2026-155368",
+          "url": "https://github.com/advisories/GHSA-3qmv-3j4f-hcqm"
+        },
+        {
+          "label": "CVE Record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155368"
+        },
+        {
+          "label": "Unmerged Fix PR",
+          "url": "https://github.com/prowler-cloud/prowler/pull/12950"
+        },
+        {
+          "label": "Lighthouse AI Docs",
+          "url": "https://docs.prowler.com/user-guide/tutorials/prowler-app-lighthouse"
+        }
+      ],
+      "publishDate": "2026-12-19T00:15:45.358Z"
+    },
     {
       "id": "vero-litellm-content-type-master-key",
       "categories": [
