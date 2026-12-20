@@ -1,7 +1,204 @@
 {
-  "generatedAt": "2026-12-20T11:27:58.053Z",
+  "generatedAt": "2026-12-20T16:20:41.509Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "portkey-gateway-log-stream-missing-auth",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Portkey AI Gateway: an open log stream hands over keys and prompts",
+      "org": "VulnCheck",
+      "date": "2026-12-20",
+      "url": "https://www.vulncheck.com/advisories/portkey-ai-gateway-1.8.3-through-1.15.2-missing-authentication-via-log-stream",
+      "summary": "Portkey AI Gateway needs no authentication on its /log/stream route in default mode. VulnCheck published CVE-2026-156320 on December 20, 2026 at CVSS 8.7, and names no fixed release for versions 1.8.3 through 1.15.2.",
+      "severity": "high",
+      "tags": [
+        "credential-theft",
+        "data-exfiltration",
+        "portkey",
+        "llm-gateway"
+      ],
+      "affected": [
+        "Portkey AI Gateway"
+      ],
+      "cve": "CVE-2026-156320",
+      "cvss": 8.7,
+      "credits": [
+        {
+          "name": "Ranjit Banerjee"
+        },
+        {
+          "name": "Narendranath Gogineni"
+        }
+      ],
+      "explainer": {
+        "tagline": "Portkey AI Gateway leaves its live log stream open, so anyone who can reach the gateway port reads every key and prompt passing through.",
+        "whatHappened": "VulnCheck published CVE-2026-156320 on December 20, 2026, a missing authentication flaw in Portkey AI Gateway versions 1.8.3 through 1.15.2, credited to Ranjit Banerjee and Narendranath Gogineni. VulnCheck rates it High with a CVSS 4.0 base score of 8.7 and classifies it as CWE-306, missing authentication for a critical function.",
+        "howItWorks": "The gateway exposes /log/stream as a server-sent events route that broadcasts each request log to every connected client. In default mode that route requires no credential, so a caller who can open an HTTP connection to the gateway port simply subscribes. VulnCheck states the stream carries provider API keys, Authorization headers, and the prompts and responses of all proxied traffic. The log middleware in v1.15.2 builds each message and sends it to every registered client, with no check on who is listening.",
+        "whoIsAffected": "Self-hosted Portkey AI Gateway deployments running 1.8.3 through 1.15.2 in default mode are exposed, and the exposure is widest where the gateway port is reachable from an untrusted network rather than bound to loopback. The newest release published on the project's GitHub, v1.15.2, sits inside that affected range.",
+        "whatToDo": "Set the admin_token key in conf.json and require an Authorization bearer header on /log/stream, which is the mitigation the maintainers describe. Block the gateway port at the network edge so only trusted callers reach it, and rotate every provider API key that has passed through an exposed gateway."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Portkey AI Gateway 1.8.3 through 1.15.2"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fixed release named by VulnCheck; fix commit 669825cb"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-156320"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.7 High (CVSS 4.0, AV:N/AC:L/PR:N/UI:N)"
+        },
+        {
+          "label": "Found by",
+          "value": "Ranjit Banerjee and Narendranath Gogineni"
+        },
+        {
+          "label": "Disclosed",
+          "value": "December 20, 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "Unauthenticated read of the /log/stream SSE route"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there a patched release of Portkey AI Gateway for CVE-2026-156320?",
+          "a": "VulnCheck names no fixed version for CVE-2026-156320. The advisory points to fix commit 669825cb, which adds an admin authentication middleware covering the public routes and /log/stream, but the newest release published on the gateway's GitHub is v1.15.2, which the advisory lists as affected. Operators should apply the admin token configuration rather than wait for a release."
+        },
+        {
+          "q": "Does an attacker need a Portkey API key to read the log stream?",
+          "a": "No key is required for the path VulnCheck describes. The advisory says /log/stream carries no authentication in default mode, so any caller who can reach the gateway port can subscribe to the stream. Reaching that port is the only precondition, which makes network placement the practical control for gateways that have not set an admin token."
+        },
+        {
+          "q": "What data does the Portkey log stream expose?",
+          "a": "VulnCheck states the stream exposes provider API keys, Authorization headers, and the prompts and responses for all traffic the gateway proxies. That covers upstream model credentials alongside the content of user and agent conversations, so a single subscription gives both the keys to call providers directly and a live record of what every caller asked."
+        },
+        {
+          "q": "Which Portkey API keys should be rotated after exposure?",
+          "a": "Rotate the upstream provider credentials the gateway holds, because VulnCheck says those keys travel in the log stream itself. Any model provider key configured on an affected gateway that was reachable from an untrusted network should be treated as disclosed. Rotation matters more than patching order here, since no fixed release is named and a leaked key stays valid until revoked."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/portkey-ai-gateway-1.8.3-through-1.15.2-missing-authentication-via-log-stream"
+        },
+        {
+          "label": "Maintainer Discussion",
+          "url": "https://github.com/Portkey-AI/gateway/discussions/1656"
+        },
+        {
+          "label": "Fix Commit",
+          "url": "https://github.com/Portkey-AI/gateway/commit/669825cbe89ee51569918b8f78a9db486fd69dd4"
+        },
+        {
+          "label": "Log Middleware",
+          "url": "https://github.com/Portkey-AI/gateway/blob/v1.15.2/src/middlewares/log/index.ts"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_~UG9ydGtleSBBSSBHYXRld2F5IDEuOC4zIHRocm91Z2ggMS4xNS4yIE1pc3NpbmcgQXV0aGVudGljYXRpb24gdmlhIC9sb2cvc3RyZWFt,date_2026-12-20,headline_Advisories,cves_CVE-2026-156320,props_eyJhZmZlY3RpbmciOlsiZ2F0ZXdheSA-PSAxLjguMywgPD0gMS4xNS4yIl19,severity_HIGH,cvss_8.7,p_Ii9hZHZpc29yaWVzL3BvcnRrZXktYWktZ2F0ZXdheS0xLjguMy10aHJvdWdoLTEuMTUuMi1taXNzaW5nLWF1dGhlbnRpY2F0aW9uLXZpYS1sb2ctc3RyZWFtIg,s_pmwLyo8_Cq1EPm3y.png",
+        "alt": "Portkey AI Gateway 1.8.3 through 1.15.2 Missing Authentication via /log/stream",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-20T16:20:41.509Z"
+    },
+    {
+      "id": "ibm-contextforge-a2a-team-scope-cve",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "IBM ContextForge: a team token could delete another team's A2A agents",
+      "org": "VulnCheck",
+      "date": "2026-12-20",
+      "url": "https://www.vulncheck.com/advisories/ibm-mcp-context-forge-before-1.1.3-incorrect-authorization-via-a2a-agent-mutation-routes",
+      "summary": "IBM ContextForge MCP Gateway did not apply a token's team scope to its A2A agent update, state and delete routes. VulnCheck published CVE-2026-156321 on December 20, 2026 at CVSS 5.3, already fixed in v1.1.3.",
+      "severity": "medium",
+      "tags": [
+        "mcp",
+        "privilege-escalation",
+        "contextforge",
+        "ibm",
+        "a2a"
+      ],
+      "affected": [
+        "IBM ContextForge MCP Gateway",
+        "mcp-contextforge-gateway (PyPI)"
+      ],
+      "cve": "CVE-2026-156321",
+      "cvss": 5.3,
+      "credits": [
+        {
+          "name": "Ranjit Banerjee"
+        },
+        {
+          "name": "prakhar-singh1928",
+          "url": "https://github.com/prakhar-singh1928"
+        }
+      ],
+      "explainer": {
+        "tagline": "A ContextForge token scoped to one team could still change, disable or delete the A2A agents that belong to another team.",
+        "whatHappened": "VulnCheck published CVE-2026-156321 on December 20, 2026 against IBM ContextForge MCP Gateway before version 1.1.3, credited to Ranjit Banerjee and prakhar-singh1928. VulnCheck rates it Medium at CVSS 5.3 and classifies it as CWE-863, incorrect authorization. IBM had already shipped the fix in v1.1.3, released on December 9, 2026.",
+        "howItWorks": "ContextForge scopes API tokens to a team, and its middleware checks that scope on servers, tools, resources, prompts and gateways. The A2A agent update, state and delete routes skipped that check, so the gateway acted on an agent id without asking whether the caller's team owned it. The fix commit passes token_teams into update_agent, set_agent_state and delete_agent, and its tests show a Team A token now receiving 403 on a Team B agent.",
+        "whoIsAffected": "Multi-team ContextForge deployments on any release before v1.1.3 that register A2A agents are exposed. A caller needs a valid team-scoped token, so this is lateral movement inside the gateway rather than outside access. VulnCheck notes that a platform administrator token reaches any agent.",
+        "whatToDo": "Upgrade IBM ContextForge MCP Gateway to v1.1.3 or later. Review A2A agent change and deletion history on gateways that ran an earlier release with tokens issued to more than one team."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "IBM ContextForge MCP Gateway before 1.1.3"
+        },
+        {
+          "label": "Fixed in",
+          "value": "v1.1.3, released December 9, 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-156321"
+        },
+        {
+          "label": "CVSS",
+          "value": "5.3 Medium (CVSS 4.0, AV:N/AC:L/PR:L/UI:N)"
+        },
+        {
+          "label": "Found by",
+          "value": "Ranjit Banerjee and prakhar-singh1928"
+        },
+        {
+          "label": "Attack type",
+          "value": "Team scope not enforced on A2A agent mutation routes"
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/ibm-mcp-context-forge-before-1.1.3-incorrect-authorization-via-a2a-agent-mutation-routes"
+        },
+        {
+          "label": "Release v1.1.3",
+          "url": "https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.3"
+        },
+        {
+          "label": "Fix Commit",
+          "url": "https://github.com/IBM/mcp-context-forge/commit/a784f4ea967393d168ddb55174d741e4fc29b162"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_IBM+mcp-context-forge+before+1.1.3+Incorrect+Authorization+via+A2A+Agent+Mutation+Routes,date_2026-12-20,headline_Advisories,cves_CVE-2026-156321,props_eyJhZmZlY3RpbmciOlsibWNwLWNvbnRleHQtZm9yZ2UgPCAxLjEuMyJdfQ,severity_MEDIUM,cvss_5.3,p_Ii9hZHZpc29yaWVzL2libS1tY3AtY29udGV4dC1mb3JnZS1iZWZvcmUtMS4xLjMtaW5jb3JyZWN0LWF1dGhvcml6YXRpb24tdmlhLWEyYS1hZ2VudC1tdXRhdGlvbi1yb3V0ZXMi,s_lVse18yOwj46T9me.png",
+        "alt": "IBM mcp-context-forge before 1.1.3 Incorrect Authorization via A2A Agent Mutation Routes",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-20T16:20:41.509Z"
+    },
     {
       "id": "stepsecurity-massimotest2028-ci-attack",
       "categories": [

@@ -25873,6 +25873,73 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261220t162041z",
+      "timestamp": "2026-12-20T16:20:41.509Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked VulnCheck advisories, GitHub Security Advisories, MSRC, Anthropic, OpenAI, Hugging Face blog, Embrace The Red, Simon Willison, AIR, Zenity, Koi, Socket, JFrog, Unit 42, Check Point, Wiz, Trail of Bits, OWASP GenAI, Hacker News front page and Show HN, github.com/trending, paper-scan (arXiv plus HF Daily Papers) and talk-scan. Two advisories published today met the bar: a missing authentication flaw in Portkey AI Gateway's log stream and an A2A authorization gap in IBM ContextForge.",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "portkey-gateway-log-stream-missing-auth",
+          "title": "Portkey AI Gateway: an open log stream hands over keys and prompts",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A High CVE published today on an unauthenticated route that leaks provider keys and every proxied prompt, with no fixed release named, in a widely deployed LLM gateway."
+        },
+        {
+          "id": "ibm-contextforge-a2a-team-scope-cve",
+          "title": "IBM ContextForge: a team token could delete another team's A2A agents",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A CVE assigned today to a cross-team authorization gap in IBM's MCP gateway, with a named fixed release operators can move to."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "incident",
+        "research",
+        "benchmark",
+        "tool",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "VulnCheck advisories",
+        "GitHub Security Advisories",
+        "MSRC Security Update Guide",
+        "anthropic.com/news",
+        "openai.com/news",
+        "huggingface.co/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "air.security/blog",
+        "zenity.io/blog",
+        "socket.dev/blog",
+        "research.jfrog.com",
+        "unit42.paloaltonetworks.com",
+        "research.checkpoint.com",
+        "wiz.io/blog",
+        "blog.trailofbits.com",
+        "genai.owasp.org",
+        "Hacker News front page",
+        "Hacker News Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan (arXiv + HF Daily Papers)",
+        "talk-scan"
+      ],
+      "windowDays": 7
     }
   ]
 }
