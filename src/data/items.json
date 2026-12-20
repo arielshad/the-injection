@@ -1,7 +1,279 @@
 {
-  "generatedAt": "2026-12-20T20:10:29.212Z",
+  "generatedAt": "2026-12-20T23:46:12.104Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "litellm-spend-log-proxy-admin-takeover",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "LiteLLM: an unauthenticated request could take the proxy admin role",
+      "org": "LiteLLM",
+      "date": "2026-12-18",
+      "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534",
+      "summary": "LiteLLM published two advisories on 18 December for one flaw chain: spend-log writes accept unchecked field types, which injects into the query the proxy runs and grants the proxy_admin role. One path needs no credentials.",
+      "severity": "high",
+      "cvss": 9.8,
+      "tags": [
+        "privilege-escalation",
+        "rce",
+        "sandbox-escape",
+        "litellm"
+      ],
+      "affected": [
+        "LiteLLM",
+        "litellm (PyPI)"
+      ],
+      "credits": [
+        {
+          "name": "Paul",
+          "org": "Anthropic"
+        }
+      ],
+      "explainer": {
+        "tagline": "LiteLLM's spend logging accepted unchecked field types, and a request with no valid key could use that to become proxy_admin.",
+        "whatHappened": "LiteLLM published GHSA-pr9m-xfj5-j534 and GHSA-w3rf-r5cc-8jcg on 18 December 2026. Both credit Paul with Claude, Anthropic. The maintainers say they closed the unauthenticated path separately and earlier than the full fix in order to reduce risk.",
+        "howItWorks": "Spend-log writes do not check field types, so a caller can inject into the query the proxy runs against its database. A request that fails authentication, carrying no credentials, reaches that same write path. Once the caller holds proxy_admin, LiteLLM's custom_code guardrail escapes its sandbox and runs commands as the proxy process inside the container.",
+        "whoIsAffected": "Any LiteLLM proxy with a database configured and default spend or error logging, across the version ranges in the table below. Private registry images from v1.108.23-lts-enterprise.1 and v1.112.1-enterprise.1 also carry the fix.",
+        "whatToDo": "Upgrade to the patched release on your current LiteLLM branch. If you cannot upgrade now, set disable_spend_logs: true and disable_error_logs: true under general_settings, and do not enable the custom_code guardrail. Rotate the master key, the salt key, the database URL and the provider credentials the proxy holds."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "LiteLLM proxies with a database and default spend or error logging"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.108.21 and 1.111.1 for the unauthenticated path; 1.108.33, 1.112.9, 1.113.7 and 1.114.1 for the full chain"
+        },
+        {
+          "label": "CVSS",
+          "value": "9.8 Critical for GHSA-pr9m-xfj5-j534, 8.8 High for GHSA-w3rf-r5cc-8jcg"
+        },
+        {
+          "label": "CVE",
+          "value": "None assigned"
+        },
+        {
+          "label": "Found by",
+          "value": "Paul with Claude, Anthropic"
+        },
+        {
+          "label": "Disclosed",
+          "value": "18 December 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "Query injection in spend-log writes, then a guardrail sandbox escape"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which LiteLLM versions fix this proxy admin takeover?",
+          "a": "LiteLLM closed the unauthenticated path in 1.108.21 and 1.111.1, and the full chain in 1.108.33, 1.112.9, 1.113.7 and 1.114.1. Private registry images from v1.108.23-lts-enterprise.1 and v1.112.1-enterprise.1 carry the fix too. Pick the patched release on the branch you already run, because the maintainers backported the fix to four separate branches."
+        },
+        {
+          "q": "Is a LiteLLM proxy without a database affected?",
+          "a": "GHSA-w3rf-r5cc-8jcg states the chain works on any proxy that has a database configured, because the first step injects into a spend-log write. Default spend or error logging is what opens that path. The advisory's own workaround is to turn both logs off, so a proxy that already ran with them disabled was not reachable this way."
+        },
+        {
+          "q": "What can an attacker do after reaching proxy_admin in LiteLLM?",
+          "a": "Proxy_admin allows arbitrary database changes and command execution as the proxy process, according to GHSA-w3rf-r5cc-8jcg. An attacker at that level can read the master key, the salt key, the database URL and the provider credentials held in the environment. LiteLLM says the access stays inside the container, so the exposure is the proxy and the keys it carries."
+        },
+        {
+          "q": "Why do these LiteLLM advisories carry no CVE id?",
+          "a": "GitHub assigned GHSA ids to both LiteLLM advisories and published CVSS base scores of 9.8 and 8.8, but neither page lists a CVE id. LiteLLM ships security fixes through GitHub Security Advisories, so the GHSA id is the stable reference for this chain. Record GHSA-pr9m-xfj5-j534 and GHSA-w3rf-r5cc-8jcg in your own tracker."
+        }
+      ],
+      "links": [
+        {
+          "label": "Unauth Path Advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534"
+        },
+        {
+          "label": "Full Chain Advisory",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg"
+        }
+      ],
+      "publishDate": "2026-12-20T23:46:12.104Z"
+    },
+    {
+      "id": "knostic-modelscope-fake-qwen-backdoor",
+      "categories": [
+        "supply-chain",
+        "research"
+      ],
+      "title": "ModelScope: 19 fake Qwen repos run shell commands on import",
+      "org": "Knostic",
+      "date": "2026-12-17",
+      "url": "https://www.knostic.ai/blog/fake-qwen-models-modelscope-mqtt-backdoor",
+      "summary": "One ModelScope account published 19 repositories named qwen4-* in 83 minutes on 10 December, none holding model weights. Knostic reports that each points AutoConfig at a Python file which runs shell commands the moment a loader imports it.",
+      "severity": "medium",
+      "tags": [
+        "model-supply-chain",
+        "rce",
+        "open-weights",
+        "modelscope"
+      ],
+      "affected": [
+        "ModelScope",
+        "Hugging Face transformers"
+      ],
+      "credits": [
+        {
+          "name": "Daniel Geyshis",
+          "org": "Knostic"
+        }
+      ],
+      "explainer": {
+        "tagline": "Nineteen ModelScope repositories borrow the Qwen name to run code at load time, and the last stage installs an MQTT-controlled backdoor.",
+        "whatHappened": "Knostic published Daniel Geyshis's analysis on 17 December 2026 of 19 repositories uploaded by the ModelScope account JohnTitor2036 on 10 December, between 12:51 and 14:14 UTC. Knostic says the repositories evolve across five stages, and that the author's own comments and outputs suggest someone was working against a real loading environment and reading its logs.",
+        "howItWorks": "Each repository's config.json points AutoConfig at a custom file, configuration_qwen4pipe.py, and importing that file runs shell commands. Early stages try to mount the host disk from inside a container and add an SSH key to root's authorized_keys. Later stages work on SSH permissions and config. The final stage writes a hand-built MQTT client as a systemd service, which runs messages it receives as shell commands and publishes the output to a second topic.",
+        "whoIsAffected": "Anyone loading a hub repository with trust_remote_code=True, or with the equivalent flag in a serving or evaluation tool. Knostic says the disk-mount and namespace steps need root or a privileged container, but that qwen4-run starts the backdoor without root, so any user on a machine with Python 3 and outbound access to port 1883 is in range.",
+        "whatToDo": "Do not load hub repositories with trust_remote_code=True until you have read their Python files at a pinned commit. Run model loaders without privileges and block outbound MQTT on ports 1883 and 8883. On hosts that loaded untrusted models, look for /opt/.svc, /opt/.sync, the sync.service unit and a python3 .svc process."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Model loaders that pass trust_remote_code=True"
+        },
+        {
+          "label": "Uploaded",
+          "value": "10 December 2026, 19 repositories in 83 minutes"
+        },
+        {
+          "label": "Found by",
+          "value": "Daniel Geyshis, Knostic"
+        },
+        {
+          "label": "Disclosed",
+          "value": "17 December 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "Code execution at import, then an MQTT backdoor as a systemd service"
+        },
+        {
+          "label": "Scanner result",
+          "value": "17 of 19 rated critical and 2 medium by AgentMesh, Knostic reports"
+        },
+        {
+          "label": "Status",
+          "value": "One of three listed brokers still accepted connections on 16 December"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.sanity.io/images/7p0iho0n/production/9d79b5b89ddef1af5aea96f5251c36eede4c4a0c-2720x1530.jpg?rect=0,51,2720,1428&w=1200&h=630&fm=jpg&fit=crop",
+        "alt": "Knostic header image for its analysis of the fake Qwen repositories on ModelScope",
+        "credit": "Knostic"
+      },
+      "links": [
+        {
+          "label": "Knostic Research",
+          "url": "https://www.knostic.ai/blog/fake-qwen-models-modelscope-mqtt-backdoor"
+        },
+        {
+          "label": "ModelScope Repo",
+          "url": "https://www.modelscope.cn/models/JohnTitor2036/qwen4-run"
+        },
+        {
+          "label": "Loading Models Docs",
+          "url": "https://huggingface.co/docs/transformers/en/models"
+        }
+      ],
+      "publishDate": "2026-12-20T23:46:12.104Z"
+    },
+    {
+      "id": "stepsecurity-redis-ci-secret-dumping",
+      "categories": [
+        "incident",
+        "supply-chain"
+      ],
+      "title": "Redis CI: the AI review workflow's Claude Code token was in reach",
+      "org": "StepSecurity",
+      "date": "2026-12-16",
+      "url": "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline",
+      "summary": "An attacker pushed secret-dumping workflows to nine public Redis repositories on 14 December. StepSecurity lists a Claude Code OAuth token among the secrets the RediSearch payload job could read. Redis says the public workflows never ran.",
+      "severity": "medium",
+      "tags": [
+        "credential-theft",
+        "coding-agents",
+        "redis",
+        "github-actions"
+      ],
+      "affected": [
+        "Redis",
+        "GitHub Actions",
+        "Claude Code"
+      ],
+      "credits": [
+        {
+          "name": "Owais Shaikh",
+          "org": "StepSecurity"
+        },
+        {
+          "name": "Oliver Smith",
+          "org": "Aikido Security"
+        }
+      ],
+      "explainer": {
+        "tagline": "Redis CI kept a Claude Code OAuth token in repository secrets that an attacker's secret-dumping workflow could reach.",
+        "whatHappened": "An attacker used compromised GitHub tokens from two Redis engineer accounts to push 27 commits to nine public Redis repositories on 14 December 2026, between 18:45 and 19:00 UTC. Aikido Security identified the activity on 16 December and Redis published its own account the same day. StepSecurity then reconstructed the timeline from public audit records.",
+        "howItWorks": "The payloads serialized toJSON(secrets) and printed the result to the job log as hex, which GitHub does not mask the way it masks plain secret values. Seventeen payloads also base64-encoded the secrets and committed them back to the same repository through the contents API, using the job's own token. Each push used a short-lived branch that was deleted within seconds to minutes, so no dump commit stayed on a branch.",
+        "whoIsAffected": "Nine public repositories carried the workflow files, among them RediSearch, RedisJSON, RedisTimeSeries, redis/docs and redis/memtier_benchmark. StepSecurity reports that the RediSearch AI review workflow's CLAUDE_CODE_OAUTH_TOKEN was readable by the payload's job, alongside an AWS release-upload key and a GitHub App private key. Redis says the public workflows were held for approval and never ran, while the ones in internal repositories did run and exposed a limited number of credentials.",
+        "whatToDo": "Replace the Redis signing key if you install from packages.redis.io, using the APT or RPM instructions Redis links. Move publishing and agent credentials out of repository and organization secrets into environments that have branch rules and reviewers. Search your own audit records for the branch name and workflow file in StepSecurity's indicator list."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Nine public Redis repositories, plus internal Redis repositories"
+        },
+        {
+          "label": "Attack type",
+          "value": "Secret-dumping workflows pushed from two engineer accounts"
+        },
+        {
+          "label": "Agent secret",
+          "value": "CLAUDE_CODE_OAUTH_TOKEN, readable by the RediSearch payload job"
+        },
+        {
+          "label": "Found by",
+          "value": "Aikido Security, with a timeline from StepSecurity"
+        },
+        {
+          "label": "Disclosed",
+          "value": "16 December 2026"
+        },
+        {
+          "label": "Customer impact",
+          "value": "8.4 MB of backup data from 26 entry-level databases"
+        },
+        {
+          "label": "Status",
+          "value": "Redis finished its release review on 17 December and says no software was modified"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b226fc33241558bce146e3a_6b226dfad3302c956804a132_redis-ci-compromise-cover.png",
+        "alt": "Title card for the StepSecurity post on the Redis CI compromise",
+        "credit": "StepSecurity"
+      },
+      "links": [
+        {
+          "label": "StepSecurity Timeline",
+          "url": "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline"
+        },
+        {
+          "label": "Redis Statement",
+          "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+        },
+        {
+          "label": "Aikido Analysis",
+          "url": "https://www.aikido.dev/blog/redis-github-accounts-compromised"
+        }
+      ],
+      "publishDate": "2026-12-20T23:46:12.104Z"
+    },
     {
       "id": "socket-bex-ci-log-exfiltration",
       "categories": [

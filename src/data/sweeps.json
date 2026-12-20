@@ -26001,6 +26001,89 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261220t234612z",
+      "timestamp": "2026-12-20T23:46:12.104Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories, VulnCheck, CISA KEV, MSRC, Anthropic, OpenAI, Wiz, Knostic, Socket, StepSecurity, Adversa, Trail of Bits, Check Point, ReversingLabs, AIR, Zenity, Embrace The Red, AISI, OWASP GenAI, Hugging Face, arXiv via paper-scan (53 candidates, none with two signals), repo-scan (5 candidates, 13 queries), GitHub trending, Show HN and talk-scan (24 videos). Added three items: LiteLLM's 18 December proxy_admin chain, Knostic's 19 fake Qwen repos on ModelScope, and the Claude Code token reachable in Redis's compromised CI.",
+      "counts": {
+        "added": 3,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "litellm-spend-log-proxy-admin-takeover",
+          "title": "LiteLLM: an unauthenticated request could take the proxy admin role",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A GitHub Security Advisory with a published 9.8 base score, an unauthenticated path to proxy_admin on a widely run AI gateway, and patched releases on four branches that users must install."
+        },
+        {
+          "id": "knostic-modelscope-fake-qwen-backdoor",
+          "title": "ModelScope: 19 fake Qwen repos run shell commands on import",
+          "category": "supply-chain",
+          "severity": "medium",
+          "note": "First story in the feed about ModelScope: 19 live repositories that run code at import time and end in a persistent MQTT backdoor, with named IOCs and a clear defender action."
+        },
+        {
+          "id": "stepsecurity-redis-ci-secret-dumping",
+          "title": "Redis CI: the AI review workflow's Claude Code token was in reach",
+          "category": "incident",
+          "severity": "medium",
+          "note": "A coding-agent OAuth token sitting in repository secrets that an attacker's workflow could read, documented run by run, with the same payload template seen in the bex compromise."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "github.com/BerriAI/litellm/security/advisories",
+        "vulncheck.com/advisories",
+        "CISA Known Exploited Vulnerabilities catalog",
+        "Microsoft MSRC blog",
+        "anthropic.com/news",
+        "openai.com/index",
+        "wiz.io/blog",
+        "knostic.ai/blog",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "adversa.ai/blog",
+        "blog.trailofbits.com",
+        "research.checkpoint.com",
+        "reversinglabs.com/blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "embracethered.com/blog",
+        "aisi.gov.uk/work",
+        "genai.owasp.org/resources",
+        "huggingface.co/blog",
+        "jfrog.com/blog",
+        "lakera.ai/blog",
+        "vero.security/blog",
+        "redis.io/blog",
+        "aikido.dev/blog",
+        "support.citrix.com",
+        "arXiv cs.CR via paper-scan.ts",
+        "repo-scan.json",
+        "github.com/trending",
+        "Hacker News front page and Show HN",
+        "talk-scan.ts (22 YouTube channels)"
+      ],
+      "windowDays": 7
     }
   ]
 }
