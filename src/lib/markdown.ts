@@ -63,17 +63,49 @@ export function itemMarkdown(it: Item): string {
   ].join("\n");
 }
 
-export function indexMarkdown(items: Item[]): string {
+/** Stories /index.md lists: enough for "what's new", small enough for an agent's context (~25K tokens). */
+export const INDEX_MD_LIMIT = 100;
+
+export function indexMarkdown(items: Item[], limit = items.length): string {
+  const shown = items.slice(0, limit);
   return [
     `# ${SITE.name}: AI security news`,
     "",
     `> ${SITE.description}`,
     "",
-    `Updated every hour. Machine-readable: [llms.txt](${abs("/llms.txt")}), [JSON feed](${abs("/feed.json")}), [RSS](${abs("/rss.xml")}). Every story below also has a Markdown version at its URL with \`.md\` (for example ${abs(`/items/${items[0]?.id ?? "example"}.md`)}).`,
+    `Updated every hour. Machine-readable: [llms.txt](${abs("/llms.txt")}), [API docs](${abs("/developers/")}) ([OpenAPI](${abs("/openapi.json")})), [MCP server](${abs("/mcp/")}), [JSON feed](${abs("/feed.json")}), [RSS](${abs("/rss.xml")}). Every story below also has a Markdown version at its URL with \`.md\` (for example ${abs(`/items/${items[0]?.id ?? "example"}.md`)}).`,
     "",
     "## Latest stories",
     "",
-    ...items.map((it) => `- **[${it.title}](${abs(`/items/${it.id}/`)})** (${SEVERITY_META[it.severity].label}, ${it.date}, ${it.org}): ${it.summary}`),
+    ...shown.map((it) => `- **[${it.title}](${abs(`/items/${it.id}/`)})** (${SEVERITY_META[it.severity].label}, ${it.date}, ${it.org}): ${it.summary}`),
+    "",
+    ...(shown.length < items.length
+      ? [
+          "## Older stories",
+          "",
+          `These are the newest ${shown.length} of ${items.length} stories. For the rest: [every story as JSON](${abs("/api/items.json")}), [weekly digests](${abs("/week/")}), or [every story in full](${abs("/llms-full.txt")}).`,
+          "",
+        ]
+      : []),
+  ].join("\n");
+}
+
+export function notFoundMarkdown(latest: Item[]): string {
+  return [
+    "# Page not found",
+    "",
+    `There is no page at this address on ${SITE.name} (HTTP 404). It may have been mistyped, or a story's URL may have changed. Every story lives at ${abs("/items/<id>/")}, with Markdown at ${abs("/items/<id>.md")}.`,
+    "",
+    "## Find what you were looking for",
+    "",
+    `- [llms.txt](${abs("/llms.txt")}): the index for language models`,
+    `- [Sitemap](${abs("/sitemap-index.xml")}): every page`,
+    `- [API docs](${abs("/developers/")}) and [OpenAPI](${abs("/openapi.json")}): every endpoint`,
+    `- [Every story as JSON](${abs("/api/items.json")})`,
+    "",
+    "## Latest stories",
+    "",
+    ...latest.map((it) => `- [${it.title}](${abs(`/items/${it.id}.md`)})`),
     "",
   ].join("\n");
 }

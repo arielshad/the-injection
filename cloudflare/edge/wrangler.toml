@@ -1,0 +1,13 @@
+# Edge Worker for theinjection.dev: Markdown negotiation, agent-friendly 404s,
+# JSON API errors and the MCP server, in front of GitHub Pages. See README.md.
+name = "the-injection-edge"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = false
+
+# Requires theinjection.dev on Cloudflare DNS, proxied (orange cloud), with
+# the GitHub Pages records unchanged. The Worker fetches the same URL and
+# Cloudflare forwards it to GitHub Pages.
+routes = [
+  { pattern = "theinjection.dev/*", zone_name = "theinjection.dev" },
+]

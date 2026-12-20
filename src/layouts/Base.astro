@@ -27,6 +27,10 @@ interface Props {
   /** Up to two label/value pairs that Slack shows under the unfurl (twitter:label1/data1). */
   labels?: { label: string; data: string }[];
   noindex?: boolean;
+  /** Path of this page's Markdown twin, when it has one beyond / and stories. */
+  markdown?: string;
+  /** Main product terms, for meta keywords (the homepage sets them). */
+  keywords?: string[];
 }
 
 const {
@@ -44,6 +48,8 @@ const {
   tags = [],
   labels = [],
   noindex = false,
+  markdown,
+  keywords = [],
 } = Astro.props;
 
 // Keep the brand suffix while the whole title fits in a search result (~70 chars);
@@ -54,7 +60,7 @@ const fullTitle = !title ? `${SITE.name}: AI security news, verified and explain
 const metaDescription = description.length > 155 ? description.slice(0, 154).replace(/\s+\S*$/, "") + "…" : description;
 const canonical = abs(path);
 // The Markdown twin of this page, for agents (see src/lib/markdown.ts).
-const markdownPath = path === "/" ? "/index.md" : /^\/items\/[^/]+\/$/.test(path) ? path.replace(/\/$/, ".md") : null;
+const markdownPath = markdown ?? (path === "/" ? "/index.md" : /^\/items\/[^/]+\/$/.test(path) ? path.replace(/\/$/, ".md") : null);
 const ogImage = abs(image.path);
 const ogTitle = socialTitle ?? fullTitle;
 const ogDescription = socialDescription ?? metaDescription;
@@ -72,7 +78,7 @@ const siteGraph = {
       image: abs("/og.png"),
       description: SITE.description,
       foundingDate: "2026",
-      knowsAbout: ["AI security", "prompt injection", "AI agent security", "MCP security", "software supply chain security", "LLM jailbreaks"],
+      knowsAbout: [...SITE.keywords],
       ...(SITE.contactEmail
         ? { email: SITE.contactEmail, contactPoint: { "@type": "ContactPoint", contactType: "editorial", email: SITE.contactEmail, url: abs("/contact/"), availableLanguage: ["en"] } }
         : { contactPoint: { "@type": "ContactPoint", contactType: "editorial", url: `${SITE.feedbackUrl}/issues`, availableLanguage: ["en"] } }),
@@ -88,6 +94,7 @@ const siteGraph = {
       name: SITE.name,
       url: abs("/"),
       description: SITE.description,
+      keywords: SITE.keywords.join(", "),
       publisher: { "@id": abs("/#org") },
       inLanguage: SITE.locale,
     },
@@ -109,6 +116,9 @@ const siteGraph = {
     <link rel="sitemap" href={u("/sitemap-index.xml")} />
     {markdownPath && <link rel="alternate" type="text/markdown" href={u(markdownPath)} />}
     <link rel="alternate" type="application/feed+json" title={SITE.name} href={u("/feed.json")} />
+    <link rel="service-desc" type="application/vnd.oai.openapi+json;version=3.1" href={u("/openapi.json")} />
+    <link rel="api-catalog" href={u("/.well-known/api-catalog")} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
     <meta name="theme-color" content="#0E1012" />
     <link rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin />
 

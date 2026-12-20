@@ -1,0 +1,56 @@
+---
+import Base from "@/layouts/Base.astro";
+import Prose from "@/components/Prose.astro";
+import { SITE, abs, u } from "@/site";
+import { API_TITLE, MCP_TITLE, mcpClientConfig, mcpInitExample } from "@/lib/devdocs";
+import { MCP_PROTOCOL_VERSIONS, MCP_SERVER, MCP_TOOLS } from "../../cloudflare/edge/config.js";
+const props = (t: (typeof MCP_TOOLS)[number]) =>
+  Object.entries(t.inputSchema.properties as Record<string, { type: string; description: string }>).map(([k, v]) => ({
+    name: k,
+    type: v.type,
+    required: ((t.inputSchema as { required?: string[] }).required ?? []).includes(k),
+    description: v.description,
+  }));
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: MCP_TITLE,
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  description: MCP_SERVER.description,
+  url: abs("/mcp/"),
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  publisher: { "@id": abs("/#org") },
+};
+---
+
+<Base title={MCP_TITLE} description={`${MCP_TITLE}: a remote MCP server (Streamable HTTP) to search and read verified AI security news, CVEs and research. No key.`} path="/mcp/" markdown="/mcp.md" jsonLd={[jsonLd]}>
+  <Prose kicker="MCP" title={MCP_TITLE}>
+    <p>A remote <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server for {SITE.name}'s verified AI security news, CVEs and research. Agents can search stories, read one in full, look up a CVE and list open-source security tools. Read-only, no key, no account.</p>
+    <table>
+      <tbody>
+        <tr><th>Endpoint</th><td><code>{abs(MCP_SERVER.path)}</code></td></tr>
+        <tr><th>Transport</th><td>Streamable HTTP (stateless; JSON responses)</td></tr>
+        <tr><th>Protocol versions</th><td>{MCP_PROTOCOL_VERSIONS.join(", ")}</td></tr>
+        <tr><th>Server Card</th><td><a href={abs(MCP_SERVER.cardPath)}><code>{MCP_SERVER.cardPath}</code></a></td></tr>
+        <tr><th>Authentication</th><td>None</td></tr>
+      </tbody>
+    </table>
+    <h2>Connect</h2>
+    <p>Add it to any MCP client that supports remote servers:</p>
+    <pre><code>{mcpClientConfig()}</code></pre>
+    <p>In Claude Code:</p>
+    <pre><code>{`claude mcp add --transport http the-injection ${abs(MCP_SERVER.path)}`}</code></pre>
+    <h2>Tools</h2>
+    {MCP_TOOLS.map((t) => (
+      <>
+        <h3 id={t.name} class="mt-8 font-mono text-lg text-white">{t.name}</h3>
+        <p>{t.description}</p>
+        <ul>{props(t).map((p) => <li><code>{p.name}</code> ({p.type}{p.required ? ", required" : ""}): {p.description}</li>)}</ul>
+      </>
+    ))}
+    <h2>Try it</h2>
+    <pre><code>{mcpInitExample()}</code></pre>
+    <p>The same data is available without MCP: see the <a href={u("/developers/")}>{API_TITLE}</a> and its <a href={u("/openapi.json")}>OpenAPI description</a>.</p>
+  </Prose>
+</Base>
