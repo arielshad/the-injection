@@ -1,7 +1,116 @@
 {
-  "generatedAt": "2026-12-20T16:20:41.509Z",
+  "generatedAt": "2026-12-20T20:10:29.212Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "socket-bex-ci-log-exfiltration",
+      "categories": [
+        "incident",
+        "supply-chain"
+      ],
+      "title": "Bex: CI secrets printed into public build logs anyone could read",
+      "org": "Socket",
+      "date": "2026-12-15",
+      "url": "https://socket.dev/blog/bex-compromise",
+      "summary": "Bex, an open-source self-hosted deployment platform, had CI secrets printed into public GitHub Actions logs on 15 December. Socket confirmed the exfiltration succeeded. Anthropic, OpenAI and OpenRouter key names were on the target list.",
+      "severity": "high",
+      "tags": [
+        "credential-theft",
+        "data-exfiltration",
+        "bex",
+        "github-actions",
+        "kubernetes"
+      ],
+      "affected": [
+        "Bex",
+        "GitHub Actions"
+      ],
+      "credits": [
+        {
+          "name": "Socket Research Team",
+          "org": "Socket"
+        },
+        {
+          "name": "Rohan Prabhu",
+          "org": "StepSecurity"
+        }
+      ],
+      "explainer": {
+        "tagline": "Bex lost CI secrets to commits that disabled its own log redactor and printed Kubernetes secrets into public GitHub Actions logs.",
+        "whatHappened": "Socket's research team and StepSecurity's Rohan Prabhu both published analyses on 15 December 2026 of seven unsigned commits pushed straight to the main branch of bex-co/bex. Socket says the primary maintainer's GitHub account was most likely compromised, and StepSecurity names the account used as puncsky. Socket confirmed that encoded output appeared in public workflow run 49515784779, so the exfiltration succeeded.",
+        "howItWorks": "The commits added credential-harvesting hooks to CI scripts and a four-line bypass in the project's own log redactor at scripts/lib/public_log.py, which let any line prefixed EXFILB64:: through unmasked. An earlier generation sent environment variables and a kubeconfig to a hardcoded IP address and was reverted within minutes. The second generation needed no outbound connection at all: it printed environment variables, a kubeconfig and Kubernetes secrets as encoded text into logs that anyone with a GitHub account can read. StepSecurity reports four runs emitted about 264,000 characters.",
+        "whoIsAffected": "Bex self-hosters are the exposure, since the platform runs on the user's own infrastructure. StepSecurity reports the dumping workflows later ran under the organization's own GitHub App identity, bex-co[bot], in bex-co/bex and bex-co/beancount-io, and that the secret list grew from 70 to 268 names. Socket says those names include ones from unrelated projects, which it believes were scraped from secrets references across many repositories, and adds that it has no evidence those projects were compromised.",
+        "whatToDo": "Rotate every credential the affected workflows could read, including the Anthropic, OpenAI and OpenRouter keys named below, and re-key the three dumped Kubernetes namespaces. Regenerate the GitHub App private key and revoke the maintainer's push credential. Socket says deleting the logs is not enough, because copies may already exist."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "bex-co/bex, bex-co/beancount-io"
+        },
+        {
+          "label": "Attack type",
+          "value": "Log redactor bypass passing EXFILB64:: lines into public CI output"
+        },
+        {
+          "label": "Secrets targeted",
+          "value": "Grew from 70 to 268 named secrets, including over two dozen model provider keys such as ANTHROPIC_API_KEY, OPENAI_API_KEY and OPENROUTER_API_KEY"
+        },
+        {
+          "label": "Confirmed leak",
+          "value": "Public workflow run 49515784779; about 264,000 characters across four runs"
+        },
+        {
+          "label": "Account used",
+          "value": "puncsky, the primary maintainer, most likely compromised per Socket"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-15"
+        },
+        {
+          "label": "Status",
+          "value": "Socket and StepSecurity both call for rotating every credential the affected workflows could reach"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which credentials should Bex self-hosters rotate?",
+          "a": "Bex self-hosters should rotate every credential the affected workflows could read. Socket lists a Hetzner cloud token, SSH private keys, an ArgoCD repository SSH key, an OpenBao root token and unseal keys, age backup keys, Terraform state storage keys, a Cloudflare DNS token, OIDC client secrets, and all Kubernetes secrets in the bex-system, bex-capi and secrets namespaces. StepSecurity adds over two dozen model provider key names."
+        },
+        {
+          "q": "Were AI model provider keys taken in the Bex compromise?",
+          "a": "StepSecurity reports the attacker's workflow targeted more than two dozen model provider key names, among them ANTHROPIC_API_KEY, OPENAI_API_KEY and OPENROUTER_API_KEY, and says any of these configured in the repository should be rotated. Neither Socket nor StepSecurity states whether those specific keys were captured. Socket does confirm that encoded output reached one public workflow log, so treat every reachable key as disclosed."
+        },
+        {
+          "q": "How did the Bex secrets leave without a network connection?",
+          "a": "Bex secrets left through the public build logs themselves. The attacker added a four-line bypass to the project's log redactor so that lines prefixed EXFILB64:: passed through unmasked, then printed encoded environment variables, a kubeconfig and Kubernetes secrets into GitHub Actions output. Because the repository is public, anyone signed in to GitHub could read those logs, and StepSecurity notes that egress controls do not see this path."
+        },
+        {
+          "q": "Is the Bex compromise connected to the Redis CI incident?",
+          "a": "StepSecurity says the Bex payloads share a template with the secret-dumping workflows pushed to Redis repositories on 14 December: the same job and step names, log-marker style, date-stamped branch names and a hex dump of toJSON(secrets). StepSecurity calls that a shared template rather than proof of a shared operator, lists a common operator as unknown, and does not establish a wider campaign."
+        },
+        {
+          "q": "How can defenders detect this pattern in their own CI?",
+          "a": "Defenders should search CI logs for long Base64 or hex runs that build steps should not produce, and alert on branches created and deleted within a minute, especially ones that add workflow files. StepSecurity also advises requiring a second reviewer for changes to log masking code, and watching for workflow dispatches that follow pushes within seconds."
+        }
+      ],
+      "links": [
+        {
+          "label": "Socket Analysis",
+          "url": "https://socket.dev/blog/bex-compromise"
+        },
+        {
+          "label": "StepSecurity Timeline",
+          "url": "https://www.stepsecurity.io/blog/bex-co-bex-compromise"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.sanity.io/images/cgdhsj6q/production/c6aa598971eea12d6bce80b6acbdd0609d435b96-1462x804.png?w=1000&q=95&fit=max&auto=format",
+        "alt": "Bex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs",
+        "credit": "Socket"
+      },
+      "publishDate": "2026-12-20T20:10:29.212Z"
+    },
     {
       "id": "portkey-gateway-log-stream-missing-auth",
       "categories": [
