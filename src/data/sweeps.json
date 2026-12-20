@@ -25676,6 +25676,63 @@
         "manifold.security/blog"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261220t010626z",
+      "timestamp": "2026-12-20T01:06:26.808Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked vendor and lab advisories (Anthropic, OpenAI, MSRC, Google, F5, Citrix), GitHub Security Advisories (MCP, Cursor, vLLM, pip and npm queries), AIR Security, Zenity Labs, Embrace The Red, HiddenLayer, Trail of Bits, Check Point, JFrog, ReversingLabs, Socket, Wiz, Lakera, Invariant Labs, paper-scan (58 arXiv candidates, none above one signal), repo-scan (13 queries, 4 candidates), GitHub trending daily and weekly, Hacker News front page and Show HN, Hugging Face blog and model hub, OWASP GenAI, UK AISI and talk-scan (23 videos); nothing inside the 7-day window met the bar. Everything substantive was already in the feed (LiteLLM, mcp-atlassian, JetBrains, M365 Copilot, Vertex AI, AIR Finders Keepers, Bloom rotsquatting, Anthropic and OpenAI posts), or its original disclosure predates 2026-12-13 (Zenity URL laundering is dated 2026-09-09; the two network-ai advisories and the vLLM image-decode advisory were only added to the GitHub database this week; F5 CVE-2026-144435 is reported as 2026-12-09, MCP Inspector CVE-2026-119025 is October, VS Code CVE-2026-120779 is November, Dragos canary study 2026-11-19, NVIDIA CUDA kernel paper arXiv v1 2026-12-04), or had no primary source that loads (Defused Cyber's Citrix NetScaler agent-intrusion claim is an X post returning HTTP 402, with only press coverage behind it). No paper showed the two required signals, no repo candidate was both new and clearly a defender tool, and the two high-view influencer videos could not be read from their watch pages, so neither was shipped or linked.",
+      "counts": {
+        "added": 0,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "Microsoft MSRC blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "embracethered.com",
+        "hiddenlayer.com/innovation-hub",
+        "blog.trailofbits.com",
+        "research.checkpoint.com",
+        "jfrog.com/blog",
+        "reversinglabs.com/blog",
+        "socket.dev/blog",
+        "wiz.io/blog",
+        "lakera.ai/blog",
+        "invariantlabs.ai/blog",
+        "arXiv cs.CR (paper-scan)",
+        "Hugging Face Daily Papers",
+        "huggingface.co/blog",
+        "huggingface.co/models (prompt-injection, created)",
+        "repo-scan.json",
+        "github.com/trending",
+        "Hacker News front page and Show HN",
+        "talk-scan (YouTube channels)",
+        "genai.owasp.org/news",
+        "aisi.gov.uk/work",
+        "adversa.ai monthly roundups (discovery only)",
+        "thehackernews.com (discovery only)"
+      ],
+      "windowDays": 7
     }
   ]
 }
