@@ -7,6 +7,8 @@ export const SITE = {
     "A daily feed of AI security news and research: prompt injection, agent and MCP supply chain, jailbreaks, vulnerabilities and lab safety claims. Every item is sourced, credited and explained in plain English.",
   url: (import.meta.env.SITE_URL || process.env.SITE_URL || "https://theinjection.dev").replace(/\/$/, ""),
   locale: "en",
+  /** Main product terms: Organization knowsAbout, WebSite keywords and the homepage's meta keywords. */
+  keywords: ["AI security news", "AI security", "prompt injection", "AI agent security", "MCP security", "AI vulnerabilities and CVEs", "software supply chain security", "LLM jailbreaks"],
   twitter: "",
   /** The person responsible for the site, shown on /about/. Empty hides it. */
   editor: "Ariel Shadkhan" as string,

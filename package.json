@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "tsx scripts/check-feed.ts && tsx scripts/check-tools.ts && astro build && tsx scripts/check-site.ts",
+    "build": "tsx scripts/check-feed.ts && tsx scripts/check-tools.ts && astro build && tsx scripts/check-site.ts && pnpm test:edge",
     "check": "tsx scripts/check-feed.ts && tsx scripts/check-tools.ts",
     "sweep:context": "tsx scripts/sweep-context.ts",
     "sweep:verify": "tsx scripts/verify-draft.ts",
@@ -16,7 +16,8 @@
     "kev": "tsx scripts/kev-sync.ts",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "tsx scripts/check-feed.ts && tsx scripts/check-tools.ts && tsx scripts/check-site.ts"
+    "test": "tsx scripts/check-feed.ts && tsx scripts/check-tools.ts && tsx scripts/check-site.ts && pnpm test:edge",
+    "test:edge": "node --test 'cloudflare/edge/test/*.test.js'"
   },
   "dependencies": {
     "@astrojs/react": "^7.0.1",

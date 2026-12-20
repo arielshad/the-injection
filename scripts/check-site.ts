@@ -234,6 +234,58 @@ for (const kind of ["publishers", "researchers"]) {
 }
 check(llms.includes("/cve/exploited/") && llms.includes("/researchers/") && llms.includes("/publishers/"), "llms.txt: lists the CVE, researcher and publisher indexes");
 
+// Agent surface: the API, its OpenAPI description, discovery files, Markdown twins and the MCP docs.
+// (The edge Worker that negotiates and returns JSON errors is tested in cloudflare/edge/test/.)
+const json = (p: string) => (existsSync(join(DIST, p)) ? JSON.parse(read(p)) : null);
+check(read("index.md").length < 100_000, `index.md: under 100K chars, an agent's ~25K tokens (got ${read("index.md").length})`);
+check(read("index.md").includes("/api/items.json") && read("index.md").includes("/week/"), "index.md: links the full list for older stories");
+const nf404 = existsSync(join(DIST, "404.md")) ? read("404.md") : "";
+check(nf404.startsWith("# Page not found") && nf404.length >= 20 && nf404.includes("/llms.txt") && nf404.includes("/sitemap-index.xml"), "404.md: a Markdown 404 linking llms.txt and the sitemap");
+for (const p of ["developers.md", "mcp.md"]) check(existsSync(join(DIST, p)) && read(p).startsWith("# "), `${p}: Markdown twin exists and starts with an H1`);
+
+const apiItems = json("api/items.json");
+check(apiItems?.count === feed.items.length && apiItems.items.length === feed.items.length, `api/items.json: lists every story (got ${apiItems?.count})`);
+for (const { id } of feed.items) check(json(`api/items/${id}.json`)?.id === id, `api/items/${id}.json: exists`);
+check(json("api/index.json")?.openapi?.endsWith("/openapi.json"), "api/index.json: points at the OpenAPI document");
+
+const oa = json("openapi.json");
+check(oa?.openapi === "3.1.0" && oa.info?.title && oa.info?.version && oa.servers?.[0]?.url, "openapi.json: OpenAPI 3.1.0 with info and servers");
+const ops = Object.entries((oa?.paths ?? {}) as Record<string, Record<string, Record<string, any>>>).flatMap(([path, item]) => Object.entries(item).map(([method, op]) => ({ path, method, op })));
+check(ops.length >= 5, `openapi.json: describes the endpoints (got ${ops.length} operations)`);
+check(new Set(ops.map((o) => o.op.operationId)).size === ops.length, "openapi.json: operationIds are unique");
+const resolve = (r: string) => r.replace(/^#\//, "").split("/").reduce((o: any, k) => o?.[k], oa);
+const refs = [...JSON.stringify(oa ?? {}).matchAll(/"\$ref":"([^"]+)"/g)].map((m) => m[1]);
+for (const r of refs) check(r.startsWith("#/") && resolve(r), `openapi.json: $ref ${r} resolves`);
+const sampleId = feed.items[0].id;
+for (const { path, method, op } of ops) {
+  const where = `openapi.json: ${method.toUpperCase()} ${path}`;
+  check(/^[a-z][A-Za-z]+$/.test(op.operationId ?? ""), `${where}: camelCase operationId`);
+  check(op.summary && op.description?.length >= 20, `${where}: summary and description`);
+  for (const p of op.parameters ?? []) check(p.schema?.type && p.description, `${where}: parameter ${p.name} is typed and described`);
+  const ok = op.responses?.["200"];
+  const schemas = Object.values(ok?.content ?? {}) as { schema?: unknown }[];
+  check(ok?.description && schemas.length && schemas.every((c) => c.schema), `${where}: 200 response with a schema`);
+  const file = path.replace("{id}", sampleId).replace(/^\//, "");
+  check(existsSync(join(DIST, file)), `${where}: ${file} exists in the build`);
+}
+
+const catalog = json(".well-known/api-catalog");
+check(Array.isArray(catalog?.linkset) && catalog.linkset[0]?.anchor && catalog.linkset[0]["service-desc"]?.[0]?.href?.endsWith("/openapi.json"), ".well-known/api-catalog: RFC 9727 linkset pointing at openapi.json");
+const card = json(".well-known/mcp/server-card.json");
+check(card?.$schema === "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json", "server-card.json: v1 $schema");
+check(/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/.test(card?.name ?? "") && card.version && card.description?.length >= 1 && card.description.length <= 100, "server-card.json: name, version and a 1-100 char description");
+check(card?.remotes?.[0]?.type === "streamable-http" && card.remotes[0].url.endsWith("/mcp"), "server-card.json: a streamable-http remote at /mcp");
+
+const dev = read("developers/index.html");
+check(/<title>[^<]*API[^<]*<\/title>/.test(dev) && /<h1[^>]*>The Injection API<\/h1>/.test(dev), "developers: title and H1 name The Injection API");
+check(dev.includes('id="errors"') && dev.includes("/openapi.json"), "developers: documents errors and links the OpenAPI document");
+check(existsSync(join(DIST, "mcp/index.html")) && /<title>The Injection MCP server/.test(read("mcp/index.html")), "mcp: page exists, titled The Injection MCP server");
+check(home.includes('rel="service-desc"') && home.includes('rel="api-catalog"'), "homepage: links the OpenAPI document and the API catalog");
+check(home.includes('<meta name="keywords"') && /<meta name="keywords" content="[^"]*AI security news/.test(home), "homepage: meta keywords name the main product terms");
+check(home.includes('href="https://github.com/arielshad/the-injection"'), "homepage: links the GitHub repo");
+check(home.includes('href="/developers/"') && home.includes('href="/mcp/"'), "homepage: links the API docs and the MCP server");
+check(llms.includes("/openapi.json") && llms.includes("/mcp") && llms.includes("/api/items.json"), "llms.txt: names the OpenAPI document, the API and the MCP server");
+
 // About page states the policies the Organization JSON-LD points at.
 const about = read("about/index.html");
 for (const id of ["how-it-is-made", "verification", "corrections"]) check(about.includes(`id="${id}"`), `about: has #${id}`);

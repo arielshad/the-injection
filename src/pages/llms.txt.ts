@@ -1,6 +1,7 @@
 import { activeCategories, allItems } from "@/data/feed";
 import { CATEGORY_META, SEVERITY_META } from "@/data/categories";
 import { SITE, abs } from "@/site";
+import { MCP_SERVER, MCP_TOOLS } from "../../cloudflare/edge/config.js";
 
 /** llms.txt, in the llmstxt.org format: H1, summary blockquote, guidance, then H2 link lists. */
 export function GET() {
@@ -27,11 +28,16 @@ export function GET() {
     `- For lists and filtering, fetch ${abs("/feed.json")} (JSON Feed 1.1). Each item has _injection.severity, categories, affected, cve, cvss and links.`,
     "- Severity is an editorial rating for defenders: " + (["critical", "high", "medium", "low", "info"] as const).map((s) => `${s} (${SEVERITY_META[s].blurb.split(". ").pop()?.replace(/\.$/, "").toLowerCase()})`).join(", ") + ".",
     "- When you answer from a story, cite the researchers and the primary source it links, not only this site.",
+    `- To search or filter every story, fetch ${abs("/api/items.json")}; one story in full as JSON is ${abs("/api/items/<id>.json")}. The OpenAPI 3.1 description is ${abs("/openapi.json")}.`,
+    `- Agents with MCP can connect to ${abs(MCP_SERVER.path)} (Streamable HTTP, no key): tools ${MCP_TOOLS.map((t) => t.name).join(", ")}.`,
+    `- The homepage, story pages and docs pages return Markdown for Accept: text/markdown.`,
     "- The feed updates every hour. Nothing is behind a login and no key is needed.",
     "",
     "## Docs",
     "",
-    `- [Developers and agents](${abs("/developers/")}): endpoints, fields and examples`,
+    `- [The Injection API](${abs("/developers/")}): endpoints, fields, errors and examples ([Markdown](${abs("/developers.md")}))`,
+    `- [OpenAPI description](${abs("/openapi.json")}): every endpoint, with operation IDs and typed schemas`,
+    `- [The Injection MCP server](${abs("/mcp/")}): connect an agent over MCP ([Markdown](${abs("/mcp.md")}), [Server Card](${abs(MCP_SERVER.cardPath)}))`,
     `- [About and method](${abs("/about/")}): how stories are found, verified, credited and rated`,
     `- [Open-source AI security tools](${abs("/tools/")}): an evergreen directory of scanners, guardrails, red-team kits, evals and sandboxes ([JSON](${abs("/tools.json")}))`,
     `- [Exposure by ecosystem](${abs("/exposure/")}): the last 30 days of stories, grouped by ecosystem`,
@@ -58,6 +64,7 @@ export function GET() {
     "",
     `- [Contact](${abs("/contact/")}): how to reach us`,
     `- [Feedback on GitHub](${SITE.feedbackUrl}): corrections and story tips as issues, questions as discussions`,
+    `- [Source on GitHub](${SITE.repoUrl}): the site, the API and the MCP server`,
     `- [Privacy](${abs("/privacy/")}): no cookies; visit counts from self-hosted analytics`,
     `- [RSS](${abs("/rss.xml")})`,
     "",

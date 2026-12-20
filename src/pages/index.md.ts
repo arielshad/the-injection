@@ -1,4 +1,4 @@
 import { allItems } from "@/data/feed";
-import { indexMarkdown, markdownResponse } from "@/lib/markdown";
+import { INDEX_MD_LIMIT, indexMarkdown, markdownResponse } from "@/lib/markdown";
 
-export const GET = () => markdownResponse(indexMarkdown(allItems()));
+export const GET = () => markdownResponse(indexMarkdown(allItems(), INDEX_MD_LIMIT));
