@@ -25793,6 +25793,86 @@
         "talk-scan (YouTube channels)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261220t112758z",
+      "timestamp": "2026-12-20T11:27:58.053Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (newest first plus mcp, agent and mcp-server-git queries), MSRC and the Microsoft security blog, CISA KEV, Anthropic news, OpenAI news, AISI, Google security blog, Hugging Face blog, AIR Security, Zenity Labs, Embrace The Red, Simon Willison, Trail of Bits, Check Point Research, Wiz, Unit 42, Socket, StepSecurity, ReversingLabs, JFrog, HiddenLayer, Lakera, Snyk, OWASP GenAI, Hacker News front page and Show HN, github.com/trending daily and weekly, repo-scan (13 queries, 4 candidates), paper-scan (56 arXiv papers in window, none with two scanned signals) and talk-scan (22 channels, 23 uploads). Added three: StepSecurity's write-up of the massimotest2028 pull requests that ran code in gemini-cli's CI, and two VulnCheck advisories published on December 18 that earlier sweeps missed, an eval injection in ComfyUI-Easy-Use and an unauthenticated out-of-bounds read and write in llama.cpp's RPC server.",
+      "counts": {
+        "added": 3,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "stepsecurity-massimotest2028-ci-attack",
+          "title": "massimotest2028: fork pull requests ran code in gemini-cli's CI",
+          "category": "incident",
+          "severity": "high",
+          "note": "A live, named campaign published today that ran attacker code inside the CI of a widely used coding agent project and ten others, with the exposed credentials and the exfiltration path documented and still actionable."
+        },
+        {
+          "id": "comfyui-easy-use-simplemath-eval-injection",
+          "title": "ComfyUI-Easy-Use: a math node formula runs Python from a workflow",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A CVE published inside the window for code execution from a shared workflow file in a popular ComfyUI node pack, with the fix merged but not yet in any release."
+        },
+        {
+          "id": "llama-cpp-ggml-rpc-zero-stride-oob",
+          "title": "llama.cpp: a zero-stride tensor reads and writes RPC server memory",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A new CVE for an unauthenticated memory read and write in llama.cpp's RPC server, distinct from the GGUF parsing and llama-server flaws already in the feed, with both candidate patches still unmerged."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "CISA KEV",
+        "Microsoft Security Blog",
+        "MSRC blog",
+        "VulnCheck advisories",
+        "anthropic.com/news",
+        "openai.com/news",
+        "aisi.gov.uk",
+        "huggingface.co/blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "embracethered.com",
+        "simonwillison.net",
+        "blog.trailofbits.com",
+        "research.checkpoint.com",
+        "wiz.io/blog",
+        "unit42.paloaltonetworks.com",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "reversinglabs.com/blog",
+        "jfrog.com/blog",
+        "hiddenlayer.com",
+        "lakera.ai/blog",
+        "snyk.io/blog",
+        "Hacker News",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan",
+        "talk-scan"
+      ],
+      "windowDays": 7
     }
   ]
 }

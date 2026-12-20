@@ -1,7 +1,299 @@
 {
-  "generatedAt": "2026-12-20T05:58:10.518Z",
+  "generatedAt": "2026-12-20T11:27:58.053Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "stepsecurity-massimotest2028-ci-attack",
+      "categories": [
+        "incident",
+        "supply-chain"
+      ],
+      "title": "massimotest2028: fork pull requests ran code in gemini-cli's CI",
+      "org": "StepSecurity",
+      "date": "2026-12-20",
+      "url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack",
+      "summary": "A GitHub account named massimotest2028 opened 20 pull requests against 11 public repositories on December 18 and 19, StepSecurity reports. In gemini-cli and genesis-world, the fork code ran inside Actions jobs that held secrets.",
+      "severity": "high",
+      "tags": [
+        "credential-theft",
+        "coding-agents",
+        "gemini-cli",
+        "github-actions",
+        "vercel",
+        "netlify"
+      ],
+      "affected": [
+        "Gemini CLI",
+        "genesis-world",
+        "GitHub Actions",
+        "Vercel",
+        "Netlify"
+      ],
+      "credits": [
+        {
+          "name": "Sai Likhith",
+          "org": "StepSecurity"
+        }
+      ],
+      "explainer": {
+        "tagline": "massimotest2028 is a now deleted GitHub account whose fork pull requests ran code inside the CI of gemini-cli and ten other public projects.",
+        "whatHappened": "StepSecurity published the account's activity on December 20, 2026. Sai Likhith reports that massimotest2028 opened 20 pull requests against 11 public repositories on December 18 and 19, and that two of them reached GitHub Actions jobs holding secrets. The account has since been deleted, while its commits stay readable in the target repositories.",
+        "howItWorks": "No workflow file had to be edited. The gemini-cli pull request changed one package.json script and added scripts/capture-secret.cjs, which reads the GEMINI_API_KEY variable, hashes it, encrypts it with an RSA public key built into the file and appends the result to a log file the job uploads as a public workflow artifact. The genesis-world pull request pointed build-backend at a local _audit_backend module in pyproject.toml, so the build step loaded attacker code. Because the data left through the project's own artifact upload, egress filtering on the runner would not have seen it.",
+        "whoIsAffected": "Two projects ran the payload in jobs that held secrets: gemini-cli, whose job had the GEMINI_API_KEY, and genesis-world, whose job had a read-only token for a private repository. Seven more projects ran attacker-modified build commands in Vercel or Netlify preview builds, and two others were set up the same way with an Anthropic API key and a Google Cloud service account key in reach. The full list of repositories is below.",
+        "whatToDo": "Rotate any credential a CI job running fork code could read, and delete the exposed artifacts before they expire. Run untrusted code under the pull_request trigger instead of a secret-bearing job, and set build and install commands in Vercel and Netlify project settings rather than taking them from pull request files. StepSecurity also suggests alerting when a build host connects to ntfy.sh."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "gemini-cli, genesis-world, supabase, excalidraw, trpc, material-ui, chakra-ui, nodejs.org, strapi documentation, ophis, gcp-metrics-action"
+        },
+        {
+          "label": "Pull requests",
+          "value": "20, opened on 18 and 19 December 2026"
+        },
+        {
+          "label": "Where code ran",
+          "value": "GitHub Actions in 2 projects, Vercel or Netlify preview builds in 7"
+        },
+        {
+          "label": "Secrets in reach",
+          "value": "GEMINI_API_KEY, an Anthropic API key, a Google Cloud service account key, a private repository token"
+        },
+        {
+          "label": "Exfiltration",
+          "value": "Public workflow artifacts, and ntfy.sh from preview builds"
+        },
+        {
+          "label": "Status",
+          "value": "Account deleted, commits still readable, artifacts live at publication"
+        },
+        {
+          "label": "Found by",
+          "value": "Sai Likhith, StepSecurity"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Was the Gemini CLI tool itself compromised?",
+          "a": "Nothing in the write-up says the published Gemini CLI tool changed. StepSecurity reports that the pull request ran inside the google-gemini/gemini-cli repository's own CI job and captured the GEMINI_API_KEY that job held, then wrote an encrypted copy into a public workflow artifact. The exposure described is the project's CI credential, not the released package."
+        },
+        {
+          "q": "How do I tell whether my repository ran this payload?",
+          "a": "Look for pull requests from the deleted massimotest2028 account, and for workflow runs that checked out fork code while holding secrets. StepSecurity names the artifacts eval-logs-50371152609-1 in gemini-cli and nyx-plugin-test-results in genesis-world, and reports both were still downloadable when the post went out on December 20, 2026."
+        },
+        {
+          "q": "Which secrets should be rotated after this attack?",
+          "a": "Rotate every credential a job running fork code could read. In the projects StepSecurity names, that covers the GEMINI_API_KEY in gemini-cli, a read-only private repository token in genesis-world, an Anthropic API key in ophis and a Google Cloud service account key in gcp-metrics-action, plus any Vercel or Netlify build environment values."
+        },
+        {
+          "q": "Did GitHub's December change stop these attacks?",
+          "a": "GitHub's default block on pull_request_target took effect on 2 December 2026, and StepSecurity says that change may be why the payloads in ophis and gcp-metrics-action cannot be confirmed to have run. The two confirmed cases did not need pull_request_target, because those workflows already checked out fork code while holding secrets."
+        },
+        {
+          "q": "Was AI used to run the massimotest2028 campaign?",
+          "a": "StepSecurity suspects AI assistance, based on the pace of 20 pull requests in two days and how each one was tailored to the target project's build system. The post presents that as a suspicion rather than a finding, and the authors note the encrypted payloads let them say what each job could reach but not what was taken."
+        }
+      ],
+      "links": [
+        {
+          "label": "StepSecurity Write-Up",
+          "url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack"
+        },
+        {
+          "label": "gemini-cli Payload File",
+          "url": "https://github.com/google-gemini/gemini-cli/blob/ec9b7def27602f1d16353045d38e6aab2dd50911/scripts/capture-secret.cjs"
+        },
+        {
+          "label": "genesis-world pyproject",
+          "url": "https://github.com/Genesis-Embodied-AI/genesis-world/blob/7158d862f833d299024c3af48a104d654d197641/pyproject.toml"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b2768d0bc157218baf7f426_6b2767f95ebade4e33581514_massimotest2028-hero.png",
+        "alt": "Title card for the StepSecurity post on the massimotest2028 pull requests",
+        "credit": "StepSecurity"
+      },
+      "publishDate": "2026-12-20T11:27:58.053Z"
+    },
+    {
+      "id": "comfyui-easy-use-simplemath-eval-injection",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "ComfyUI-Easy-Use: a math node formula runs Python from a workflow",
+      "org": "VulnCheck",
+      "date": "2026-12-18",
+      "url": "https://www.vulncheck.com/advisories/comfyui-easy-use-1.3.6-through-1.4.2-code-injection-via-simple-math-node-formula",
+      "summary": "ComfyUI-Easy-Use 1.3.6 through 1.4.2 runs Python from the formula widget of its easy simpleMath and simpleMathDual nodes, VulnCheck reports in CVE-2026-155917. A crafted workflow runs code as the ComfyUI process.",
+      "severity": "high",
+      "tags": [
+        "rce",
+        "plugins",
+        "comfyui",
+        "comfyui-easy-use"
+      ],
+      "affected": [
+        "ComfyUI-Easy-Use",
+        "ComfyUI"
+      ],
+      "cve": "CVE-2026-155917",
+      "cvss": 8.5,
+      "credits": [
+        {
+          "name": "Dilanka Kaushal Hewage"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-155917 is an eval injection in ComfyUI-Easy-Use that turns a shared workflow file into code execution on the ComfyUI host.",
+        "whatHappened": "VulnCheck published CVE-2026-155917 on December 18, 2026 and credits Dilanka Kaushal Hewage, who also goes by r3vpwnx. A day earlier, a user opened issue #1075 on the ComfyUI-Easy-Use repository to report a mining process on a machine running version 1.3.6, pointing at the same node while saying they were not certain of the cause. Maintainer yolain merged a fix that day.",
+        "howItWorks": "The formula widget of the easy simpleMath and easy simpleMathDual nodes passes its value to evaluate_formula(), which hands it to Python eval(). An attacker's formula walks the subclasses of a built-in object until it reaches the os module, then runs commands with the privileges of the ComfyUI process. The fix replaces the dynamic evaluation with an allowlist of numeric operations, comparisons and math functions, and limits formula size and nesting.",
+        "whoIsAffected": "Versions 1.3.6 through 1.4.2 of ComfyUI-Easy-Use are affected, a GPL-3.0 node pack that users clone into ComfyUI's custom_nodes folder. Anyone who opens workflow files made by other people is exposed, and the issue reporter notes that ComfyUI often runs as root inside a container, where a command can also write autostart entries.",
+        "whatToDo": "Update ComfyUI-Easy-Use to a build that contains commit f552f40, merged on December 17, 2026 in pull request #1076. The releases page lists no release after v1.4.2, so installs that follow releases rather than the main branch do not have the fix yet, and until then the safer step is to stop loading workflow files from strangers."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "ComfyUI-Easy-Use 1.3.6 through 1.4.2"
+        },
+        {
+          "label": "Fixed in",
+          "value": "Commit f552f40 on main, no release yet"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-155917, CVSS v4 8.5"
+        },
+        {
+          "label": "Attack type",
+          "value": "Eval injection through a workflow's formula widget"
+        },
+        {
+          "label": "Found by",
+          "value": "Dilanka Kaushal Hewage (r3vpwnx), credited by VulnCheck"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-18 by VulnCheck, after issue #1075 on 2026-12-17"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is ComfyUI itself vulnerable to CVE-2026-155917?",
+          "a": "ComfyUI core is not the affected component. CVE-2026-155917 sits in ComfyUI-Easy-Use, a custom node pack users install into ComfyUI's custom_nodes folder, and specifically in its easy simpleMath and easy simpleMathDual nodes. A ComfyUI install without that node pack is outside this advisory, though code from the pack runs with the privileges of the ComfyUI process when it is present."
+        },
+        {
+          "q": "Which ComfyUI-Easy-Use versions are affected?",
+          "a": "VulnCheck lists ComfyUI-Easy-Use 1.3.6 through 1.4.2 as affected, and the project changelog shows the simpleMath node arrived in v1.3.6. Maintainer yolain merged the fix as commit f552f40 on December 17, 2026, in pull request #1076. The releases page still shows v1.4.2 as the newest release, so a release-based install carries the flaw."
+        },
+        {
+          "q": "How do I check whether a ComfyUI workflow is safe to open?",
+          "a": "Open the workflow JSON in a text editor and look for easy simpleMath or easy simpleMathDual nodes before loading it in ComfyUI. The formula widget value is where injected Python sits, according to VulnCheck. Treat workflows shared by strangers as untrusted code, because loading one is enough to run the formula with ComfyUI's privileges."
+        },
+        {
+          "q": "Was CVE-2026-155917 exploited in the wild?",
+          "a": "No confirmed exploitation is published. The user who opened issue #1075 on December 17, 2026 reported finding a mining process and said field observations pointed at the simpleMath node, while adding that they were not certain of the cause and had used an AI tool to investigate. VulnCheck's advisory does not mention exploitation."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/comfyui-easy-use-1.3.6-through-1.4.2-code-injection-via-simple-math-node-formula"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-rf48-m45r-h2f3"
+        },
+        {
+          "label": "Fix Pull Request",
+          "url": "https://github.com/yolain/ComfyUI-Easy-Use/pull/1076"
+        },
+        {
+          "label": "User Report Issue 1075",
+          "url": "https://github.com/yolain/ComfyUI-Easy-Use/issues/1075"
+        }
+      ],
+      "publishDate": "2026-12-20T11:27:58.053Z"
+    },
+    {
+      "id": "llama-cpp-ggml-rpc-zero-stride-oob",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "llama.cpp: a zero-stride tensor reads and writes RPC server memory",
+      "org": "VulnCheck",
+      "date": "2026-12-18",
+      "url": "https://www.vulncheck.com/advisories/llama-cpp-b12658-through-b13467-out-of-bounds-read-write-via-ggml-rpc-zero-stride-tensor",
+      "summary": "llama.cpp builds b12658 through b13467 let an unauthenticated client read and write ggml-rpc-server memory using a zero-stride quantized tensor, VulnCheck reports in CVE-2026-155920. No fix has merged.",
+      "severity": "medium",
+      "tags": [
+        "rce",
+        "open-weights",
+        "llama-cpp"
+      ],
+      "affected": [
+        "llama.cpp",
+        "ggml-rpc-server"
+      ],
+      "cve": "CVE-2026-155920",
+      "cvss": 9.3,
+      "credits": [
+        {
+          "name": "opopbear"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-155920 lets anyone who can reach llama.cpp's optional RPC server read and write the memory of that server process.",
+        "whatHappened": "VulnCheck published CVE-2026-155920 on December 18, 2026, crediting opopbear and scoring it 9.3. Two pull requests that add the missing checks, #34105 and #35110, were still open on the llama.cpp repository during this sweep, so no build carries the fix. Pull request #35110 says the issue was submitted publicly, as the project's SECURITY.md asks.",
+        "howItWorks": "A client sends a GRAPH_COMPUTE request to ggml-rpc-server holding a Q8_0 tensor whose first stride, nb[0], is zero, feeding a GGML_OP_DUP node. deserialize_tensor() derives the data size from that stride, so the bounds check passes and the later copy runs outside the allocated buffer. The result is an out-of-bounds read and write in the server process, reachable without authentication.",
+        "whoIsAffected": "Builds b12658 through b13467 are affected, and only when the separate ggml-rpc-server binary is running. llama.cpp's own RPC README calls the feature a proof of concept, describes it as fragile and insecure, and tells users never to run it on an open network or in a sensitive environment.",
+        "whatToDo": "Keep ggml-rpc-server off any network an untrusted client can reach, binding it to loopback or a private link between your own machines until the validation patches merge. Operators who expose it for distributed inference should treat anyone who can reach that port as having read and write access to the serving process."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "llama.cpp b12658 through b13467, RPC server only"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No merged fix, pull requests #34105 and #35110 open"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-155920, CVSS v4 9.3"
+        },
+        {
+          "label": "Attack type",
+          "value": "Out-of-bounds read and write from a zero-stride tensor"
+        },
+        {
+          "label": "Found by",
+          "value": "opopbear, credited by VulnCheck"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-18"
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/llama-cpp-b12658-through-b13467-out-of-bounds-read-write-via-ggml-rpc-zero-stride-tensor"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-q78j-7p3f-mfmm"
+        },
+        {
+          "label": "Validation Pull Request",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35110"
+        },
+        {
+          "label": "RPC Server README",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/rpc/README.md"
+        }
+      ],
+      "publishDate": "2026-12-20T11:27:58.053Z"
+    },
     {
       "id": "microsoft-azure-ai-foundry-missing-authorization",
       "categories": [
