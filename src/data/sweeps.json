@@ -26213,6 +26213,81 @@
         "gh-repo-meta.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261221t193757z",
+      "timestamp": "2026-12-21T19:37:57.397Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked vendor and lab posts (Anthropic, OpenAI, Microsoft MSRC, Google), GitHub Security Advisories, research blogs (AIR Security, Embrace The Red, Zenity Labs, Trail of Bits, Wiz, Check Point, ReversingLabs, Socket, JFrog), arXiv via paper-scan (50 papers, 1 with two scanned signals), repo-scan (13 queries, 4 candidates), GitHub trending, Hacker News and Show HN, Hugging Face blog, OWASP GenAI, AISI and talk-scan (29 videos). Added JFrog's live skills.sh infostealer campaign and the Patch-Bench benchmark; AIR's Poisoned Pair is the same flaw as the existing Office Party item, so it went to updates[].",
+      "counts": {
+        "added": 2,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "jfrog-leaderboardcoup-skills-sh",
+          "title": "LeaderboardCoup: 9,100 fake skills topped skills.sh with a stealer",
+          "category": "supply-chain",
+          "severity": "critical",
+          "note": "A live supply-chain campaign: about 9,100 fake skills topped the skills.sh Hot and Trending lists and deliver a Windows infostealer on install, with the catalogs still served when JFrog published."
+        },
+        {
+          "id": "patch-bench-skill-privilege-minimization",
+          "title": "Patch-Bench: skill-using agents finish the task and overreach anyway",
+          "category": "research",
+          "severity": "info",
+          "note": "Two paper signals checked in this run: code released at a repo that loads, and accepted to ICLR 2027. It also measures named harnesses (Codex ACP, Claude Code ACP, OpenHands) and prints per-model numbers."
+        }
+      ],
+      "updated": [
+        {
+          "id": "air-office-party",
+          "title": "Office Party: a planted temp file runs code in Anthropic's Office skills",
+          "note": "Poisoned Pair (2026-12-21) is the same soffice.py shim flaw, so it is a link and an FAQ answer here rather than a new item. It adds that a popular third-party skill which passed three audits already drops files into the shared temp directory, so no malicious skill is needed."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "research.jfrog.com",
+        "air.security/blog",
+        "arxiv.org (paper-scan)",
+        "github.com/teapotliid/patchbench",
+        "teapotliid.github.io/patchbench",
+        "github.com/advisories",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "microsoft.com/msrc/blog",
+        "embracethered.com/blog",
+        "labs.zenity.io",
+        "blog.trailofbits.com",
+        "wiz.io/blog",
+        "research.checkpoint.com",
+        "reversinglabs.com/blog",
+        "socket.dev/blog",
+        "huggingface.co/blog",
+        "genai.owasp.org",
+        "aisi.gov.uk/work",
+        "news.ycombinator.com (front, Show HN)",
+        "github.com/trending",
+        "simonwillison.net",
+        "repo-scan.json",
+        "talk-scan",
+        "skills.sh"
+      ],
+      "windowDays": 7
     }
   ]
 }
