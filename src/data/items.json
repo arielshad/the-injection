@@ -1,7 +1,100 @@
 {
-  "generatedAt": "2026-12-20T23:46:12.104Z",
+  "generatedAt": "2026-12-21T02:45:47.191Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "koeck-gemini-chat-titles-feed",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Gemini: a watch subscription streamed other users' chat titles",
+      "org": "Paul Koeck",
+      "date": "2026-12-19",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "summary": "Gemini leaked other users' chat titles to anyone who registered a watch on Google's Punctual service, Paul Koeck reports. Google rated the flaw critical, fixed it in November 2026 and paid $31,337. No prompts or replies were exposed.",
+      "severity": "low",
+      "tags": [
+        "data-exfiltration",
+        "google",
+        "gemini"
+      ],
+      "affected": [
+        "Google Gemini"
+      ],
+      "credits": [
+        {
+          "name": "Paul Koeck",
+          "url": "https://paul.koeck.dev/about"
+        }
+      ],
+      "explainer": {
+        "tagline": "Gemini's per-user task notifications were marked public, so one subscription request returned other people's chat titles in real time.",
+        "whatHappened": "Paul Koeck, a security researcher in Vienna, found that Google Gemini's task-update feed delivered other users' chat titles and conversation IDs into his own browser session. Koeck reported the flaw through Google's Vulnerability Reward Program and published his write-up on 19 December 2026. Google rated it critical and awarded $31,337.",
+        "howItWorks": "Punctual, the Google service that carries Gemini's per-user task notifications, accepted a watch registration without checking that the subscription belonged to the account asking for it. Koeck writes that the per-user notifications had their owner set to is_public, so Punctual's access check did not protect them. A user ID appeared in the path Punctual used to match events, but in his words it did not make those events private. The feed worked both signed in and signed out.",
+        "whoIsAffected": "Users of the hosted Gemini service at gemini.google.com were exposed, so no version or setting changed the outcome. Each event carried a chat title, a conversation ID and a stable pseudonymous identifier that grouped several chats to one person. Full prompts and Gemini's replies were not included, and Koeck reports he could not retrieve anyone's whole chat history.",
+        "whatToDo": "Gemini users need take no action. Koeck re-ran his original test after Google closed the bug and received no further conversation events, although the watch registration was still accepted."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Google Gemini (gemini.google.com)"
+        },
+        {
+          "label": "Exposed",
+          "value": "Chat titles, conversation IDs, a pseudonymous user identifier"
+        },
+        {
+          "label": "Not exposed",
+          "value": "Prompts and Gemini's replies"
+        },
+        {
+          "label": "Found by",
+          "value": "Paul Koeck"
+        },
+        {
+          "label": "Reported",
+          "value": "7 September 2026"
+        },
+        {
+          "label": "Fixed",
+          "value": "19 November 2026"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed server side, $31,337 awarded"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Were my Gemini prompts exposed?",
+          "a": "Gemini prompts and model replies were not part of the leaked feed, according to Paul Koeck's write-up. The events carried chat titles, conversation IDs and a stable pseudonymous identifier for each user. Koeck states he could not pull up anyone's entire chat history from the feed, so the exposure was limited to the short titles Gemini generates for conversations."
+        },
+        {
+          "q": "Is the Gemini chat title leak fixed?",
+          "a": "Google marked the Gemini chat title flaw fixed on 19 November 2026, and Koeck re-ran his original test on 28 November 2026. The watch registration was still accepted, but no conversation events arrived. Google's Vulnerability Reward Program confirmed an award of $31,337 on 3 December 2026, and Koeck published the write-up on 19 December."
+        },
+        {
+          "q": "Did an attacker need a Google account to read the Gemini feed?",
+          "a": "No Google account was needed. Koeck writes that the live feed worked both signed in and signed out, and that he did not need a target's user ID or a link to their chat. The subscription request on its own was enough, because Gemini's per-user notifications carried an is_public owner that left Punctual's access check inactive."
+        }
+      ],
+      "links": [
+        {
+          "label": "Researcher Write-Up",
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+        },
+        {
+          "label": "Hacker News Thread",
+          "url": "https://news.ycombinator.com/item?id=50980867"
+        }
+      ],
+      "image": {
+        "url": "https://paul.koeck.dev/og/gemini-chat-titles.png",
+        "alt": "Gemini: a watch subscription streamed other users' chat titles",
+        "credit": "Paul Koeck"
+      },
+      "publishDate": "2026-12-21T02:45:47.191Z"
+    },
     {
       "id": "litellm-spend-log-proxy-admin-takeover",
       "categories": [
