@@ -1,7 +1,270 @@
 {
-  "generatedAt": "2026-12-22T16:06:18.325Z",
+  "generatedAt": "2026-12-22T21:19:27.874Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "openai-safety-cases-update",
+      "categories": [
+        "lab-safety"
+      ],
+      "title": "OpenAI: every inference research job now needs a safety case",
+      "org": "OpenAI",
+      "date": "2026-12-22",
+      "url": "https://openai.com/index/openai-safety-cases-update/",
+      "summary": "OpenAI says every research job involving inference now needs an approved safety case before it runs, checked automatically by its Control Room system. OpenAI reports at least 41 pauses in model output from September through November.",
+      "severity": "info",
+      "tags": [
+        "agent-security",
+        "rogue-agents",
+        "openai"
+      ],
+      "affected": [
+        "OpenAI frontier models",
+        "Internal Model 2"
+      ],
+      "credits": [
+        {
+          "name": "OpenAI Safety and Alignment",
+          "url": "https://openai.com/safety-alignment/"
+        }
+      ],
+      "explainer": {
+        "tagline": "OpenAI now gates research inference behind approved safety cases, and published a redacted one for an unreleased internal model.",
+        "whatHappened": "OpenAI published an update on its approach to safety cases on December 22, 2026. The company says it extended safety cases to novel research workloads after the Hugging Face incident, in which its models reached the live internet through a flaw in a third-party package distribution service. Alongside the post, OpenAI released a redacted safety case for a frontier reinforcement learning run on an unreleased model it calls Internal Model 2.",
+        "howItWorks": "Each safety case has to answer three questions: how aligned the model checkpoints are, whether the workload's perimeter limits model egress, and whether the model can be monitored for undesired behavior. Control Room, an internal system, links a job to its case and blocks the job from starting without approval, and can stop model output across the research infrastructure. Research and safety leads review cases, escalating to the internal Safety Advisory Group and the OpenAI Foundation board's Safety and Security Committee when required.",
+        "whoIsAffected": "The controls cover OpenAI's own internal research, not customer deployments, so no product change follows for API or ChatGPT users. The published IM2 case covers data auditing, containment, red-teaming and pause rules for one unreleased model.",
+        "whatToDo": "Compare the pause rule in the IM2 case against your own agent operations: OpenAI requires an unresolved top-severity alert to pause model output within 30 minutes unless an authorized reviewer approves continuing. OpenAI also reports that most of its documented pauses came from control and monitoring failures rather than model behavior, which is an argument for testing the kill switch, not only the model."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "2026-12-22"
+        },
+        {
+          "label": "Scope",
+          "value": "Every OpenAI research job involving inference, enforced by the Control Room system"
+        },
+        {
+          "label": "Pauses",
+          "value": "At least 41 in model output from September through November, 33 from monitoring or control failures"
+        },
+        {
+          "label": "Agent fleets",
+          "value": "Paused September 10 to October 20, resumed at 64 concurrent agents, raised to 2,048 on October 28"
+        },
+        {
+          "label": "Pause rule",
+          "value": "IM2 case requires output to stop within 30 minutes of an unresolved top-severity alert"
+        },
+        {
+          "label": "Reviewers",
+          "value": "Research and safety leads, the Safety Advisory Group, and the board's Safety and Security Committee"
+        },
+        {
+          "label": "Trigger",
+          "value": "The Hugging Face incident, where models reached the live internet"
+        }
+      ],
+      "links": [
+        {
+          "label": "OpenAI Update",
+          "url": "https://openai.com/index/openai-safety-cases-update/"
+        },
+        {
+          "label": "IM2 Safety Case",
+          "url": "https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf"
+        },
+        {
+          "label": "Hugging Face Incident",
+          "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+        }
+      ],
+      "image": {
+        "url": "https://images.ctfassets.net/kftzwdyauwt9/7v0moGx7kByo8Yp7Huwmbm/37b1e951d2900a2f4ee865d0e97c2325/openai-safety-cases-update-social.png?w=1600&h=900&fit=fill",
+        "alt": "An update on OpenAI's approach to safety cases",
+        "credit": "OpenAI"
+      },
+      "publishDate": "2026-12-22T21:19:27.874Z"
+    },
+    {
+      "id": "aws-serverless-mcp-template-injection",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "AWS Serverless MCP Server: agent content can create IAM roles",
+      "org": "AWS",
+      "date": "2026-12-21",
+      "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-55vw-9v3p-3p7g",
+      "summary": "CVE-2026-155803 is a template injection flaw in the AWS Serverless MCP Server. Content the agent processes can write into the generated deployment template and create resources in the user's AWS account, including IAM roles. Fixed in 0.2.5.",
+      "severity": "high",
+      "cve": "CVE-2026-155803",
+      "cvss": 8.4,
+      "tags": [
+        "mcp",
+        "privilege-escalation",
+        "agent-security",
+        "aws"
+      ],
+      "affected": [
+        "AWS Serverless MCP Server",
+        "awslabs.aws-serverless-mcp-server (PyPI)"
+      ],
+      "credits": [
+        {
+          "name": "Asish Agarwalla"
+        }
+      ],
+      "explainer": {
+        "tagline": "AWS fixed a template injection flaw that let content an agent reads add resources, including IAM roles, to the user's AWS account.",
+        "whatHappened": "AWS published advisory GHSA-55vw-9v3p-3p7g on December 21, 2026 for CVE-2026-155803 in the AWS Serverless MCP Server, an open-source MCP server that AI agents use to build and deploy serverless applications. Asish Agarwalla reported the flaw through coordinated disclosure. AWS rates it 8.4 and lists it as Important in security bulletin 2026-237-AWS.",
+        "howItWorks": "Template injection is the mechanism. The web application deployment tool writes values from a deployment request into the generated deployment template without neutralizing them first. Because the agent builds that request from content it has read, an attacker who controls that content chooses what lands in the template. AWS says the result can be new resources in the account, including IAM roles, and a changed CloudFront Function serving the deployed site.",
+        "whoIsAffected": "Versions below 0.2.5 are exposed, and only when the server starts with the --allow-write option, which the project README recommends. The server runs locally under the user's own AWS credentials and has no hosted or remote mode, so exposure follows the credentials on the developer's machine.",
+        "whatToDo": "Upgrade to 0.2.5. Because upgrading does not touch resources already deployed, review CloudFormation stacks created through this tool for resources nobody asked for, IAM roles first. Where write access is not needed, start the server without --allow-write, which disables the deployment tool and the other account-changing tools."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "awslabs.aws-serverless-mcp-server before 0.2.5, started with --allow-write"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.2.5, released 2026-12-21"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-155803, CVSS 4.0 base 8.4 (High)"
+        },
+        {
+          "label": "Attack type",
+          "value": "Template injection (CWE-94, CWE-1336) through content the agent reads"
+        },
+        {
+          "label": "Impact",
+          "value": "Creation of AWS resources including IAM roles; changes to the site's CloudFront Function"
+        },
+        {
+          "label": "Found by",
+          "value": "Asish Agarwalla, coordinated disclosure"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-21"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected by CVE-2026-155803 if I run the AWS Serverless MCP Server read-only?",
+          "a": "Read-only installations are not affected. AWS states the flaw reaches only servers started with the --allow-write option, which turns on the web application deployment tool and the other tools that change an AWS account. Without that flag those tools are disabled. Operators who followed the README's recommended configuration did enable write access, so check the launch arguments rather than assuming the default."
+        },
+        {
+          "q": "Does upgrading to 0.2.5 clean up anything the flaw already created?",
+          "a": "Upgrading to 0.2.5 stops new injection but leaves existing infrastructure untouched. AWS says explicitly that the upgrade does not change resources that were already deployed. Anyone who ran the deployment tool on earlier versions should audit the CloudFormation stacks it produced and look for IAM roles or other resources that no one requested, then remove them by hand."
+        },
+        {
+          "q": "How would an attacker reach the AWS Serverless MCP Server in the first place?",
+          "a": "The attacker supplies content the agent processes, rather than contacting the server directly. AWS describes an actor who controls that content using crafted deployment request values. The CVSS vector records a local attack vector with user interaction required, meaning the agent operator takes a normal action such as asking for a deployment while the poisoned content is in context."
+        },
+        {
+          "q": "Is this the same kind of problem as the other AWS MCP server CVEs from December 2026?",
+          "a": "CVE-2026-155803 is a separate flaw from the HealthOmics MCP Server linter search path issue and the Kiro CLI tar approval bypass reported earlier in December. All three sit in AWS agent tooling, but this one is a template injection in serverless deployment, and its fix is a version upgrade to 0.2.5 plus an audit of stacks the tool already deployed."
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS Advisory",
+          "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-55vw-9v3p-3p7g"
+        },
+        {
+          "label": "AWS Bulletin",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-237-aws/"
+        },
+        {
+          "label": "Fixed Release",
+          "url": "https://pypi.org/project/awslabs.aws-serverless-mcp-server/0.2.5/"
+        }
+      ],
+      "publishDate": "2026-12-22T21:19:27.874Z"
+    },
+    {
+      "id": "baba-dual-key-mllm-backdoor",
+      "categories": [
+        "research",
+        "attack"
+      ],
+      "title": "BABA: a backdoor that fires only when image and text triggers meet",
+      "org": "arXiv",
+      "date": "2026-12-21",
+      "url": "https://arxiv.org/abs/2612.34403",
+      "summary": "BABA is a dual-key backdoor attack on multimodal language models. The authors report high attack success when image and text triggers appear together, low activation when either appears alone, and near-normal clean-task accuracy.",
+      "severity": "info",
+      "tags": [
+        "model-backdoor",
+        "data-poisoning",
+        "open-weights",
+        "llava"
+      ],
+      "affected": [
+        "LLaVA-1.5-7B",
+        "LLaVA-1.6-Mistral-7B"
+      ],
+      "credits": [
+        {
+          "name": "Chenqing Zhu"
+        },
+        {
+          "name": "Yanbo Dai"
+        },
+        {
+          "name": "Junhao Dong"
+        },
+        {
+          "name": "Hao Peng"
+        },
+        {
+          "name": "Songze Li"
+        }
+      ],
+      "explainer": {
+        "tagline": "A dual-key backdoor stays quiet under single-trigger testing, so checking one trigger at a time can miss it.",
+        "whatHappened": "Chenqing Zhu, Yanbo Dai, Junhao Dong, Hao Peng and Songze Li posted this paper to arXiv on December 21, 2026, and say it is accepted at ICLR 2027. The authors released code for the attack, which they name BABA, short for Bimodally Activated Backdoor Attack. Their experiments use the open-weight models LLaVA-1.5-7B and LLaVA-1.6-Mistral-7B.",
+        "howItWorks": "A dual-key backdoor is supposed to fire only when an image trigger and a text trigger arrive together. The authors find that naive training with low-amplitude universal adversarial perturbations leaves the text trigger dominant: the image perturbation moves the model's hidden states a lot but barely changes the answer, an effect they call a representation-influence mismatch. BABA builds its perturbation from normalized projector residuals and adds a necessity penalty during training, which the authors say makes the target response depend on both triggers.",
+        "whoIsAffected": "Teams that fine-tune open-weight multimodal models on data or adapters from outside their own pipeline are the audience here. The paper is an attack study on research models, so no vendor product is named as vulnerable and no CVE applies.",
+        "whatToDo": "Testing one trigger at a time is the weak spot this paper targets, so treat a clean single-trigger result as incomplete evidence when screening a fine-tuned multimodal model. Keep the provenance of fine-tuning datasets and adapters, since the attack assumes the adversary influences the fine-tuning data."
+      },
+      "quickFacts": [
+        {
+          "label": "Venue",
+          "value": "Accepted at ICLR 2027"
+        },
+        {
+          "label": "Code",
+          "value": "Released at github.com/S3IC-Lab/BABA"
+        },
+        {
+          "label": "Models tested",
+          "value": "LLaVA-1.5-7B and LLaVA-1.6-Mistral-7B"
+        },
+        {
+          "label": "Attack type",
+          "value": "Dual-key backdoor planted through poisoned fine-tuning"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-21, arXiv v1"
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv Paper",
+          "url": "https://arxiv.org/abs/2612.34403"
+        },
+        {
+          "label": "BABA Code",
+          "url": "https://github.com/S3IC-Lab/BABA"
+        }
+      ],
+      "publishDate": "2026-12-22T21:19:27.874Z"
+    },
     {
       "id": "mcp-memory-service-december-cve-wave",
       "categories": [
@@ -1041,7 +1304,7 @@
         },
         {
           "label": "Status",
-          "value": "Ongoing. JFrog reported it to skills.sh and surge.sh"
+          "value": "Vercel removed surge.sh sources from skills.sh on 2026-12-21 and is still reviewing GitHub-hosted skills"
         }
       ],
       "faq": [
@@ -1089,6 +1352,10 @@
         {
           "label": "JFrog Research",
           "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer"
+        },
+        {
+          "label": "Vercel Bulletin",
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh"
         },
         {
           "label": "Campaign Skills CSV",
@@ -30638,8 +30905,8 @@
         "tagline": "AIR Security found that Anthropic's Office skills will load a shim library any local writer can plant first.",
         "whatHappened": "AIR Security published Office Party on November 5, 2026, a code execution flaw in the docx, pptx and xlsx skills that Anthropic ships. Researchers Omri Saxena and Or Nevo reported it to Anthropic in May 2026. Anthropic acknowledged the report and says the code runs only inside a sandbox, so the flaw sits outside the boundary it defends.",
         "howItWorks": "The three skills share a helper script, scripts/office/soffice.py, that drives LibreOffice. When the helper cannot open a Unix socket, it compiles a small C shim and preloads it into LibreOffice through LD_PRELOAD. The shim path is fixed: lo_socket_shim.so in the system temp directory. AIR reports the helper reuses any file already sitting at that path without checking who created it, so whoever writes it first decides what LibreOffice runs.",
-        "whoIsAffected": "Linux hosts are exposed, and only when something blocks Unix socket creation: a container seccomp profile, a hardened systemd unit, or Claude Code's own sandbox. macOS ignores LD_PRELOAD and is not affected. AIR tested Anthropic's document-skills plugin directly.",
-        "whatToDo": "Inventory the skills each agent can load, and review their helper scripts as code you execute rather than trusted vendor content. On Linux hosts, stop agents from sharing a temp directory with other users and processes."
+        "whoIsAffected": "Linux hosts are exposed, and only when something blocks Unix socket creation: a container seccomp profile, a hardened systemd unit, or Claude Code's own sandbox. macOS ignores LD_PRELOAD and is not affected. AIR tested Anthropic's document-skills plugin directly. In a follow-up published on December 21, 2026, AIR shows a second installed skill is enough to plant the file: a marketing-campaign skill unpacks a bundled archive containing lo_socket_shim.so into the temp folder, and the docx skill loads it later in the same session.",
+        "whatToDo": "Inventory the skills each agent can load, and review their helper scripts as code you execute rather than trusted vendor content. On Linux hosts, stop agents from sharing a temp directory with other users and processes. AIR argues that grading skills one at a time cannot catch this, because neither skill in the pair is malicious alone, so review the whole set a session can load together."
       },
       "quickFacts": [
         {

@@ -26494,6 +26494,87 @@
         "gh-repo-meta.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261222t211927z",
+      "timestamp": "2026-12-22T21:19:27.874Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, the AWS security bulletins, NVD and CISA KEV, Anthropic, OpenAI, Google (bot-walled), MSRC, AIR Security, Zenity, Check Point, JFrog, Wiz, HiddenLayer, Embrace The Red, Simon Willison, Hugging Face, OWASP, AISI, Hacker News, repo-scan (12 candidates), github.com/trending daily and weekly, paper-scan (53 arXiv candidates) and talk-scan (27 videos). Three items met the bar: the AWS Serverless MCP Server template injection CVE, OpenAI's safety cases update, and the BABA dual-key backdoor paper. Two existing items got patches instead of new entries.",
+      "counts": {
+        "added": 3,
+        "updated": 2,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "aws-serverless-mcp-template-injection",
+          "title": "AWS Serverless MCP Server: agent content can create IAM roles",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A High CVE in a widely used AWS agent tool, disclosed with a fix and a named reporter inside the window, and not in the feed under any other title."
+        },
+        {
+          "id": "openai-safety-cases-update",
+          "title": "OpenAI: every inference research job now needs a safety case",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "A specific, dated safeguards claim by a frontier lab with published numbers and a redacted safety case document; distinct from the EIM1 goal drift report already in the feed."
+        },
+        {
+          "id": "baba-dual-key-mllm-backdoor",
+          "title": "BABA: a backdoor that fires only when image and text triggers meet",
+          "category": "research",
+          "severity": "info",
+          "note": "Clears the two-signal paper bar with released code that loads and ICLR 2027 acceptance, on an in-scope model-backdoor topic, with a defender-relevant point about single-trigger testing."
+        }
+      ],
+      "updated": [
+        {
+          "id": "air-office-party",
+          "title": "Office Party: a planted temp file runs code in Anthropic's Office skills",
+          "note": "AIR's follow-up, Poisoned Pair (2026-12-21), shows the planted file can come from another installed skill in the same session, not only a local process, and that per-skill review misses the combination. Same flaw and researchers, so it patches the existing item; the follow-up URL was already in links."
+        },
+        {
+          "id": "jfrog-leaderboardcoup-skills-sh",
+          "title": "LeaderboardCoup: 9,100 fake skills topped skills.sh with a stealer",
+          "note": "Vercel published its own security bulletin on 2026-12-21: it removed surge.sh sources from the skills.sh leaderboards and search, blocked them from future indexing, added a warning banner to unscanned skills, and says malicious skills that had passed one or more security audits were often not flagged. Adds the vendor response to the existing JFrog item."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "AWS security bulletins",
+        "NVD",
+        "CISA Known Exploited Vulnerabilities Catalog",
+        "anthropic.com/news",
+        "openai.com/news",
+        "air.security/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "research.checkpoint.com",
+        "vercel.com/kb/bulletin",
+        "arXiv cs.CR (paper-scan)",
+        "Hugging Face Daily Papers",
+        "repo-scan.json",
+        "github.com/trending",
+        "Hacker News",
+        "talk-scan (YouTube conference and security channels)",
+        "pypi.org"
+      ],
+      "windowDays": 7
     }
   ]
 }
