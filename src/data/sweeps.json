@@ -26420,6 +26420,80 @@
         "OWASP GenAI Security Project"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261222t160618z",
+      "timestamp": "2026-12-22T16:06:18.325Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (19 new mcp-memory-service CVEs on 22 December), VulnCheck, NVD, the project's own advisories, JFrog, Socket, AIR, Zenity Labs, Unit 42, Embrace The Red, Simon Willison, Hugging Face, OpenAI's Deployment Safety Hub, anthropic.com/news, CISA KEV, the Hacker News front page, github.com/trending, paper-scan (59 arXiv candidates, 2 with two signals), talk-scan (27 videos) and repo-scan (13 queries, 5 candidates). Added three items: the mcp-memory-service CVE wave, the pymilvus supply chain compromise, and OpenAI's GPT-Ada system card addendum.",
+      "counts": {
+        "added": 3,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "mcp-memory-service-december-cve-wave",
+          "title": "mcp-memory-service: 19 CVEs in one day, eight of them critical",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Nineteen CVE ids published inside the window against a widely deployed MCP memory server, eight critical, including unauthenticated access to both network transports and a documented default API key."
+        },
+        {
+          "id": "jfrog-pymilvus-pypi-hijack",
+          "title": "pymilvus: the official Milvus SDK shipped a credential stealer",
+          "category": "supply-chain",
+          "severity": "high",
+          "note": "An official AI infrastructure package with about 3.3 million monthly downloads was published from its own CI with a stealer that targeted coding agent credentials."
+        },
+        {
+          "id": "openai-gpt-ada-addendum",
+          "title": "GPT-Ada: a Critical cyber model for vetted enterprises only",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "A frontier model that OpenAI rates Critical for cybersecurity under its Preparedness Framework, published inside the window with measured cyber and injection figures and an invitation-only access decision."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD",
+        "VulnCheck advisories",
+        "research.jfrog.com",
+        "socket.dev/blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "unit42.paloaltonetworks.com",
+        "embracethered.com",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "deploymentsafety.openai.com",
+        "openai.com/news/safety-and-alignment",
+        "anthropic.com/news",
+        "CISA Known Exploited Vulnerabilities catalog",
+        "Hacker News front page",
+        "github.com/trending",
+        "PyPI",
+        "arXiv cs.CR via paper-scan",
+        "Hugging Face Daily Papers via paper-scan",
+        "repo-scan.json",
+        "talk-scan",
+        "gh-repo-meta.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }

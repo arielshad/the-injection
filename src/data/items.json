@@ -1,7 +1,361 @@
 {
-  "generatedAt": "2026-12-22T08:17:05.024Z",
+  "generatedAt": "2026-12-22T16:06:18.325Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "mcp-memory-service-december-cve-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "mcp-memory-service: 19 CVEs in one day, eight of them critical",
+      "org": "VulnCheck",
+      "date": "2026-12-22",
+      "url": "https://github.com/advisories/GHSA-wxpr-78p2-6g64",
+      "summary": "VulnCheck published 19 CVE ids for mcp-memory-service on 22 December, eight of them critical, covering unauthenticated access to its HTTP and SSE transports and stored XSS in its dashboard. All are fixed in earlier releases.",
+      "severity": "high",
+      "cve": "CVE-2026-157276",
+      "cvss": 9.3,
+      "tags": [
+        "mcp",
+        "agent-memory",
+        "agent-security",
+        "mcp-memory-service",
+        "vulncheck"
+      ],
+      "affected": [
+        "mcp-memory-service",
+        "mcp-memory-service (PyPI)"
+      ],
+      "credits": [
+        {
+          "name": "Lukasz Mikula"
+        },
+        {
+          "name": "Sergio Rodriguez Jove"
+        },
+        {
+          "name": "alivirgo"
+        },
+        {
+          "name": "de3erve"
+        },
+        {
+          "name": "Taewoong1378"
+        },
+        {
+          "name": "NotAFlightRisk"
+        },
+        {
+          "name": "Henry Krupp",
+          "org": "VulnCheck"
+        }
+      ],
+      "explainer": {
+        "tagline": "mcp-memory-service carries 19 new CVE ids, eight of them critical, for flaws its maintainer had already disclosed and fixed.",
+        "whatHappened": "VulnCheck, acting as a CVE Numbering Authority, published 19 CVE ids for mcp-memory-service on 22 December 2026, and GitHub's Advisory Database listed all of them the same day. The ids run from CVE-2026-157275 to CVE-2026-157293 and are broken down in the table below. Each one maps to a security advisory that the project's maintainer, doobidoo, had already published and fixed in an earlier release, so none of the flaws is a new December discovery.",
+        "howItWorks": "Three of the critical ids are missing authentication on the service's own transports: CVE-2026-157276 covers the SSE transport, whose /sse and /messages/ endpoints ran with no API key or OAuth check, and CVE-2026-157279 is the same gap in the streamable HTTP entry point, both reachable once the server is bound to a non-loopback address. CVE-2026-157278 covers a shipped Docker compose file that set MCP_API_KEY to a value the project's own README documents, and CVE-2026-157275 covers an OAuth client credentials grant that issued read-write tokens without checking the client's grant type. The rest of the critical ids are stored cross-site scripting in the web dashboard, where unescaped memory tags and document page labels run script that can read API keys and OAuth tokens out of localStorage. Every path ends in the same place: read, plant or delete the memories an agent will later treat as its own.",
+        "whoIsAffected": "Affected ranges differ by id, so a single version number does not settle it: CVE-2026-157276 covers everything before 11.11.0, CVE-2026-157278 covers 5.0.4 up to 13.0.0, and CVE-2026-157283 covers everything before 13.6.0. The network-reachable flaws need the server bound off loopback through MCP_SSE_HOST or MCP_HTTP_HOST, so a dashboard or Docker HTTP deployment carries more of this batch than a local stdio server does. Teams that pinned the package months ago are the ones whose dependency scanners will start reporting these ids.",
+        "whatToDo": "Upgrade mcp-memory-service to 13.6.0 or later, which sits above every fixed version in the batch, and note that 14.0.0 shipped on 22 December. Replace any MCP_API_KEY copied from the project's docker-compose.http.yml, and rotate it if that HTTP API was reachable from an untrusted network. On an instance that was exposed, review stored memories before an agent reads them again."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "mcp-memory-service on PyPI; the affected range differs per CVE"
+        },
+        {
+          "label": "Fixed in",
+          "value": "11.8.2 through 13.6.0 depending on the flaw; 14.0.0 is current"
+        },
+        {
+          "label": "CVEs",
+          "value": "19 published 22 December 2026: 8 critical, 6 high, 5 moderate"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-157276, CVSS 9.3, unauthenticated access to the SSE transport"
+        },
+        {
+          "label": "Assigned by",
+          "value": "VulnCheck, as CVE Numbering Authority"
+        },
+        {
+          "label": "Found by",
+          "value": "Reporters credited per advisory, including Lukasz Mikula, Sergio Rodriguez Jove, alivirgo and de3erve"
+        },
+        {
+          "label": "Status",
+          "value": "All 19 fixed in releases published before the ids were issued"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is mcp-memory-service 14.0.0 affected by the December 2026 CVEs?",
+          "a": "mcp-memory-service 14.0.0, released on 22 December 2026, sits above every fixed version named in the 19 CVE records. The highest fixed version in the batch is 13.6.0, from 19 December. Operators on 14.0.0 need no code change, but should still check that MCP_API_KEY is not the placeholder value from the project's Docker compose file."
+        },
+        {
+          "q": "Why did mcp-memory-service get 19 CVEs at once in December 2026?",
+          "a": "VulnCheck assigned the ids as a CVE Numbering Authority, covering advisories the maintainer doobidoo had already published and fixed in earlier releases. The flaws are not new December discoveries. What changed is that each now has a CVE id, so dependency scanners, SBOM tools and alerting can match them against installed versions for the first time."
+        },
+        {
+          "q": "Which mcp-memory-service deployments are exposed to CVE-2026-157276?",
+          "a": "CVE-2026-157276 reaches mcp-memory-service installs before 11.11.0 that start the SSE transport with MCP_SSE_HOST bound to a non-loopback address. The advisory states that unauthenticated callers on the network could then invoke every MCP tool, including memory_harvest and memory_ingest, read, store and delete memories, and read files from the host. Version 11.11.0 adds the missing check."
+        }
+      ],
+      "links": [
+        {
+          "label": "CVE-2026-157276",
+          "url": "https://github.com/advisories/GHSA-wxpr-78p2-6g64"
+        },
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/mcp-memory-service-before-11.11.0-missing-authentication-via-sse-transport-sse-and-messages"
+        },
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-2hh8-qjxc-43x3"
+        },
+        {
+          "label": "CVE-2026-157278",
+          "url": "https://github.com/advisories/GHSA-29r9-8x32-m4mc"
+        },
+        {
+          "label": "Project Releases",
+          "url": "https://github.com/doobidoo/mcp-memory-service/releases"
+        }
+      ],
+      "publishDate": "2026-12-22T16:06:18.325Z"
+    },
+    {
+      "id": "jfrog-pymilvus-pypi-hijack",
+      "categories": [
+        "supply-chain"
+      ],
+      "title": "pymilvus: the official Milvus SDK shipped a credential stealer",
+      "org": "JFrog",
+      "date": "2026-12-22",
+      "url": "https://research.jfrog.com/post/pymilvus-pypi-compromise/",
+      "summary": "pymilvus 3.0.6, the official Milvus Python SDK with about 3.3 million monthly downloads, reached PyPI carrying a credential stealer that read cloud keys and the config files of Claude Code, Codex, Gemini CLI and OpenCode.",
+      "severity": "high",
+      "tags": [
+        "malicious-package",
+        "credential-theft",
+        "coding-agents",
+        "pymilvus",
+        "pypi",
+        "milvus"
+      ],
+      "affected": [
+        "pymilvus (PyPI)",
+        "Milvus",
+        "Claude Code",
+        "OpenAI Codex",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "credits": [
+        {
+          "name": "Guy Korolevski",
+          "org": "JFrog Security Research"
+        },
+        {
+          "name": "Socket Threat Research Team",
+          "org": "Socket"
+        }
+      ],
+      "explainer": {
+        "tagline": "pymilvus 3.0.6 was built and published by Milvus's own release workflow after its CI bot account pushed a stealer straight to master.",
+        "whatHappened": "JFrog Security Research reported on 22 December 2026 that pymilvus 3.0.6, the official Python SDK for the Milvus vector database, reached PyPI with an import-time credential stealer inside it. The payload was committed to the milvus-io/pymilvus repository by the project's own CI bot account, sre-ci-robot, with no pull request, under the commit message fix: module initialization update, and was then built and published by the project's release workflow. Socket's Threat Research Team says the release landed on PyPI at 07:24 UTC and its scanner flagged the package about three and a half minutes later.",
+        "howItWorks": "Only pymilvus/__init__.py changed, gaining a block above the original copyright header that starts a daemon thread at import time and then deletes its own helper functions so the module looks ordinary afterwards. The thread reads the process environment and /proc/1/environ, which in containers often carries deployment secrets, then walks shell profiles and history, AWS, Azure, Kubernetes, Vault, Git and GitLab credentials, and the configuration files of AI coding tools, reading single files up to 512 KB and directories two levels deep. Collected data was gzipped into JSON and sent by plain HTTP POST to a hardcoded address on port 8080. JFrog reports that the routine crashes before that request is ever made, because a directory list mixes pairs with a plain string and unpacking it raises a ValueError that escapes the send function.",
+        "whoIsAffected": "Version 3.0.6 on PyPI is the only release Socket classifies as malicious, alongside 3.1.0rc122 on TestPyPI, which JFrog says SafeDep reported. Both are gone from the registries, but copies survive in lockfiles, CI caches, container images and internal mirrors, and a plain pip install during the window pulled the bad build. Hosts and CI runners that imported it had credential files read from the first directories in the list, including the AWS and Claude configuration directories, before the crash.",
+        "whatToDo": "Check the installed version with pip show pymilvus, which does not import the package, and pin pymilvus 3.0.5, the last clean release. Search lockfiles, container images, CI caches and internal mirrors for 3.0.6 and 3.1.0rc122, purge them and rebuild. JFrog advises blocking 131.162.125[.]176, searching network logs for port 8080 connections, and rotating cloud, Git, Vault, Kubernetes and AI tool credentials from a clean machine for any host that imported the release."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "pymilvus 3.0.6 on PyPI, and 3.1.0rc122 on TestPyPI"
+        },
+        {
+          "label": "Fixed in",
+          "value": "Pin 3.0.5, published 15 December 2026; 3.0.6 is removed from PyPI"
+        },
+        {
+          "label": "Reach",
+          "value": "About 3.3 million downloads a month, over 800,000 a week"
+        },
+        {
+          "label": "How",
+          "value": "Pushed to master by the CI bot sre-ci-robot, then released by CI"
+        },
+        {
+          "label": "Exfiltration",
+          "value": "Gzipped JSON over plain HTTP to 131.162.125[.]176:8080/collect"
+        },
+        {
+          "label": "Status",
+          "value": "Payload failed. A ValueError stops it before the upload"
+        },
+        {
+          "label": "Found by",
+          "value": "Guy Korolevski, JFrog Security Research"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is pymilvus 3.0.5 safe to install after the December 2026 compromise?",
+          "a": "pymilvus 3.0.5, published on 15 December 2026, is the release both JFrog and Socket name as the last clean one, and PyPI now lists it as current. Socket states the payload is absent from 3.0.5. Pinning that version is the step JFrog recommends, together with purging 3.0.6 from lockfiles, caches, images and internal mirrors."
+        },
+        {
+          "q": "Did the pymilvus 3.0.6 stealer actually send any credentials?",
+          "a": "No successful theft has been confirmed. JFrog and Socket both found that the collection routine raises a ValueError on a malformed directory list, so the HTTP POST never runs. JFrog reports the files from the first seven directories, including the AWS and Claude configuration directories, were still read and then discarded, and calls the crash luck rather than a safeguard."
+        },
+        {
+          "q": "Which AI coding tools did the pymilvus stealer target?",
+          "a": "The stealer in pymilvus 3.0.6 read configuration and authentication files for Claude Code, Codex, Gemini CLI, OpenCode and OpenClaw, which hold API keys and OAuth tokens. JFrog calls this a notable inclusion and argues that AI coding assistant credentials are now a standard part of developer stealer target lists, alongside AWS, Azure, Kubernetes, Vault, Git and GitLab secrets."
+        },
+        {
+          "q": "How did an attacker publish an official pymilvus release?",
+          "a": "Control of one CI bot account was enough. JFrog reports that sre-ci-robot pushed the payload directly to master with no pull request, and the project's own release workflow then built and published v3.0.6 to PyPI. No typosquatted name and no stolen PyPI token were needed, and the GitHub code was reverted about a minute later while the package kept serving installs."
+        }
+      ],
+      "links": [
+        {
+          "label": "JFrog Research",
+          "url": "https://research.jfrog.com/post/pymilvus-pypi-compromise/"
+        },
+        {
+          "label": "Socket Analysis",
+          "url": "https://socket.dev/blog/pymilvus-compromise"
+        },
+        {
+          "label": "pymilvus on PyPI",
+          "url": "https://pypi.org/project/pymilvus/"
+        },
+        {
+          "label": "Malicious Commit",
+          "url": "https://github.com/milvus-io/pymilvus/commit/89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.sanity.io/images/cgdhsj6q/production/fa1cd598830410157fa3b94aff31f416623b4ca9-2034x1144.png?w=1000&q=95&fit=max&auto=format",
+        "alt": "PyMilvus Supply Chain Attack Targets Cloud and AI Developer Credentials",
+        "credit": "Socket"
+      },
+      "publishDate": "2026-12-22T16:06:18.325Z"
+    },
+    {
+      "id": "openai-gpt-ada-addendum",
+      "categories": [
+        "lab-safety",
+        "benchmark"
+      ],
+      "title": "GPT-Ada: a Critical cyber model for vetted enterprises only",
+      "org": "OpenAI",
+      "date": "2026-12-21",
+      "url": "https://deploymentsafety.openai.com/gpt-ada",
+      "summary": "GPT-Ada meets OpenAI's Critical cybersecurity threshold and reached arbitrary code execution in the Chrome renderer in 95 percent of attempts. OpenAI is shipping it as an invitation-only preview for a small group of vetted enterprises.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "evals",
+        "prompt-injection",
+        "jailbreak",
+        "openai",
+        "gpt-ada"
+      ],
+      "affected": [
+        "GPT-Ada",
+        "GPT-6.3 Astra"
+      ],
+      "credits": [
+        {
+          "name": "OpenAI Deployment Safety",
+          "org": "OpenAI",
+          "url": "https://deploymentsafety.openai.com/"
+        }
+      ],
+      "explainer": {
+        "tagline": "GPT-Ada meets OpenAI's Critical cybersecurity threshold, and OpenAI is limiting it to an invitation-only preview.",
+        "whatHappened": "OpenAI published an addendum to the GPT-6.3 Astra system card on 21 December 2026 covering GPT-Ada, a model that takes text, images and audio and returns text. Under OpenAI's Preparedness Framework the model meets the Critical threshold for cybersecurity and the High threshold for biological and chemical capability and for AI self-improvement. OpenAI and its cloud partners are offering it as a limited, invitation-only preview, with eligibility checks, geographic requirements and preview terms that OpenAI says go beyond its usage policies.",
+        "howItWorks": "Cyber capability is scored on exploitation ranges and vulnerability-discovery sets, not on one headline number. OpenAI reports 91.44 percent pass@1 on SEC-Bench Pro vulnerability reproduction, full mean capability credit on ExploitBench V8, arbitrary code execution in the Chrome renderer in 95.0 percent of attempts on an internal ExploitBench port, and 59.1 percent of Sandbox Bench targets solved. On Irregular's FrontierCyber the model solved 71 percent of Easy, 42 percent of Medium and 35 percent of Hard challenges, and none of the 18 Elite ones.",
+        "whoIsAffected": "Enterprises accepted into the preview get a model OpenAI itself rates Critical for cybersecurity, so the access terms, rather than the model's refusals, carry most of the control. OpenAI's figures show GPT-Ada withholds unsafe assistance less often than GPT-6.3 Astra on static jailbreak prompts in all five tested categories, including 96.5 percent against 99.2 percent in the cybersecurity category. The two models are level on the hardest multiturn jailbreak evaluation, at 88.2 and 88.4 percent.",
+        "whatToDo": "Read the prompt-injection gains as results on OpenAI's own benchmarks rather than a reason to loosen anything: keep tool allowlists, egress limits and human approval in place for any agent built on the model. Teams joining the preview should review the extra preview terms, which OpenAI states go beyond its usage policies."
+      },
+      "quickFacts": [
+        {
+          "label": "Model",
+          "value": "GPT-Ada, an addendum to the GPT-6.3 Astra system card"
+        },
+        {
+          "label": "Cyber threshold",
+          "value": "Critical, under OpenAI's Preparedness Framework"
+        },
+        {
+          "label": "Access",
+          "value": "Invitation-only preview for a small group of vetted enterprises"
+        },
+        {
+          "label": "Chrome renderer",
+          "value": "Arbitrary code execution in 95.0 percent of attempts, pass@1"
+        },
+        {
+          "label": "Vulnerability discovery",
+          "value": "89.4 percent pass@1 on the UK AISI set, 95% CI 85.3 to 93.5"
+        },
+        {
+          "label": "Injection, held-out set",
+          "value": "Resisted 99.87 percent of attacks, against 99.66 for GPT-6.3 Astra"
+        },
+        {
+          "label": "Published",
+          "value": "21 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I use GPT-Ada through the OpenAI API today?",
+          "a": "GPT-Ada is not generally available. OpenAI and its cloud partners offer the model as a limited, invitation-only preview for a small group of vetted enterprises, and participants must pass eligibility checks, meet geographic requirements and accept preview terms that OpenAI says go beyond its usage policies. OpenAI gives no date for wider access in the addendum."
+        },
+        {
+          "q": "Is GPT-Ada better than GPT-6.3 Astra at resisting prompt injection?",
+          "a": "OpenAI reports yes on both of its injection evaluations and calls GPT-Ada its most robust model so far. On a held-out benchmark adapted from Gray Swan challenges the model resisted 99.87 percent of individual attacks against 99.66 for GPT-6.3 Astra. In model-generated environments it resisted all five attacks in 79.96 percent of cases, against 59.03 percent for Astra."
+        },
+        {
+          "q": "What red-teaming did OpenAI run on GPT-Ada before release?",
+          "a": "OpenAI ran two automated cybersecurity campaigns, from 22 to 24 November and from 2 to 7 December 2026, using a custom Codex harness and GPT-Red models as attackers with white-box access and an estimated 2.4 million A100-equivalent GPU-hours. SecureBio tested the bio safeguards, and four private organisations tested from 1 to 8 December with grey-box API access."
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Prompt injection resisted, all five attacks",
+          "unit": "%",
+          "max": 100,
+          "note": "Generated environments. Higher is better for defenders",
+          "results": [
+            {
+              "name": "GPT-Ada",
+              "score": 79.96,
+              "highlight": true
+            },
+            {
+              "name": "GPT-6.3 Astra",
+              "score": 59.03
+            }
+          ],
+          "source": "https://deploymentsafety.openai.com/gpt-ada"
+        }
+      ],
+      "links": [
+        {
+          "label": "GPT-Ada Addendum",
+          "url": "https://deploymentsafety.openai.com/gpt-ada"
+        },
+        {
+          "label": "GPT-6.3 Astra Card",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        }
+      ],
+      "publishDate": "2026-12-22T16:06:18.325Z"
+    },
     {
       "id": "vulncheck-mcp-server-cve-trio",
       "categories": [
