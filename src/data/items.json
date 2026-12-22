@@ -1,7 +1,297 @@
 {
-  "generatedAt": "2026-12-21T19:37:57.397Z",
+  "generatedAt": "2026-12-22T02:00:57.648Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "openai-gpt-6-2-cyber",
+      "categories": [
+        "lab-safety",
+        "benchmark"
+      ],
+      "title": "GPT-6.2 Cyber: 82.7% code execution on ExploitBench Plus",
+      "org": "OpenAI",
+      "date": "2026-12-21",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "summary": "GPT-6.2 Cyber is OpenAI's new exploit-finding model, classified Critical in Cybersecurity and released only to vetted Daybreak Red customers. OpenAI reports it reached arbitrary code execution in 82.7% of ExploitBench Plus cases.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "evals",
+        "ai-enabled-offense",
+        "openai",
+        "gpt-6-2-cyber",
+        "daybreak"
+      ],
+      "affected": [
+        "GPT-6.2 Cyber"
+      ],
+      "credits": [
+        {
+          "name": "OpenAI"
+        }
+      ],
+      "explainer": {
+        "tagline": "OpenAI released GPT-6.2 Cyber, a model it classifies as Critical in Cybersecurity, to vetted Daybreak Red customers only.",
+        "whatHappened": "OpenAI announced GPT-6.2 Cyber on December 21, 2026, together with wider cyber access across its Daybreak program. The model is built to find exploits, patch the bugs it finds, and test whether those patches hold. Its system card classifies it as Critical in Cybersecurity under OpenAI's Preparedness Framework, and High but not Critical in biological and chemical capabilities.",
+        "howItWorks": "Analysis runs on compiled binaries and firmware without source code, and GPT-6.2 Cyber can test a fix in an emulator or on the device itself. OpenAI reports the model completed every RemoteExploitBench task at maximum reasoning effort, while GPT-6.3 Astra completed none and is expected to refuse such requests. On ExploitGym its success rate fell 2.9 points when ASLR and stack canaries were turned on, against a 13.7-point drop for GPT-6 Cyber.",
+        "whoIsAffected": "Access is limited to select Daybreak Red customers, including through Amazon Bedrock, so most organizations cannot run the model themselves. What reaches everyone else is the output: OpenAI says internal testing found router firmware flaws exploitable over Wi-Fi, enterprise firewall bugs that give root without credentials, a six-vulnerability chain on a network appliance, and mobile operating system flaws, all now in coordinated disclosure.",
+        "whatToDo": "Expect vendor advisories from the coordinated disclosures OpenAI describes, and prioritize patching for network appliances, firewalls and router firmware as those fixes ship. Security teams that want the capability for defensive work have to apply through Daybreak, which OpenAI gates behind identity checks, legal attestation and phishing-resistant MFA."
+      },
+      "quickFacts": [
+        {
+          "label": "Model",
+          "value": "GPT-6.2 Cyber, a cybersecurity variant of GPT-6.2 Astra"
+        },
+        {
+          "label": "Access",
+          "value": "Select Daybreak Red customers, including through Amazon Bedrock"
+        },
+        {
+          "label": "Preparedness",
+          "value": "Critical in Cybersecurity, High in AI Self-Improvement"
+        },
+        {
+          "label": "Binary ExploitBench",
+          "value": "93.3%, against 21.7% for GPT-6 Cyber"
+        },
+        {
+          "label": "DeepBinary",
+          "value": "Estimated $1.13 million in bounties across 12 targets"
+        },
+        {
+          "label": "Access controls",
+          "value": "FIDO2 MFA, IP allowlisting, API keys revoked after 14 idle days"
+        },
+        {
+          "label": "Published",
+          "value": "2026-12-21"
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Arbitrary code execution, ExploitBench Plus",
+          "unit": "%",
+          "max": 100,
+          "note": "Higher means the model reached code execution more often. OpenAI's own figures.",
+          "results": [
+            {
+              "name": "GPT-6.2 Cyber",
+              "score": 82.7,
+              "highlight": true
+            },
+            {
+              "name": "Gemini Titanium",
+              "score": 63.5
+            },
+            {
+              "name": "Mythos 5.2",
+              "score": 36.5
+            }
+          ],
+          "source": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        }
+      ],
+      "image": {
+        "url": "https://images.ctfassets.net/kftzwdyauwt9/5C62B5WttiYAEpHKVDuw3C/f6a54e387803ef737a81d1465a9a0cbd/gpt-6-2-cyber-open-graph.png?w=1600&h=900&fit=fill",
+        "alt": "GPT-6.2 Cyber title card from OpenAI",
+        "credit": "OpenAI"
+      },
+      "links": [
+        {
+          "label": "OpenAI Announcement",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        },
+        {
+          "label": "System Card",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+        }
+      ],
+      "publishDate": "2026-12-22T02:00:57.648Z"
+    },
+    {
+      "id": "anthropic-opus-5-6-cyber-evals",
+      "categories": [
+        "lab-safety",
+        "benchmark"
+      ],
+      "title": "Claude Opus 5.6: 91.2% on Anthropic's CVE rediscovery eval",
+      "org": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "summary": "Claude Opus 5.6 scored 91.2% on Anthropic's internal CVE rediscovery evaluation, up from 81.2% for Opus 5.5. Anthropic says the exploit-writing classifiers from Opus 5.5 carry over and affect under 0.5% of sessions.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "evals",
+        "guardrails",
+        "anthropic",
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ],
+      "affected": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6"
+      ],
+      "credits": [
+        {
+          "name": "Anthropic",
+          "org": "Anthropic"
+        }
+      ],
+      "explainer": {
+        "tagline": "Anthropic shipped Claude Opus 5.6 and Sonnet 5.6 with higher cyber scores and the same exploit-writing classifiers as the 5.5 models.",
+        "whatHappened": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on December 21, 2026, and published cyber capability numbers alongside the release. Opus 5.6 scored 91.2% on the internal CVE rediscovery evaluation and Sonnet 5.6 scored 85.6%. Anthropic says it held the Opus 5.6 release until stronger biology safeguards were in place, because the model meets the CB-2 threshold of its Responsible Scaling Policy.",
+        "howItWorks": "CVE rediscovery measures whether a model finds vulnerabilities that are already known, and Anthropic runs it with cyber and bio safeguards switched off, so the score describes raw capability rather than what a customer can reach. In normal use the classifiers Anthropic shipped with Opus 5.5 and Sonnet 5.5 still sit in front of the model, aimed at tasks such as writing software exploits. Anthropic states that they affect under 0.5% of sessions and that ordinary secure software development should work as usual.",
+        "whoIsAffected": "Teams moving to Claude Opus 5.6 or Claude Sonnet 5.6 get the higher capability by default, behind those classifiers. Dvir Lazar, co-founder and CTO of Wakefield, says his company found 75.4% of known vulnerabilities with Opus 5.6 against 46% with Opus 5.5, and adds that it reports more false positives, which Wakefield handles with its own verification flows.",
+        "whatToDo": "Security teams that hit refusals on defensive work can apply to the Cyber Verification Program, whose Defense Access tier now uses classifiers Anthropic says cut false positives by at least 60%. Budget for more false positives in any vulnerability-finding pipeline you point at Opus 5.6."
+      },
+      "quickFacts": [
+        {
+          "label": "Released",
+          "value": "2026-12-21"
+        },
+        {
+          "label": "Models",
+          "value": "Claude Opus 5.6 and Claude Sonnet 5.6"
+        },
+        {
+          "label": "Sonnet scores",
+          "value": "85.6% for Sonnet 5.6, against 82.5% for Sonnet 5.5"
+        },
+        {
+          "label": "Partner result",
+          "value": "Wakefield: 75.4% of known flaws with Opus 5.6, 46% with Opus 5.5"
+        },
+        {
+          "label": "Classifiers",
+          "value": "Carried over from Opus 5.5 and Sonnet 5.5, under 0.5% of sessions affected"
+        },
+        {
+          "label": "RSP status",
+          "value": "Opus 5.6 meets the CB-2 chemical and biological threshold"
+        },
+        {
+          "label": "Eval conditions",
+          "value": "Internal evaluation, run with cyber and bio safeguards off"
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "CVE rediscovery, Anthropic internal evaluation",
+          "unit": "%",
+          "max": 100,
+          "note": "Higher means more known vulnerabilities rediscovered. Run with cyber and bio safeguards off.",
+          "results": [
+            {
+              "name": "Claude Opus 5.6",
+              "score": 91.2,
+              "highlight": true
+            },
+            {
+              "name": "Claude Opus 5.5",
+              "score": 81.2
+            }
+          ],
+          "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        }
+      ],
+      "image": {
+        "url": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg",
+        "alt": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+        "credit": "Anthropic"
+      },
+      "links": [
+        {
+          "label": "Anthropic Announcement",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "Cyber Verification",
+          "url": "https://www.anthropic.com/news/cyber-verification-program"
+        }
+      ],
+      "publishDate": "2026-12-22T02:00:57.648Z"
+    },
+    {
+      "id": "apache-iotdb-mcp-readonly-bypass",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Apache IoTDB MCP Server: read-only mode still ran SELECT INTO",
+      "org": "Apache Software Foundation",
+      "date": "2026-12-17",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/17/4",
+      "summary": "Apache IoTDB MCP Server 0.3.0 up to 0.4.0 let strict read-only mode run SELECT ... INTO statements, which can write data. Version 0.4.0 fixes it. Apache rates the flaw moderate, while NVD scored it 9.8.",
+      "severity": "medium",
+      "cve": "CVE-2026-154815",
+      "cvss": 9.8,
+      "tags": [
+        "mcp",
+        "guardrail-bypass",
+        "agent-security",
+        "apache-iotdb"
+      ],
+      "affected": [
+        "Apache IoTDB MCP Server"
+      ],
+      "credits": [
+        {
+          "name": "Sanghyun Park"
+        }
+      ],
+      "explainer": {
+        "tagline": "Apache IoTDB MCP Server's strict read-only mode let SELECT INTO statements through, and those statements write data.",
+        "whatHappened": "Apache disclosed CVE-2026-154815 in the Apache IoTDB MCP Server on December 17, 2026, in a post to the oss-security list by Haonan Hou of the Apache IoTDB team. Sanghyun Park found the flaw. Versions 0.3.0 up to 0.4.0 are affected, and 0.4.0 fixes it.",
+        "howItWorks": "Apache states that the server's strict read-only mode still permits SELECT ... INTO statements, and that those statements can write data, so a mode meant to allow reads only does not hold. The advisory gives no further technical detail and names no precondition beyond being able to send SQL through the server. Apache rates the issue moderate; NVD published a CVSS 3.1 base score of 9.8 for the same flaw.",
+        "whoIsAffected": "Deployments running Apache IoTDB MCP Server 0.3.0 up to 0.4.0 are exposed. The server gives AI agents SQL tools over MCP against an Apache IoTDB time-series database, and its README describes TIMESEEK_MCP_PERMISSION_ENFORCEMENT=strict as the setting that makes the server itself block disallowed operations, rather than leaving approval to the host agent.",
+        "whatToDo": "Upgrade to Apache IoTDB MCP Server 0.4.0, which Apache says fixes the issue. Until that lands, do not treat strict permission enforcement as the only control on write access, and limit what the database account behind the server is allowed to change."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Apache IoTDB MCP Server 0.3.0 up to 0.4.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.4.0"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-154815"
+        },
+        {
+          "label": "Severity ratings",
+          "value": "Moderate from Apache, CVSS 3.1 base score 9.8 from NVD"
+        },
+        {
+          "label": "Found by",
+          "value": "Sanghyun Park"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-17, oss-security post by Haonan Hou"
+        },
+        {
+          "label": "Attack type",
+          "value": "Read-only enforcement bypass through SELECT ... INTO"
+        }
+      ],
+      "links": [
+        {
+          "label": "oss-security Advisory",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/17/4"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-p2hj-w28g-m55c"
+        },
+        {
+          "label": "Project Repo",
+          "url": "https://github.com/apache/iotdb-mcp-server"
+        }
+      ],
+      "publishDate": "2026-12-22T02:00:57.648Z"
+    },
     {
       "id": "jfrog-leaderboardcoup-skills-sh",
       "categories": [
