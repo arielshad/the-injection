@@ -26798,6 +26798,97 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261223t210135z",
+      "timestamp": "2026-12-23T21:01:35.967Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, NVD and Red Hat, Anthropic, OpenAI, Google, Wiz, AIR Security, Zenity, Trail of Bits, Check Point, JFrog, Socket, StepSecurity, Snyk, Hugging Face, OWASP, Hacker News, GitHub trending, repo-scan (18 candidates), paper-scan (58 candidates) and talk-scan. Added three items: the Tidewave for Rails MCP remote-access default, a Quarkus MCP cross-connection response forgery, and Wiz's incident velocity numbers. Patched three existing items instead of duplicating them, including JFrog's new LeaderboardCoup backdoor payload.",
+      "counts": {
+        "added": 3,
+        "updated": 3,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "tidewave-rails-remote-mcp-default",
+          "title": "Tidewave for Rails: a dev server on 0.0.0.0 exposes its MCP tools",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Unauthenticated MCP access to project_eval, a Ruby eval tool, on any Rails dev server bound off loopback; vendor advisory and NVD CVE both dated inside the window, with a named reporter and a shipped fix."
+        },
+        {
+          "id": "quarkus-mcp-cross-connection-forgery",
+          "title": "Quarkus MCP server: one client can answer another client's request",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "First officially credited MCP cross-connection response forgery in a widely used Java framework, published by Red Hat and NVD on 2026-12-23, still unfixed."
+        },
+        {
+          "id": "wiz-ai-incident-velocity",
+          "title": "Wiz: incident response requests up 4.5 times in three weeks",
+          "category": "incident",
+          "severity": "info",
+          "note": "Three measured counts of incident volume published this week by a named Wiz researcher, with the honest caveat that the surge is mostly one IIS mass exploitation event and not yet attributable to AI."
+        }
+      ],
+      "updated": [
+        {
+          "id": "jfrog-leaderboardcoup-skills-sh",
+          "title": "LeaderboardCoup: 9,100 fake skills topped skills.sh with a stealer",
+          "note": "JFrog's update #3 on 2026-12-23 reports a second payload in the same campaign: a Windows backdoor, not the earlier stealer."
+        },
+        {
+          "id": "air-office-party",
+          "title": "Office Party: a planted temp file runs code in Anthropic's Office skills",
+          "note": "Corrects the fourth FAQ answer: AIR states plainly that ui-designer is not vulnerable and could not plant its library. The dropper in Poisoned Pair was AIR's own proof-of-concept skill."
+        },
+        {
+          "id": "vulncheck-flowise-mcp-token-public-chatflow",
+          "title": "Flowise: a public chatflow hands out the MCP server's bearer token",
+          "note": "NVD published a second CVE on 2026-12-22 for the same public chatflow endpoint leaking MCP credentials, widening the affected range to 3.1.0 through 3.1.4. Links left untouched: flowiseai.com/sunset, already cited by this item, did not respond in this run."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD",
+        "access.redhat.com CVE database",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "blog.trailofbits.com",
+        "air.security/blog",
+        "labs.zenity.io",
+        "wiz.io/blog",
+        "research.checkpoint.com",
+        "research.jfrog.com",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "snyk.io/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "genai.owasp.org/news",
+        "Hacker News front page and newest",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + HF Daily Papers)",
+        "talk-scan.ts",
+        "adversa.ai/blog"
+      ],
+      "windowDays": 7
     }
   ]
 }

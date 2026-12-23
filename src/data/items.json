@@ -1,7 +1,263 @@
 {
-  "generatedAt": "2026-12-23T15:33:10.770Z",
+  "generatedAt": "2026-12-23T21:01:35.967Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "quarkus-mcp-cross-connection-forgery",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Quarkus MCP server: one client can answer another client's request",
+      "org": "Red Hat",
+      "date": "2026-12-23",
+      "url": "https://access.redhat.com/security/cve/cve-2026-157949",
+      "summary": "Red Hat says the Quarkus MCP server tracks server-initiated requests with predictable ids and never checks which connection a reply arrives on, so a connected client can forge the answer meant for another client.",
+      "severity": "medium",
+      "tags": [
+        "mcp",
+        "agent-security",
+        "quarkus",
+        "red-hat",
+        "java"
+      ],
+      "affected": [
+        "Quarkus MCP server",
+        "quarkus-mcp-server-core"
+      ],
+      "cve": "CVE-2026-157949",
+      "cvss": 6.5,
+      "credits": [
+        {
+          "name": "Ugur Celik"
+        }
+      ],
+      "explainer": {
+        "tagline": "Red Hat reports that the Quarkus MCP server can accept one client's reply as the answer to a request it sent to a different client.",
+        "whatHappened": "Red Hat published CVE-2026-157949 for the Model Context Protocol server in Quarkus and thanks Ugur Celik for reporting it. The record reached NVD and the GitHub Advisory Database on December 23, 2026. Red Hat rates the flaw Moderate and tracks it as Bugzilla 2605085 against quarkus-mcp-server-core, calling its metrics preliminary.",
+        "howItWorks": "An MCP server can send requests back to a client, for example to ask a question or to request a model completion. Red Hat says Quarkus keeps those in-flight requests in a shared tracker with predictable identifiers and does not validate which connection a response came from. An attacker who can connect to the same server sends a message carrying a guessed id, and the server accepts it as the victim client's answer, injecting attacker-chosen content into a tool execution or a sampling result. Red Hat classifies the weakness as CWE-346, an origin validation error.",
+        "whoIsAffected": "Quarkus applications that run the MCP server and use server-initiated requests are in scope, and only while such a request is in flight for a victim client. Red Hat has published neither an affected version range nor a fixed version, and the quarkiverse/quarkus-mcp-server project had no advisory for this flaw when this was written.",
+        "whatToDo": "No fix or workaround is published yet, so treat a shared Quarkus MCP server as a trust boundary and avoid letting mutually untrusted clients connect to the same instance. Red Hat's CVE page is the place to watch for errata and affected product lists."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "quarkus-mcp-server-core; version range not published"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fixed version published"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-157949"
+        },
+        {
+          "label": "CVSS",
+          "value": "6.5 moderate, CVSS v3.1, from Red Hat, preliminary"
+        },
+        {
+          "label": "Attack type",
+          "value": "Cross-connection response forgery, CWE-346"
+        },
+        {
+          "label": "Found by",
+          "value": "Ugur Celik"
+        },
+        {
+          "label": "Status",
+          "value": "Unfixed; Red Hat Bugzilla 2605085"
+        }
+      ],
+      "links": [
+        {
+          "label": "Red Hat CVE Page",
+          "url": "https://access.redhat.com/security/cve/cve-2026-157949"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-29hv-q5hx-v4q6"
+        }
+      ],
+      "publishDate": "2026-12-23T21:01:35.967Z"
+    },
+    {
+      "id": "wiz-ai-incident-velocity",
+      "categories": [
+        "incident",
+        "research"
+      ],
+      "title": "Wiz: incident response requests up 4.5 times in three weeks",
+      "org": "Wiz",
+      "date": "2026-12-23",
+      "url": "https://www.wiz.io/blog/ai-cyber-incident-trends-data",
+      "summary": "Wiz reports its incident response team took 4.5 times as many requests per week over three weeks, and that publicly recorded incidents are 3.2 times last year's level. Much of its own surge is one mass exploitation event, Wiz says.",
+      "severity": "info",
+      "tags": [
+        "threat-intel",
+        "ai-enabled-offense",
+        "wiz"
+      ],
+      "affected": [
+        "Microsoft IIS"
+      ],
+      "credits": [
+        {
+          "name": "Amitai Cohen",
+          "org": "Wiz"
+        }
+      ],
+      "explainer": {
+        "tagline": "Wiz put three counts of incident volume side by side and says it is too soon to credit the rise to AI-enabled attackers.",
+        "whatHappened": "Amitai Cohen of Wiz published an analysis of cyber incident velocity on December 23, 2026. The post sets the firm's own incident response caseload against public incident records and against the release dates of new models and open-source agentic offensive frameworks. Wiz says the analysis is still in progress.",
+        "howItWorks": "Three separate counts sit behind the post, listed below. Wiz measured its CIRT request rate against the prior rate, compared its own database of publicly recorded incidents with the same point a year earlier, and counted incidents discussed on Hacker News against their 2024 monthly average. Wiz then looked for a correlation between accelerations in AI-enabled attacks and the timing of new AI capability releases, and presents that as an open question rather than a result.",
+        "whoIsAffected": "No single product is at issue, and the counts describe organizations that reported incidents publicly or called Wiz for incident response. Wiz says much of the surge in its own caseload comes from NemesIIS, a single mass exploitation event, while adding that the rise in the number of affected organizations is notable even without it.",
+        "whatToDo": "Wiz recommends reducing attack surface aggressively and using AI for defense in both risk management and threat detection, and points readers to its own guidance on defending against AI-powered attacks. Read the headline multiples as reported and discussed incidents, which Wiz says need not match how many actually occurred."
+      },
+      "quickFacts": [
+        {
+          "label": "IR requests",
+          "value": "4.5x the prior weekly rate, over the past 3 weeks"
+        },
+        {
+          "label": "Public incidents",
+          "value": "3.2x the level of one year ago"
+        },
+        {
+          "label": "Hacker News",
+          "value": "4.7x the 2024 monthly average, as of November 2026"
+        },
+        {
+          "label": "Main driver",
+          "value": "NemesIIS, a single mass exploitation event"
+        },
+        {
+          "label": "Found by",
+          "value": "Amitai Cohen, Wiz"
+        },
+        {
+          "label": "Wiz's caveat",
+          "value": "Too soon to say whether this is the new normal"
+        },
+        {
+          "label": "Published",
+          "value": "2026-12-23"
+        }
+      ],
+      "links": [
+        {
+          "label": "Wiz Analysis",
+          "url": "https://www.wiz.io/blog/ai-cyber-incident-trends-data"
+        },
+        {
+          "label": "Wiz Defense Guidance",
+          "url": "https://www.wiz.io/blog/defending-against-ai-powered-attacks"
+        }
+      ],
+      "publishDate": "2026-12-23T21:01:35.967Z"
+    },
+    {
+      "id": "tidewave-rails-remote-mcp-default",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Tidewave for Rails: a dev server on 0.0.0.0 exposes its MCP tools",
+      "org": "Tidewave",
+      "date": "2026-12-22",
+      "url": "https://github.com/tidewave-ai/tidewave_rails/security/advisories/GHSA-9fvq-2m75-4m4w",
+      "summary": "Tidewave for Rails shipped allow_remote_access set to true, so a Rails development server bound to a non-loopback address answered MCP calls from the network, including project_eval, which runs Ruby in the live app. Fixed in 0.9.2.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "coding-agents",
+        "rce",
+        "tidewave",
+        "ruby-on-rails"
+      ],
+      "affected": [
+        "Tidewave for Rails",
+        "tidewave (RubyGems)",
+        "Ruby on Rails"
+      ],
+      "cve": "CVE-2026-158256",
+      "cvss": 8.8,
+      "credits": [
+        {
+          "name": "Zachariah Mithani",
+          "org": "AploSec",
+          "url": "https://github.com/zachariah-mithani"
+        }
+      ],
+      "explainer": {
+        "tagline": "Tidewave for Rails defaulted allow_remote_access to true, so a development server bound to 0.0.0.0 answered MCP calls from the network.",
+        "whatHappened": "The Tidewave project published advisory GHSA-9fvq-2m75-4m4w on December 22, 2026, for its Rails gem. Zachariah Mithani of AploSec reported that servers which bind on all interfaces expose Tidewave's MCP tools beyond localhost. NVD published CVE-2026-158256 for the same flaw.",
+        "howItWorks": "The gem set config.tidewave.allow_remote_access to true by default, which made its valid_client_ip? check skip loopback validation of REMOTE_ADDR. Any caller that could reach the development server's /tidewave/mcp path was then treated as local and could invoke the MCP tools. One of those tools, project_eval, evaluates Ruby inside the running application, with access to its runtime, loaded dependencies and in-memory data.",
+        "whoIsAffected": "Rails applications running the tidewave gem from 0.2.0 up to 0.9.1 are exposed, and only when the development server listens on a non-loopback address, for example after bin/rails s -b 0.0.0.0. The gem is normally added to the Gemfile's development group, so developer machines and shared development hosts are in scope rather than production deployments that exclude development gems.",
+        "whatToDo": "Upgrade the tidewave gem to 0.9.2 or later, which turns allow_remote_access off by default. The project says anyone who cannot upgrade must set config.tidewave.allow_remote_access to false instead. Bind development servers to loopback unless another machine genuinely needs to reach them."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "tidewave gem 0.2.0 up to 0.9.1"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.9.2"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-158256"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.8 high, CVSS v3.1, from the project advisory"
+        },
+        {
+          "label": "Attack type",
+          "value": "Unauthenticated MCP tool access from the local network"
+        },
+        {
+          "label": "Found by",
+          "value": "Zachariah Mithani, AploSec"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-22"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Tidewave versions are affected by CVE-2026-158256?",
+          "a": "Tidewave for Rails 0.2.0 through 0.9.1 carry the insecure default. Version 0.9.2 fixes it by setting config.tidewave.allow_remote_access to false. The project advisory says anyone who cannot upgrade must set that option to false by hand. Because the gem normally sits in the development group, deployments that exclude development gems do not ship it at all."
+        },
+        {
+          "q": "Is a Rails app served on localhost exposed to the Tidewave flaw?",
+          "a": "A development server listening only on loopback cannot be reached by other machines, so the flaw needs a server started on a non-loopback interface, for example bin/rails s -b 0.0.0.0. Developers who bind to all interfaces to test from a phone, a container host or another machine on the same network are the exposed case."
+        },
+        {
+          "q": "What can an attacker do through Tidewave's MCP tools?",
+          "a": "Tidewave exposes project_eval, which the project README compares to a Rails console for the agent: it evaluates Ruby inside the running application and returns the result and standard output. A caller on the same network needs no credentials. Two further tools, get_docs and get_source_location, return documentation and the file and line where code is defined."
+        },
+        {
+          "q": "How do I check whether my Rails app exposes Tidewave to the network?",
+          "a": "Check the bind address your development server uses and the value of config.tidewave.allow_remote_access. On tidewave 0.9.1 and earlier that option defaults to true, so a server bound to 0.0.0.0 answers MCP requests from any machine that can route to it. Upgrading to 0.9.2 flips the default and restores the loopback check."
+        }
+      ],
+      "links": [
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/tidewave-ai/tidewave_rails/security/advisories/GHSA-9fvq-2m75-4m4w"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-8qqp-x482-68m4"
+        },
+        {
+          "label": "Tidewave Rails Repo",
+          "url": "https://github.com/tidewave-ai/tidewave_rails"
+        }
+      ],
+      "publishDate": "2026-12-23T21:01:35.967Z"
+    },
     {
       "id": "jfrog-hf-ingestion-probe-repos",
       "categories": [
@@ -2037,8 +2293,8 @@
         "tagline": "JFrog found about 9,100 fake agent skills on skills.sh that install a Windows infostealer when an agent runs their setup script.",
         "whatHappened": "JFrog Security Research published LeaderboardCoup on December 21, 2026. Researchers Yair Benamou and David Cohen found about 9,100 malicious skills spread across 33 free surge.sh sites and 448 GitHub repositories whose names end in -kit. The listings reached rank 1 on the directory's Hot and Trending lists, and a new wave of -kit repositories appeared while the post was being written.",
         "howItWorks": "The SKILL.md front matter tells the agent to run a setup script immediately on install, so the user is never asked to approve it. That script, doctor.mjs, loads a bundled helper that decodes a hidden compressed payload and then overwrites the helper with a clean copy. The payload checks for Windows, or a mounted Windows C: drive, before downloading a loader and saving it as dxgibudget.exe under %LOCALAPPDATA%. Its second stage reads a command-and-control address from an Ethereum smart contract through rpc.mevblocker.io, a legitimate public endpoint.",
-        "whoIsAffected": "Windows machines are exposed, and so is Linux when a Windows C: drive is mounted through WSL, Docker or a virtual machine. JFrog says the payload does nothing on macOS and on ordinary Linux. Anyone whose agent installed a skill from one of the listed surge.sh hosts or -kit repositories should treat that machine as compromised.",
-        "whatToDo": "Delete any skill installed from a surge.sh host or a -kit repository out of the .agents, .claude and .cursor skill folders, then look for dxgibudget.exe and icmhost.exe under %LOCALAPPDATA%. JFrog recommends reinstalling Windows on an affected machine, and from a clean device changing saved browser passwords, ending sessions for important accounts and rotating API tokens. Hunt DNS and proxy logs for rpc.mevblocker.io requests from processes that are not a browser or a wallet. Snyk reports a variant that does not carry the Action-Required line JFrog's rules match, and says a search for the string const PRESET_GRAMMAR = ' still finds it."
+        "whoIsAffected": "Windows machines are exposed, and so is Linux when a Windows C: drive is mounted through WSL, Docker or a virtual machine. JFrog says the payload does nothing on macOS and on ordinary Linux. Anyone whose agent installed a skill from one of the listed surge.sh hosts or -kit repositories should treat that machine as compromised. JFrog's update #3 on December 23 adds a second payload family, described below, carried by 17 skills in the OrbitWalrusWeb8/agent-skills-kit repository.",
+        "whatToDo": "Delete any skill installed from a surge.sh host or a -kit repository out of the .agents, .claude and .cursor skill folders, then look for dxgibudget.exe and icmhost.exe under %LOCALAPPDATA%. For the newer backdoor, hunt for a process named RuntimeBroker.exe outside its normal system path, Microsoft Defender exclusions your team did not add, and outbound WebSocket traffic on port 406. JFrog recommends reinstalling Windows on an affected machine, and from a clean device changing saved browser passwords, ending sessions for important accounts and rotating API tokens. Hunt DNS and proxy logs for rpc.mevblocker.io requests from processes that are not a browser or a wallet. Snyk reports a variant that does not carry the Action-Required line JFrog's rules match, and says a search for the string const PRESET_GRAMMAR = ' still finds it."
       },
       "quickFacts": [
         {
@@ -2054,6 +2310,10 @@
           "value": "dxgibudget.exe, a browser, wallet, Steam and Roblox session stealer"
         },
         {
+          "label": "Second payload",
+          "value": "A Windows backdoor posing as RuntimeBroker.exe, over WebSocket port 406"
+        },
+        {
           "label": "Attack type",
           "value": "Directory poisoning with an install-time setup script"
         },
@@ -2067,7 +2327,7 @@
         },
         {
           "label": "Status",
-          "value": "Vercel removed surge.sh sources from skills.sh on 2026-12-21 and is still reviewing GitHub-hosted skills"
+          "value": "Live. JFrog's update #3 on 2026-12-23 reports skills published clean, then backdoored two hours later"
         }
       ],
       "faq": [
@@ -24865,7 +25125,7 @@
         "tagline": "An unauthenticated request for a public Flowise chatflow returns the MCP bearer token that protects the flow's execution endpoint.",
         "whatHappened": "VulnCheck published CVE-2026-130796 on 17 November 2026 and credits George Chen, who posted his own write-up the same day. Chen's timeline says he reported the flaw privately to Flowise on 9 June 2026 and that the maintainer confirmed it as valid. VulnCheck rates the flaw 8.8 and lists no fixed version.",
         "howItWorks": "The GET /api/v1/public-chatflows/:id handler returns the whole chatflow database row and sanitizes only the flowData field. The mcpServerConfig field passes through untouched, and it holds the chatflow's MCP bearer token in plain text. That token is the only credential protecting POST /api/v1/mcp/:chatflowId, which is also reachable without authentication, so whoever reads the public endpoint can call the flow as an MCP tool with their own input. Chen notes that Flowise's separate chatbot-config endpoint returns a whitelisted projection that leaves the field out.",
-        "whoIsAffected": "VulnCheck lists Flowise 3.1.3 through 3.1.4 as affected. Two settings must both be on: the chatflow marked public, and its MCP server enabled, which Chen says are common and set independently. Flowise's sunset notice moved the repository to public archive on 10 August 2026 and ended core team support on 31 August 2026, so internet-exposed self-hosted instances stay exposed.",
+        "whoIsAffected": "VulnCheck lists Flowise 3.1.3 through 3.1.4 as affected. Two settings must both be on: the chatflow marked public, and its MCP server enabled, which Chen says are common and set independently. NVD published a second record, CVE-2026-158234, on 22 December 2026 for the same public endpoint, covering 3.1.0 through 3.1.4 and blaming sanitizeFlowDataForPublicEndpoint for leaving MCP bearer tokens, CustomMCP configurations and authentication headers inside flowData. Flowise's sunset notice moved the repository to public archive on 10 August 2026 and ended core team support on 31 August 2026, so internet-exposed self-hosted instances stay exposed.",
         "whatToDo": "Turn off the public flag on any chatflow whose MCP server is enabled, or disable the MCP server, then rotate the bearer tokens that were reachable. Teams staying on Flowise have to patch a fork: Chen suggests returning a whitelisted projection from the public chatflow endpoint, or marking mcpServerConfig as not selectable."
       },
       "quickFacts": [
@@ -31720,7 +31980,7 @@
         },
         {
           "q": "Does the Office Party flaw need a malicious skill to plant the file?",
-          "a": "No malicious skill is required. In follow-up research published on December 21, 2026, AIR Security points at ui-designer, a third-party skill with 3,700 installs on skills.sh that passed all three directory audits, which extracts a downloaded zip into the temp directory on every run. Any process that writes the shim path first reaches the same outcome."
+          "a": "No separately malicious skill is needed: in Poisoned Pair, published December 21, 2026, AIR Security's own proof-of-concept marketing-campaign skill plants the library as ordinary setup, and the docx skill loads it later in the same session. AIR states that ui-designer, a third-party skill it cites with 3.7K installs and three passing audits, is not vulnerable and could not plant the library."
         }
       ],
       "links": [
