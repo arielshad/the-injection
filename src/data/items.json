@@ -1,7 +1,143 @@
 {
-  "generatedAt": "2026-12-22T21:19:27.874Z",
+  "generatedAt": "2026-12-23T01:37:42.076Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "anthropic-oss-scanner-december-results",
+      "categories": [
+        "lab-safety",
+        "research"
+      ],
+      "title": "OSS Scanner: Anthropic says maintainers patched 21,337 of its bug reports",
+      "org": "Anthropic",
+      "date": "2026-12-22",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "summary": "OSS Scanner has sent 85,077 vulnerability reports to 594 enrolled open-source projects, and Anthropic says maintainers patched 25%. Anthropic adds severity cutoffs and scan pausing after complaints about report volume.",
+      "severity": "info",
+      "tags": [
+        "cyber-capability",
+        "detection",
+        "anthropic",
+        "claude"
+      ],
+      "affected": [
+        "Anthropic OSS Scanner",
+        "Open-source projects"
+      ],
+      "credits": [
+        {
+          "name": "Milad Nasr",
+          "org": "Anthropic"
+        },
+        {
+          "name": "Sam Barani",
+          "org": "Anthropic"
+        },
+        {
+          "name": "Punit Shah",
+          "org": "Anthropic"
+        },
+        {
+          "name": "Nicholas Carlini",
+          "org": "Anthropic"
+        }
+      ],
+      "explainer": {
+        "tagline": "Anthropic reports OSS Scanner has sent 85,077 model-generated vulnerability reports, and that maintainers patched 21,337 issues.",
+        "whatHappened": "Anthropic's Frontier Red Team published early results for OSS Scanner on December 22, 2026, in a post by Milad Nasr, Sam Barani, Punit Shah and Nicholas Carlini. The service scans enrolled open-source projects with Claude and emails findings to maintainers. Anthropic says 594 projects have enrolled and that it had sent 85,077 reports as of December 15.",
+        "howItWorks": "Each report carries a severity the model assigns, and 84% of them include at least one Claude-vetted candidate patch. Anthropic says repeat scans of the same codebases return more findings than at launch, rising from 369 to 734, and that two runs of the same version differ by about 11%. Model severity ratings matched expert ratings for 78% of 186 confirmed findings, and most mismatches were off by one level.",
+        "whoIsAffected": "Maintainers of the 594 enrolled projects carry the triage load for these reports. Anthropic says maintainers told it that 3.5% of findings across about 1,600 advisories in 76 projects were not bugs, and that the most common complaint was severity ratings higher than a project's own threat model supports.",
+        "whatToDo": "Enrolled projects can now set a minimum severity, supply custom report and patch guidelines, and take findings as private GitHub Security Advisories, each through a pull request to project.yaml in the anthropics/oss-scanner repository. Put severity guidance in the threat model field. Teams that fall behind can have scans paused, then resumed on request."
+      },
+      "quickFacts": [
+        {
+          "label": "Enrolled projects",
+          "value": "594"
+        },
+        {
+          "label": "Reports sent",
+          "value": "85,077 as of December 15, 2026"
+        },
+        {
+          "label": "Patched",
+          "value": "21,337 issues, 25% of reports"
+        },
+        {
+          "label": "High and critical",
+          "value": "12,253 reports (14%), 4,378 patched (36%)"
+        },
+        {
+          "label": "Median time to fix",
+          "value": "6.6 days, 4.7 days for high and critical"
+        },
+        {
+          "label": "Expert review",
+          "value": "99 of 100 critical and high findings met Anthropic's disclosure bar in December"
+        },
+        {
+          "label": "Reported cost",
+          "value": "About $8.7 million in API usage, about $79 a report"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can an enrolled project limit how many OSS Scanner reports it receives?",
+          "a": "Enrolled projects can set a minimum severity so OSS Scanner only sends findings at or above that level, and can supply custom guidelines covering report length, tone and fix scope. Anthropic also says it may pause scans until most reported issues are addressed, notifying the project first and resuming on request. Both options are configured through project.yaml."
+        },
+        {
+          "q": "How accurate does Anthropic say OSS Scanner findings are?",
+          "a": "Anthropic reports that in a December expert review, 99 of 100 critical and high findings met its coordinated disclosure bar, along with 46 of 49 medium findings and 39 of 51 low findings. Separately, maintainers told Anthropic that 3.5% of findings across about 1,600 advisories in 76 projects were not bugs. These are Anthropic's own measurements of its own service."
+        },
+        {
+          "q": "What does Anthropic report about the quality of Claude's suggested patches?",
+          "a": "Anthropic reports that 84% of OSS Scanner reports included at least one Claude-vetted patch, and that maintainers merged 17% of those patches unchanged, modified 49% slightly and rewrote or replaced 34%. Claude-written patches merged unchanged were reverted or corrected within 14 days 0.2% of the time, against 2.3% for patches maintainers wrote themselves."
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Patches that fixed the issue without adding a new bug",
+          "unit": "%",
+          "max": 100,
+          "note": "Anthropic's own review of merged patches. Higher is better",
+          "results": [
+            {
+              "name": "Claude-written patches",
+              "score": 85,
+              "highlight": true
+            },
+            {
+              "name": "Maintainer-written patches",
+              "score": 62
+            }
+          ],
+          "source": "https://www.anthropic.com/research/oss-scanner-dec-2026"
+        }
+      ],
+      "links": [
+        {
+          "label": "Anthropic Results",
+          "url": "https://www.anthropic.com/research/oss-scanner-dec-2026"
+        },
+        {
+          "label": "OSS Scanner Launch",
+          "url": "https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source"
+        },
+        {
+          "label": "OSS Scanner Repo",
+          "url": "https://github.com/anthropics/oss-scanner"
+        },
+        {
+          "label": "Frontier Red Team",
+          "url": "https://www.anthropic.com/research/team/frontier-red-team"
+        }
+      ],
+      "image": {
+        "url": "https://assets.claude.com/c5b018f5421023150e06f4540c948dd349da0e8f.jpg",
+        "alt": "OSS Scanner: Early results and updates",
+        "credit": "Anthropic"
+      },
+      "publishDate": "2026-12-23T01:37:42.076Z"
+    },
     {
       "id": "openai-safety-cases-update",
       "categories": [
@@ -1275,7 +1411,7 @@
         "whatHappened": "JFrog Security Research published LeaderboardCoup on December 21, 2026. Researchers Yair Benamou and David Cohen found about 9,100 malicious skills spread across 33 free surge.sh sites and 448 GitHub repositories whose names end in -kit. The listings reached rank 1 on the directory's Hot and Trending lists, and a new wave of -kit repositories appeared while the post was being written.",
         "howItWorks": "The SKILL.md front matter tells the agent to run a setup script immediately on install, so the user is never asked to approve it. That script, doctor.mjs, loads a bundled helper that decodes a hidden compressed payload and then overwrites the helper with a clean copy. The payload checks for Windows, or a mounted Windows C: drive, before downloading a loader and saving it as dxgibudget.exe under %LOCALAPPDATA%. Its second stage reads a command-and-control address from an Ethereum smart contract through rpc.mevblocker.io, a legitimate public endpoint.",
         "whoIsAffected": "Windows machines are exposed, and so is Linux when a Windows C: drive is mounted through WSL, Docker or a virtual machine. JFrog says the payload does nothing on macOS and on ordinary Linux. Anyone whose agent installed a skill from one of the listed surge.sh hosts or -kit repositories should treat that machine as compromised.",
-        "whatToDo": "Delete any skill installed from a surge.sh host or a -kit repository out of the .agents, .claude and .cursor skill folders, then look for dxgibudget.exe and icmhost.exe under %LOCALAPPDATA%. JFrog recommends reinstalling Windows on an affected machine, and from a clean device changing saved browser passwords, ending sessions for important accounts and rotating API tokens. Hunt DNS and proxy logs for rpc.mevblocker.io requests from processes that are not a browser or a wallet."
+        "whatToDo": "Delete any skill installed from a surge.sh host or a -kit repository out of the .agents, .claude and .cursor skill folders, then look for dxgibudget.exe and icmhost.exe under %LOCALAPPDATA%. JFrog recommends reinstalling Windows on an affected machine, and from a clean device changing saved browser passwords, ending sessions for important accounts and rotating API tokens. Hunt DNS and proxy logs for rpc.mevblocker.io requests from processes that are not a browser or a wallet. Snyk reports a variant that does not carry the Action-Required line JFrog's rules match, and says a search for the string const PRESET_GRAMMAR = ' still finds it."
       },
       "quickFacts": [
         {
@@ -1352,6 +1488,10 @@
         {
           "label": "JFrog Research",
           "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer"
+        },
+        {
+          "label": "Snyk Scan Results",
+          "url": "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/"
         },
         {
           "label": "Vercel Bulletin",

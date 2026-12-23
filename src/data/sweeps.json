@@ -26575,6 +26575,77 @@
         "pypi.org"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261223t013742z",
+      "timestamp": "2026-12-23T01:37:42.076Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked vendor and lab posts (Anthropic, OpenAI, Google/DeepMind via Wiz, AISI), GitHub Security Advisories, VulnCheck, JFrog, Socket, Snyk, ReversingLabs, Trail of Bits, Check Point, AIR Security, Zenity, Lakera, NCC Group, Hugging Face, OWASP GenAI, Hacker News, paper-scan (51 papers, 2 with two signals, both already in the feed), repo-scan (11 candidates) and talk-scan (28 videos). One new item: Anthropic's December results for OSS Scanner. Several December 22 GitHub advisories (openclaw, chrome-devtools-axi, mcp-shell-server, monailabel) were database imports of July to November disclosures, so they fall outside the window.",
+      "counts": {
+        "added": 1,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "anthropic-oss-scanner-december-results",
+          "title": "OSS Scanner: Anthropic says maintainers patched 21,337 of its bug reports",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "First measured results for a service already in the feed: 85,077 reports, patch rates, expert review accuracy and cost, published inside the window and directly relevant to maintainers deciding whether to enrol."
+        }
+      ],
+      "updated": [
+        {
+          "id": "jfrog-leaderboardcoup-skills-sh",
+          "title": "LeaderboardCoup: 9,100 fake skills topped skills.sh with a stealer",
+          "note": "Snyk published its own scans on 2026-12-22 and found a campaign variant that JFrog's Action-Required detection string misses."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "anthropic.com/news",
+        "Anthropic Frontier Red Team",
+        "openai.com/news",
+        "GitHub Security Advisories",
+        "VulnCheck advisories",
+        "air.security/blog",
+        "labs.zenity.io",
+        "research.jfrog.com",
+        "socket.dev/blog",
+        "snyk.io/blog",
+        "reversinglabs.com/blog",
+        "blog.trailofbits.com",
+        "research.checkpoint.com",
+        "wiz.io/blog",
+        "lakera.ai/blog",
+        "nccgroup.com/research-blog",
+        "hiddenlayer.com",
+        "embracethered.com",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "genai.owasp.org",
+        "aisi.gov.uk",
+        "Hacker News front page and Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + HF Daily Papers)",
+        "talk-scan.ts",
+        "SEC EDGAR"
+      ],
+      "windowDays": 7
     }
   ]
 }
