@@ -26646,6 +26646,76 @@
         "SEC EDGAR"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261223t080430z",
+      "timestamp": "2026-12-23T08:04:30.636Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories (89 reviewed since Dec 16, three pages read), Anthropic, OpenAI, Google DeepMind, MSRC, AIR Security, Zenity, Wiz, Socket, Trail of Bits, Check Point, ReversingLabs, HiddenLayer, Hugging Face, OWASP GenAI, UK AISI, METR, Embrace The Red, Simon Willison, Hacker News front page, new and Show HN, plus paper-scan (65 candidates, 2 with two scanned signals), repo-scan (13 queries, 11 candidates), github.com/trending and talk-scan (22 channels). Added DeepMind's security oversight agent and METR's independent assessment of Anthropic models; everything else in the window was already in the feed or failed the window or source rules.",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "deepmind-security-oversight-agent",
+          "title": "Security Oversight Agent: DeepMind checks agent actions before they run",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "First primary-source write-up of a shipped Google defense that judges agent actions rather than prompts, with named measurements and a rollout a defender using Antigravity or the Gemini app will meet."
+        },
+        {
+          "id": "metr-anthropic-worst-case-misalignment",
+          "title": "METR: Anthropic's Model 4 could plausibly undermine human control",
+          "category": "lab-safety",
+          "severity": "info",
+          "note": "An independent evaluator embedded inside Anthropic publishes findings that differ from the lab's own risk reporting, including a no-chain-of-thought sandbox-escape result and a companion judgment that internal agents could sabotage oversight undetected."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "MITRE CVE Services API",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "deepmind.google/blog",
+        "blog.google",
+        "Microsoft MSRC blog",
+        "air.security/blog",
+        "zenity.io/blog",
+        "wiz.io/blog",
+        "socket.dev/blog",
+        "blog.trailofbits.com",
+        "research.checkpoint.com",
+        "reversinglabs.com/blog",
+        "hiddenlayer.com/innovation-hub",
+        "huggingface.co/blog",
+        "genai.owasp.org/resources",
+        "aisi.gov.uk/work",
+        "metr.org/blog",
+        "embracethered.com/blog",
+        "simonwillison.net",
+        "Hacker News front page, newest and Show HN",
+        "arXiv cs.CR via paper-scan",
+        "repo-scan.json",
+        "github.com/trending",
+        "talk-scan (22 YouTube channels)"
+      ],
+      "windowDays": 7
     }
   ]
 }
