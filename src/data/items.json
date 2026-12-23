@@ -1,7 +1,394 @@
 {
-  "generatedAt": "2026-12-23T08:04:30.636Z",
+  "generatedAt": "2026-12-23T15:33:10.770Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "jfrog-hf-ingestion-probe-repos",
+      "categories": [
+        "supply-chain",
+        "research"
+      ],
+      "title": "Hugging Face: 40 repos test how an AI platform ingests models",
+      "org": "JFrog",
+      "date": "2026-12-23",
+      "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/",
+      "summary": "JFrog found more than 40 Hugging Face repositories published in one day carrying malicious pickles, malformed SafeTensors files and server-side request probes. JFrog reads them as an attacker testing a model ingestion pipeline.",
+      "severity": "medium",
+      "tags": [
+        "model-supply-chain",
+        "rce",
+        "threat-intel",
+        "hugging-face"
+      ],
+      "affected": [
+        "Hugging Face Hub"
+      ],
+      "credits": [
+        {
+          "name": "Ofri Ouzan",
+          "org": "JFrog"
+        }
+      ],
+      "explainer": {
+        "tagline": "JFrog says the commit history of 40 Hugging Face repositories reads as an attacker's test log against a model ingestion pipeline.",
+        "whatHappened": "Ofri Ouzan of JFrog Security Research published the analysis on December 23, 2026, covering activity from December 20. Two Hugging Face accounts, reyaelora7976 and introvoyz041, published the repositories and a Space that day. JFrog says several indicators point at fal.ai as the intended target, and that it could not confirm the suspected target was compromised.",
+        "howItWorks": "Each repository carries a different probe. Malicious pickles disguised as PyTorch or SafeTensors files collect environment variables, process details and arguments, then report to a shared webhook collector, with one using posix.system to run a curl command. Other repositories aim server-side requests at cloud metadata addresses and localhost ports. Malformed SafeTensors files declare oversized or out-of-range headers, and one repository swapped a tensor fixture for a pickle under the same filename through Git LFS pointers.",
+        "whoIsAffected": "Pipelines that load models from these accounts are exposed, because a pickle runs code the moment it is deserialized. JFrog names no victims. The pattern the campaign probes is a platform that validates a model file and then loads it in a second step, since repository contents changed between commits minutes apart.",
+        "whatToDo": "Block the two accounts and the webhook collector that JFrog lists in its indicators, and search model-loading hosts for outbound requests to cloud metadata addresses. Prefer the SafeTensors format for model weights, and verify a file's hash between the point you validate it and the point you load it."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Hugging Face Hub repositories"
+        },
+        {
+          "label": "Scope",
+          "value": "More than 40 repositories, published 2026-12-20"
+        },
+        {
+          "label": "Accounts",
+          "value": "reyaelora7976 and introvoyz041"
+        },
+        {
+          "label": "Attack type",
+          "value": "Pickle code execution, SSRF and injection probes"
+        },
+        {
+          "label": "Found by",
+          "value": "Ofri Ouzan, JFrog Security Research"
+        },
+        {
+          "label": "Suspected target",
+          "value": "fal.ai, not confirmed compromised"
+        },
+        {
+          "label": "Victims",
+          "value": "None named by JFrog"
+        }
+      ],
+      "faq": [
+        {
+          "q": "What did JFrog find in the Hugging Face commit history?",
+          "a": "One repository, fal-lora-46089, alternated between tensor fixtures and pickle payloads under the same filenames on December 20, 2026, between 13:25 and 13:47 UTC, using Git LFS pointers to swap the content. JFrog reads that sequence as a test of the boundary between validation and loading, and says it is not a confirmed race condition."
+        },
+        {
+          "q": "Were any Hugging Face users compromised by these repositories?",
+          "a": "JFrog names no victims and says it could not confirm that the suspected target, fal.ai, was compromised. The repositories behave as probes: they report environment variables, process details and metadata responses to a webhook collector rather than dropping a payload. Anyone who did load one of the pickles, however, ran attacker code on their host."
+        },
+        {
+          "q": "Which Hugging Face accounts published the probe repositories?",
+          "a": "Two accounts published them, per JFrog. The account reyaelora7976 was created on December 20, 2026 and published 40 model repositories plus a Space called brandkit-site. The account introvoyz041 was registered in July 2023 and has an established publishing history. JFrog says it cannot tell whether one operator runs both, or whether the older account was taken over."
+        }
+      ],
+      "links": [
+        {
+          "label": "JFrog Research",
+          "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/"
+        },
+        {
+          "label": "Earlier HF Campaign",
+          "url": "https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/"
+        },
+        {
+          "label": "Hub Pickle Scanning",
+          "url": "https://huggingface.co/docs/hub/security-pickle"
+        }
+      ],
+      "publishDate": "2026-12-23T15:33:10.770Z"
+    },
+    {
+      "id": "elastic-kibana-agent-builder-prompt-injection",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Kibana Agent Builder: ingested data can steer its AI agent",
+      "org": "Elastic",
+      "date": "2026-12-22",
+      "url": "https://discuss.elastic.co/t/kibana-9-5-9-security-update-esa-2026-v2cv-xwfv/392680",
+      "summary": "Elastic fixed a prompt injection flaw in Kibana Agent Builder in version 9.5.9. Crafted content inside ingested data can make the AI agent act on it, reading or changing data with the privileges of the user who asked.",
+      "severity": "medium",
+      "cve": "CVE-2026-156665",
+      "cvss": 7.4,
+      "tags": [
+        "indirect-prompt-injection",
+        "agent-security",
+        "elastic",
+        "kibana"
+      ],
+      "affected": [
+        "Kibana"
+      ],
+      "credits": [
+        {
+          "name": "Elastic Security Team",
+          "org": "Elastic"
+        }
+      ],
+      "explainer": {
+        "tagline": "Elastic's advisory ESA-2026-v2cv-xwfv describes an AI agent in Kibana that can treat ingested content as instructions.",
+        "whatHappened": "Elastic published ESA-2026-v2cv-xwfv on December 22, 2026 and shipped the fix in Kibana 9.5.9. The advisory assigns CVE-2026-156665 to an input neutralization flaw in Agent Builder and says Elastic Cloud Serverless was fixed before public disclosure.",
+        "howItWorks": "Agent Builder hands ingested data to a language model without neutralizing instructions hidden inside it, which Elastic classifies as CWE-1427. An attacker who can place crafted content in data the deployment ingests can therefore make the agent take actions nobody asked for. The agent acts with the requesting user's privileges, so the planted instructions inherit that reach and can read or modify data.",
+        "whoIsAffected": "Versions 9.5.0 through 9.5.8 are affected, and only where an AI connector is configured for use in Agent Builder. Elastic states that no user action is needed when the Alert analysis workflow is enabled and attached to detection rules, and scores that configuration higher than the ordinary one.",
+        "whatToDo": "Upgrade Kibana to 9.5.9. Elastic states that there are no workarounds for earlier versions. Review who can write into the data Agent Builder reads, since that is the path crafted instructions travel, and check whether Alert analysis is attached to detection rules."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Kibana 9.5.0 through 9.5.8"
+        },
+        {
+          "label": "Fixed in",
+          "value": "Kibana 9.5.9"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-156665"
+        },
+        {
+          "label": "CVSS",
+          "value": "7.4 with Alert analysis enabled, 6.8 otherwise"
+        },
+        {
+          "label": "Advisory",
+          "value": "ESA-2026-v2cv-xwfv"
+        },
+        {
+          "label": "Condition",
+          "value": "An AI connector configured for Agent Builder"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed. Elastic Cloud Serverless patched before disclosure"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Kibana versions need the Agent Builder prompt injection fix?",
+          "a": "Kibana 9.5.0 through 9.5.8 need the fix, and Elastic shipped it in 9.5.9. Advisory ESA-2026-v2cv-xwfv limits exposure to deployments where an AI connector is configured for use in Agent Builder. Elastic Cloud Serverless received the fix before public disclosure, so self-managed deployments are the ones that still have to act."
+        },
+        {
+          "q": "Can CVE-2026-156665 be exploited without any user action?",
+          "a": "No user action is required when the Alert analysis workflow is enabled and attached to detection rules, a configuration Elastic scores at 7.4. In the ordinary case a user must ask the agent to process the poisoned data, which Elastic scores at 6.8. Both paths let an attacker read or change data with the requesting user's privileges."
+        },
+        {
+          "q": "Are there workarounds for the Kibana Agent Builder flaw?",
+          "a": "Elastic's advisory states that no workarounds exist, so upgrading to Kibana 9.5.9 is the only remedy it offers. Teams that cannot upgrade at once should tighten who can write into the data Agent Builder reads, and confirm whether Alert analysis is attached to detection rules, because that setting removes the user interaction step."
+        }
+      ],
+      "links": [
+        {
+          "label": "Elastic Advisory",
+          "url": "https://discuss.elastic.co/t/kibana-9-5-9-security-update-esa-2026-v2cv-xwfv/392680"
+        },
+        {
+          "label": "NVD Record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156665"
+        }
+      ],
+      "publishDate": "2026-12-23T15:33:10.770Z"
+    },
+    {
+      "id": "cursor-git-hover-command-uri-rce",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Cursor: a crafted commit author name runs editor commands on one click",
+      "org": "NVD",
+      "date": "2026-12-21",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156671",
+      "summary": "CVE-2026-156671 is a one-click code execution flaw in Cursor through version 3.35.11. Git commit author names render as trusted Markdown hovers, so a crafted commit can place a command link that runs with no confirmation.",
+      "severity": "high",
+      "cve": "CVE-2026-156671",
+      "cvss": 8.6,
+      "tags": [
+        "rce",
+        "approval-bypass",
+        "coding-agents",
+        "cursor"
+      ],
+      "affected": [
+        "Cursor"
+      ],
+      "credits": [
+        {
+          "name": "AISLE"
+        }
+      ],
+      "explainer": {
+        "tagline": "Cursor renders Git commit metadata as trusted Markdown, turning a crafted author name into a clickable command link.",
+        "whatHappened": "NVD published CVE-2026-156671 on December 21, 2026. The record names Cursor versions up to and including 3.35.11 and describes a one-click path to arbitrary command execution. NVD lists a write-up by the security company AISLE as the only research reference, alongside two links into the upstream microsoft/vscode project.",
+        "howItWorks": "Markdown hovers are the mechanism. Cursor places the commit author name, author email and commit message into the hovers for its blame, timeline and source control graph views, and marks those hovers as trusted. The author fields are not neutralized for Markdown link syntax, so a commit whose author name holds a command URI becomes a clickable link. Clicking it runs an editor command with no confirmation prompt, which NVD says can reach arbitrary command execution through the integrated terminal.",
+        "whoIsAffected": "Cursor releases from 0 through 3.35.11 carry the flaw, per the NVD record, which classifies it as CWE-94 code injection. Exposure starts when a developer opens a repository holding attacker-written commits and views blame, timeline or the source control graph. NVD scores the flaw as needing user interaction, so one click on the planted link is part of the path.",
+        "whatToDo": "Avoid opening untrusted repositories in Cursor, and do not click links inside commit hovers until Anysphere names a fixed release. Read commit metadata with git log on the command line instead of browsing blame or timeline views on a repository you did not write."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Cursor 0 through 3.35.11"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-156671"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.6 (CVSS 4.0), 8.8 (CVSS 3.1)"
+        },
+        {
+          "label": "Attack type",
+          "value": "Command URI in Git commit metadata, one click"
+        },
+        {
+          "label": "Found by",
+          "value": "AISLE"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed Cursor version pending vendor confirmation"
+        },
+        {
+          "label": "Upstream change",
+          "value": "microsoft/vscode pull request 271530, merged 2025-10-15"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Cursor versions does CVE-2026-156671 affect?",
+          "a": "CVE-2026-156671 affects Cursor from version 0 through 3.35.11, as recorded by NVD on December 21, 2026. No fixed Cursor release appears in the record, which states that the fixed version is pending vendor confirmation. Cursor's public changelog carries no December 2026 security entry, so treat every installed build as exposed until Anysphere names a patched version."
+        },
+        {
+          "q": "Is a click needed to exploit the Cursor commit hover flaw?",
+          "a": "One click is needed. NVD scores CVE-2026-156671 with user interaction required in both CVSS 4.0 and CVSS 3.1, giving 8.6 and 8.8. A developer has to open a repository holding attacker-written commits, hover a blame, timeline or source control graph entry, then click the link that the crafted author name produced. No further approval prompt appears."
+        },
+        {
+          "q": "How can I reduce exposure before a Cursor patch ships?",
+          "a": "Treat unfamiliar repositories as untrusted in Cursor and stay out of its blame, timeline and source control graph views on them. Clicking a link inside a commit hover is the trigger, so reading commit metadata with git log on the command line avoids the rendered hover entirely. Restricting workspace trust limits what a planted command URI can reach."
+        },
+        {
+          "q": "Does the upstream VS Code project already limit these hovers?",
+          "a": "A microsoft/vscode change that NVD lists as a reference, pull request 271530, replaced the blanket trusted setting in the Git history provider with an allow-list holding only the commands a hover supplies. Ladislau Szomoru merged that commit on October 15, 2025. NVD does not say which editors built on that code still render the broader trusted hover."
+        }
+      ],
+      "links": [
+        {
+          "label": "NVD Record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156671"
+        },
+        {
+          "label": "VS Code Hover Fix",
+          "url": "https://github.com/microsoft/vscode/pull/271530"
+        },
+        {
+          "label": "Upstream Commit",
+          "url": "https://github.com/microsoft/vscode/commit/bc01289e90a71b236160d540bc8a647def4fe1c4"
+        }
+      ],
+      "publishDate": "2026-12-23T15:33:10.770Z"
+    },
+    {
+      "id": "unit42-agentic-attack-lifecycle-defense",
+      "categories": [
+        "research"
+      ],
+      "title": "Unit 42: detectable agentic attack platforms more than doubled",
+      "org": "Unit 42",
+      "date": "2026-12-21",
+      "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+      "summary": "Unit 42 reports a 113% rise in detectable agentic offensive framework platforms from October to December 2026, and turns the campaigns it tracked into detection and containment advice for each phase of the attack.",
+      "severity": "info",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "detection",
+        "red-team",
+        "artex"
+      ],
+      "affected": [
+        "ARTEX",
+        "CyberStrikeAI",
+        "PentAGI"
+      ],
+      "credits": [
+        {
+          "name": "Madeline Carpenter",
+          "org": "Unit 42"
+        },
+        {
+          "name": "Jack Anderson",
+          "org": "Unit 42"
+        },
+        {
+          "name": "Corey Berman",
+          "org": "Unit 42"
+        },
+        {
+          "name": "Rheana Gray",
+          "org": "Unit 42"
+        }
+      ],
+      "explainer": {
+        "tagline": "Unit 42 tracks 38 agentic offensive framework platforms and maps each phase of their attacks to a detection or containment point.",
+        "whatHappened": "Unit 42 published the report on December 21, 2026, written by Madeline Carpenter with Jack Anderson, Corey Berman and Rheana Gray. The team evaluated agentic offensive framework activity from September 2026 and names ARTEX and its variants, CyberStrikeAI and PentAGI as the three platforms it saw most from October to December 2026.",
+        "howItWorks": "The lifecycle Unit 42 describes runs from human-directed discovery to iterative exploitation, escalation that can overlap with exploitation, lateral movement, and a closing summary of actions on objectives. Detection leans on tempo rather than indicators: request bursts, compressed transitions between stages, bracketed model-style headers and reasoning comments left in scripts, rapid user-agent switching and sequential naming.",
+        "whoIsAffected": "Internet-facing web applications, APIs and admin interfaces carry the first risk, because that is where Unit 42 saw these frameworks gain initial access in nearly one in ten tracked campaigns. Active Directory and AD CS follow once an agent is inside. Unit 42 notes that ARTEX became the most used platform on GitHub within 10 weeks of its July 2026 publication.",
+        "whatToDo": "Pre-approve rapid containment, because Unit 42 reports that these agents can compromise a domain in under three hours. Keep at least 90 days of identity and directory logs, place admin interfaces behind zero-trust access, and alert on bursts of single-use Base64 payloads inside one session."
+      },
+      "quickFacts": [
+        {
+          "label": "Platforms tracked",
+          "value": "38 agentic offensive frameworks"
+        },
+        {
+          "label": "Top three",
+          "value": "ARTEX and variants, CyberStrikeAI, PentAGI"
+        },
+        {
+          "label": "Growth",
+          "value": "113% more detectable platforms, October to December 2026"
+        },
+        {
+          "label": "Detections",
+          "value": "About 4,000 a day in early October, about 8,300 in early December"
+        },
+        {
+          "label": "Initial access",
+          "value": "Vulnerable web applications in nearly 1 in 10 campaigns"
+        },
+        {
+          "label": "Patch target",
+          "value": "24-hour isolation, 72-hour full patch, internet-facing"
+        },
+        {
+          "label": "Found by",
+          "value": "Unit 42, Palo Alto Networks"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How much did detections of agentic attack platforms grow?",
+          "a": "Cortex Xpanse global scans found 113% more detectable agentic offensive framework platforms between October and December 2026, per Unit 42. Daily detections averaged about 4,000 from October 1 to 16 and about 8,300 from December 1 to 16. Unit 42 counts 38 unique platforms in total across its tracking."
+        },
+        {
+          "q": "Which agentic offensive frameworks does Unit 42 see most?",
+          "a": "ARTEX and its variants, CyberStrikeAI and PentAGI were the three platforms Unit 42 observed most from October to December 2026. HexStrikeAI and the newer Pojun AI Pentest Framework followed at a distance. Unit 42 notes that ARTEX became the most used platform on GitHub within 10 weeks of its publication in July 2026."
+        },
+        {
+          "q": "What containment speed does Unit 42 recommend?",
+          "a": "Unit 42 asks defenders to pre-approve rapid containment, because these agents can compromise a domain in under three hours. The report sets a 24-hour isolation or virtual patch target and a 72-hour full patch target for internet-facing flaws, and advises revoking sessions and tokens while accounting for token lifetimes of 60 to 90 minutes."
+        }
+      ],
+      "links": [
+        {
+          "label": "Unit 42 Report",
+          "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/"
+        },
+        {
+          "label": "Earlier AOF Report",
+          "url": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/"
+        }
+      ],
+      "publishDate": "2026-12-23T15:33:10.770Z"
+    },
     {
       "id": "metr-anthropic-worst-case-misalignment",
       "categories": [

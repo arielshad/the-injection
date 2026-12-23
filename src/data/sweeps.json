@@ -26716,6 +26716,88 @@
         "talk-scan (22 YouTube channels)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261223t153310z",
+      "timestamp": "2026-12-23T15:33:10.770Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Searched vendor and lab posts (Anthropic, OpenAI, MSRC, Elastic, Hugging Face), GitHub Security Advisories, AIR Security, Zenity, JFrog, Socket, Unit 42, Wiz, Trail of Bits, Check Point, ReversingLabs, HiddenLayer, AISI, OWASP, NVD, Hacker News, github.com/trending, paper-scan (60 arXiv candidates) and repo-scan (14 candidates). Added four items: a one-click command execution CVE in Cursor, a prompt injection CVE in Kibana Agent Builder, a 40-repository probe campaign on the Hugging Face Hub, and Unit 42's agentic attack lifecycle report. No paper cleared two signals (both two-signal candidates are already in the feed), no talk reached the view bar, and no new repo showed two signals. AIR Security's Poisoned Pair follow-up was already folded into the existing Office Party item.",
+      "counts": {
+        "added": 4,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "cursor-git-hover-command-uri-rce",
+          "title": "Cursor: a crafted commit author name runs editor commands on one click",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A High-severity one-click code execution CVE in a widely used AI IDE, published inside the window, with no confirmed fixed version."
+        },
+        {
+          "id": "elastic-kibana-agent-builder-prompt-injection",
+          "title": "Kibana Agent Builder: ingested data can steer its AI agent",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A vendor advisory and CVE for prompt injection in a security product's own AI agent, with a fixed version users must install."
+        },
+        {
+          "id": "jfrog-hf-ingestion-probe-repos",
+          "title": "Hugging Face: 40 repos test how an AI platform ingests models",
+          "category": "supply-chain",
+          "severity": "medium",
+          "note": "A new campaign of over 40 malicious Hugging Face repositories, distinct from JFrog's November campaign already in the feed."
+        },
+        {
+          "id": "unit42-agentic-attack-lifecycle-defense",
+          "title": "Unit 42: detectable agentic attack platforms more than doubled",
+          "category": "research",
+          "severity": "info",
+          "note": "Measured growth in exposed agentic offensive frameworks plus concrete detection thresholds and containment targets for defenders."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD",
+        "anthropic.com/news",
+        "openai.com/news",
+        "Microsoft MSRC blog",
+        "AIR Security blog",
+        "Zenity Labs",
+        "JFrog Security Research",
+        "Socket",
+        "Unit 42",
+        "Wiz Research",
+        "Trail of Bits blog",
+        "Check Point Research",
+        "ReversingLabs",
+        "HiddenLayer",
+        "Elastic security advisories",
+        "huggingface.co/blog",
+        "UK AI Security Institute",
+        "OWASP GenAI Security Project",
+        "Hacker News front page",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan (arXiv + Hugging Face Daily Papers)",
+        "talk-scan"
+      ],
+      "windowDays": 7
     }
   ]
 }
