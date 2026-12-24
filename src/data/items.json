@@ -1,7 +1,287 @@
 {
-  "generatedAt": "2026-12-24T07:41:13.392Z",
+  "generatedAt": "2026-12-24T15:18:08.273Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "ibm-contextforge-december-bulletin-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "IBM ContextForge: 11 advisories for flaws v1.1.3 fixed two weeks ago",
+      "org": "IBM",
+      "date": "2026-12-23",
+      "url": "https://www.ibm.com/support/pages/node/7302182",
+      "summary": "IBM ContextForge MCP Gateway flaws already fixed in v1.1.3 on 9 December picked up 11 GitHub Advisory Database entries on 23 December, 10 of them High. The worst lets any authenticated user invoke another tenant's private A2A agent.",
+      "severity": "medium",
+      "cve": "CVE-2026-133123",
+      "cvss": 8.2,
+      "tags": [
+        "mcp",
+        "agent-security",
+        "privilege-escalation",
+        "contextforge",
+        "ibm",
+        "a2a"
+      ],
+      "affected": [
+        "IBM ContextForge MCP Gateway",
+        "mcp-contextforge-gateway (PyPI)"
+      ],
+      "credits": [
+        {
+          "name": "IBM ContextForge MCP Gateway team",
+          "org": "IBM",
+          "url": "https://github.com/IBM/mcp-context-forge"
+        }
+      ],
+      "explainer": {
+        "tagline": "IBM ContextForge MCP Gateway now carries 11 published advisories for cross-tenant authorization flaws that release v1.1.3 already fixed.",
+        "whatHappened": "IBM published security bulletins for ContextForge MCP Gateway on 22 December 2026, and the GitHub Advisory Database carried 11 of them on 23 December, 10 rated High and one Moderate. All name versions 1.0.0 through 1.1.2. The gateway's v1.1.3 release, published on 9 December, already contains the fixes.",
+        "howItWorks": "Most of the batch is authorization bypass through a user-controlled key, CWE-639: the gateway confirms that a caller is authenticated but not that the A2A agent or team record the caller names belongs to them. Under CVE-2026-133123 an authenticated user can invoke another tenant's private A2A agent, so the gateway uses the victim tenant's stored credential and hands back the agent's replies. A separate entry, CVE-2026-141359, covers stored cross-site scripting in the web UI.",
+        "whoIsAffected": "Deployments on ContextForge MCP Gateway 1.0.0 through 1.1.2 are listed as affected. Multi-tenant installations, where people outside one team hold gateway accounts, carry the real risk, because almost every entry in the batch needs an authenticated account first.",
+        "whatToDo": "Upgrade ContextForge MCP Gateway to v1.1.3 or later. Rotate upstream credentials stored on any A2A agent that another tenant's account could reach, and expect vulnerability scanners to begin flagging deployments pinned below v1.1.3."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "ContextForge MCP Gateway 1.0.0 through 1.1.2"
+        },
+        {
+          "label": "Fixed in",
+          "value": "v1.1.3, released 9 December 2026"
+        },
+        {
+          "label": "Advisories",
+          "value": "11 published 23 December, 10 High and 1 Moderate"
+        },
+        {
+          "label": "Worst CVE",
+          "value": "CVE-2026-133123, cross-tenant A2A agent invocation"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.2 (CVSS v3.1), published by IBM"
+        },
+        {
+          "label": "Weakness",
+          "value": "CWE-639, authorization bypass through user-controlled key"
+        },
+        {
+          "label": "Found by",
+          "value": "Not named in IBM's bulletins"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which ContextForge version fixes the December 2026 advisories?",
+          "a": "ContextForge MCP Gateway v1.1.3, published on 9 December 2026, carries the fixes for the advisories IBM published later that month, which list versions 1.0.0 through 1.1.2 as affected. One earlier entry in the batch, CVE-2026-130564, names versions 1.0.0 through 1.1.1, and IBM's bulletin for that one recommends v1.1.2, so v1.1.3 covers the whole set."
+        },
+        {
+          "q": "Is a ContextForge deployment exposed if only trusted staff have accounts?",
+          "a": "Almost every entry in IBM's December batch needs an authenticated gateway account, so a single-team ContextForge deployment whose account holders are all trusted faces much less risk than a multi-tenant one. CVE-2026-133123 lets any authenticated user reach another tenant's private A2A agent. The stored cross-site scripting entry, CVE-2026-141359, still reaches anyone who opens the gateway web UI."
+        },
+        {
+          "q": "How does this batch differ from the ContextForge A2A team scope CVE?",
+          "a": "CVE-2026-156321, which VulnCheck published on 20 December 2026, covers one flaw in the A2A agent update, state and delete routes. IBM's December batch adds ten further entries, among them remote account takeover, invocation of another tenant's private A2A agent using that tenant's stored credential, and stored cross-site scripting. All of them are fixed in the same v1.1.3 release."
+        }
+      ],
+      "links": [
+        {
+          "label": "IBM Bulletin",
+          "url": "https://www.ibm.com/support/pages/node/7302182"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-4fqr-fxr2-q8pw"
+        },
+        {
+          "label": "Stored XSS Advisory",
+          "url": "https://github.com/advisories/GHSA-64m8-qhc3-8883"
+        },
+        {
+          "label": "v1.1.3 Release",
+          "url": "https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.3"
+        }
+      ],
+      "publishDate": "2026-12-24T15:18:08.273Z"
+    },
+    {
+      "id": "google-mcp-toolbox-issuer-confusion",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Google MCP Toolbox: a second auth bypass, this time the issuer check",
+      "org": "Google",
+      "date": "2026-12-23",
+      "url": "https://github.com/advisories/GHSA-v55c-8xc9-hw7c",
+      "summary": "Google MCP Toolbox 0.31.0 through 1.14.0 did not check a JWT's issuer claim in its generic auth provider, so a token from another issuer sharing the same signing keys and audience could call tools marked authRequired. Fixed in 1.15.0.",
+      "severity": "medium",
+      "cve": "CVE-2026-158188",
+      "cvss": 7.6,
+      "tags": [
+        "mcp",
+        "agent-security",
+        "google"
+      ],
+      "affected": [
+        "Google MCP Toolbox"
+      ],
+      "credits": [
+        {
+          "name": "MCP Toolbox maintainers",
+          "org": "Google",
+          "url": "https://github.com/googleapis/mcp-toolbox"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-158188 is an issuer confusion flaw in Google MCP Toolbox that let a JWT signed for a different issuer pass authentication.",
+        "whatHappened": "Google published CVE-2026-158188 for MCP Toolbox for Databases on 23 December 2026 at 7.6 on CVSS v4.0. The advisory covers versions 0.31.0 through 1.14.0 and points to a fix merged on 22 October 2026 that shipped in release 1.15.0. A second authentication CVE for the same tool, CVE-2026-115487, was published nine days earlier.",
+        "howItWorks": "The generic authService checks a JWT's signature and its audience claim but skips the issuer claim when it runs in standard tool-level mode, with mcpEnabled set to false. Where the configured JWKS trusts signing keys shared across several issuers or tenants, a valid token from a different issuer with a matching audience satisfies every remaining check and reaches the /mcp tools/call and /api endpoints, including tools protected by authRequired.",
+        "whoIsAffected": "Installations running MCP Toolbox 0.31.0 through 1.14.0 with a generic authService in tool-level mode are exposed, and only where the JWKS endpoint trusts keys belonging to more than one issuer or tenant. Google's advisory states that the mcpEnabled: true path does validate the issuer claim.",
+        "whatToDo": "Upgrade MCP Toolbox to 1.15.0 or later, which validates the issuer claim on both code paths. Before upgrading, check whether any generic authService in the configuration runs with mcpEnabled set to false against a JWKS endpoint shared with other issuers or tenants."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "MCP Toolbox for Databases 0.31.0 through 1.14.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.15.0, changelog dated 2026-10-22"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-158188"
+        },
+        {
+          "label": "CVSS",
+          "value": "7.6 (CVSS v4.0)"
+        },
+        {
+          "label": "Condition",
+          "value": "Generic authService with mcpEnabled: false and a shared JWKS"
+        },
+        {
+          "label": "Weakness",
+          "value": "CWE-287, improper authentication"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-23, two months after the fix merged"
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-v55c-8xc9-hw7c"
+        },
+        {
+          "label": "Issuer Check Fix",
+          "url": "https://github.com/googleapis/mcp-toolbox/pull/4296"
+        },
+        {
+          "label": "v1.15.0 Release",
+          "url": "https://github.com/googleapis/mcp-toolbox/releases/tag/v1.15.0"
+        }
+      ],
+      "publishDate": "2026-12-24T15:18:08.273Z"
+    },
+    {
+      "id": "nvidia-skillspector-paper",
+      "categories": [
+        "research"
+      ],
+      "title": "SkillSpector: NVIDIA's pre-publication scanner for agent skills",
+      "org": "arXiv",
+      "date": "2026-12-23",
+      "url": "https://arxiv.org/abs/2612.38115",
+      "summary": "SkillSpector checks an agent skill bundle for prompt injection and supply-chain risk before publication. The paper, posted on 23 December 2026, describes 64 rule patterns across 16 categories and reports no precision or recall.",
+      "severity": "info",
+      "tags": [
+        "skills",
+        "detection",
+        "agent-security",
+        "nvidia"
+      ],
+      "affected": [
+        "Agent Skills",
+        "Claude Code",
+        "OpenAI Codex",
+        "MCP servers"
+      ],
+      "credits": [
+        {
+          "name": "Nir Paz"
+        },
+        {
+          "name": "Keshav Pradeep"
+        },
+        {
+          "name": "Narendran Raghavan"
+        },
+        {
+          "name": "Ashley Nikirk"
+        },
+        {
+          "name": "Yashraj Basavaraj Patil"
+        },
+        {
+          "name": "Mohit Gupta"
+        }
+      ],
+      "explainer": {
+        "tagline": "SkillSpector scans an agent skill bundle for supply-chain and prompt-injection risk before the skill is published or installed.",
+        "whatHappened": "Six authors posted the SkillSpector paper to arXiv on 23 December 2026 and presented it at the First Workshop on Agent Skills at ACM CAIS 2026 in San Jose. The paper documents the design of the scanner NVIDIA publishes at github.com/NVIDIA/SkillSpector under an Apache-2.0 license.",
+        "howItWorks": "A skill bundle is first normalized into one shared state, then passed through static pattern detectors, AST and taint analyzers, manifest consistency checks, metadata poisoning checks and supply-chain checks against OSV.dev data. Deterministic analyzers decide the outcome, and optional LLM-based semantic analyzers add advisory signals for a human reviewer. The risk taxonomy draws on OWASP guidance for LLM and agentic applications and on MITRE ATLAS.",
+        "whoIsAffected": "Teams that publish or install third-party skills for Claude Code, OpenAI Codex or MCP clients are the intended users, in particular anyone running a skill catalog or a review gate before installation. Python 3.12 or 3.13 is required to run the scanner.",
+        "whatToDo": "Put skill bundles through a scanner such as SkillSpector before publishing or installing them, and treat the LLM-backed findings as advisory rather than as a verdict. The authors state they do not claim precision, recall or ecosystem-scale accuracy without a labeled corpus, so a clean scan is not evidence that a skill is safe."
+      },
+      "quickFacts": [
+        {
+          "label": "Paper",
+          "value": "arXiv 2612.38115, v1 posted 23 December 2026"
+        },
+        {
+          "label": "Venue",
+          "value": "First Workshop on Agent Skills, ACM CAIS 2026"
+        },
+        {
+          "label": "Code",
+          "value": "github.com/NVIDIA/SkillSpector, Apache-2.0"
+        },
+        {
+          "label": "Rules",
+          "value": "64 patterns across 16 categories, per the paper"
+        },
+        {
+          "label": "Tried on",
+          "value": "178 unlabeled skills and 1,058 internal CI/CD traces"
+        },
+        {
+          "label": "Output",
+          "value": "Terminal, JSON, Markdown and SARIF, plus a 0 to 100 risk score"
+        },
+        {
+          "label": "Accuracy",
+          "value": "No precision or recall reported, by the authors' choice"
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv Abstract",
+          "url": "https://arxiv.org/abs/2612.38115"
+        },
+        {
+          "label": "SkillSpector Code",
+          "url": "https://github.com/NVIDIA/SkillSpector"
+        },
+        {
+          "label": "Scanning Docs",
+          "url": "https://docs.nvidia.com/skills/scanning-agent-skills"
+        }
+      ],
+      "publishDate": "2026-12-24T15:18:08.273Z"
+    },
     {
       "id": "n8n-langchain-host-header-disclosure",
       "categories": [
