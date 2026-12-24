@@ -1,7 +1,250 @@
 {
-  "generatedAt": "2026-12-24T01:16:39.469Z",
+  "generatedAt": "2026-12-24T07:41:13.392Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "n8n-langchain-host-header-disclosure",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "n8n: four AI nodes leak the host's secret headers to any base URL",
+      "org": "VulnCheck",
+      "date": "2026-12-24",
+      "url": "https://www.vulncheck.com/advisories/n8n-2.22.0-before-2.50.19-3-x-before-3.7.5-and-3.8.0-before-3.8.1-information-disclosure-via-langchain-node-host-headers",
+      "summary": "Four nodes in n8n's LangChain integration skip two header guards, so a user who can create a credential and run a workflow can send the host's OPENAI_CUSTOM_HEADERS secrets to a server they choose.",
+      "severity": "medium",
+      "tags": [
+        "credential-theft",
+        "data-exfiltration",
+        "n8n"
+      ],
+      "affected": [
+        "n8n"
+      ],
+      "cve": "CVE-2026-159204",
+      "cvss": 7.1,
+      "credits": [
+        {
+          "name": "Shubham Bhasker"
+        }
+      ],
+      "explainer": {
+        "tagline": "A low-privileged n8n user can point four AI nodes at their own server and collect the host's custom OpenAI headers.",
+        "whatHappened": "VulnCheck published CVE-2026-159204 for n8n on December 24, 2026 with a base score of 7.1. The flaw sits in four nodes of n8n's LangChain integration, and fixes shipped across the three release lines listed below.",
+        "howItWorks": "The NVIDIA, Azure AI Foundry, Custom Endpoint and Custom Model Endpoint nodes do not apply the withoutHostEnvHeaders and getOpenAiClientIdentity guards. Requests those nodes send therefore still carry the host's OPENAI_CUSTOM_HEADERS values and the OpenAI organization and project identifiers. An authenticated user who can create a credential and run a workflow sets the base URL to a host they control, and the headers arrive there.",
+        "whoIsAffected": "n8n instances on the affected version ranges, wherever the people who can create credentials and run workflows are not fully trusted with the host's own secrets. VulnCheck rates the attack as needing low privileges and no user interaction.",
+        "whatToDo": "Update n8n to 2.50.19, 3.7.5 or 3.8.1. Rotate the secrets held in OPENAI_CUSTOM_HEADERS on the host, since an earlier workflow run may already have sent them off the instance."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "n8n >= 2.22.0 < 2.50.19, >= 3.0.0 < 3.7.5, >= 3.8.0 < 3.8.1"
+        },
+        {
+          "label": "Fixed in",
+          "value": "2.50.19, 3.7.5 and 3.8.1"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-159204"
+        },
+        {
+          "label": "CVSS",
+          "value": "7.1 High (CVSS 4.0, AV:N/AC:L/PR:L/UI:N)"
+        },
+        {
+          "label": "Found by",
+          "value": "Shubham Bhasker (0xdracarys)"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-24"
+        },
+        {
+          "label": "Attack type",
+          "value": "Host environment headers sent to an attacker-chosen base URL"
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/n8n-2.22.0-before-2.50.19-3-x-before-3.7.5-and-3.8.0-before-3.8.1-information-disclosure-via-langchain-node-host-headers"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-q8r4-cmhj-735j"
+        },
+        {
+          "label": "Release n8n@3.8.1",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.1"
+        }
+      ],
+      "publishDate": "2026-12-24T07:41:13.392Z"
+    },
+    {
+      "id": "elastic-openshell-agent-abuse-rules",
+      "categories": [
+        "tool"
+      ],
+      "title": "Elastic: 11 detection rules for AI agent abuse in NVIDIA OpenShell",
+      "org": "Elastic Security Labs",
+      "date": "2026-12-22",
+      "url": "https://www.elastic.co/security-labs/threat-command/nvidia-openshell-ai-agent-abuse",
+      "summary": "Elastic Security Labs released an integration and 11 detection rules that read NVIDIA OpenShell's audit export, so teams running agents in OpenShell sandboxes can alert on denied requests, unusual destinations and control failures.",
+      "severity": "info",
+      "tags": [
+        "detection",
+        "agent-security",
+        "nvidia"
+      ],
+      "affected": [
+        "NVIDIA OpenShell",
+        "AI agents"
+      ],
+      "credits": [
+        {
+          "name": "Mika Ayenson",
+          "org": "Elastic Security Labs"
+        },
+        {
+          "name": "Bryan Porras Blanch",
+          "org": "Elastic Security Labs"
+        }
+      ],
+      "explainer": {
+        "tagline": "Elastic's new rules turn OpenShell's audit log into alerts on agents reaching places their policy denies.",
+        "whatHappened": "Mika Ayenson and Bryan Porras Blanch of Elastic Security Labs published an Elastic integration for NVIDIA OpenShell on December 22, 2026, along with 11 prebuilt detection rules and triage guidance. OpenShell is an Apache-2.0 runtime that confines autonomous AI agents with kernel-level file and system-call controls and checks every network connection against a policy.",
+        "howItWorks": "The integration collects OpenShell's OCSF audit export and maps it to ECS, covering eight event classes, of which the first ruleset uses five. The rules fall into four families: unusual network destinations, unusual programs, blocked or disguised requests, and control failures. All run every five minutes, nine are written in ES|QL, and two new-terms rules compare each event against 14 days of history.",
+        "whoIsAffected": "Teams that run AI agents inside NVIDIA OpenShell and already use Elastic Security. The integration is version 0.1.0, is in technical preview, and needs Kibana 9.4.0 or later.",
+        "whatToDo": "Enable the rules if you run OpenShell, and check which endpoints are in enforce mode first: Elastic notes that blocked-write detection only fires there, because the default audit mode records a violation and still lets the request through. Elastic also warns that OpenShell keeps only three daily audit files, so a gap can mean rotation before collection rather than an idle sandbox."
+      },
+      "quickFacts": [
+        {
+          "label": "Detection rules",
+          "value": "11, in four families, each running every five minutes"
+        },
+        {
+          "label": "Integration",
+          "value": "0.1.0, technical preview"
+        },
+        {
+          "label": "Requires",
+          "value": "Kibana 9.4.0 or later"
+        },
+        {
+          "label": "Telemetry",
+          "value": "OpenShell OCSF audit export, eight event classes mapped"
+        },
+        {
+          "label": "Built by",
+          "value": "Elastic Security Labs"
+        },
+        {
+          "label": "Published",
+          "value": "2026-12-22"
+        }
+      ],
+      "links": [
+        {
+          "label": "Elastic Research",
+          "url": "https://www.elastic.co/security-labs/threat-command/nvidia-openshell-ai-agent-abuse"
+        },
+        {
+          "label": "OpenShell Repo",
+          "url": "https://github.com/ai-openshell/openshell"
+        }
+      ],
+      "publishDate": "2026-12-24T07:41:13.392Z"
+    },
+    {
+      "id": "hard-kv-compression-jailbreak-defense",
+      "categories": [
+        "research"
+      ],
+      "title": "HaRD: KV-cache compression does not defend against jailbreaks",
+      "org": "arXiv",
+      "date": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.37759",
+      "summary": "KV-cache compression does not work as a jailbreak defense, four researchers report, because attention-based token importance tracks neither harmfulness nor refusal. Their replacement, HaRD, deletes the jailbreak text before prefill.",
+      "severity": "info",
+      "tags": [
+        "jailbreak",
+        "guardrails"
+      ],
+      "affected": [
+        "Llama-3.1-8B-Instruct"
+      ],
+      "credits": [
+        {
+          "name": "Xue Piao"
+        },
+        {
+          "name": "Xuying Li"
+        },
+        {
+          "name": "Huizhen Shu"
+        },
+        {
+          "name": "Wenjie Sun"
+        }
+      ],
+      "explainer": {
+        "tagline": "A paper accepted at ICLR 2027 reports that KV-cache compression defenses cannot tell a harmful request from a safe one.",
+        "whatHappened": "Xue Piao, Xuying Li, Huizhen Shu and Wenjie Sun posted this paper to arXiv on December 22, 2026 and state it is accepted at ICLR 2027. The authors test two earlier KV-compression defenses, which the abstract names RobustKV and AnchorKV, on three models against seven jailbreak attacks, and release their code under an MIT license.",
+        "howItWorks": "KV-cache compression was repurposed as a training-free jailbreak defense on the assumption that attention importance points at the harmful part of a prompt. The authors report that this importance is uncorrelated with both harmfulness and refusal, and that no direction they found in the key projection causally mediates refusal. HaRD instead reads harmfulness and refusal directions to detect a jailbreak, locates the harmful query, and deletes the jailbreak text around it before prefill, leaving model weights unchanged.",
+        "whoIsAffected": "Anyone treating KV-cache compression as a training-free jailbreak defense, on the models the authors tested. The abstract names Llama-3.1-8B-Instruct and does not identify the other two models.",
+        "whatToDo": "Do not rely on KV-cache compression as a safety control on its own. The authors publish detection thresholds for three models and the scripts behind each result, so the comparison can be rerun."
+      },
+      "benchmarks": [
+        {
+          "name": "Harm rate, Llama-3.1-8B-Instruct, seven jailbreak attacks",
+          "unit": "%",
+          "max": 100,
+          "note": "Lower is better for defenders",
+          "results": [
+            {
+              "name": "Undefended model",
+              "score": 69
+            },
+            {
+              "name": "With HaRD",
+              "score": 10,
+              "highlight": true
+            }
+          ],
+          "source": "https://arxiv.org/abs/2612.37759"
+        },
+        {
+          "name": "Explicit refusal rate, Llama-3.1-8B-Instruct",
+          "unit": "%",
+          "max": 100,
+          "note": "Higher is better for defenders",
+          "results": [
+            {
+              "name": "Undefended model",
+              "score": 30
+            },
+            {
+              "name": "With HaRD",
+              "score": 86,
+              "highlight": true
+            }
+          ],
+          "source": "https://arxiv.org/abs/2612.37759"
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv Abstract",
+          "url": "https://arxiv.org/abs/2612.37759"
+        },
+        {
+          "label": "HaRD Code",
+          "url": "https://github.com/1752124/Harmfulness-Refusal-Guided-Token-Deletion"
+        }
+      ],
+      "publishDate": "2026-12-24T07:41:13.392Z"
+    },
     {
       "id": "google-agent-mesh-december-cve-wave",
       "categories": [
