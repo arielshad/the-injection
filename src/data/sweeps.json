@@ -26889,6 +26889,97 @@
         "adversa.ai/blog"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261224t011639z",
+      "timestamp": "2026-12-24T01:16:39.469Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked vendor and lab posts (Anthropic, OpenAI, Google, MSRC, Hugging Face), GitHub Security Advisories, research groups (AIR, Zenity, Unit 42, Wiz, JFrog, Socket, StepSecurity, Koi, Adversa, VulnCheck, CodeAnt), paper-scan (58 arXiv candidates, both two-signal papers already in the feed), repo-scan (18 candidates, 13 queries), GitHub trending, talk-scan (25 videos, none clearing the talk bar) and Hacker News. Added five items: AIR's Poisoned Pair cross-skill attack, CodeAnt's SyncJack escape on Daytona, and three MCP authorization disclosures (Google Agent Mesh, MongoDB MCP Server, one-mcp).",
+      "counts": {
+        "added": 5,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "air-poisoned-pair",
+          "title": "Poisoned Pair: one skill plants a file, Anthropic's docx skill loads it",
+          "category": "attack",
+          "severity": "medium",
+          "note": "First public account of one skill planting a file that Anthropic's official docx skill then loads, which no single-skill audit catches."
+        },
+        {
+          "id": "codeant-syncjack-daytona",
+          "title": "SyncJack: a Sysbox sync flaw gave researchers root on Daytona runners",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "First public write-up of a Sysbox escape used to get host root on a production AI agent cloud, with a fix defenders must install."
+        },
+        {
+          "id": "google-agent-mesh-december-cve-wave",
+          "title": "Google Agent Mesh: five CVEs for policy checks an agent could sidestep",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "Five CVEs published inside the window for Agent Mesh tool allow-list and credential-broker bypasses that readers of the feed have not seen."
+        },
+        {
+          "id": "mongodb-mcp-server-shared-export-read",
+          "title": "MongoDB MCP Server: one HTTP client could read another client's export",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A vendor advisory for a cross-client data read in a widely deployed MCP server, with a shipped fix and workarounds."
+        },
+        {
+          "id": "one-mcp-market-credential-exposure",
+          "title": "one-mcp: any registered user could read the proxy's stored credentials",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A credential-exposing MCP proxy endpoint that got its CVE and its fix inside the window, with no release carrying the fix yet."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD REST API",
+        "CVE Program record API",
+        "anthropic.com/news",
+        "openai.com/news/safety-and-alignment",
+        "blog.google security",
+        "microsoft.com/msrc/blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "unit42.paloaltonetworks.com",
+        "wiz.io/blog",
+        "research.jfrog.com",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "adversa.ai/blog",
+        "vulncheck.com/advisories",
+        "codeant.ai/security-research",
+        "embracethered.com",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "genai.owasp.org/resources",
+        "arXiv via paper-scan.ts",
+        "repo-scan.json",
+        "github.com/trending",
+        "talk-scan.ts",
+        "Hacker News front page"
+      ],
+      "windowDays": 7
     }
   ]
 }

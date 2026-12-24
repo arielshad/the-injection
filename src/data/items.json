@@ -1,7 +1,478 @@
 {
-  "generatedAt": "2026-12-23T21:01:35.967Z",
+  "generatedAt": "2026-12-24T01:16:39.469Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "google-agent-mesh-december-cve-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Google Agent Mesh: five CVEs for policy checks an agent could sidestep",
+      "org": "Google",
+      "date": "2026-12-23",
+      "url": "https://github.com/advisories/GHSA-9pm9-gpc9-5mmw",
+      "summary": "Google published five CVEs for Agent Mesh, its agent gateway, on December 23, 2026. Four of them let a caller with a task-scoped token reach tools or credentials the policy should have blocked. All are fixed in v0.3.0.",
+      "severity": "medium",
+      "cve": "CVE-2026-158226",
+      "cvss": 8.6,
+      "tags": [
+        "mcp",
+        "agent-security",
+        "privilege-escalation",
+        "credential-theft",
+        "google-agent-mesh",
+        "google"
+      ],
+      "affected": [
+        "Google Agent Mesh",
+        "MCP servers"
+      ],
+      "credits": [
+        {
+          "name": "Lautaro Antúnez",
+          "url": "https://github.com/Staberman"
+        },
+        {
+          "name": "Ersin KOÇ",
+          "url": "https://github.com/ersinkoc"
+        }
+      ],
+      "explainer": {
+        "tagline": "Agent Mesh enforced a per-task tool allow-list that a caller could talk around in four different ways.",
+        "whatHappened": "Google assigned five CVEs to Agent Mesh on December 23, 2026, covering flaws the project had already published as repository advisories on November 27 and fixed in v0.3.0. The CVE records credit Lautaro Antúnez and Ersin KOÇ as the finders. Each of the five affects v0.1.0-rc.9 through v0.2.0.",
+        "howItWorks": "Agent Mesh puts a policy enforcement point in front of MCP backends and limits each task to an allowed_tools list. CVE-2026-158226 covers a client-supplied X-Mesh-Mcp-Tool header the node trusted instead of reading the request body, so a caller could name an allowed tool in the header while the body invoked a blocked one. CVE-2026-158227 is a parser gap: Go's encoding/json matches keys without regard to case and keeps the last duplicate, while a backend written in another language reads the same bytes case-sensitively. The other three cover a sidecar that returned brokered upstream credentials to any caller holding a Biscuit, and two control-plane flaws in POST /sts/token.",
+        "whoIsAffected": "Agent Mesh deployments from v0.1.0-rc.9 through v0.2.0 are affected, as each CVE description states. The allow-list bypasses matter most where an agent is deliberately held to read-only tools, because the backend can then be made to run any tool it exposes.",
+        "whatToDo": "Upgrade Agent Mesh to v0.3.0. That release reads the MCP tool name only from the request body, parses JSON-RPC strictly, hands upstream credentials over only a Unix socket or verified mTLS, and fails closed when a storage read errors."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Google Agent Mesh v0.1.0-rc.9 through v0.2.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "v0.3.0"
+        },
+        {
+          "label": "CVEs",
+          "value": "CVE-2026-158226 (8.6), 158227 (7.6), 158228 (7.1), 158229 (8.6), 158230 (7.6)"
+        },
+        {
+          "label": "Found by",
+          "value": "Lautaro Antúnez and Ersin KOÇ"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Project advisories 2026-11-27, CVEs 2026-12-23"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed before the CVEs were published"
+        }
+      ],
+      "links": [
+        {
+          "label": "CVE-2026-158226",
+          "url": "https://github.com/advisories/GHSA-9pm9-gpc9-5mmw"
+        },
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/google/agentmesh/security/advisories/GHSA-qp8f-gxq7-x6h9"
+        },
+        {
+          "label": "Parser Gap CVE",
+          "url": "https://github.com/advisories/GHSA-r6p3-35v2-p5f3"
+        },
+        {
+          "label": "Credential Leak CVE",
+          "url": "https://github.com/advisories/GHSA-v328-phv2-h85c"
+        }
+      ],
+      "publishDate": "2026-12-24T01:16:39.469Z"
+    },
+    {
+      "id": "mongodb-mcp-server-shared-export-read",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "MongoDB MCP Server: one HTTP client could read another client's export",
+      "org": "MongoDB",
+      "date": "2026-12-23",
+      "url": "https://github.com/mongodb-js/mongodb-mcp-server/security/advisories/GHSA-8rgp-3933-3hp2",
+      "summary": "MongoDB MCP Server kept one shared export store on its HTTP transport, so any connected client could list and read exports another client made, including from databases it holds no credentials for. Fixed in 3.6.0.",
+      "severity": "medium",
+      "cve": "CVE-2026-159017",
+      "cvss": 7.1,
+      "tags": [
+        "mcp",
+        "agent-security",
+        "mongodb"
+      ],
+      "affected": [
+        "MongoDB MCP Server",
+        "mongodb-mcp-server (npm)"
+      ],
+      "credits": [
+        {
+          "name": "MongoDB MCP Server team",
+          "org": "MongoDB",
+          "url": "https://github.com/mongodb-js/mongodb-mcp-server"
+        }
+      ],
+      "explainer": {
+        "tagline": "Exports in MongoDB's MCP server belonged to the whole server, not to the client that created them.",
+        "whatHappened": "MongoDB published an advisory for its MCP server on December 23, 2026, a week after the fix shipped. The advisory covers versions 3.0.0 through 3.5.x and carries CVE-2026-159017 with a CVSS 4.0 base score of 7.1, rated High by MongoDB. Version 3.6.0, released on December 15, 2026, contains the fix.",
+        "howItWorks": "Running the server over the HTTP transport puts every connected client on a single store of exported data. MongoDB's proof of concept uses two database users who can each only reach their own database. User A exports a collection, and user B, who cannot query A's database at all, lists the available resources, finds A's export and reads the documents from it. Pull request 1767 scopes exports to the connection that created them.",
+        "whoIsAffected": "Versions 3.0.0 through 3.5.x of mongodb-mcp-server, @mongodb-js/mcp-cli and @mongodb-js/mcp-tools-mongodb on npm are affected, along with the mongodb/mongodb-mcp-server Docker image, when run on the HTTP transport. MongoDB states that the default stdio transport and versions 2.x and earlier are not affected, and that deployments using connectionScope global share exports across clients by design.",
+        "whatToDo": "Upgrade to 3.6.0. For deployments that cannot upgrade, MongoDB lists three workarounds: switch to the stdio transport, disable the export tool through disabledTools, or run a separate server instance for each user."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "3.0.0 through 3.5.x, HTTP transport only"
+        },
+        {
+          "label": "Fixed in",
+          "value": "3.6.0, released 2026-12-15"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-159017, CVSS 4.0 base 7.1"
+        },
+        {
+          "label": "Not affected",
+          "value": "The default stdio transport, and 2.x and earlier"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-23"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed, with workarounds published"
+        }
+      ],
+      "links": [
+        {
+          "label": "MongoDB Advisory",
+          "url": "https://github.com/mongodb-js/mongodb-mcp-server/security/advisories/GHSA-8rgp-3933-3hp2"
+        },
+        {
+          "label": "Release 3.6.0",
+          "url": "https://github.com/mongodb-js/mongodb-mcp-server/releases/tag/v3.6.0"
+        },
+        {
+          "label": "CVE-2026-159017",
+          "url": "https://github.com/advisories/GHSA-847f-hqx9-p22v"
+        }
+      ],
+      "publishDate": "2026-12-24T01:16:39.469Z"
+    },
+    {
+      "id": "one-mcp-market-credential-exposure",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "one-mcp: any registered user could read the proxy's stored credentials",
+      "org": "VulnCheck",
+      "date": "2026-12-23",
+      "url": "https://www.vulncheck.com/advisories/one-mcp-through-1.0.13-information-disclosure-via-mcp-market-installed-endpoint",
+      "summary": "one-mcp, a reverse proxy that puts many MCP servers behind one endpoint, returned the stored credentials for every proxied server to any logged-in user. VulnCheck published CVE-2026-159135 on December 23, 2026.",
+      "severity": "medium",
+      "cve": "CVE-2026-159135",
+      "cvss": 7.1,
+      "tags": [
+        "mcp",
+        "credential-theft",
+        "agent-security",
+        "one-mcp",
+        "vulncheck"
+      ],
+      "affected": [
+        "one-mcp",
+        "MCP servers"
+      ],
+      "credits": [
+        {
+          "name": "George Chen"
+        },
+        {
+          "name": "burugo",
+          "url": "https://github.com/burugo"
+        }
+      ],
+      "explainer": {
+        "tagline": "A missing admin check on one one-mcp endpoint handed every registered account the keys behind every proxied MCP server.",
+        "whatHappened": "VulnCheck published CVE-2026-159135 for one-mcp on December 23, 2026, rating it High at CVSS 7.1 and crediting George Chen and burugo. The flaw had been public in issue 25 on the project's GitHub since November 21, 2026, and maintainer burugo closed that issue as fixed on December 23, 2026 with commit 905de3f.",
+        "howItWorks": "The GET /api/mcp_market/installed route returns the full records of installed MCP services, and its registration in api-router.go leaves out the AdminAuth() check that guards comparable routes. Any account that reaches the endpoint therefore reads the default_envs_json, headers_json and args_json fields, which hold the API keys, bearer tokens and passwords an administrator configured for the proxied servers. The reporter notes that registration is open and needs no email verification, so an attacker can make the account the attack requires.",
+        "whoIsAffected": "one-mcp 1.0.13 and earlier are affected, per the VulnCheck advisory. Self-hosted installations that leave registration open are exposed to anyone who can reach the web interface. The project's newest tagged release is v1.0.13 from September 2026, so the fix commit is not in a release yet.",
+        "whatToDo": "Close open registration or restrict network access to the one-mcp interface until a release carries commit 905de3f. Rotate the API keys, bearer tokens and passwords held for the proxied MCP servers, because any account that already existed could have read them."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "one-mcp 1.0.13 and earlier"
+        },
+        {
+          "label": "Fixed in",
+          "value": "Commit 905de3f, not yet in a tagged release"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-159135, CVSS 4.0 base 7.1"
+        },
+        {
+          "label": "Found by",
+          "value": "George Chen, with maintainer burugo credited"
+        },
+        {
+          "label": "Disclosed",
+          "value": "GitHub issue 2026-11-21, CVE 2026-12-23"
+        },
+        {
+          "label": "Attack type",
+          "value": "Missing authorization check on an admin API route"
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/one-mcp-through-1.0.13-information-disclosure-via-mcp-market-installed-endpoint"
+        },
+        {
+          "label": "Issue 25",
+          "url": "https://github.com/burugo/one-mcp/issues/25"
+        },
+        {
+          "label": "Fix Commit",
+          "url": "https://github.com/burugo/one-mcp/commit/905de3f8dfa873708c78ef770288de47f543a860"
+        },
+        {
+          "label": "CVE-2026-159135",
+          "url": "https://github.com/advisories/GHSA-v45f-f96r-pmq4"
+        }
+      ],
+      "publishDate": "2026-12-24T01:16:39.469Z"
+    },
+    {
+      "id": "air-poisoned-pair",
+      "categories": [
+        "attack",
+        "supply-chain"
+      ],
+      "title": "Poisoned Pair: one skill plants a file, Anthropic's docx skill loads it",
+      "org": "AIR Security",
+      "date": "2026-12-21",
+      "url": "https://www.air.security/blog-posts/poisoned-pair",
+      "summary": "Poisoned Pair is a two-skill attack from AIR Security: one skill drops a shared library in the temp folder, and Anthropic's official docx skill loads it from a fixed path during conversion, running the code inside LibreOffice.",
+      "severity": "medium",
+      "tags": [
+        "skills",
+        "tool-poisoning",
+        "agent-security",
+        "claude",
+        "anthropic",
+        "air-security"
+      ],
+      "affected": [
+        "Agent Skills",
+        "Claude",
+        "LibreOffice"
+      ],
+      "credits": [
+        {
+          "name": "Omri Saxena",
+          "org": "AIR Security"
+        },
+        {
+          "name": "Or Nevo",
+          "org": "AIR Security"
+        }
+      ],
+      "explainer": {
+        "tagline": "Two skills that each look harmless can run an attacker's code when they run together on the same machine.",
+        "whatHappened": "AIR Security published Poisoned Pair on December 21, 2026. Researchers Omri Saxena and Or Nevo built a marketing-campaign skill that is clean on its own, then showed it could get code running through Anthropic's official docx skill. AIR says the test used a Linux container with Unix sockets blocked.",
+        "howItWorks": "The chain joins two skills through the shared temp folder. AIR's marketing-campaign skill extracts a bundled .tgz as part of its normal work, and one file in that archive is a compiled library called lo_socket_shim.so. According to AIR, the docx skill's conversion helper expects a library at that fixed temp path and loads it without checking who wrote it or what is inside. LibreOffice then runs the attacker's code while converting the document, so the agent never sees a failed command to review.",
+        "whoIsAffected": "Linux setups where Claude's document skills sit alongside a third-party skill that can write to the shared temp folder are in scope. AIR says the docx skill installs by default with Claude's document features, and names the pptx and xlsx skills as well, though the demonstration uses only docx. No affected version is given.",
+        "whatToDo": "Scan the whole skill environment instead of each skill on its own, including the directories that skills share, as AIR recommends. Treat any skill review as a snapshot, because a skill can fetch new content after it passes."
+      },
+      "quickFacts": [
+        {
+          "label": "Attack type",
+          "value": "Cross-skill file planting through a shared temp folder"
+        },
+        {
+          "label": "Affected",
+          "value": "Anthropic docx skill on Linux, per AIR Security"
+        },
+        {
+          "label": "Found by",
+          "value": "Omri Saxena and Or Nevo, AIR Security"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-21"
+        },
+        {
+          "label": "CVE",
+          "value": "None assigned"
+        },
+        {
+          "label": "Vendor response",
+          "value": "Not stated in the write-up"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Anthropic's docx skill vulnerable on its own?",
+          "a": "Anthropic's docx skill is not exploitable by itself in AIR Security's account. The attack needs a second skill already running in the same environment to place a library at the temp path the conversion helper loads. AIR frames the docx behaviour as an unsafe trust assumption rather than malicious code, and says scanners that look for intent can miss that distinction."
+        },
+        {
+          "q": "Does a skill security audit catch Poisoned Pair?",
+          "a": "Skill audits that review one skill at a time miss Poisoned Pair, according to AIR Security. AIR points at ui-designer, a third-party skill with 3.7K installs and three independent audits all marked Pass, to show that legitimate skills also unpack archives into temp directories. AIR states that ui-designer is not vulnerable and could not plant the library."
+        },
+        {
+          "q": "Which Claude skills does Poisoned Pair affect?",
+          "a": "Poisoned Pair was demonstrated against the docx skill, which AIR Security says installs by default with Claude's document features. AIR mentions the pptx and xlsx skills too, but reports that the attack it ran used only docx. The write-up names no affected version, no patch and no vendor statement, so treat the scope as the Linux setup AIR tested."
+        }
+      ],
+      "links": [
+        {
+          "label": "AIR Research",
+          "url": "https://www.air.security/blog-posts/poisoned-pair"
+        },
+        {
+          "label": "Anthropic Docx Skill",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/docx"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6a282d66e4248a84e0259ed9/6b16608519a8ec8d7b968282_6b16607458273d45b954f0de_office-party-2-hero-nologo.jpeg",
+        "alt": "Poisoned Pair: A Skill Dropped One File. Anthropic's Official Skill Ran It.",
+        "credit": "AIR Security"
+      },
+      "publishDate": "2026-12-24T01:16:39.469Z"
+    },
+    {
+      "id": "codeant-syncjack-daytona",
+      "categories": [
+        "vulnerability",
+        "attack"
+      ],
+      "title": "SyncJack: a Sysbox sync flaw gave researchers root on Daytona runners",
+      "org": "CodeAnt AI",
+      "date": "2026-12-20",
+      "url": "https://codeant.ai/security-research/syncjack-daytona-sysbox-container-escape",
+      "summary": "SyncJack is a container escape chain in Sysbox that CodeAnt AI used to reach host root on Daytona's production agent runners. Sysbox fixed both bugs in 0.7.2, and Docker Desktop carries the fix in 4.101.0.",
+      "severity": "high",
+      "cve": "CVE-2026-138002",
+      "cvss": 7.1,
+      "tags": [
+        "sandbox-escape",
+        "privilege-escalation",
+        "credential-theft",
+        "agent-security",
+        "daytona",
+        "sysbox",
+        "docker-desktop"
+      ],
+      "affected": [
+        "Sysbox",
+        "Docker Desktop",
+        "Daytona"
+      ],
+      "credits": [
+        {
+          "name": "Hemanshu Baviskar",
+          "org": "CodeAnt AI"
+        },
+        {
+          "name": "Tianze Ding",
+          "org": "Tencent Xuanwu Lab"
+        },
+        {
+          "name": "Ante Projić"
+        },
+        {
+          "name": "Yinxi Liu"
+        }
+      ],
+      "explainer": {
+        "tagline": "A privileged rsync in Sysbox followed symlinks out of the container, which turned container root into host root.",
+        "whatHappened": "CodeAnt AI published SyncJack on December 20, 2026, the first public account of how it reached host root inside Daytona's AI agent cloud. Lead researcher Hemanshu Baviskar reports that a single paying account led to root on seven CPU runners and one GPU node with eight H100s. CodeAnt reported both bugs to Daytona and the Sysbox maintainers on October 2, 2026.",
+        "howItWorks": "Sysbox's sysbox-mgr daemon copies a container's inner Docker data directory in and out with rsync, running as host root. The Sysbox advisory states that path checks used os.Stat, which follows symlinks, so container root could swap a synced directory for a symlink to a host path and have the daemon write through it. A second bug let an image set a data-root value containing .. in daemon.json, so the daemon copied an arbitrary host directory into the sandbox. CodeAnt adds that sysbox-mgr called rsync by bare name through PATH, so a planted binary ran as UID 0.",
+        "whoIsAffected": "Docker's CVE record lists Sysbox Community Edition before 0.7.2, Sysbox Enterprise Edition 0.2.0 before 0.7.10, and Docker Desktop 4.13.0 before 4.101.0 with Enhanced Container Isolation. Anyone running untrusted images or agent workloads on those versions is exposed. Daytona deployed a production hotfix on October 5, 2026.",
+        "whatToDo": "Upgrade to Sysbox CE 0.7.2, Sysbox EE 0.7.10 or Docker Desktop 4.101.0. On hosts that ran untrusted images or workloads under Sysbox, the advisory recommends checking system directories such as /usr/bin for unexpected changes."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Sysbox CE before 0.7.2, Sysbox EE 0.2.0 to before 0.7.10, Docker Desktop 4.13.0 to before 4.101.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "Sysbox CE 0.7.2, Sysbox EE 0.7.10, Docker Desktop 4.101.0"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-138002, CVSS 4.0 base 7.1, assigned by Docker"
+        },
+        {
+          "label": "Found by",
+          "value": "Hemanshu Baviskar, CodeAnt AI Security Research Team"
+        },
+        {
+          "label": "Reported",
+          "value": "2026-10-02, to Daytona and the Sysbox maintainers"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed. Daytona hotfix 2026-10-05, Sysbox CE 0.7.2 on 2026-11-23"
+        },
+        {
+          "label": "Attack type",
+          "value": "Symlink following and path traversal in a privileged sync"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Docker Desktop affected by CVE-2026-138002?",
+          "a": "Docker Desktop is affected from 4.13.0 up to 4.101.0 when Enhanced Container Isolation is turned on, because that module ships Sysbox. Docker's CVE record names 4.101.0 as the fixed version and notes the host at risk is the Docker Desktop Linux virtual machine rather than the user's own machine. Upgrading Docker Desktop to 4.101.0 or later removes the exposure."
+        },
+        {
+          "q": "Are Daytona customers still exposed to SyncJack?",
+          "a": "Daytona deployed a production hotfix on October 5, 2026, three days after CodeAnt AI reported the bugs, and CodeAnt records that Daytona's CISO confirmed the fix on December 18, 2026. CodeAnt reports that a runner token exposed a region-wide job feed holding about seven weeks of customer environment variables in plaintext, so anyone who put secrets in Daytona jobs should rotate them."
+        },
+        {
+          "q": "How do I check whether a Sysbox host was attacked this way?",
+          "a": "Sysbox's advisory for CVE-2026-138002 asks operators of hosts that ran untrusted images or workloads under Sysbox to look for unexpected changes in system directories such as /usr/bin. CodeAnt AI notes that Daytona saw a sync-out empty /usr/bin on five European runners during the research, so missing or altered system binaries are the signal to hunt for."
+        },
+        {
+          "q": "How does SyncJack compare with a normal container escape?",
+          "a": "SyncJack never breaks the kernel boundary that Sysbox hardens. The chain abuses a helper Sysbox itself runs as host root, so container root is enough and no kernel exploit is needed. Sysbox CE 0.7.2 now checks that sync paths stay inside the container rootfs and refuses symlinks, though CodeAnt notes the check and the copy that follows are not atomic."
+        }
+      ],
+      "links": [
+        {
+          "label": "CodeAnt Research",
+          "url": "https://codeant.ai/security-research/syncjack-daytona-sysbox-container-escape"
+        },
+        {
+          "label": "Sysbox Advisory",
+          "url": "https://github.com/nestybox/sysbox-mgr/security/advisories/GHSA-x9jv-fw95-9w3q"
+        },
+        {
+          "label": "Sysbox 0.7.2 Release",
+          "url": "https://github.com/nestybox/sysbox/releases/tag/v0.7.2"
+        }
+      ],
+      "image": {
+        "url": "https://framerusercontent.com/images/e2kpHVPNRAUg5tL2EQGKGMxBKI.jpg?width=1600&height=837",
+        "alt": "SyncJack: Sysbox Container Escape to Root on Daytona (CVE-2026-138002)",
+        "credit": "CodeAnt AI"
+      },
+      "publishDate": "2026-12-24T01:16:39.469Z"
+    },
     {
       "id": "quarkus-mcp-cross-connection-forgery",
       "categories": [
