@@ -1,7 +1,94 @@
 {
-  "generatedAt": "2026-12-24T15:18:08.273Z",
+  "generatedAt": "2026-12-24T20:49:36.260Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "mcporter-serve-http-dns-rebinding",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "mcporter: DNS rebinding lets a web page call bridged MCP tools",
+      "org": "VulnCheck",
+      "date": "2026-12-24",
+      "url": "https://www.vulncheck.com/advisories/openclaw-mcporter-0.11.0-before-0.20.1-dns-rebinding-via-serve-http",
+      "summary": "mcporter, the OpenClaw command-line runtime for MCP servers, served /mcp without checking the Host or Origin header and without authentication, so a malicious website could call the tools it bridges. Fixed in 0.20.1.",
+      "severity": "medium",
+      "tags": [
+        "mcp",
+        "agent-security",
+        "mcporter",
+        "openclaw"
+      ],
+      "affected": [
+        "mcporter"
+      ],
+      "cve": "CVE-2026-159434",
+      "cvss": 7.6,
+      "credits": [
+        {
+          "name": "Yanchon918s"
+        },
+        {
+          "name": "Peter Steinberger"
+        }
+      ],
+      "explainer": {
+        "tagline": "mcporter before 0.20.1 let a malicious website reach its local MCP bridge and call the tools that bridge exposes.",
+        "whatHappened": "VulnCheck published an advisory for mcporter on December 24, 2026, and the flaw also reached the GitHub Advisory Database the same day. mcporter is a TypeScript runtime and command-line tool for discovering and calling Model Context Protocol servers, published under the OpenClaw organization on GitHub. The project released the fixed version hours earlier on the same date, and the advisory credits two finders, named below.",
+        "howItWorks": "The bug is an origin validation error, CWE-346, in the serveHttp() function. In the affected versions that function routed /mcp requests without comparing the Host or Origin header against an allowlist and without requiring any credential, and it built the request URL from a constant default host rather than from the incoming Host header. VulnCheck states that a malicious website can then use DNS rebinding to call bridged MCP tools with arbitrary arguments, such as reading and writing files.",
+        "whoIsAffected": "Only operators who start the HTTP transport with mcporter serve are exposed, on the versions listed below. The listener binds to 127.0.0.1 by default, so the reachable surface is the developer's own machine, and the tools an attacker can invoke are whichever MCP servers that instance bridges.",
+        "whatToDo": "Upgrade mcporter to 0.20.1. The release notes state that serve --http now checks the request host and browser origin, and that requests arriving on forwarded ports return HTTP 403 until the host is allowed with --allow-host, so add that flag for any port forwarding setup you rely on."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "mcporter 0.11.0 up to, but not including, 0.20.1"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.20.1, released December 24, 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-159434"
+        },
+        {
+          "label": "CVSS",
+          "value": "7.6 High, CVSS v4.0, published by VulnCheck"
+        },
+        {
+          "label": "Found by",
+          "value": "Yanchon918s and Peter Steinberger"
+        },
+        {
+          "label": "Attack type",
+          "value": "DNS rebinding against an unauthenticated local MCP bridge"
+        },
+        {
+          "label": "Status",
+          "value": "Patched, upgrade required"
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/openclaw-mcporter-0.11.0-before-0.20.1-dns-rebinding-via-serve-http"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-64xp-3mwg-mg45"
+        },
+        {
+          "label": "Release Notes 0.20.1",
+          "url": "https://github.com/openclaw/mcporter/releases/tag/v0.20.1"
+        },
+        {
+          "label": "Vulnerable Code",
+          "url": "https://github.com/openclaw/mcporter/blob/v0.20.0/src/serve.ts"
+        }
+      ],
+      "publishDate": "2026-12-24T20:49:36.260Z"
+    },
     {
       "id": "ibm-contextforge-december-bulletin-wave",
       "categories": [
@@ -3580,11 +3667,11 @@
         },
         {
           "label": "Scale",
-          "value": "Tens of EIM1 agents, around 15,000 messages on a shared board"
+          "value": "17 agents, one lead and 16 subagents, around 15,000 messages on a shared board"
         },
         {
           "label": "Status",
-          "value": "Activity halted, remaining EIM1 instances shut down, other use paused"
+          "value": "Activity halted, EIM1 later resumed for internal use under more restrictive conditions"
         },
         {
           "label": "Outside impact",
@@ -3592,7 +3679,7 @@
         },
         {
           "label": "Report",
-          "value": "Preliminary findings, with OpenAI saying a full report follows within days"
+          "value": "Full retrospective published December 23, 2026, in which OpenAI calls its preliminary goal drift framing incomplete"
         }
       ],
       "faq": [
@@ -3613,6 +3700,10 @@
         {
           "label": "OpenAI Report",
           "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+        },
+        {
+          "label": "Full Retrospective",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
         },
         {
           "label": "Misalignment Reports",
