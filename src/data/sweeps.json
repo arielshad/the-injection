@@ -27357,6 +27357,84 @@
         "talk-scan (YouTube conference and security channels)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261225t150428z",
+      "timestamp": "2026-12-25T15:04:28.540Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories, MSRC, NVD, Anthropic, OpenAI, DeepMind and the Google security blog, Microsoft Security, Cloudflare, AIR Security, Embrace The Red, Hugging Face blog, OWASP GenAI, UK AISI, Hacker News front page and Show HN, GitHub trending, repo-scan (17 candidates), paper-scan (64 arXiv candidates) and talk-scan (20 videos). Added three items: Pluto Security's finding that three AI IDE forks still ship the Visual Studio Code Workspace Trust bypass, Microsoft's analysis of recovered attacker-agent conversations, and Cloudflare's incident response account of attacks through non-production hostnames.",
+      "counts": {
+        "added": 3,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "pluto-ai-ide-workspace-trust-rce",
+          "title": "AI IDEs: three VS Code forks never merged a zero-click RCE fix",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A named researcher team showed three widely used AI IDEs still shipping a code-execution flaw Microsoft fixed upstream on 10 November, with per-product versions, test dates and vendor replies on the page."
+        },
+        {
+          "id": "microsoft-behind-the-prompts",
+          "title": "Behind the prompts: Microsoft reads attacker agents' own conversations",
+          "category": "incident",
+          "severity": "info",
+          "note": "First look inside the operators' own agent conversations at scale, with the economics of an attack run and a confirmed data theft referred to law enforcement."
+        },
+        {
+          "id": "cloudflare-non-production-ai-attack-paths",
+          "title": "Cloudflare: AI-driven attackers hunt staging and preview URLs",
+          "category": "incident",
+          "severity": "info",
+          "note": "A timed four-phase account of one real intrusion through staging and preview hostnames, with concrete defender actions that do not duplicate the incident-volume statistics already in the feed."
+        }
+      ],
+      "updated": [
+        {
+          "id": "microsoft-cyberstrike-linux-intrusions",
+          "title": "CyberStrikeAI: Microsoft traces eight AI-assisted Linux intrusions",
+          "note": "Microsoft published a defender-facing follow-up on 21 December 2026 about the same internet service provider intrusion, timing the operator at about seven minutes from the first recovered command to subscriber records and 13 minutes to web shells on three peer servers."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD",
+        "MSRC blog",
+        "Microsoft Security Blog",
+        "Cloudflare Blog",
+        "pluto.security",
+        "anthropic.com/news",
+        "anthropic.com/research",
+        "openai.com/index",
+        "air.security/blog",
+        "embracethered.com",
+        "huggingface.co/blog",
+        "genai.owasp.org",
+        "aisi.gov.uk",
+        "arXiv (paper-scan)",
+        "Hugging Face Daily Papers",
+        "Hacker News front page",
+        "Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "talk-scan"
+      ],
+      "windowDays": 7
     }
   ]
 }
