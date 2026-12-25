@@ -27435,6 +27435,73 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261225t203024z",
+      "timestamp": "2026-12-25T20:30:24.093Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, NVD and the CVE records, Anthropic, OpenAI, DeepMind, MSRC and the Microsoft threat intelligence blog, Wiz, Socket, JFrog, Trail of Bits, Check Point, HiddenLayer, VulnCheck, Elastic Security Labs, AIR Security, Zenity Labs, Lakera, NCC Group, ReversingLabs, Invariant Labs, AISI, OWASP GenAI, Hugging Face blog and models, paper-scan (61 arXiv candidates, 2 with two signals, both already in the feed), repo-scan (17 candidates), github.com/trending daily and weekly, Hacker News front page, newest and Show HN, and talk-scan (13 videos). One item qualified: VulnCheck's CVE-2026-158951 for an API token scope bypass on Odysseus's legacy email routes. Left out on purpose: the seven openclaw GitHub advisories dated December 22, whose CVEs VulnCheck published in July and September 2026, so only the advisory-database indexing is new; Microsoft's December 21 Beyond ARTEX follow-up, already the same intrusion as the December 1 CyberStrikeAI item and linked there; the VerticalExploit agent benchmark that Socket covered on December 23, whose arXiv v1 is December 4; Socket's pyxcp compromise, which its write-up ties to CI and registry secrets with no AI angle; Elastic's agentic telemetry guidance, dated December 17; and Odysseus's own 40-plus advisories of December 16, which predate the window.",
+      "counts": {
+        "added": 1,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "odysseus-email-token-scope-cve",
+          "title": "Odysseus: a High CVE for the chat token that could read the owner's mail",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A CVE assigned inside the window to a High authorization flaw in a widely deployed self-hosted AI workspace, where the only listed fix is an interim development build and the workaround is to revoke tokens."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "CVE Program records (cveawg.mitre.org)",
+        "VulnCheck advisories and blog",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "deepmind.google/discover/blog",
+        "Microsoft MSRC blog",
+        "Microsoft Threat Intelligence blog",
+        "wiz.io/blog",
+        "socket.dev/blog",
+        "jfrog.com/blog",
+        "blog.trailofbits.com",
+        "research.checkpoint.com",
+        "hiddenlayer.com/innovation-hub",
+        "elastic.co/security-labs",
+        "air.security/blog",
+        "labs.zenity.io",
+        "lakera.ai/blog",
+        "nccgroup.com/research-blog",
+        "reversinglabs.com/blog",
+        "invariantlabs.ai/blog",
+        "aisi.gov.uk/blog",
+        "OWASP GenAI Security Project",
+        "huggingface.co/blog",
+        "huggingface.co/models (prompt-injection, guard)",
+        "arXiv via paper-scan.ts",
+        "repo-scan.json",
+        "github.com/trending",
+        "Hacker News front page, newest and Show HN",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }

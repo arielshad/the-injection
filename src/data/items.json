@@ -1,7 +1,85 @@
 {
-  "generatedAt": "2026-12-25T15:04:28.540Z",
+  "generatedAt": "2026-12-25T20:30:24.093Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "odysseus-email-token-scope-cve",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Odysseus: a High CVE for the chat token that could read the owner's mail",
+      "org": "GitHub Advisory Database",
+      "date": "2026-12-23",
+      "url": "https://github.com/advisories/GHSA-m4wr-9559-x9c8",
+      "summary": "CVE-2026-158951 covers an authorization flaw in Odysseus, a self-hosted AI workspace, where an API token scoped to chat could read, send and delete the owner's email. VulnCheck published the CVE a week after the project's own advisory.",
+      "severity": "medium",
+      "cve": "CVE-2026-158951",
+      "cvss": 8.6,
+      "tags": [
+        "privilege-escalation",
+        "data-exfiltration",
+        "agent-security",
+        "odysseus"
+      ],
+      "affected": [
+        "Odysseus"
+      ],
+      "credits": [
+        {
+          "name": "Aaron Elijah Mars",
+          "org": "Aeon",
+          "url": "https://github.com/aaronjmars"
+        }
+      ],
+      "explainer": {
+        "tagline": "Odysseus left its legacy email routes outside the API token scope check, so a chat-only token reached the owner's mailbox.",
+        "whatHappened": "VulnCheck published CVE-2026-158951 on December 23, 2026 for an incorrect authorization flaw in Odysseus, a self-hosted AI workspace with chat, agents, email and calendar features. Aaron Elijah Mars of Aeon reported the flaw, and the project published its own advisory on December 16, a week before the CVE record appeared.",
+        "howItWorks": "The legacy /api/email/* routes never enforced bearer API token scopes. According to the advisory, the helper functions require_owner() and require_user() skip the scope check, so the /list, /send and /delete/{uid} endpoints accept any valid token. A token issued only for chat can therefore read the owner's mailbox, send mail as the owner and delete messages.",
+        "whoIsAffected": "Odysseus 1.0.3 and earlier are affected, including main at commit 9d0d372 and pre-fix dev revisions. The project states that exposure needs two conditions together: the deployment issues scoped bearer API tokens, and email features are configured. Single-user installs that never minted a scoped token are not in scope.",
+        "whatToDo": "Revoke chat-scoped bearer API tokens on any Odysseus deployment with a configured email account, which is the workaround the project names. The only fix the advisory lists is v1.0.4-dev.s1, an interim development build, so treat upgrading as a change to test rather than a routine bump."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Odysseus 1.0.3 and earlier, including main at commit 9d0d372 and pre-fix dev revisions"
+        },
+        {
+          "label": "Fixed in",
+          "value": "v1.0.4-dev.s1, which the project calls an interim development security distribution, tagged December 15, 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-158951, published by VulnCheck on December 23, 2026, CVSS 4.0 base 8.6 High, CWE-863"
+        },
+        {
+          "label": "Found by",
+          "value": "Aaron Elijah Mars of Aeon, in GHSA-xhc2-wjr4-6c3j on December 16, 2026"
+        },
+        {
+          "label": "Preconditions",
+          "value": "Scoped bearer API tokens issued, and email features configured"
+        },
+        {
+          "label": "Attack type",
+          "value": "API token scope bypass on legacy email routes, reaching read, send and delete"
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-m4wr-9559-x9c8"
+        },
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/odysseus-dev/odysseus/security/advisories/GHSA-xhc2-wjr4-6c3j"
+        },
+        {
+          "label": "Interim Fix Tag",
+          "url": "https://github.com/odysseus-dev/odysseus/releases/tag/v1.0.4-dev.s1"
+        }
+      ],
+      "publishDate": "2026-12-25T20:30:24.093Z"
+    },
     {
       "id": "microsoft-behind-the-prompts",
       "categories": [
