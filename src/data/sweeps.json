@@ -27274,6 +27274,89 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261225t072622z",
+      "timestamp": "2026-12-25T07:26:22.161Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Searched vendor and lab advisories, the GitHub Advisory Database, VulnCheck advisories, AI security research blogs, arXiv and Hugging Face papers, repo-scan (16 candidates), GitHub trending, Hacker News and talk-scan for the 7-day window. Added three items: a live fake-model campaign against a hosted ComfyUI platform, VulnCheck canary telemetry on ARTEX, and an ICLR 2027 multimodal jailbreak paper.",
+      "counts": {
+        "added": 3,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "knostic-fake-llama-comfyui-loader",
+          "title": "Fake Llama models: 108 repos turn a ComfyUI loader into a shell",
+          "category": "supply-chain",
+          "severity": "high",
+          "note": "A live campaign Knostic traced to a named Hugging Face account, with a confirmed takedown and credential exposure on a real platform, and a mechanism that applies to any service loading user-chosen repos with trust_remote_code=True."
+        },
+        {
+          "id": "vulncheck-artex-canary-hunt",
+          "title": "VulnCheck: ARTEX shows up on 36 canary IPs, rising each month",
+          "category": "research",
+          "severity": "info",
+          "note": "First traffic-level measurement of ARTEX in a large honeypot dataset, with a stated confidence framework and markers defenders can hunt for; distinct from Hunt.io's exposed-console survey and Unit 42's defensive lifecycle work."
+        },
+        {
+          "id": "unical-amortized-multimodal-jailbreak",
+          "title": "UniCal: one calibration reuses a jailbreak carrier on new requests",
+          "category": "research",
+          "severity": "medium",
+          "note": "Two signals checked in this run: accepted at ICLR 2027 per the arXiv comment field, and 20 Hugging Face Daily Papers upvotes read by paper-scan."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "VulnCheck advisories and blog",
+        "NVD via GHSA pages",
+        "anthropic.com/news",
+        "openai.com/news/safety-and-alignment",
+        "Microsoft MSRC blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "embracethered.com",
+        "simonwillison.net",
+        "knostic.ai/blog",
+        "wiz.io/blog",
+        "unit42.paloaltonetworks.com",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "jfrog.com/blog",
+        "blog.trailofbits.com",
+        "research.checkpoint.com",
+        "elastic.co/security-labs",
+        "hiddenlayer.com/innovation-hub",
+        "snyk.io/blog",
+        "reversinglabs.com/blog",
+        "metr.org/blog",
+        "aisi.gov.uk/blog",
+        "genai.owasp.org/news",
+        "huggingface.co/blog",
+        "huggingface.co/papers",
+        "arXiv cs.CR via paper-scan (66 candidates)",
+        "repo-scan.json (16 candidates)",
+        "github.com/trending",
+        "Hacker News front page",
+        "talk-scan (YouTube conference and security channels)"
+      ],
+      "windowDays": 7
     }
   ]
 }

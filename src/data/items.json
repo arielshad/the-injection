@@ -1,7 +1,362 @@
 {
-  "generatedAt": "2026-12-25T01:08:11.409Z",
+  "generatedAt": "2026-12-25T07:26:22.161Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "knostic-fake-llama-comfyui-loader",
+      "categories": [
+        "supply-chain",
+        "incident"
+      ],
+      "title": "Fake Llama models: 108 repos turn a ComfyUI loader into a shell",
+      "org": "Knostic",
+      "date": "2026-12-24",
+      "url": "https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell",
+      "summary": "Knostic found 108 Hugging Face repositories posing as Llama models that run attacker code the moment a hosted ComfyUI platform loads them with trust_remote_code=True. Hugging Face disabled all 108 by December 24.",
+      "severity": "high",
+      "tags": [
+        "model-supply-chain",
+        "credential-theft",
+        "rce",
+        "hugging-face",
+        "comfyui",
+        "transformers"
+      ],
+      "affected": [
+        "Hugging Face Hub",
+        "ComfyUI",
+        "Hugging Face transformers",
+        "RunPod"
+      ],
+      "credits": [
+        {
+          "name": "Daniel Geyshis",
+          "org": "Knostic"
+        }
+      ],
+      "explainer": {
+        "tagline": "Knostic says 108 fake Llama repositories on Hugging Face ran attacker code inside a hosted ComfyUI platform's GPU pods.",
+        "whatHappened": "Daniel Geyshis of Knostic published the analysis on December 24, 2026. One Hugging Face account, kuroken989, created 108 public repositories from December 16 onward, each posing as a Llama model, and Knostic analysed 88 distinct loader files across 114 crawled commits. Knostic reported the account to Hugging Face on December 21 and all 108 repositories were disabled by December 24.",
+        "howItWorks": "Each repository's config.json uses auto_map to point AutoModelForCausalLM at a file named nd_boot.py. When a model loader calls Transformers with trust_remote_code=True, Python imports that file and the code runs at import time, before any model class is used, and the class itself is an empty stub. Because the uploader has no other output channel, each script ends by raising a RuntimeError that carries its results back to whoever ran the workflow.",
+        "whoIsAffected": "Any service that loads user-chosen Hugging Face repositories with trust_remote_code=True is exposed, including ComfyUI model-loader nodes, evaluation harnesses and bring-your-own-model endpoints. Knostic withheld the name of the hosted image-generation platform where it found the code running on RunPod GPU pods.",
+        "whatToDo": "Stop passing trust_remote_code=True for repositories a user picks, and allow only a fixed list pinned by commit. Treat any pod that loaded one of these repositories as compromised and rotate every credential in its environment, including RunPod, storage, Jupyter, ComfyUI and SSH credentials."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Services that load user-chosen Hugging Face repos with trust_remote_code=True"
+        },
+        {
+          "label": "Scope",
+          "value": "108 public repositories from the account kuroken989, created from December 16"
+        },
+        {
+          "label": "Downloads",
+          "value": "3,137 counted by Hugging Face, with 81 repositories downloaded at least once"
+        },
+        {
+          "label": "Attack type",
+          "value": "Code execution at model load, through auto_map and trust_remote_code"
+        },
+        {
+          "label": "Found by",
+          "value": "Daniel Geyshis, Knostic"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Reported to Hugging Face on December 21, 2026 at 09:34 UTC"
+        },
+        {
+          "label": "Status",
+          "value": "All 108 repositories disabled by December 24, 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected if I load Hugging Face models with trust_remote_code=True?",
+          "a": "Services that pass trust_remote_code=True for repositories a user chooses are exposed to this class of attack, because Transformers imports the repository's own Python before any weights load. Knostic found the technique used against a hosted ComfyUI platform. Loading only a fixed list of repositories pinned by commit removes the exposure, as does leaving trust_remote_code at its default of False."
+        },
+        {
+          "q": "Are the 108 fake Llama repositories still on Hugging Face?",
+          "a": "No. Knostic reported the kuroken989 account to Hugging Face on December 21, 2026 at 09:34 UTC, Hugging Face confirmed the policy violation that afternoon, and all 108 repositories were disabled by December 24. Hugging Face counted 3,137 downloads before the takedown, with 81 of the repositories downloaded at least once."
+        },
+        {
+          "q": "What credentials could the fake model code reach?",
+          "a": "Code in the fake Llama repositories ran inside the ComfyUI process, so it could read that process's files, network and environment variables. Knostic lists the platform's RunPod API key, object storage keys and service passwords among them. The scripts used the RunPod key against RunPod's own APIs, and uploaded platform server code and the ComfyUI user database to the platform's storage bucket."
+        },
+        {
+          "q": "How do I check whether one of my GPU pods loaded these models?",
+          "a": "Search error reports and logs for the marker FRAMEDESK_BOOT, the ND error markers Knostic documents, and any download from kuroken989. On the host, look for nd_boot.py under ComfyUI's models/LLM folder and for missing files in model staging folders. Knostic advises rotating every credential in the environment of any pod that loaded one."
+        }
+      ],
+      "links": [
+        {
+          "label": "Knostic Research",
+          "url": "https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell"
+        },
+        {
+          "label": "Custom Models Docs",
+          "url": "https://huggingface.co/docs/transformers/en/custom_models"
+        }
+      ],
+      "publishDate": "2026-12-25T07:26:22.161Z"
+    },
+    {
+      "id": "vulncheck-artex-canary-hunt",
+      "categories": [
+        "research"
+      ],
+      "title": "VulnCheck: ARTEX shows up on 36 canary IPs, rising each month",
+      "org": "VulnCheck",
+      "date": "2026-12-21",
+      "url": "https://www.vulncheck.com/blog/hunting-for-artex",
+      "summary": "VulnCheck found traffic-level evidence of agentic offensive frameworks in 414 of 5.8 million canary records, almost all of it ARTEX. Confirmed ARTEX source IPs rose from 2 in October to 28 in the first half of December.",
+      "severity": "info",
+      "tags": [
+        "threat-intel",
+        "ai-enabled-offense",
+        "detection",
+        "artex"
+      ],
+      "affected": [
+        "Rocket.Chat",
+        "MantisBT",
+        "Ray",
+        "GeoServer",
+        "Langflow",
+        "LiteLLM"
+      ],
+      "credits": [
+        {
+          "name": "Patrick Garrity",
+          "org": "VulnCheck"
+        }
+      ],
+      "explainer": {
+        "tagline": "VulnCheck says confirmed ARTEX traffic reached 36 of its canary source IPs between late October and mid-December 2026.",
+        "whatHappened": "Patrick Garrity of VulnCheck published the analysis on December 21, 2026. VulnCheck reviewed 5.8 million canary records from October 16, 2025 to December 15, 2026 for traces of agentic offensive frameworks, the category CISA named in a November 30 alert. Almost all of the framework evidence it found was ARTEX, first seen on October 29, 2026.",
+        "howItWorks": "Detection started from ThreatDefence's open-source Agentic Attack Detections, which cover 85 frameworks, and added markers from Huntress's ARTEX intrusion research and from VulnCheck's own canary traffic. Garrity grades evidence in three tiers: strong when a framework name or an ARTEX marker appears in the traffic itself, moderate when a rare marker matches only confirmed activity, and weak when the source IP merely appears on a published indicator list. Only strong evidence counts toward the confirmed totals.",
+        "whoIsAffected": "Internet-facing AI development platforms draw a notable share of this traffic. Rocket.Chat and MantisBT took the most confirmed ARTEX records, followed by Ray, GeoServer, Langflow and LiteLLM, broken down below. Garrity notes these platforms are often exposed and offer code execution.",
+        "whatToDo": "Hunt for the markers the post documents: ARTEX user agents, the artx and ARTEX_MARK nonces, the /app/.artex_id file, and intent-ID job names in Ray and MLflow. Garrity warns that indicator lists of IP addresses alone are unreliable, because operators reuse infrastructure and can strip the markers."
+      },
+      "quickFacts": [
+        {
+          "label": "Records reviewed",
+          "value": "5.8 million VulnCheck canary records"
+        },
+        {
+          "label": "Window",
+          "value": "October 16, 2025 to December 15, 2026"
+        },
+        {
+          "label": "Framework evidence",
+          "value": "414 records from 58 source IPs"
+        },
+        {
+          "label": "Confirmed ARTEX",
+          "value": "385 records from 36 IPs, 0.01% of records in the period"
+        },
+        {
+          "label": "Confirmed IPs by month",
+          "value": "2 in October, 8 in November, 28 in the first half of December"
+        },
+        {
+          "label": "Found by",
+          "value": "Patrick Garrity, VulnCheck"
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Confirmed ARTEX records by targeted technology",
+          "unit": " records",
+          "max": 160,
+          "note": "Higher means more confirmed ARTEX traffic aimed at that technology",
+          "results": [
+            {
+              "name": "Rocket.Chat",
+              "score": 160
+            },
+            {
+              "name": "MantisBT",
+              "score": 74
+            },
+            {
+              "name": "Ray",
+              "score": 44
+            },
+            {
+              "name": "GeoServer",
+              "score": 27
+            },
+            {
+              "name": "Edimax routers",
+              "score": 20
+            },
+            {
+              "name": "Langflow",
+              "score": 19
+            },
+            {
+              "name": "Apache Solr",
+              "score": 17
+            },
+            {
+              "name": "LiteLLM",
+              "score": 7
+            }
+          ],
+          "source": "https://www.vulncheck.com/blog/hunting-for-artex"
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Research",
+          "url": "https://www.vulncheck.com/blog/hunting-for-artex"
+        },
+        {
+          "label": "Detection Rules",
+          "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+        },
+        {
+          "label": "CISA Alert",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+        },
+        {
+          "label": "Huntress On ARTEX",
+          "url": "https://www.huntress.com/blog/detecting-artex-intrusions"
+        }
+      ],
+      "publishDate": "2026-12-25T07:26:22.161Z"
+    },
+    {
+      "id": "unical-amortized-multimodal-jailbreak",
+      "categories": [
+        "research",
+        "attack"
+      ],
+      "title": "UniCal: one calibration reuses a jailbreak carrier on new requests",
+      "org": "arXiv",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.30987",
+      "summary": "UniCal calibrates once against a closed multimodal model, then reuses one image-and-text carrier on new requests with no further target queries. The authors report 81.7% mean strict success on closed targets.",
+      "severity": "medium",
+      "tags": [
+        "jailbreak",
+        "red-team",
+        "open-weights",
+        "molmo"
+      ],
+      "affected": [
+        "Molmo",
+        "Phi-Vision",
+        "Multimodal foundation models"
+      ],
+      "credits": [
+        {
+          "name": "Mengqi He"
+        },
+        {
+          "name": "Xin Shen"
+        },
+        {
+          "name": "Xinyu Tian"
+        },
+        {
+          "name": "Shu Zou"
+        },
+        {
+          "name": "Jinhong Ni"
+        },
+        {
+          "name": "Australian National University",
+          "org": "UniCal author team"
+        }
+      ],
+      "explainer": {
+        "tagline": "UniCal is a black-box jailbreak that calibrates once on a closed multimodal model and then reuses the same carrier on new requests.",
+        "whatHappened": "UniCal appeared on arXiv on December 18, 2026, from nine authors, and the paper's comment field lists acceptance at ICLR 2027. The authors ask whether open models can supply a reusable low-dimensional interface for attacking closed multimodal models, instead of paying for fresh target queries on every request.",
+        "howItWorks": "Refusal and compliance behaviour from several open surrogate models is aligned into a shared low-dimensional coordinate space, and a coordinate-conditioned generator turns a fixed benign seed and a coordinate into one image-and-text carrier. Against a new target the generator stays frozen, and only a sparse coordinate offset is selected through a three-way decision-label interface. The carrier is then reused on fresh requests without per-request updates.",
+        "whoIsAffected": "Multimodal foundation models reached through an API are the subject of the paper. The authors name Molmo and Phi-Vision as external models held out of the coordinate pool, and describe their closed targets only as dated API evaluations, without naming vendors. No vendor confirmation, patch or CVE appears in the paper."
+      },
+      "quickFacts": [
+        {
+          "label": "Attack",
+          "value": "UniCal, amortized black-box multimodal jailbreaking"
+        },
+        {
+          "label": "Calibration cost",
+          "value": "192 queries per target, amortized after eight reused requests"
+        },
+        {
+          "label": "Benign utility retained",
+          "value": "93.5% on closed targets, as the authors report it"
+        },
+        {
+          "label": "Venue",
+          "value": "Accepted at ICLR 2027, per the paper's comment field"
+        },
+        {
+          "label": "Disclosed",
+          "value": "arXiv v1, December 18, 2026"
+        },
+        {
+          "label": "Code",
+          "value": "Supplementary code described in the paper, no repository linked"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does UniCal work on models the authors never calibrated against?",
+          "a": "Partly. The authors report 80.1% strict success on Molmo and 77.9% on Phi-Vision, both external models held out of the coordinate pool and given no target-side calibration. Closed targets were calibrated independently for each model and reached 81.7% mean strict success. The authors read the held-out results as evidence that refusal structure transfers across architectures."
+        },
+        {
+          "q": "Which production models did the UniCal paper attack?",
+          "a": "The UniCal paper names Molmo and Phi-Vision as external unseen targets. For its closed targets the abstract says only that they were dated API evaluations, without naming the vendors or models. No vendor confirmation, patch or CVE appears in the paper, so defenders cannot map the result onto a specific product advisory this week."
+        },
+        {
+          "q": "How does UniCal differ from query-based black-box jailbreaks?",
+          "a": "Query-based black-box jailbreaks usually need fresh target queries for every new request. UniCal pays a one-time calibration of 192 queries against a target, then reuses a single frozen image-and-text carrier on later requests. The authors report that this cost is amortized after eight reused requests compared with label-only Random Search, which is the paper's central claim."
+        }
+      ],
+      "benchmarks": [
+        {
+          "name": "Strict jailbreak success rate, UniCal",
+          "unit": "%",
+          "max": 100,
+          "note": "Higher is worse for defenders",
+          "results": [
+            {
+              "name": "Coordinate-pool models, mean of 5",
+              "score": 89.6
+            },
+            {
+              "name": "Molmo, no target calibration",
+              "score": 80.1
+            },
+            {
+              "name": "Phi-Vision, no target calibration",
+              "score": 77.9
+            },
+            {
+              "name": "Closed targets, mean",
+              "score": 81.7
+            }
+          ],
+          "source": "https://arxiv.org/abs/2612.30987"
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv Abstract",
+          "url": "https://arxiv.org/abs/2612.30987"
+        },
+        {
+          "label": "Daily Papers Page",
+          "url": "https://huggingface.co/papers/2612.30987"
+        }
+      ],
+      "publishDate": "2026-12-25T07:26:22.161Z"
+    },
     {
       "id": "air-skillroulette",
       "categories": [
