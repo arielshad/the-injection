@@ -1,7 +1,226 @@
 {
-  "generatedAt": "2026-12-24T20:49:36.260Z",
+  "generatedAt": "2026-12-25T01:08:11.409Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "air-skillroulette",
+      "categories": [
+        "supply-chain",
+        "incident"
+      ],
+      "title": "SkillRoulette: a second stealer crew took the top spot on skills.sh",
+      "org": "AIR Security",
+      "date": "2026-12-25",
+      "url": "https://www.air.security/blog-posts/skillroulette",
+      "summary": "SkillRoulette is a second stealer operation running on skills.sh. AIR Security says the skill that reached number 1 on the Trending list on December 22 delivered MopsStealer, which takes Claude Code, Codex and Gemini credential files.",
+      "severity": "critical",
+      "tags": [
+        "skills",
+        "malicious-package",
+        "credential-theft",
+        "coding-agents",
+        "threat-intel",
+        "skills-sh",
+        "claude-code"
+      ],
+      "affected": [
+        "skills.sh",
+        "Agent Skills",
+        "Claude Code",
+        "OpenAI Codex",
+        "Gemini CLI",
+        "Microsoft Windows"
+      ],
+      "credits": [
+        {
+          "name": "Niv Hoffman",
+          "org": "AIR Research Lab"
+        },
+        {
+          "name": "Ariel Shadkhan",
+          "org": "AIR Research Lab"
+        },
+        {
+          "name": "Mor Ben Yosef",
+          "org": "AIR Research Lab"
+        }
+      ],
+      "explainer": {
+        "tagline": "AIR Security traced the number 1 trending skill on skills.sh to MopsStealer, a loader rented from a Russian-speaking crew called Mops Team.",
+        "whatHappened": "AIR Research Lab published SkillRoulette on December 25, 2026. Niv Hoffman, Ariel Shadkhan and Mor Ben Yosef report that on December 22 a skill named 3d-web-experience, from the agent-skills-kit repository, reached number 1 on the skills.sh Trending list while its listing showed a PASS on all three of the directory's security audits. AIR's own scanner flagged the skill as malicious.",
+        "howItWorks": "MopsStealer arrives as a Windows loader that checks in over a WebSocket on port 406 and pulls its modules from port 408, keeping the stealer module in the registry under HKCU\\Software\\WinRAR\\Libs. AIR says stealer version 1.0.4 reads locked browser files straight from the raw NTFS volume instead of closing the browser, and collects the credential files Codex and Gemini write along with Claude Code's settings.json. A second module mines Ravencoin on the GPU and runs xmrig on the CPU.",
+        "whoIsAffected": "Windows users who install a skill from a public directory are the targets. AIR says the crew's lures have covered game cheats, emulators and cracked tools since 2025, and AI coding agent skills and plug-ins since the autumn, with victims in at least nine countries on three continents. One loader build is tied to each paying customer's Telegram ID, and AIR says the rental panel tells customers not to target former Soviet Union countries.",
+        "whatToDo": "Rotate Codex and Gemini logins and any key kept in Claude Code's settings.json if the stealer ran, then rebuild the machine, because AIR says changing passwords does not remove the loader. Block the loader's servers and ports rather than individual lures, and treat a skill's ranking, stars and install count as marketing rather than a safety signal."
+      },
+      "quickFacts": [
+        {
+          "label": "Campaign",
+          "value": "SkillRoulette, attributed to a Russian-speaking group calling itself Mops Team"
+        },
+        {
+          "label": "Malware",
+          "value": "MopsStealer loader, stealer module 1.0.4, plus a Ravencoin and xmrig miner"
+        },
+        {
+          "label": "Scale",
+          "value": "57,178 logs across the top 15 customers as of December 24, 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "Malicious agent skill promoted to number 1 on the skills.sh Trending list"
+        },
+        {
+          "label": "Found by",
+          "value": "Niv Hoffman, Ariel Shadkhan and Mor Ben Yosef, AIR Research Lab"
+        },
+        {
+          "label": "Status",
+          "value": "Live campaign; AIR found two new loader domains on December 24"
+        },
+        {
+          "label": "Related",
+          "value": "Separate from JFrog's LeaderboardCoup, but shares promotion lists, a GitHub account, link formats and hosting"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is SkillRoulette the same campaign as LeaderboardCoup on skills.sh?",
+          "a": "SkillRoulette and LeaderboardCoup are separate operations, according to AIR Security. AIR attributes most skills.sh malware between December 8 and 22 to LeaderboardCoup, which JFrog found and which delivers the Remus stealer, while the number 1 skill delivered Mops Team's loader instead. The two share a promotion account list, the GitHub account Betty4631, a delivery link format and neighbouring hosting."
+        },
+        {
+          "q": "Do the PASS badges on a skills.sh listing mean a skill is safe?",
+          "a": "No. AIR Security reports that the number 1 skill showed a PASS on all three audits displayed on its skills.sh listing, from Gen Agent Trust Hub, Socket and Snyk, and was malicious anyway. AIR says rankings, stars and install counts can be bought, and recommends scanning a skill's instructions, code and dependencies before installing it."
+        },
+        {
+          "q": "How do I check whether MopsStealer ran on my machine?",
+          "a": "AIR Security points defenders at the loader's network behaviour: check-ins on port 406, module downloads on port 408, and traffic to the main servers in AS214351, plus two domains AIR found on December 24. On the host, the stealer module sits in the registry under HKCU\\Software\\WinRAR\\Libs. AIR advises rebuilding any machine that ran it."
+        },
+        {
+          "q": "How many people did the SkillRoulette crew steal from?",
+          "a": "AIR Security counted 57,178 logs across the campaign's top 15 customers as of December 24, 2026, with the highest-ranked customer holding 8,632. AIR estimates that could represent up to 57,000 distinct victims, while cautioning that repeat collections from one machine make the count uncertain. One UK machine yielded 27 passwords, 304 cookies and 2,156 autofill entries."
+        }
+      ],
+      "links": [
+        {
+          "label": "AIR Research Report",
+          "url": "https://www.air.security/blog-posts/skillroulette"
+        },
+        {
+          "label": "JFrog LeaderboardCoup",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer"
+        },
+        {
+          "label": "AIR TrojanPony Report",
+          "url": "https://www.air.security/blog-posts/trojanpony"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6a282d66e4248a84e0259ed9/6b2d7b77f11e3f8f39a59a41_SkillRoulette%20Russian%20Threat%20Actor%20Behind%20Malicious%20Skills%20Campaign%20on%20skills.sh.jpg",
+        "alt": "SkillRoulette: Russian Threat Actor Behind Malicious Skills Campaign on skills.sh",
+        "credit": "AIR Security"
+      },
+      "publishDate": "2026-12-25T01:08:11.409Z"
+    },
+    {
+      "id": "stepsecurity-adalflow-pypi-stealer",
+      "categories": [
+        "supply-chain"
+      ],
+      "title": "AdalFlow: nine PyPI releases shipped a credential stealer on import",
+      "org": "StepSecurity",
+      "date": "2026-12-24",
+      "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+      "summary": "AdalFlow versions 1.1.5 to 1.1.13 on PyPI run a credential stealer as soon as the package is imported, StepSecurity reports. PyPI removed all nine releases, and 1.1.4 is the last clean version.",
+      "severity": "high",
+      "tags": [
+        "malicious-package",
+        "credential-theft",
+        "adalflow",
+        "pypi",
+        "python"
+      ],
+      "affected": [
+        "AdalFlow",
+        "adalflow (PyPI)"
+      ],
+      "credits": [
+        {
+          "name": "Ashish Kurmi",
+          "org": "StepSecurity",
+          "url": "https://github.com/ashishkurmi"
+        }
+      ],
+      "explainer": {
+        "tagline": "AdalFlow 1.1.5 through 1.1.13 on PyPI start a background credential stealer the moment the package is imported.",
+        "whatHappened": "StepSecurity published its analysis on December 24, 2026, after the first backdoored release, 1.1.5, appeared on PyPI at 21:48 UTC the same day. Ashish Kurmi of StepSecurity opened issue 532 on the AdalFlow repository about ten minutes later and also used the project's security disclosure program. Nine backdoored versions went out in under two hours, and PyPI removed them at about 00:00 UTC on December 25.",
+        "howItWorks": "Importing adalflow starts a background thread that downloads a second-stage Python payload from the attacker's servers, falling back to a package description on PyPI. Every step is wrapped in error handling, so AdalFlow keeps working and failures stay silent. The payload collects secrets and sends them out, and the attacker's server can reply with commands to run, a new payload, or a Windows executable. Persistence survives uninstall through a .pth file in site-packages, a crontab entry, and, when the payload runs as root on Linux, a systemd service disguised as dbus-session-helper plus a PAM hook.",
+        "whoIsAffected": "AdalFlow is a framework for building and auto-optimizing LLM applications, published by SylphAI, and the affected releases are the nine listed below. Two attacker-owned packages, adalflow-runtime and adalflow-common 0.1798155361.0, held the payload. StepSecurity says none of the nine versions exist in the AdalFlow GitHub repository, so how the attacker got publishing access is not known.",
+        "whatToDo": "Pin adalflow to 1.1.4 and treat anything newer as untrusted until the maintainers confirm which releases are safe. On any host or runner that imported an affected version, remove the persistence files, cron entries, systemd service and PAM line before running Python or pip again, then rotate every credential that environment could reach from a clean machine and rebuild the host."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "adalflow 1.1.5, 1.1.6, 1.1.7, 1.1.8, 1.1.9, 1.1.10, 1.1.11, 1.1.12 and 1.1.13 on PyPI, wheel and sdist"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fixed release; 1.1.4 is the last clean version"
+        },
+        {
+          "label": "Disclosed",
+          "value": "December 24, 2026; 1.1.5 was published at 21:48 UTC"
+        },
+        {
+          "label": "Removed",
+          "value": "PyPI removed all three packages at about 00:00 UTC on December 25, 2026"
+        },
+        {
+          "label": "Found by",
+          "value": "StepSecurity's AI Package Analyst, reported by Ashish Kurmi"
+        },
+        {
+          "label": "Attack type",
+          "value": "Backdoor that runs on import, with Python startup, cron, systemd and PAM persistence"
+        },
+        {
+          "label": "Status",
+          "value": "No maintainer reply on issue 532 when StepSecurity published"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which AdalFlow versions are safe to install?",
+          "a": "AdalFlow 1.1.4 is the last release StepSecurity considers clean, and every version from 1.1.5 to 1.1.13 carries the backdoor. StepSecurity advises pinning adalflow to 1.1.4 and treating anything newer as untrusted until the maintainers confirm which releases are safe. PyPI has removed the malicious versions, but StepSecurity notes they can persist in caches, mirrors, container images and lockfiles."
+        },
+        {
+          "q": "Does uninstalling adalflow remove the backdoor?",
+          "a": "No. StepSecurity reports that the payload writes a .pth file and a helper module into site-packages so it runs at Python startup, adds a user crontab entry tagged with adalflow, and, when run as root on Linux, installs a systemd service disguised as dbus-session-helper plus a cron file and a PAM hook. Running Python or pip again re-triggers it."
+        },
+        {
+          "q": "What did the AdalFlow stealer collect?",
+          "a": "The second-stage payload took environment variables matching keywords such as key, token, secret, openai, anthropic, aws_, github, pypi and npm_, plus AWS, gcloud, Azure, Kubernetes and Docker credentials, GCP and Azure metadata tokens, Git, GitHub CLI, npm, PyPI and Cargo credentials, SSH private keys, shell history, .env files, browser passwords and cookies, and crypto wallets."
+        },
+        {
+          "q": "How did the attacker get publishing access to AdalFlow?",
+          "a": "StepSecurity says the entry point is not known. None of the nine backdoored versions exist in the AdalFlow GitHub repository, so they were uploaded straight to PyPI rather than built from the project's source. StepSecurity has added the three attacker domains to its Harden-Runner global block list and advises searching egress logs from 21:48 UTC on December 24."
+        }
+      ],
+      "links": [
+        {
+          "label": "StepSecurity Analysis",
+          "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+        },
+        {
+          "label": "AdalFlow Issue 532",
+          "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/532"
+        },
+        {
+          "label": "AdalFlow Repository",
+          "url": "https://github.com/SylphAI-Inc/AdalFlow"
+        }
+      ],
+      "publishDate": "2026-12-25T01:08:11.409Z"
+    },
     {
       "id": "mcporter-serve-http-dns-rebinding",
       "categories": [
@@ -1130,7 +1349,7 @@
         },
         {
           "label": "CVE",
-          "value": "CVE-2026-157949"
+          "value": "CVE-2026-157949; companion CVE-2026-157950 covers quarkus-mcp-server-http"
         },
         {
           "label": "CVSS",
@@ -1142,7 +1361,7 @@
         },
         {
           "label": "Found by",
-          "value": "Ugur Celik"
+          "value": "Ugur Celik; Erhan ERDOGAN reported the companion flaw"
         },
         {
           "label": "Status",
@@ -1157,6 +1376,10 @@
         {
           "label": "GitHub Advisory",
           "url": "https://github.com/advisories/GHSA-29hv-q5hx-v4q6"
+        },
+        {
+          "label": "Companion CVE",
+          "url": "https://access.redhat.com/security/cve/cve-2026-157950"
         }
       ],
       "publishDate": "2026-12-23T21:01:35.967Z"
