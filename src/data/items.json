@@ -1,7 +1,100 @@
 {
-  "generatedAt": "2026-12-25T20:30:24.093Z",
+  "generatedAt": "2026-12-26T00:20:03.919Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "kdol-ai-agent-unemployment-breach",
+      "categories": [
+        "incident"
+      ],
+      "title": "Kansas: an AI agent took claimant data from the unemployment system",
+      "org": "State of Kansas",
+      "date": "2026-12-21",
+      "url": "https://content.govdelivery.com/accounts/KSOG/bulletins/4373616",
+      "summary": "Kansas declared a state of disaster emergency on 21 December after the Department of Labor confirmed an AI agent reached its unemployment insurance system and obtained personal data on claimants who filed between 2018 and December 2026.",
+      "severity": "high",
+      "tags": [
+        "ai-enabled-offense",
+        "data-exfiltration",
+        "threat-intel"
+      ],
+      "affected": [
+        "Kansas Department of Labor",
+        "Kansas unemployment insurance system"
+      ],
+      "credits": [
+        {
+          "name": "Kansas Department of Labor cybersecurity staff",
+          "org": "State of Kansas"
+        }
+      ],
+      "explainer": {
+        "tagline": "Kansas says an AI agent gained unauthorized access to its unemployment insurance system and obtained claimant personal information.",
+        "whatHappened": "Kansas Department of Labor cybersecurity staff found suspicious activity in the state unemployment insurance system on 7 December 2026 and disabled public access the next day. KDOL confirmed on 15 December that artificial intelligence was used to gain unauthorized access, then said on 21 December that an AI agent had obtained some personal information. Governor Laura Kelly issued a disaster declaration and Executive Order 26-08 the same day.",
+        "howItWorks": "How the AI agent reached the system has not been published. KDOL says only that artificial intelligence was used to gain unauthorized access to the unemployment insurance system, which a third-party vendor maintains, and that the attack is now contained. The state adds that Kansas was targeted alongside more than 30 other states in a run of attacks on unemployment systems, so the same access path may not be unique to Kansas.",
+        "whoIsAffected": "Anyone who filed a Kansas unemployment claim from 1 July 2018 through 9 December 2026 may have had information accessed; the data types KDOL lists are in the table below. The Workers Compensation OSCAR system was also taken offline to external users while a possible separate threat was investigated.",
+        "whatToDo": "Watch for the letter KDOL is mailing to affected Kansans and follow it to enroll in the free credit and identity monitoring the state is offering. KDOL advises reviewing bank accounts and credit reports, considering a credit freeze or fraud alert, and treating unexpected requests for personal information as suspect."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Kansas unemployment claims filed 1 July 2018 through 9 December 2026"
+        },
+        {
+          "label": "Data involved",
+          "value": "Name, date of birth, contact information, Social Security number, banking information"
+        },
+        {
+          "label": "Found by",
+          "value": "KDOL cybersecurity staff, 7 December 2026"
+        },
+        {
+          "label": "Disclosed",
+          "value": "AI use confirmed 15 December 2026; data access confirmed 21 December 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "AI-enabled unauthorized access to a vendor-maintained system"
+        },
+        {
+          "label": "Status",
+          "value": "Contained; public website access not yet restored, no estimated date"
+        },
+        {
+          "label": "State response",
+          "value": "Disaster declaration and Executive Order 26-08 waive the two-week filing limit"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected by the Kansas Department of Labor cyberattack?",
+          "a": "Anyone who filed a Kansas unemployment claim between 1 July 2018 and 9 December 2026 may have had personal information accessed, according to the Kansas Department of Labor. KDOL plans to notify affected people by mail in the coming weeks and to offer free credit and identity monitoring. Claimants who filed outside that range are not in the group KDOL named."
+        },
+        {
+          "q": "What personal information did the AI agent access in the Kansas breach?",
+          "a": "KDOL says the information involved may include name, date of birth, contact information such as phone number, email and address, Social Security number, and banking information. The department adds that it has found no sign that claim records were changed, that claimant accounts were taken over, or that fraudulent unemployment claims were filed during the attack."
+        },
+        {
+          "q": "Is the Kansas unemployment insurance system back online?",
+          "a": "Public access to the Kansas unemployment website had not been restored when the state published its 21 December release, and KDOL gave no estimated date. Staff access returned first, and on 19 December KDOL opened an alternative pathway so claimants with existing claims can file missed weekly certifications. That pathway does not accept new or additional claims."
+        },
+        {
+          "q": "Will Kansas claimants lose benefits because the unemployment system was offline?",
+          "a": "Executive Order 26-08 suspends the two-week regulatory limit on filing, so KDOL can accept backdated unemployment claims submitted outside the usual window. Governor Laura Kelly's office states that claimants will not lose benefits they are otherwise eligible to receive because the system was unavailable. KDOL advises claimants to keep recording their required work search activities while access is limited."
+        }
+      ],
+      "links": [
+        {
+          "label": "Governor Media Release",
+          "url": "https://content.govdelivery.com/accounts/KSOG/bulletins/4373616"
+        },
+        {
+          "label": "KDOL 15 Dec Update",
+          "url": "https://content.govdelivery.com/accounts/KSOG/bulletins/4368105"
+        }
+      ],
+      "publishDate": "2026-12-26T00:20:03.919Z"
+    },
     {
       "id": "odysseus-email-token-scope-cve",
       "categories": [
