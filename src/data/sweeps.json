@@ -27772,6 +27772,73 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261226t212136z",
+      "timestamp": "2026-12-26T21:21:36.820Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories, the NVD API, VulnCheck advisories, Anthropic, OpenAI, AIR Security, JFrog, Socket, Zenity Labs, StepSecurity, Trail of Bits, Unit 42, Check Point, Embrace The Red, Simon Willison, AISI, MSRC, Hugging Face, GitHub trending, Hacker News, repo-scan (13 queries, 16 candidates), paper-scan (50 candidates) and talk-scan (12 videos). Two newly disclosed flaws in AI agent and inference infrastructure qualified, both published December 26: a Content-Disposition path traversal in the Notte browser agent and unbounded prefill buffering in the llm-d Router pd-sidecar.",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "notte-download-filename-path-traversal",
+          "title": "Notte: a web page's filename can write outside the agent's download folder",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A malicious site controls where an AI browser agent writes a downloaded file on Windows, newly disclosed with a CVE today and fixed in a release operators must install."
+        },
+        {
+          "id": "llm-d-router-prefill-buffer-exhaustion",
+          "title": "llm-d Router: one long prompt can exhaust the prefill sidecar's memory",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "An unauthenticated completion request can kill the prefill sidecar in llm-d's inference router, and no tagged release carries the fix yet."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD API",
+        "VulnCheck advisories",
+        "anthropic.com/news",
+        "openai.com/news",
+        "air.security/blog",
+        "research.jfrog.com",
+        "socket.dev/blog",
+        "zenity.io/blog/research",
+        "stepsecurity.io/blog",
+        "blog.trailofbits.com",
+        "unit42.paloaltonetworks.com",
+        "research.checkpoint.com",
+        "embracethered.com",
+        "simonwillison.net",
+        "aisi.gov.uk",
+        "microsoft.com/msrc/blog",
+        "huggingface.co/blog",
+        "github.com/trending",
+        "Hacker News front page",
+        "repo-scan.json",
+        "paper-scan.ts",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }

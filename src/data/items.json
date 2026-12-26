@@ -1,7 +1,217 @@
 {
-  "generatedAt": "2026-12-26T17:56:23.158Z",
+  "generatedAt": "2026-12-26T21:21:36.820Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "notte-download-filename-path-traversal",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Notte: a web page's filename can write outside the agent's download folder",
+      "org": "VulnCheck",
+      "date": "2026-12-26",
+      "url": "https://www.vulncheck.com/advisories/notte-before-1.10.43-path-traversal-via-content-disposition-filename-on-windows",
+      "summary": "Notte before 1.10.43 let a web server decide where a downloaded file landed. VulnCheck says get_filename() did not strip backslash separated .. segments, so on Windows a download could overwrite files the agent can write.",
+      "severity": "medium",
+      "tags": [
+        "browser-agents",
+        "agent-security",
+        "notte"
+      ],
+      "affected": [
+        "Notte",
+        "notte-browser",
+        "notte-core"
+      ],
+      "cve": "CVE-2026-160119",
+      "cvss": 7.1,
+      "credits": [
+        {
+          "name": "Liam Giannini"
+        },
+        {
+          "name": "leo-notte"
+        }
+      ],
+      "explainer": {
+        "tagline": "Notte before 1.10.43 let the serving web page choose where a downloaded file landed, including outside the download folder.",
+        "whatHappened": "VulnCheck published CVE-2026-160119 for Notte on December 26, 2026 and credits Liam Giannini and leo-notte. Notte Labs had already shipped the fix in version 1.10.43 on December 18, 2026, through pull request 1834, with no security advisory at the time. VulnCheck rates the flaw High at CVSS 7.1.",
+        "howItWorks": "A server that an agent downloads from controls the filename in its Content-Disposition header. VulnCheck says get_filename() did not sanitize backslash separated .. segments, and download_file() wrote to the resulting path, so the saved file could land outside the configured download directory. The fix adds sanitize_download_filename in notte_core.raw_file, which strips control characters and keeps only the last path component, and sends both download branches through a helper that checks the resolved path stays inside the download directory.",
+        "whoIsAffected": "Builds of notte-core and notte-browser before 1.10.43 are affected, and VulnCheck scopes the impact to Windows, where the backslash is a path separator. Notte is Notte Labs' browser infrastructure for AI and coding agents, so the exposed surface is any agent run that downloads a file from a site the operator does not control.",
+        "whatToDo": "Upgrade to Notte 1.10.43 or later; 1.10.49 was the current release on December 25, 2026. Until the upgrade lands, run agent downloads under a container or a restricted account, so a stray write cannot reach files the agent process should not change."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "notte-core and notte-browser before 1.10.43, on Windows"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.10.43, released December 18, 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160119"
+        },
+        {
+          "label": "CVSS",
+          "value": "7.1 High, CVSS v4.0, published by VulnCheck"
+        },
+        {
+          "label": "Found by",
+          "value": "Liam Giannini and leo-notte"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Fix merged December 18, 2026; CVE and advisory December 26"
+        },
+        {
+          "label": "Attack type",
+          "value": "Path traversal through a Content-Disposition filename, CWE-22"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Notte versions fix CVE-2026-160119?",
+          "a": "Notte 1.10.43 fixes CVE-2026-160119, and every notte-core and notte-browser build before that release is affected. Notte Labs merged the change on December 18, 2026 in pull request 1834, eight days before VulnCheck published the CVE. Version 1.10.49 was the current release on December 25, 2026, so upgrading to the latest tag also clears the flaw."
+        },
+        {
+          "q": "Does the Notte path traversal affect Linux and macOS?",
+          "a": "VulnCheck scopes CVE-2026-160119 to Windows, because the unsanitized separator was the backslash, which Windows treats as a path separator and POSIX systems do not. Notte's own fix is broader: sanitize_download_filename keeps only the final path component across POSIX, Windows, drive-letter and UNC forms, so Linux and macOS deployments gain hardening even though the advisory does not list them as affected."
+        },
+        {
+          "q": "How would an attacker reach the Notte download path?",
+          "a": "An attacker needs the Notte agent to download from a server they control, then sets a crafted Content-Disposition filename on the response. No credentials and no user approval are involved, which is why VulnCheck marks user interaction as passive. The write lands wherever the traversal points and is limited to files the agent process can already modify, with no read access gained."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/notte-before-1.10.43-path-traversal-via-content-disposition-filename-on-windows"
+        },
+        {
+          "label": "Fix Pull Request",
+          "url": "https://github.com/nottelabs/notte/pull/1834"
+        },
+        {
+          "label": "Release 1.10.43",
+          "url": "https://github.com/nottelabs/notte/releases/tag/v1.10.43"
+        },
+        {
+          "label": "Vulnerable Code",
+          "url": "https://github.com/nottelabs/notte/blob/v1.10.42/packages/notte-core/src/notte_core/raw_file.py#L78-L93"
+        }
+      ],
+      "publishDate": "2026-12-26T21:21:36.820Z"
+    },
+    {
+      "id": "llm-d-router-prefill-buffer-exhaustion",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "llm-d Router: one long prompt can exhaust the prefill sidecar's memory",
+      "org": "VulnCheck",
+      "date": "2026-12-26",
+      "url": "https://www.vulncheck.com/advisories/llm-d-router-0.4.0-through-1.1.0-memory-exhaustion-via-pd-sidecar-prefill-buffering",
+      "summary": "llm-d Router 0.4.0 through 1.1.0 buffers prefill responses with no size cap, so VulnCheck says one unauthenticated request with a long prompt and prompt_logprobs can make the pd-sidecar use gigabytes and get its pod killed.",
+      "severity": "medium",
+      "tags": [
+        "open-weights",
+        "llm-d",
+        "llm-gateway",
+        "kubernetes"
+      ],
+      "affected": [
+        "llm-d Router",
+        "llm-d"
+      ],
+      "cve": "CVE-2026-160128",
+      "cvss": 8.7,
+      "credits": [
+        {
+          "name": "Mingkai Yu"
+        },
+        {
+          "name": "Jiajia Liu"
+        },
+        {
+          "name": "Jiadai Wang"
+        },
+        {
+          "name": "Juan Pérez de Algaba"
+        }
+      ],
+      "explainer": {
+        "tagline": "llm-d Router holds a whole prefill response in memory, so one long prompt can push its pd-sidecar past the pod's memory limit.",
+        "whatHappened": "VulnCheck published CVE-2026-160128 for llm-d Router on December 26, 2026, crediting Mingkai Yu, Jiajia Liu, Jiadai Wang and Juan Pérez de Algaba. The fix had already merged into main on December 14, 2026 as pull request 5295, written by Juan Pérez de Algaba, but no tagged release carries it: 1.1.0, published December 4, 2026, is still the latest and sits inside the affected range.",
+        "howItWorks": "llm-d splits inference into a prefill stage and a decode stage, and the pd-sidecar proxies the internal prefill call. VulnCheck says the sidecar's bufferedResponseWriter held the entire prefill response before json.Unmarshal read it, with no cap on its size. A request carrying a long prompt and prompt_logprobs makes that response large enough to consume gigabytes, so Kubernetes kills the sidecar pod for exceeding its memory limit and the requests it was routing fail. No authentication is needed.",
+        "whoIsAffected": "llm-d Router 0.4.0 through 1.1.0 is affected, and only deployments that run the pd-sidecar for prefill and decode disaggregation. Reachability follows the inference endpoint: anyone who can send a completion request to it, including an internal caller, can trigger the flaw.",
+        "whatToDo": "No fixed release exists yet, so watch for the next llm-d Router tag or build from commit 4045091. In the meantime keep the inference endpoint off the public internet, reject or bound prompt_logprobs at the gateway in front of it, and set memory requests and limits on the sidecar so an out-of-memory kill stays contained to one pod."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "llm-d Router 0.4.0 through 1.1.0, pd-sidecar deployments only"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No release yet; fix merged to main as commit 4045091"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160128"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.7 High, CVSS v4.0, published by VulnCheck"
+        },
+        {
+          "label": "Found by",
+          "value": "Mingkai Yu, Jiajia Liu, Jiadai Wang and Juan Pérez de Algaba"
+        },
+        {
+          "label": "Attack type",
+          "value": "Unbounded response buffering, CWE-770, availability only"
+        },
+        {
+          "label": "Status",
+          "value": "Patch merged December 14, 2026; CVE published December 26"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there a patched release of llm-d Router?",
+          "a": "No tagged llm-d Router release carries the fix yet. The change merged into main on December 14, 2026 as commit 4045091, while 1.1.0 from December 4, 2026 remains the latest release and sits inside the affected 0.4.0 to 1.1.0 range. Teams that need the fix now must build from main or wait for the next tag."
+        },
+        {
+          "q": "Which llm-d deployments are exposed to CVE-2026-160128?",
+          "a": "Only llm-d Router deployments that run the pd-sidecar for prefill and decode disaggregation are exposed to CVE-2026-160128. Routers without that sidecar do not buffer the internal prefill response and are outside the advisory's scope. Because the trigger is an ordinary completion request, exposure follows whoever can reach the inference endpoint, including internal callers."
+        },
+        {
+          "q": "What does the llm-d Router fix change?",
+          "a": "Pull request 5295 caps buffered encode and prefill responses at 8 MiB across both HTTP and vLLM gRPC, on the reasoning that the coordinator and sidecar only need handoff metadata and usage from those stages. Decode responses keep the client's requested options and are not capped. The change also discards unused successful bodies during concurrent prefill and handles oversized errors."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/llm-d-router-0.4.0-through-1.1.0-memory-exhaustion-via-pd-sidecar-prefill-buffering"
+        },
+        {
+          "label": "Fix Pull Request",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5295"
+        },
+        {
+          "label": "Fix Commit",
+          "url": "https://github.com/llm-d/llm-d-router/commit/4045091a8686bfaa6e03f09335b6849d94069b92"
+        },
+        {
+          "label": "Vulnerable Code",
+          "url": "https://github.com/llm-d/llm-d-router/blob/v1.1.0/pkg/sidecar/proxy/status_response_writer.go#L36-L62"
+        }
+      ],
+      "publishDate": "2026-12-26T21:21:36.820Z"
+    },
     {
       "id": "deeptutor-cors-admin-api-cve",
       "categories": [
