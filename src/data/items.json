@@ -1,7 +1,219 @@
 {
-  "generatedAt": "2026-12-26T12:08:44.319Z",
+  "generatedAt": "2026-12-26T17:56:23.158Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "deeptutor-cors-admin-api-cve",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "DeepTutor: a High CVE for the CORS rule that opens its admin API",
+      "org": "VulnCheck",
+      "date": "2026-12-23",
+      "url": "https://www.vulncheck.com/advisories/deeptutor-through-1.7.7-cross-origin-admin-api-access-via-permissive-cors-policy",
+      "summary": "DeepTutor allows any web origin with credentials while authentication is off, its default, so a visited web page can reach its admin API and run an MCP server command on the host. CVE-2026-158901 was published on December 23, with no fix.",
+      "severity": "high",
+      "tags": [
+        "rce",
+        "mcp",
+        "agent-security",
+        "deeptutor"
+      ],
+      "affected": [
+        "DeepTutor"
+      ],
+      "cve": "CVE-2026-158901",
+      "cvss": 8.7,
+      "credits": [
+        {
+          "name": "Aaron Elijah Mars",
+          "org": "Aeon"
+        }
+      ],
+      "explainer": {
+        "tagline": "DeepTutor's any-origin CORS rule lets a website call the tutoring agent's admin API and start a command on the host.",
+        "whatHappened": "VulnCheck published CVE-2026-158901 for DeepTutor on December 23, 2026, and the record reached the GitHub Advisory Database the same day. Aaron Elijah Mars of Aeon reported the flaw privately through GitHub Security Advisories on July 17, 2026 and published his own advisory on November 3, after a coordinated disclosure deadline passed with no substantive maintainer reply. DeepTutor is an open-source personal tutoring agent from the Data Intelligence Lab at the University of Hong Kong.",
+        "howItWorks": "Two defaults combine. With authentication off, _build_cors_settings returns the origin regex https?://.* and the app registers CORSMiddleware with allow_credentials set to true, so any site receives a credentialed cross-origin allow, while require_admin treats every caller as an administrator. A page the victim visits can then POST to /api/settings/mcp/test, which connects to an MCP server described in the request body and, for a stdio server, starts the supplied command as the DeepTutor user.",
+        "whoIsAffected": "Operators who run the DeepTutor backend with authentication left off, the shipped default, and browse the web in the same browser are exposed. Aeon's advisory lists versions through v1.7.1 and main at commit f7aed07, while VulnCheck's record says through 1.7.7, the release published on December 13, 2026. Model provider keys and the MCP registry held in the app sit behind the same routes.",
+        "whatToDo": "Set AUTH_ENABLED=true, which drops the any-origin regex and limits cross-origin requests to the configured frontend origins. Operators who keep authentication off should edit _build_cors_settings so the regex is never returned, stop the backend when it is idle, and review Settings, MCP for stdio servers nobody added. Rotate the provider API keys stored in DeepTutor if cross-origin access is suspected."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Through v1.7.1 and main at f7aed07 per Aeon; through 1.7.7 per VulnCheck"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fixed version; the permissive CORS default was still in v1.7.7"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-158901"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.7 High, CVSS v4.0, published by VulnCheck"
+        },
+        {
+          "label": "Found by",
+          "value": "Aaron Elijah Mars of Aeon"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Reported July 17, 2026; public advisory November 3; CVE December 23"
+        },
+        {
+          "label": "Attack type",
+          "value": "Permissive cross-domain policy, CWE-942, reaching a stdio MCP launch route"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is DeepTutor patched against CVE-2026-158901?",
+          "a": "DeepTutor has no patched release. Aeon reported the flaw in July 2026 and received no substantive reply, and the permissive CORS default was still present in v1.7.7, published on December 13, 2026. Related hardening has landed since the report, including redacted catalog API keys and the removal of an older tool execution endpoint, but the CORS behavior remains."
+        },
+        {
+          "q": "How do I know whether my DeepTutor instance is exposed?",
+          "a": "Check whether DeepTutor runs with AUTH_ENABLED unset or false, because authentication is off by default and the any-origin regex applies only in that mode. Exposure needs no open port on the internet: the requests arrive from the victim's own browser, so a backend bound to localhost is still reachable from any page that browser loads."
+        },
+        {
+          "q": "What can an attacker reach through the DeepTutor admin API?",
+          "a": "An attacker's page can read and change DeepTutor settings, including the MCP registry and the model provider configuration, and can call the MCP test route. For a stdio server, that route starts the command named in the request body as the DeepTutor user, which amounts to command execution on the host. Aeon withheld a working exploit."
+        },
+        {
+          "q": "Does enabling authentication fully solve the CORS problem?",
+          "a": "Enabling authentication removes the any-origin regex, so cross-origin requests are limited to the frontend origins plus anything listed in CORS_ORIGIN or CORS_ORIGINS. Aeon still recommends editing _build_cors_settings so the permissive regex is never returned, because that branch stays in the code for any deployment that later turns authentication back off."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/deeptutor-through-1.7.7-cross-origin-admin-api-access-via-permissive-cors-policy"
+        },
+        {
+          "label": "Aeon Advisory",
+          "url": "https://www.aeon.fun/security/advisories/deeptutor-cors-wildcard-admin-api-cross-origin"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-vq6w-3pv7-r26g"
+        },
+        {
+          "label": "Vulnerable Code",
+          "url": "https://github.com/HKUDS/DeepTutor/blob/v1.7.7/deeptutor/api/main.py"
+        }
+      ],
+      "publishDate": "2026-12-26T17:56:23.158Z"
+    },
+    {
+      "id": "continue-cli-search-tool-command-injection",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Continue CLI: a repo's .gitignore can run commands through the Search tool",
+      "org": "VulnCheck",
+      "date": "2026-12-21",
+      "url": "https://www.vulncheck.com/advisories/continue-cli-through-1.5.47-os-command-injection-via-search-tool",
+      "summary": "Continue CLI through 1.5.47 passes search patterns and .gitignore lines into a shell string, so $() in a cloned repository runs commands as the user. The Search tool is allowed by default, and no fixed version is published.",
+      "severity": "high",
+      "tags": [
+        "rce",
+        "indirect-prompt-injection",
+        "coding-agents",
+        "continue-cli"
+      ],
+      "affected": [
+        "Continue CLI"
+      ],
+      "cve": "CVE-2026-156922",
+      "cvss": 8.5,
+      "credits": [
+        {
+          "name": "wen zian"
+        },
+        {
+          "name": "Mydd"
+        }
+      ],
+      "explainer": {
+        "tagline": "Continue CLI through 1.5.47 runs shell syntax found in a repository's .gitignore when the agent searches the code.",
+        "whatHappened": "VulnCheck published CVE-2026-156922 on December 21, 2026 for Continue CLI, the command-line coding agent from Continue, and the record reached the GitHub Advisory Database the next day. Two researchers, credited below, reported that the agent's Search tool builds a shell command out of untrusted text. One of them opened a fix on December 20, pull request 13597, which was still waiting for a code owner's review on December 26.",
+        "howItWorks": "The Search tool assembles a ripgrep, grep or findstr command as one string and hands it to child_process.exec, which runs it through a shell. Patterns from the tool call and ignore patterns read from .gitignore are interpolated inside double quotes, and double quotes still allow $(...) and backtick substitution. A repository carrying $(command) in .gitignore therefore executes that command the first time the agent searches the project, with no approval step in between.",
+        "whoIsAffected": "Versions of Continue CLI up to and including 1.5.47 are affected, and 1.5.47 is the release npm currently serves as latest. The default permission policy allows the Search tool without asking, so the vulnerable path is reached during ordinary work. Developers and CI jobs that point the CLI at repositories written by someone else carry the risk.",
+        "whatToDo": "Treat cloned repositories as untrusted input until a fixed release ships: read .gitignore before pointing the CLI at unfamiliar code, and keep headless or auto mode off for code you did not write. VulnCheck lists no fixed version, so watch pull request 13597, which replaces the shell string with argument arrays passed to execFile."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Continue CLI (@continuedev/cli) through 1.5.47, the current npm latest"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fixed version published; pull request 13597 open since December 20, 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-156922"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.5 High, CVSS v4.0, published by VulnCheck"
+        },
+        {
+          "label": "Found by",
+          "value": "wen zian and Mydd"
+        },
+        {
+          "label": "Attack type",
+          "value": "OS command injection through search and .gitignore patterns, CWE-78"
+        },
+        {
+          "label": "Status",
+          "value": "Unfixed; the Search tool runs without approval under the default policy"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Continue CLI patched against CVE-2026-156922?",
+          "a": "Continue CLI has no patched release as of December 26, 2026. VulnCheck lists every version up to and including 1.5.47 as affected, and 1.5.47 is the version npm serves as latest. A fix, pull request 13597, replaces the shell string with argument arrays passed to execFile, but the pull request was still awaiting review from a code owner."
+        },
+        {
+          "q": "Does CVE-2026-156922 need prompt injection to work?",
+          "a": "CVE-2026-156922 does not require prompt injection. VulnCheck describes two paths: shell syntax placed in a repository's .gitignore, which the Search tool reads on its own, and search arguments steered by injected content. The first path needs only that a user points Continue CLI at an attacker-prepared repository and asks it to search, because Search is allowed by default."
+        },
+        {
+          "q": "How does the Search tool flaw compare with Continue CLI's earlier Bash approval bypass?",
+          "a": "CVE-2026-109560, published in October 2026, let chained commands slip past Continue CLI's Bash prefix rules, so an approved command could carry an unapproved one. CVE-2026-156922 skips approval entirely, because the Search tool sits in the default allow list and no Bash rule is consulted. Both affect versions through 1.5.47, and VulnCheck lists no fixed version for either."
+        },
+        {
+          "q": "What should teams running Continue CLI in CI do now?",
+          "a": "Teams running Continue CLI in headless mode should stop pointing it at repositories from outside the organization until a fixed release ships. Headless mode allows Bash and MCP tools as well as Search, so a planted .gitignore reaches a shell holding the job's credentials. Restricting runs to trusted checkouts, and rotating tokens a run could read, limits the exposure."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/continue-cli-through-1.5.47-os-command-injection-via-search-tool"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-xm5v-g8jc-vqr8"
+        },
+        {
+          "label": "Fix Pull Request",
+          "url": "https://github.com/continuedev/continue/pull/13597"
+        },
+        {
+          "label": "Vulnerable Code",
+          "url": "https://github.com/continuedev/continue/blob/d3f60ba9dd3fb5bfd3c91d6fbb41ce1aa768db45/extensions/cli/src/tools/searchCode.ts"
+        },
+        {
+          "label": "Default Policies",
+          "url": "https://github.com/continuedev/continue/blob/d3f60ba9dd3fb5bfd3c91d6fbb41ce1aa768db45/extensions/cli/src/permissions/defaultPolicies.ts"
+        }
+      ],
+      "publishDate": "2026-12-26T17:56:23.158Z"
+    },
     {
       "id": "microsoft-storm-3429-ivanti-graph",
       "categories": [

@@ -27701,6 +27701,77 @@
         "arXiv API"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261226t175623z",
+      "timestamp": "2026-12-26T17:56:23.158Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (MCP, agent, LLM and prompt-injection queries), VulnCheck, Anthropic, OpenAI, MSRC and the Microsoft threat intelligence blog, AIR Security, Zenity Labs, Embrace The Red, Simon Willison, Wiz, Socket, StepSecurity, Knostic, JFrog, Trail of Bits, HiddenLayer, UK AISI, OWASP GenAI, Hugging Face blog, Hacker News, GitHub trending, repo-scan (16 candidates, all star-farmed rebrands, jailbreak dumps or one-signal repos), paper-scan (52 candidates, 2 with two signals, both already in the feed) and talk-scan (12 videos, none on either beat). Two items made the bar: CVE-2026-156922, an unpatched command injection in Continue CLI's default-allowed Search tool, and CVE-2026-158901, the High CVE that landed on DeepTutor's any-origin CORS default. Left out on purpose: the @yawlabs/fetch-mcp SSRF and mcp-shell-server git bypass, whose upstream advisories date to September and July 2026 so only the CVE indexing is new; Microsoft's Beyond ARTEX follow-up, already covered by the December 1 CyberStrikeAI item that links it; Mercury Agent's CVE-2026-158944, fixed on May 31, 2026; Wiz's Santa's Second List, which is product copy; the VerticalExploit paper Socket covered, whose arXiv v1 is December 8; and llm-d-router's CVE-2026-160128, an availability-only memory exhaustion with no home in the topic tag list. r/netsec and the Koi Security blog did not load.",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "continue-cli-search-tool-command-injection",
+          "title": "Continue CLI: a repo's .gitignore can run commands through the Search tool",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A High CVE with no fixed release in a coding agent with 36,000 GitHub stars, reachable from repository content through a tool the default policy allows without asking."
+        },
+        {
+          "id": "deeptutor-cors-admin-api-cve",
+          "title": "DeepTutor: a High CVE for the CORS rule that opens its admin API",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A CVE assigned inside the window to an unpatched default that lets any website drive the admin API of a widely installed tutoring agent into launching a stdio MCP command."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "VulnCheck advisories",
+        "aeon.fun advisories",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "Microsoft MSRC blog",
+        "Microsoft Security threat intelligence blog",
+        "air.security/blog",
+        "labs.zenity.io",
+        "embracethered.com",
+        "simonwillison.net",
+        "wiz.io/blog",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "knostic.ai/blog",
+        "jfrog.com/blog",
+        "blog.trailofbits.com",
+        "hiddenlayer.com",
+        "aisi.gov.uk",
+        "genai.owasp.org",
+        "huggingface.co/blog",
+        "Hacker News front page",
+        "github.com/trending",
+        "npm registry",
+        "arXiv via paper-scan",
+        "repo-scan.json",
+        "talk-scan"
+      ],
+      "windowDays": 7
     }
   ]
 }
