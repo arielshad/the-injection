@@ -27643,6 +27643,64 @@
         "endorlabs.com"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261226t120844z",
+      "timestamp": "2026-12-26T12:08:44.319Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories (reviewed feed and the pip ecosystem), Anthropic news, OpenAI security, AISI, Embrace The Red, Simon Willison, AIR Security, Zenity Labs, Trail of Bits, Wiz, Unit 42, Check Point Research, Socket, Snyk, JFrog, Lakera, HiddenLayer, Hugging Face blog and new guard models, MSRC, OWASP GenAI, Hacker News front page and Show HN, github.com/trending, repo-scan (13 queries, 15 candidates), paper-scan (57 papers in the window, none with two signals) and talk-scan (13 uploads, none on either beat). Nothing new met the bar: the Odysseus check-in prompt injection found by Endor Labs was disclosed on December 16, the VerticalExploit and Qatar Computing Research Institute agent-install papers have arXiv v1 dates of December 4 and December 14, and the AbstractIntegratedModule pickle CVE traces to a maintainer advisory from July 21, so all fall outside the 7-day window, while the two in-window repo candidates each showed only one repo-bar signal.",
+      "counts": {
+        "added": 0,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "GitHub advisories (pip ecosystem)",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "aisi.gov.uk",
+        "embracethered.com",
+        "simonwillison.net",
+        "air.security/blog",
+        "labs.zenity.io",
+        "blog.trailofbits.com",
+        "wiz.io/blog",
+        "unit42.paloaltonetworks.com",
+        "research.checkpoint.com",
+        "socket.dev/blog",
+        "snyk.io/blog",
+        "jfrog.com/blog",
+        "lakera.ai/blog",
+        "hiddenlayer.com",
+        "huggingface.co/blog",
+        "huggingface.co/models (prompt-injection, created)",
+        "microsoft.com/msrc/blog",
+        "genai.owasp.org",
+        "Hacker News front page",
+        "Hacker News Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + HF Daily Papers)",
+        "talk-scan.ts",
+        "arXiv API"
+      ],
+      "windowDays": 7
     }
   ]
 }
