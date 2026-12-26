@@ -1,7 +1,245 @@
 {
-  "generatedAt": "2026-12-26T00:20:03.919Z",
+  "generatedAt": "2026-12-26T06:06:21.758Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "microsoft-storm-3429-ivanti-graph",
+      "categories": [
+        "incident",
+        "attack"
+      ],
+      "title": "Storm-3429: stolen Ivanti integration keys drove automated mailbox searches",
+      "org": "Microsoft",
+      "date": "2026-12-22",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+      "summary": "Storm-3429 signed in as Ivanti ITSM integrations in customer Microsoft 365 tenants, enumerated them through Graph and searched mailboxes for credentials. Microsoft assesses an agentic offensive framework automated the work.",
+      "severity": "high",
+      "tags": [
+        "ai-enabled-offense",
+        "credential-theft",
+        "threat-intel",
+        "microsoft",
+        "ivanti"
+      ],
+      "affected": [
+        "Ivanti IT Service Management",
+        "Microsoft Entra ID",
+        "Microsoft 365"
+      ],
+      "credits": [
+        {
+          "name": "Subhajit Ghosh",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Anusha Chakraborty",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Krithika Ramakrishnan",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Bharat Vaghela",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Jeremiah Jasmin",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Manisha Gupta",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Vaibhav Krishna",
+          "org": "Microsoft"
+        }
+      ],
+      "explainer": {
+        "tagline": "Storm-3429 used credentials stolen from Ivanti's ITSM cloud to sign in as customers' own Microsoft 365 integrations.",
+        "whatHappened": "Microsoft Security Research published this threat intelligence on December 22, 2026, after Ivanti confirmed that a database holding credentials customers had shared with Ivanti IT Service Management was accessed. The first confirmed successful sign-in as one of those integrations came on December 18 at 08:13 UTC, against an Ivanti Entra ID Connector application. Ivanti suspended its ITSM cloud environments and published its own advisory on December 21 at 03:20 UTC.",
+        "howItWorks": "Application credentials are the mechanism. A registered application's client secret yields an app-only Microsoft Graph token, so no user signs in and no MFA prompt appears. Storm-3429 enumerated each tenant's users, groups, directory roles, applications and service principals, then added its own client secrets and certificates to other applications, which keeps access alive after the original secret is replaced. Mailbox collection ran as a broad keyword search followed by retrieval of selected messages by id.",
+        "whoIsAffected": "Organizations that connected Ivanti IT Service Management to Microsoft 365 or Entra ID are the exposed group, because each connection is an application registered in the customer's own tenant. Microsoft does not publish a total count of affected tenants or mailboxes. Where Intune or Azure permissions were attached to the same identity, the actor also reached managed devices, storage account keys and AKS cluster-admin credentials.",
+        "whatToDo": "Follow Ivanti's guidance and rotate the credentials stored in Ivanti ITSM, then disable sign-in for an affected service principal rather than deleting it, because issued access tokens stay valid for about 60 to 90 minutes by default. Review service principal sign-ins and audit logs from December 17, 2026 onward, including any credentials an application added for itself."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Ivanti IT Service Management integrations with Microsoft 365 and Entra ID"
+        },
+        {
+          "label": "Attack type",
+          "value": "App-only Microsoft Graph access with stolen client secrets, no MFA prompt"
+        },
+        {
+          "label": "First sign-in",
+          "value": "December 18, 2026 at 08:13 UTC, to an Ivanti Entra ID Connector application"
+        },
+        {
+          "label": "Infrastructure",
+          "value": "23 sign-in addresses in one autonomous system, each used against 13 to 24 tenants"
+        },
+        {
+          "label": "Persistence",
+          "value": "Actor-added client secrets expire in December 2028, added certificates in January 2027"
+        },
+        {
+          "label": "AI link",
+          "value": "Microsoft assesses an agentic offensive framework automated the activity, and does not name it"
+        },
+        {
+          "label": "Status",
+          "value": "Ivanti suspended its ITSM cloud environments and advised customers on December 21, 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is my organization affected if it connects Ivanti ITSM to Microsoft 365?",
+          "a": "Ivanti ITSM customers who registered an integration application in their own Microsoft 365 or Entra ID tenant should treat that application as exposed and investigate. Microsoft recommends prioritizing applications that link third-party IT software to Entra ID, and applications holding Graph permissions to read mail or user data. Microsoft publishes no total count of affected tenants, so absence from a list proves nothing."
+        },
+        {
+          "q": "Does rotating the Ivanti client secret remove Storm-3429's access?",
+          "a": "Rotating the original secret is not sufficient on its own, because Storm-3429 added its own client secrets and certificates to other applications and service principals, then signed in with them. Microsoft advises reviewing audit logs for credentials, owners, role assignments or consent grants that applications added, and flags actor-added secrets set to expire in December 2028 as a marker."
+        },
+        {
+          "q": "Which logs show Storm-3429 activity, and how long does Microsoft keep them?",
+          "a": "Entra ID sign-in logs, audit logs and Purview records carry the evidence, and Microsoft tells defenders to export them promptly. Entra retains sign-in logs for 7 days on Free and 30 days on P1 or P2. Microsoft Graph activity logs need P1 or P2 and only cover the period after collection was switched on, so missing records do not rule out access."
+        },
+        {
+          "q": "Which agentic offensive framework did Storm-3429 use?",
+          "a": "Microsoft does not name one. The report says only that Microsoft assesses the actor used an agentic offensive framework to automate the activity, citing a mailbox workflow consistent with an automated loop that searches broadly, picks specific messages and then retrieves their contents. Across affected tenants the actor typically moved from sign-in to reconnaissance within minutes."
+        }
+      ],
+      "links": [
+        {
+          "label": "Microsoft Research",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+        },
+        {
+          "label": "Ivanti Advisory",
+          "url": "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US"
+        },
+        {
+          "label": "Secure App Identities",
+          "url": "https://learn.microsoft.com/en-us/security/saf/scenarios/minimize-damage/ai-enabled-attacks-secure-app-identities"
+        }
+      ],
+      "publishDate": "2026-12-26T06:06:21.758Z"
+    },
+    {
+      "id": "openclaw-december-advisory-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "OpenClaw: seven advisories land on flaws fixed between May and August",
+      "org": "GitHub Advisory Database",
+      "date": "2026-12-22",
+      "url": "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4",
+      "summary": "Seven OpenClaw advisories reached the GitHub Advisory Database on 22 December, five of them High, for flaws the agent platform fixed in releases from May to August. The worst let a steered agent schedule a shell command.",
+      "severity": "medium",
+      "cve": "CVE-2026-100580",
+      "cvss": 8.8,
+      "tags": [
+        "approval-bypass",
+        "rce",
+        "agent-security",
+        "openclaw"
+      ],
+      "affected": [
+        "OpenClaw"
+      ],
+      "credits": [
+        {
+          "name": "Har1sh-k"
+        },
+        {
+          "name": "gal1ium"
+        },
+        {
+          "name": "chluo1997"
+        },
+        {
+          "name": "shayd-versa"
+        },
+        {
+          "name": "qc9c"
+        },
+        {
+          "name": "yetval"
+        }
+      ],
+      "explainer": {
+        "tagline": "Seven OpenClaw flaws fixed months ago now have Advisory Database entries, so scanners will flag anything pinned below 2026.8.1.",
+        "whatHappened": "GitHub published seven OpenClaw advisories to its Advisory Database on December 22, 2026, five rated High and two Moderate. OpenClaw had already published six of them to its own repository on September 11 and one on June 30, and the fixes shipped in releases 2026.5.28, 2026.7.1 and 2026.8.1. Six reporters are credited across the set.",
+        "howItWorks": "Case handling and trust boundaries recur across the set. OpenClaw's cron tool accepted a command payload with a mixed-case kind value, which slipped past the guard that blocks shell execution for agents and was later normalized into a command job. An untrusted workspace dotenv file could set CLOUDSDK_PYTHON_ARGS, which Gmail setup passed to gcloud and on to Python as arguments. OpenShell's remove, mkdir and rename operations could act on a different filesystem target after the sandbox path check had passed.",
+        "whoIsAffected": "OpenClaw installs from npm below 2026.8.1 carry at least one flaw in this set, and the exact line depends on which one: the cron, message.action, group activation and OpenShell issues are fixed in 2026.7.1, the Gmail setup and trusted-host DNS issues in 2026.8.1, and the workspace dotenv issue in 2026.5.28. OpenClaw scopes several of them to Gateway modes that honor caller identity, treating shared-secret and password callers as fully trusted operators under its security model.",
+        "whatToDo": "Upgrade to openclaw 2026.8.1 or later, which carries every fix in this set. Where an upgrade has to wait, OpenClaw advises removing the cron tool from agents that handle lower-trust content and reviewing existing scheduled jobs for command payloads, and running Gmail setup only from a workspace you control."
+      },
+      "quickFacts": [
+        {
+          "label": "CVE-2026-100580",
+          "value": "High, CVSS 8.8, cron tool accepted mixed-case command payloads, fixed in 2026.7.1"
+        },
+        {
+          "label": "CVE-2026-100597",
+          "value": "High, CVSS 7.8, OpenShell filesystem mutations raced the path check, fixed in 2026.7.1"
+        },
+        {
+          "label": "CVE-2026-100570",
+          "value": "High, CVSS 7.8, Cloud SDK arguments ran code during Gmail setup, fixed in 2026.8.1"
+        },
+        {
+          "label": "CVE-2026-100579",
+          "value": "High, CVSS 7.6, message.action trusted a spoofed requester identity, fixed in 2026.7.1"
+        },
+        {
+          "label": "CVE-2026-59261",
+          "value": "High, CVSS 7.1, workspace dotenv files overrode provider credentials, fixed in 2026.5.28"
+        },
+        {
+          "label": "CVE-2026-100574",
+          "value": "Moderate, CVSS 5.9, trusted-host DNS checks admitted unspecified addresses, fixed in 2026.8.1"
+        },
+        {
+          "label": "CVE-2026-100593",
+          "value": "Moderate, CVSS 5.4, group activation changes skipped owner authorization, fixed in 2026.7.1"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which OpenClaw version fixes all seven of these advisories?",
+          "a": "OpenClaw 2026.8.1 is the first release that carries every fix in this set, because the two latest flaws, the Gmail setup argument injection and the trusted-host DNS check, were patched there. Release 2026.7.1 from 13 July 2026 covers four of the seven, and 2026.5.28 covers the workspace dotenv credential override on its own."
+        },
+        {
+          "q": "Why are OpenClaw advisories from September appearing in December?",
+          "a": "OpenClaw published six of these advisories to its own repository on 11 September 2026 and one on 30 June, but GitHub reviewed and published them to the global Advisory Database only on 22 December. That publication is what makes dependency scanners and Dependabot report the npm openclaw package, which is why deployments pinned to older releases start alerting now."
+        },
+        {
+          "q": "How serious is the OpenClaw cron tool flaw, CVE-2026-100580?",
+          "a": "CVE-2026-100580 carries the highest score in the set at CVSS 8.8, and OpenClaw states that an actor able to steer a tool-enabled agent could create a persistent cron job running attacker-chosen commands with the OpenClaw process user's privileges. The advisory limits scope to jobs created or edited through the model-facing cron tool, and the fix shipped in 2026.7.1."
+        }
+      ],
+      "links": [
+        {
+          "label": "Cron Tool Advisory",
+          "url": "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4"
+        },
+        {
+          "label": "OpenShell Race",
+          "url": "https://github.com/advisories/GHSA-crg9-c62w-j2p5"
+        },
+        {
+          "label": "Gmail Setup Advisory",
+          "url": "https://github.com/advisories/GHSA-5mrc-77hj-xjxv"
+        },
+        {
+          "label": "Release v2026.7.1",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.7.1"
+        }
+      ],
+      "publishDate": "2026-12-26T06:06:21.758Z"
+    },
     {
       "id": "kdol-ai-agent-unemployment-breach",
       "categories": [

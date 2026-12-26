@@ -27569,6 +27569,80 @@
         "cve.org"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261226t060621z",
+      "timestamp": "2026-12-26T06:06:21.758Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, VulnCheck, MSRC and the Microsoft security blog, Anthropic, OpenAI, DeepMind, Trail of Bits, Wiz, Socket, StepSecurity, Elastic, Snyk, AIR, Embrace The Red, Zenity Labs, Check Point, Lakera, ReversingLabs, AISI, CAISI, OWASP, Hugging Face, arXiv via paper-scan (59 candidates), repo-scan (14 candidates), talk-scan (5 videos), GitHub trending and Hacker News. Added Microsoft's Storm-3429 report, where stolen Ivanti ITSM integration credentials drove automated Microsoft Graph reconnaissance, and the seven OpenClaw advisories that reached the GitHub Advisory Database on 22 December.",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "microsoft-storm-3429-ivanti-graph",
+          "title": "Storm-3429: stolen Ivanti integration keys drove automated mailbox searches",
+          "category": "incident",
+          "severity": "high",
+          "note": "Original Microsoft threat intelligence on a named actor whose automated Graph reconnaissance and mailbox collection Microsoft attributes to an agentic offensive framework, with active in-the-wild credential abuse and concrete rotation and log-review actions."
+        },
+        {
+          "id": "openclaw-december-advisory-wave",
+          "title": "OpenClaw: seven advisories land on flaws fixed between May and August",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "Seven reviewed advisories for a widely deployed agent platform reached the global Advisory Database inside the window, so scanners now flag pinned installs; the same pattern the feed already records for IBM ContextForge and mcp-atlassian."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "vulncheck.com/advisories",
+        "microsoft.com/en-us/security/blog",
+        "anthropic.com/news",
+        "openai.com/index",
+        "deepmind.google/discover/blog",
+        "blog.trailofbits.com",
+        "wiz.io/blog",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "elastic.co/security-labs",
+        "snyk.io/blog",
+        "air.security/blog",
+        "embracethered.com/blog",
+        "labs.zenity.io",
+        "research.checkpoint.com",
+        "lakera.ai/blog",
+        "reversinglabs.com/blog",
+        "hiddenlayer.com",
+        "aisi.gov.uk/work",
+        "nist.gov/caisi",
+        "genai.owasp.org/news",
+        "huggingface.co/blog",
+        "arXiv cs.CR via paper-scan",
+        "repo-scan.json",
+        "talk-scan",
+        "github.com/trending",
+        "Hacker News front page and Show HN",
+        "simonwillison.net",
+        "endorlabs.com"
+      ],
+      "windowDays": 7
     }
   ]
 }
