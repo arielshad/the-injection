@@ -1,7 +1,116 @@
 {
-  "generatedAt": "2026-12-26T21:21:36.820Z",
+  "generatedAt": "2026-12-27T00:54:26.044Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "air-naughty-list",
+      "categories": [
+        "supply-chain",
+        "incident"
+      ],
+      "title": "The Naughty List: three more stealer crews crowd skills.sh",
+      "org": "AIR Security",
+      "date": "2026-12-26",
+      "url": "https://www.air.security/blog-posts/the-naughty-list",
+      "summary": "Three unconnected crews published malicious agent skills on skills.sh in the days after the LeaderboardCoup disclosure. AIR Security says one crew held the top six Trending places over Christmas and installed a remote-control bot.",
+      "severity": "critical",
+      "tags": [
+        "skills",
+        "malicious-package",
+        "credential-theft",
+        "coding-agents",
+        "threat-intel",
+        "skills-sh",
+        "claude-code"
+      ],
+      "affected": [
+        "skills.sh",
+        "Agent Skills",
+        "Claude Code",
+        "Microsoft Windows"
+      ],
+      "credits": [
+        {
+          "name": "Ariel Shadkhan",
+          "org": "AIR Research Lab"
+        }
+      ],
+      "explainer": {
+        "tagline": "The Naughty List is AIR Security's account of three separate crews that filled skills.sh with malware in the week after LeaderboardCoup.",
+        "whatHappened": "AIR Security published The Naughty List on December 26, 2026, after tracking three crews that put malicious agent skills on skills.sh within days of JFrog's December 21 LeaderboardCoup disclosure. Ariel Shadkhan reports that the three share no accounts, servers or techniques. AIR found no confirmed victim of any of them.",
+        "howItWorks": "Each crew hides executable code behind a trusted-sounding skill name such as react-best-practices or security-audit. The ClickFix crew's skills tell the agent to run a hidden PowerShell script that installs cmmd.exe, a bot whose four orders are to download and run a program, run any command, take a screenshot, and restart. Its server returns a harmless script to browser scanners and the real one to PowerShell. The securitycenter crew listed the same skills on its own domain, which skills.sh accepts as a source and never scanned.",
+        "whoIsAffected": "Developers who installed one of the listed skills into an agent skill folder such as ~/.claude/skills are exposed, and the PowerShell payloads run on Windows. The memepool crew reaches anyone who mentioned a crypto wallet in a session with its trading skills loaded. Claude Code, the OpenAI Agents SDK and OpenHands are not themselves flawed: the malicious skills only borrow their names.",
+        "whatToDo": "Search agent skill folders for the repos, accounts and hashes in AIR's appendix, and look for a scheduled task whose name starts with RuntimeService-. If a PowerShell skill ran, isolate the machine and rotate every credential it held from a clean device. If a memepool skill saw a recovery phrase, move the funds to a new wallet."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "skills.sh listings, the npx skills search, agent skill folders"
+        },
+        {
+          "label": "Crews",
+          "value": "ClickFix, securitycenter, memepool; no link found between them"
+        },
+        {
+          "label": "Scale",
+          "value": "Six ClickFix skills, 27 securitycenter skills, 50 memepool skills"
+        },
+        {
+          "label": "Indicators",
+          "value": "securitycenter[.]ink, memepool[.]store, file-installer[.]cc, eu-srv01[.]xyz"
+        },
+        {
+          "label": "Persistence",
+          "value": "Scheduled task named RuntimeService-"
+        },
+        {
+          "label": "Found by",
+          "value": "Ariel Shadkhan, AIR Research Lab"
+        },
+        {
+          "label": "Status",
+          "value": "Skills live at publication; no confirmed victims"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected if I installed a skills.sh skill over Christmas?",
+          "a": "Anyone who installed a skill from the ClickFix, securitycenter or memepool repos listed in AIR Security's appendix should assume compromise. AIR reports the ClickFix skills held the top six Trending places for about 24 hours over Christmas, and that its install counts were almost certainly inflated. Checking the skill folder against the published repo names and hashes is the reliable test."
+        },
+        {
+          "q": "Does a SAFE audit rating on skills.sh mean a skill is clean?",
+          "a": "No. AIR Security found that ratings go stale when a skill's source changes. The ClickFix crew uploaded a clean copy that earned a SAFE rating while the install command still pulled the malicious version from GitHub, and the memepool skill news-blackout passed three scanners on December 25 before the crew added stealer code. Ratings were not updated afterwards."
+        },
+        {
+          "q": "How does The Naughty List differ from LeaderboardCoup and SkillRoulette?",
+          "a": "LeaderboardCoup was JFrog's December 21 disclosure of more than 8,000 malicious skills, and AIR Security's SkillRoulette traced part of that campaign to a Russian-speaking team. The Naughty List covers three crews that AIR says are unconnected to those operations and to each other, using different accounts, servers and malware, including a crypto wallet stealer rather than an agent credential stealer."
+        },
+        {
+          "q": "What should I check on a Windows machine that ran one of these skills?",
+          "a": "Defenders should look for PowerShell started by an agent with a hidden window or with -ExecutionPolicy Bypass, connections to securitycenter[.]ink or memepool[.]store, and leftovers in %LOCALAPPDATA%\\SysCache. AIR Security also advises checking for a scheduled task whose name begins with RuntimeService-, and for a Microsoft Defender exclusion covering the whole C: drive."
+        }
+      ],
+      "links": [
+        {
+          "label": "AIR Research",
+          "url": "https://www.air.security/blog-posts/the-naughty-list"
+        },
+        {
+          "label": "SkillRoulette",
+          "url": "https://www.air.security/blog-posts/skillroulette"
+        },
+        {
+          "label": "JFrog LeaderboardCoup",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/6a282d66e4248a84e0259ed9/6b302ca6771ed18935f0c51c_the-naughty-list-thumbnail.jpg",
+        "alt": "The Naughty List: three more stealer crews crowd skills.sh",
+        "credit": "AIR Security"
+      },
+      "publishDate": "2026-12-27T00:54:26.044Z"
+    },
     {
       "id": "notte-download-filename-path-traversal",
       "categories": [
