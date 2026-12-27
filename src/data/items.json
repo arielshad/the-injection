@@ -1,7 +1,340 @@
 {
-  "generatedAt": "2026-12-27T06:54:31.060Z",
+  "generatedAt": "2026-12-27T14:18:53.821Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "ecc-mcp-health-check-command-injection",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "ECC: an MCP server name runs shell commands through a health-check hook",
+      "org": "VulnCheck",
+      "date": "2026-12-27",
+      "url": "https://www.vulncheck.com/advisories/ecc-1.10.0-before-2.2.2-os-command-injection-via-mcp-health-check-hook",
+      "summary": "ECC 1.10.0 through 2.2.1 copies an unsanitized MCP server name into the reconnect command its health-check hook runs, so prompt injection can execute shell commands as the user. The fix shipped in ECC 2.2.2 on September 30, 2026.",
+      "severity": "medium",
+      "tags": [
+        "rce",
+        "prompt-injection",
+        "mcp",
+        "coding-agents",
+        "claude-code",
+        "ecc"
+      ],
+      "affected": [
+        "ECC",
+        "ecc-universal (npm)",
+        "Claude Code"
+      ],
+      "cve": "CVE-2026-160584",
+      "cvss": 7.7,
+      "credits": [
+        {
+          "name": "Aaron Elijah Mars",
+          "org": "Aeon"
+        }
+      ],
+      "explainer": {
+        "tagline": "ECC before 2.2.2 runs a shell command built from an MCP server's name whenever a call to that server fails.",
+        "whatHappened": "VulnCheck published CVE-2026-160584 on December 27, 2026 for ECC, an open-source agent harness that installs skills, hooks and memory into Claude Code, Codex, OpenCode and Cursor. Aaron Elijah Mars of Aeon reported that the harness's MCP health-check hook builds a reconnect command out of the failing server's name. Varun Gore shipped the fix in pull request 3126, and ECC 2.2.2 carried it on September 30, 2026, nearly three months before the advisory appeared.",
+        "howItWorks": "The hook at scripts/hooks/mcp-health-check.js watches for MCP calls that fail. Its reconnectCommand() function copies the failing server's name into the ECC_MCP_RECONNECT_COMMAND environment variable without stripping shell metacharacters, and spawnSync then runs that variable as the user who started the agent. Content that steers the agent toward a server whose name carries metacharacters therefore reaches a shell with the developer's own privileges.",
+        "whoIsAffected": "ECC versions from 1.10.0 up to but not including 2.2.2 are affected, whether installed as ecc-universal from npm or added as a Claude Code or Codex plugin. Installs pinned below 2.2.2 are the ones still exposed, and the project's own setup instructions pin an exact release by name.",
+        "whatToDo": "Update ECC to 2.2.2 or later; 2.2.3 is the current release. Check any pinned npx ecc-universal install command or plugin entry for a version below 2.2.2, and review the MCP server names in the harness configuration for shell metacharacters."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "ECC (ecc-universal on npm) 1.10.0 up to 2.2.2"
+        },
+        {
+          "label": "Fixed in",
+          "value": "2.2.2, released September 30, 2026; 2.2.3 is current"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160584"
+        },
+        {
+          "label": "CVSS",
+          "value": "7.7 High, CVSS v4.0, published by VulnCheck"
+        },
+        {
+          "label": "Found by",
+          "value": "Aaron Elijah Mars of Aeon, fixed by Varun Gore"
+        },
+        {
+          "label": "Attack type",
+          "value": "OS command injection through an MCP server name, CWE-78"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed in September 2026; the advisory landed December 27, 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which ECC versions fix CVE-2026-160584?",
+          "a": "ECC 2.2.2 and later fix CVE-2026-160584. VulnCheck lists 1.10.0 up to but not including 2.2.2 as affected, and 2.2.3 is the release the project currently ships. Because ECC's documented setup commands pin an exact version, an install made from an older command line can still carry the vulnerable health-check hook."
+        },
+        {
+          "q": "Does CVE-2026-160584 require prompt injection?",
+          "a": "VulnCheck's advisory names prompt injection as the trigger for CVE-2026-160584: an attacker steers the agent into a failing MCP call whose server name carries shell metacharacters, and the harness then runs that name through spawnSync. Needing both injected content and a failed call is why the CVSS v4.0 vector records high attack complexity."
+        },
+        {
+          "q": "Why did the ECC advisory appear months after the fix?",
+          "a": "ECC's fix arrived in pull request 3126, a security follow-up merged in September 2026, and the 2.2.2 release notes do not mention command injection at all. VulnCheck assigned CVE-2026-160584 and published its advisory on December 27, 2026. Anyone reading only the release notes had no signal that an unsanitized MCP server name had reached a shell."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/ecc-1.10.0-before-2.2.2-os-command-injection-via-mcp-health-check-hook"
+        },
+        {
+          "label": "Fix Pull Request",
+          "url": "https://github.com/affaan-m/ECC/pull/3126"
+        },
+        {
+          "label": "Fix Commit",
+          "url": "https://github.com/affaan-m/ECC/commit/fc9273e5e0c2c0eca917ece7f1d599ab140dfa16"
+        },
+        {
+          "label": "ECC v2.2.2 Release",
+          "url": "https://github.com/affaan-m/ECC/releases/tag/v2.2.2"
+        },
+        {
+          "label": "Vulnerable Code",
+          "url": "https://github.com/affaan-m/ECC/blob/v2.2.1/scripts/hooks/mcp-health-check.js#L665-L679"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_ECC+1.10.0+before+2.2.2+OS+Command+Injection+via+mcp-health-check+Hook,date_2026-12-27,headline_Advisories,cves_CVE-2026-160584,props_eyJhZmZlY3RpbmciOlsiRUNDID49IDEuMTAuMCwgPCAyLjIuMiJdfQ,severity_HIGH,cvss_7.7,p_Ii9hZHZpc29yaWVzL2VjYy0xLjEwLjAtYmVmb3JlLTIuMi4yLW9zLWNvbW1hbmQtaW5qZWN0aW9uLXZpYS1tY3AtaGVhbHRoLWNoZWNrLWhvb2si,s_ZW6y2AbEKK_DE3Jy.png",
+        "alt": "VulnCheck advisory card for CVE-2026-160584, ECC OS command injection via the mcp-health-check hook",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-27T14:18:53.821Z"
+    },
+    {
+      "id": "crush-git-grep-glob-argument-injection",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Crush: a repo filename becomes a git grep flag and runs commands",
+      "org": "VulnCheck",
+      "date": "2026-12-26",
+      "url": "https://www.vulncheck.com/advisories/crush-before-1.2.0-argument-injection-via-glob-expanded-git-grep-o-flag",
+      "summary": "Crush before 1.2.0 checks git grep flags before the shell expands globs, so a file committed as -O<command> in a cloned repository runs that command with no approval prompt. Charm fixed it in Crush 1.2.0.",
+      "severity": "high",
+      "tags": [
+        "approval-bypass",
+        "rce",
+        "coding-agents",
+        "crush",
+        "charm"
+      ],
+      "affected": [
+        "Crush"
+      ],
+      "cve": "CVE-2026-160396",
+      "cvss": 7.3,
+      "credits": [
+        {
+          "name": "Zachariah Mithani",
+          "org": "AploSec"
+        }
+      ],
+      "explainer": {
+        "tagline": "Crush before 1.2.0 runs a command hidden in a repository's filename when the coding agent searches the code with git grep.",
+        "whatHappened": "VulnCheck published CVE-2026-160396 for Crush, the terminal coding agent from Charm, on December 26, 2026. Zachariah Mithani of AploSec reported that the agent's bash tool auto-approves git grep but inspects the command before the shell expands globs. Charm shipped the fix in Crush 1.2.0 on December 24, 2026, in a commit by Kieran Klukas.",
+        "howItWorks": "Crush keeps a list of git subcommands its bash tool runs without asking, and git grep sits on that list with a deny list that already names -O and --open-files-in-pager, the options that hand matching files to a program. The check reads the command as written, where a glob such as an asterisk is still a single argument. The shell expands the glob afterwards, so a file committed as -O followed by a command arrives at git grep as the denied flag, and git runs it.",
+        "whoIsAffected": "Every Crush release before 1.2.0 is affected, wherever the agent can run git grep over a checkout someone else wrote. Developers who point Crush at cloned or forked repositories carry the exposure, because auto-approval means no prompt appears between the planted filename and the command it becomes.",
+        "whatToDo": "Update Crush to 1.2.0 or later, which asks before git commands whose flags can hide inside brace expansions or globs. Until the update is in place, keep Crush away from repositories written outside your organization, and rotate any credential the agent's shell could read."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Crush (github.com/charmbracelet/crush) before 1.2.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.2.0, released December 24, 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160396"
+        },
+        {
+          "label": "CVSS",
+          "value": "7.3 High, CVSS v4.0, published by VulnCheck"
+        },
+        {
+          "label": "Found by",
+          "value": "Zachariah Mithani of AploSec, fixed by Kieran Klukas"
+        },
+        {
+          "label": "Attack type",
+          "value": "Argument injection through a glob-expanded filename, CWE-88"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed; users must install 1.2.0 or later"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Crush patched against CVE-2026-160396?",
+          "a": "Crush 1.2.0, released on December 24, 2026, fixes CVE-2026-160396. The release makes the bash tool ask before git commands whose flags can hide inside brace expansions or globs, and tightens related rules such as git diff operands and --no-index. Every Crush version before 1.2.0 stays affected, so installing the new release is the fix."
+        },
+        {
+          "q": "Does CVE-2026-160396 need prompt injection to work?",
+          "a": "CVE-2026-160396 needs no injected instruction. VulnCheck describes a file committed to a repository whose name expands to a -O option, so the attack lands whenever a user asks Crush to search a repository they cloned. Auto-approval for git grep removes the prompt that would otherwise show the user the expanded command before it runs."
+        },
+        {
+          "q": "Which Crush command carries the planted filename?",
+          "a": "Crush reaches the flaw through git grep, the subcommand its bash tool auto-approves. Git's -O and --open-files-in-pager options pass matching files to a program, and Crush denied both by name already. Because the deny check runs on the unexpanded command line, a glob argument hides the planted filename until the shell expands it."
+        },
+        {
+          "q": "What should teams running Crush in automation do now?",
+          "a": "Teams running Crush unattended or in client and server mode should upgrade to 1.2.0 first, because no human sees the approval prompt this flaw skips. Release 1.2.0 also adds token authentication for TCP, refuses unencrypted remote TCP without --allow-remote, and blocks cloud metadata addresses in fetch approvals. Rotating tokens the agent's shell could read is the sensible follow-up."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/crush-before-1.2.0-argument-injection-via-glob-expanded-git-grep-o-flag"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-cmr8-qc4w-5mg9"
+        },
+        {
+          "label": "Fix Commit",
+          "url": "https://github.com/charmbracelet/crush/commit/5ca538c16ce7f57c8a0cfa7cc4f3a06f5e6e7da6"
+        },
+        {
+          "label": "Crush v1.2.0 Release",
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v1.2.0"
+        },
+        {
+          "label": "Vulnerable Code",
+          "url": "https://github.com/charmbracelet/crush/blob/v1.1.0/internal/agent/tools/safe.go#L628-L650"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_Crush+before+1.2.0+Argument+Injection+via+Glob-Expanded+git+grep+-O+Flag,date_2026-12-26,headline_Advisories,cves_CVE-2026-160396,props_eyJhZmZlY3RpbmciOlsiY3J1c2ggPCAxLjIuMCJdfQ,severity_HIGH,cvss_7.3,p_Ii9hZHZpc29yaWVzL2NydXNoLWJlZm9yZS0xLjIuMC1hcmd1bWVudC1pbmplY3Rpb24tdmlhLWdsb2ItZXhwYW5kZWQtZ2l0LWdyZXAtby1mbGFnIg,s_4uEEBetSs8b7mKRm.png",
+        "alt": "VulnCheck advisory card for CVE-2026-160396, Crush argument injection via a glob-expanded git grep -O flag",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-27T14:18:53.821Z"
+    },
+    {
+      "id": "jarvis-registry-a2a-proxy-path-traversal",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Jarvis Registry: a High CVE for the proxy that reached other projects",
+      "org": "VulnCheck",
+      "date": "2026-12-26",
+      "url": "https://www.vulncheck.com/advisories/jarvis-registry-asc0-3.0-before-asc0-6.0-path-traversal-via-a2a-http-json-proxy",
+      "summary": "Jarvis Registry before asc0.6.0 let a user with VIEW on one agent reach other Azure AI Foundry projects through its A2A proxy, using the registry's own federation credentials. VulnCheck published CVE-2026-160207 on December 26, 2026.",
+      "severity": "medium",
+      "tags": [
+        "privilege-escalation",
+        "agent-security",
+        "mcp",
+        "jarvis-registry",
+        "azure-ai-foundry"
+      ],
+      "affected": [
+        "Jarvis Registry"
+      ],
+      "cve": "CVE-2026-160207",
+      "cvss": 8.4,
+      "credits": [
+        {
+          "name": "hackchang"
+        }
+      ],
+      "explainer": {
+        "tagline": "Jarvis Registry before asc0.6.0 forwarded traversed paths to Azure AI Foundry with the registry's own federation credentials attached.",
+        "whatHappened": "VulnCheck published CVE-2026-160207 for Jarvis Registry on December 26, 2026, twelve days after ASCENDING Inc published its own advisory for the same flaw. hackchang reported that the registry's A2A HTTP and JSON proxy route takes a caller-supplied path and appends it to the registered agent's base URL. ASCENDING fixed the route in asc0.6.0 and credits the remediation to yulin.deng.",
+        "howItWorks": "The route /proxy/a2a/{agent_path}/{http_json_path:path} joins the caller's path to the agent's base URL without normalizing it. The ASGI server decodes percent-encoded dots, httpx then resolves the resulting parent-directory segments, and the request lands on a different path of the same provider host. Credential guards added in asc0.5.24 compare only the host, so the registry still attaches the federation identity's credentials and hands the response back. Authorization is checked only against the agent named in the URL.",
+        "whoIsAffected": "Jarvis Registry asc0.3.0 through asc0.5.24 is affected. A caller needs an ordinary account holding the a2a-proxy-ops scope, which the jarvis-registry-user, power-user and admin roles all carry by default, plus VIEW on one agent imported by an Azure AI Foundry or AWS Bedrock AgentCore federation. ASCENDING states that AgentCore runtimes using IAM inbound auth are not affected, and that the AgentCore path was assessed from source rather than tested live.",
+        "whatToDo": "Upgrade to Jarvis Registry asc0.6.0. Where the upgrade has to wait, apply the ingress filter and the role changes ASCENDING lists, summarized below, and search registry logs for A2A HTTP and JSON proxy lines whose path field contains parent-directory segments."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Jarvis Registry asc0.3.0 through asc0.5.24"
+        },
+        {
+          "label": "Fixed in",
+          "value": "asc0.6.0"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160207"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.4 High, CVSS v4.0, published by VulnCheck"
+        },
+        {
+          "label": "Found by",
+          "value": "hackchang, fixed by yulin.deng"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Vendor advisory December 14, 2026; CVE published December 26, 2026"
+        },
+        {
+          "label": "Workarounds",
+          "value": "Reject raw paths containing .. or %2e under /proxy/a2a/; remove a2a-proxy-ops from non-admin roles; narrow the federation identity's Foundry roles"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Jarvis Registry versions fix CVE-2026-160207?",
+          "a": "Jarvis Registry asc0.6.0 fixes CVE-2026-160207. ASCENDING Inc lists asc0.3.0 through asc0.5.24 as affected, including the credential guards added in asc0.5.24, which compare only the provider host and not the request path. Deployments that cannot move to asc0.6.0 at once should block parent-directory and %2e sequences in /proxy/a2a/ paths at the ingress."
+        },
+        {
+          "q": "What can an attacker reach through the Jarvis Registry proxy flaw?",
+          "a": "ASCENDING's advisory states that a caller with VIEW on one agent can send GET, POST, PUT and DELETE requests to any project on the federation's Azure AI Foundry account, using the federation identity's roles and reading the responses. AWS Bedrock AgentCore runtimes that accept the registry's issuer and audience can also be invoked, a path ASCENDING assessed from source rather than live."
+        },
+        {
+          "q": "How can teams tell whether the Jarvis Registry flaw was used?",
+          "a": "ASCENDING's advisory supplies a detection query: search registry logs for lines beginning with the A2A HTTP and JSON proxy prefix where the path field holds parent-directory segments, then correlate those with Azure AI Foundry activity for the federation's identity. Because the registry attaches its own credentials, Foundry logs show the federation identity and not the original caller."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/jarvis-registry-asc0-3.0-before-asc0-6.0-path-traversal-via-a2a-http-json-proxy"
+        },
+        {
+          "label": "Vendor Advisory",
+          "url": "https://github.com/ascending-llc/jarvis-registry/security/advisories/GHSA-3jm5-vwf4-pjwv"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-2g55-5p7c-rjwq"
+        },
+        {
+          "label": "Fix Commit",
+          "url": "https://github.com/ascending-llc/jarvis-registry/commit/544e3b0b22b7340baba551120d77276df748de29"
+        },
+        {
+          "label": "Vulnerable Code",
+          "url": "https://github.com/ascending-llc/jarvis-registry/blob/asc0.5.24/registry/src/registry/api/proxy_routes.py#L945-L1005"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_~SmFydmlzIFJlZ2lzdHJ5IGFzYzAuMy4wIGJlZm9yZSBhc2MwLjYuMCBQYXRoIFRyYXZlcnNhbCB2aWEgQTJBIEhUVFArSlNPTiBQcm94eQ,date_2026-12-26,headline_Advisories,cves_CVE-2026-160207,props_eyJhZmZlY3RpbmciOlsiamFydmlzLXJlZ2lzdHJ5ID49IGFzYzAuMy4wLCA8IGFzYzAuNi4wIl19,severity_HIGH,cvss_8.4,p_Ii9hZHZpc29yaWVzL2phcnZpcy1yZWdpc3RyeS1hc2MwLTMuMC1iZWZvcmUtYXNjMC02LjAtcGF0aC10cmF2ZXJzYWwtdmlhLWEyYS1odHRwLWpzb24tcHJveHki,s_X0-OWxRWh0Y_XnQL.png",
+        "alt": "VulnCheck advisory card for CVE-2026-160207, Jarvis Registry path traversal via the A2A HTTP and JSON proxy",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-27T14:18:53.821Z"
+    },
     {
       "id": "stepsecurity-open-mercato-ci-secrets",
       "categories": [

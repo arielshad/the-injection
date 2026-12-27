@@ -27975,6 +27975,86 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261227t141853z",
+      "timestamp": "2026-12-27T14:18:53.821Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Swept vendor and lab posts, GitHub Security Advisories, VulnCheck, arXiv, Hugging Face Daily Papers, repo-scan, GitHub trending, talk-scan, Hacker News and r/netsec for the 7 days to 2026-12-27. Added three fresh CVE disclosures in agent tooling: argument injection in Charm's Crush coding agent, OS command injection in the ECC agent harness, and a path traversal in Jarvis Registry's A2A proxy.",
+      "counts": {
+        "added": 3,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "crush-git-grep-glob-argument-injection",
+          "title": "Crush: a repo filename becomes a git grep flag and runs commands",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A High CVE published December 26 in a widely used terminal coding agent, where auto-approval ran a command planted in a repository filename; fixed two days earlier in 1.2.0, so users must update."
+        },
+        {
+          "id": "ecc-mcp-health-check-command-injection",
+          "title": "ECC: an MCP server name runs shell commands through a health-check hook",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A High CVE published today for a widely installed Claude Code and Codex harness, where prompt injection could run shell commands through an MCP server name; rated medium because the fix shipped in September."
+        },
+        {
+          "id": "jarvis-registry-a2a-proxy-path-traversal",
+          "title": "Jarvis Registry: a High CVE for the proxy that reached other projects",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A High CVE published December 26 for an MCP and A2A gateway whose proxy forwarded traversed paths to Azure AI Foundry with the registry's federation credentials attached; the item is about the CVE, since the vendor advisory predates the window."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "VulnCheck advisories",
+        "CVE Program record API",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "air.security/blog",
+        "embracethered.com",
+        "labs.zenity.io",
+        "research.jfrog.com",
+        "stepsecurity.io/blog",
+        "unit42.paloaltonetworks.com",
+        "wiz.io/blog",
+        "socket.dev/blog",
+        "snyk.io/blog",
+        "research.checkpoint.com",
+        "blog.trailofbits.com",
+        "elastic.co/security-labs",
+        "hiddenlayer.com/innovation-hub",
+        "lakera.ai/blog",
+        "aisi.gov.uk/blog",
+        "genai.owasp.org/news",
+        "huggingface.co/blog",
+        "huggingface.co/papers (week 2026-W52)",
+        "arXiv cs.CR via paper-scan.ts",
+        "repo-scan.json (16 candidates)",
+        "github.com/trending",
+        "talk-scan.ts (22 channels)",
+        "Hacker News front page and newest",
+        "simonwillison.net"
+      ],
+      "windowDays": 7
     }
   ]
 }
