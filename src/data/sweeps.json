@@ -27902,6 +27902,79 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261227t065431z",
+      "timestamp": "2026-12-27T06:54:31.060Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, VulnCheck, MSRC, Anthropic, OpenAI, Microsoft Security, Google and DeepMind, AIR Security, JFrog, Knostic, StepSecurity, Socket, Wiz, Unit 42, Trail of Bits, HiddenLayer, Zenity, Lakera, Check Point, Embrace The Red, Simon Willison, OWASP GenAI, UK AISI, Hugging Face, Hacker News and Show HN, arXiv via paper-scan (50 candidates), repo-scan (16 candidates) and talk-scan (22 channels, 5 videos). Added the Open Mercato CI secret exposure and Microsoft's CyberStrikeAI intrusion analysis; most of the week's advisories, skills.sh campaigns and ARTEX reporting were already in the feed.",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "stepsecurity-open-mercato-ci-secrets",
+          "title": "Open Mercato: a compromised account printed 32 CI secrets into public logs",
+          "category": "incident",
+          "severity": "high",
+          "note": "First report of this incident, published today: a compromised account printed 32 CI secrets, including npm publish tokens and signing keys, for an AI engineering framework and an agent orchestrator whose users must now pin versions."
+        },
+        {
+          "id": "microsoft-cyberstrikeai-isp-intrusion",
+          "title": "CyberStrikeAI: an ISP intrusion, then a switch to a rebranded ARTEX",
+          "category": "incident",
+          "severity": "info",
+          "note": "Distinct from Microsoft's December 23 post: this one documents an ISP intrusion tied by infrastructure to a CyberStrikeAI console, names Hounded as a rebranded ARTEX, and records that the framework went closed source in November."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "incident",
+        "research",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "VulnCheck advisories",
+        "Microsoft Security Blog",
+        "MSRC blog",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "blog.google/security",
+        "air.security/blog",
+        "research.jfrog.com",
+        "knostic.ai/blog",
+        "stepsecurity.io/blog",
+        "socket.dev/blog",
+        "wiz.io/blog",
+        "unit42.paloaltonetworks.com",
+        "blog.trailofbits.com",
+        "hiddenlayer.com research",
+        "labs.zenity.io",
+        "lakera.ai/blog",
+        "research.checkpoint.com",
+        "embracethered.com",
+        "simonwillison.net",
+        "genai.owasp.org",
+        "aisi.gov.uk",
+        "huggingface.co/blog",
+        "Hacker News front page and Show HN",
+        "github.com/trending",
+        "arXiv cs.CR via paper-scan",
+        "repo-scan.json",
+        "talk-scan"
+      ],
+      "windowDays": 7
     }
   ]
 }

@@ -1,7 +1,204 @@
 {
-  "generatedAt": "2026-12-27T00:54:26.044Z",
+  "generatedAt": "2026-12-27T06:54:31.060Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "stepsecurity-open-mercato-ci-secrets",
+      "categories": [
+        "incident",
+        "supply-chain"
+      ],
+      "title": "Open Mercato: a compromised account printed 32 CI secrets into public logs",
+      "org": "StepSecurity",
+      "date": "2026-12-27",
+      "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+      "summary": "A compromised maintainer account opened short-lived pull requests in six Open Mercato repositories on December 26, StepSecurity reports. The added workflows printed 32 stored CI secrets into public job logs, including npm publish tokens.",
+      "severity": "high",
+      "tags": [
+        "credential-theft",
+        "coding-agents",
+        "open-mercato",
+        "cezar",
+        "github-actions",
+        "npm"
+      ],
+      "affected": [
+        "Open Mercato",
+        "Cezar",
+        "Loredesk",
+        "GitHub Actions",
+        "npm"
+      ],
+      "credits": [
+        {
+          "name": "Venkata Gopi Yamparala",
+          "org": "StepSecurity"
+        }
+      ],
+      "explainer": {
+        "tagline": "Open Mercato is an AI engineering framework whose stored CI secrets were printed into public GitHub Actions logs on December 26, 2026.",
+        "whatHappened": "StepSecurity published the incident on December 27, 2026. Venkata Gopi Yamparala reports that an account with write access to the Open Mercato organization opened short-lived pull requests in six repositories between 15:24 and 19:45 UTC on December 26. The pull requests were closed and their branches deleted, but the job logs stayed readable.",
+        "howItWorks": "Each pull request added or changed a GitHub Actions workflow that read stored secrets and printed them in encoded form, so GitHub's log masking did not hide the values. StepSecurity says neither encoding was masked. The commits were unsigned but carried the maintainer's own name and email. A collection script planned for the infrastructure server searched for strings shaped like OpenRouter and Anthropic API keys.",
+        "whoIsAffected": "Four repositories printed values, and a fifth printed an SSH private key for a deployment server. Users of the published packages are exposed through the release credentials, listed below, rather than through any confirmed malicious release on the normal channels. StepSecurity describes the account holder as a victim and does not say how the account was taken over.",
+        "whatToDo": "Pause automatic updates for @open-mercato/* packages, cezar-cli, cezar-run and loredesk, stay on reviewed pinned versions, and avoid the 0.22.0-pr3162.8764 preview builds. Search lockfiles for those packages and run npm audit signatures. Maintainers should rotate every printed credential, generate a new GitHub App key, and delete the affected workflow runs."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "open-mercato, cezar, loredesk, official-modules, open-mercato-infra, open-mercato-evals"
+        },
+        {
+          "label": "Secrets printed",
+          "value": "32 non-empty values: 15 in open-mercato, 15 in cezar, 1 in loredesk, 1 in official-modules"
+        },
+        {
+          "label": "Material exposed",
+          "value": "npm publish tokens, the release GitHub App private key, Apple, SignPath and Tauri signing material, Cloudflare and GHCR tokens, a deployment SSH key"
+        },
+        {
+          "label": "Window",
+          "value": "15:24 to 19:45 UTC on 26 December 2026"
+        },
+        {
+          "label": "Follow-on activity",
+          "value": "17 AWS logins through GitHub OIDC, all denied; one SSH login to the deployment server, which failed"
+        },
+        {
+          "label": "Status",
+          "value": "No maintainer statement and no confirmed rotation at publication"
+        },
+        {
+          "label": "Found by",
+          "value": "Venkata Gopi Yamparala, StepSecurity"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Was a malicious version of cezar-cli published to npm?",
+          "a": "StepSecurity reports no malicious release on the normal channels. One preview build, 0.22.0-pr3162.8764, was published to npm under the pr-3162 tag through Cezar's own CI with valid provenance, and the write-up advises avoiding it. The exposed npm publish tokens remain the open risk, because they could sign a later release if nobody rotates them."
+        },
+        {
+          "q": "Which Open Mercato packages should I pin right now?",
+          "a": "StepSecurity advises pausing automatic updates for @open-mercato/* packages, cezar-cli, cezar-run and loredesk, and staying on reviewed, pinned versions until the maintainers confirm containment. Holds should also cover the Cezar desktop app, including through its Homebrew tap. The post warns that a clean npm audit signatures result is not a full all-clear."
+        },
+        {
+          "q": "How were the secrets readable if GitHub masks them in logs?",
+          "a": "GitHub masks a secret's literal value in job output. The workflows added in these pull requests printed the values in encoded form instead, and StepSecurity says neither encoding was masked. Closing the pull requests and deleting their branches did not remove the job logs, so the printed values stayed readable after the activity stopped."
+        },
+        {
+          "q": "Did the attacker use the exposed credentials?",
+          "a": "StepSecurity recorded 17 login attempts to AWS through GitHub OIDC and says AWS denied every one. A workflow also tried to SSH into the deployment server with the leaked key, and that connection failed. Whether the printed secrets were copied for later use sits among the unknowns, so defenders should assume exposure and rotate."
+        },
+        {
+          "q": "How was the maintainer's account compromised?",
+          "a": "StepSecurity does not establish how the account was taken over. The post records that the commits were unsigned but used the maintainer's own name and email, and that the attacker appeared to know secret names beyond those in the workflow files. The write-up describes the account holder as a victim and leaves both questions open."
+        }
+      ],
+      "links": [
+        {
+          "label": "StepSecurity Write-Up",
+          "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm"
+        },
+        {
+          "label": "Open Mercato Repo",
+          "url": "https://github.com/open-mercato/open-mercato"
+        },
+        {
+          "label": "Cezar Repo",
+          "url": "https://github.com/open-mercato/cezar"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b306217f1f39e05f7dfbe46_6b306178f1f39e05f7dfa6c0_open-mercato-ci-incident-hero.png",
+        "alt": "Title card for the StepSecurity post on the Open Mercato CI incident",
+        "credit": "StepSecurity"
+      },
+      "publishDate": "2026-12-27T06:54:31.060Z"
+    },
+    {
+      "id": "microsoft-cyberstrikeai-isp-intrusion",
+      "categories": [
+        "incident",
+        "research"
+      ],
+      "title": "CyberStrikeAI: an ISP intrusion, then a switch to a rebranded ARTEX",
+      "org": "Microsoft",
+      "date": "2026-12-21",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+      "summary": "Microsoft investigated an intrusion at an internet service provider where compromised Linux hosts talked to infrastructure hosting a CyberStrikeAI console. The operator later replaced that console with Hounded, a rebranded ARTEX.",
+      "severity": "info",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "detection",
+        "cyberstrikeai",
+        "artex",
+        "microsoft"
+      ],
+      "affected": [
+        "CyberStrikeAI",
+        "ARTEX",
+        "Hounded"
+      ],
+      "credits": [
+        {
+          "name": "Andres Ramos",
+          "org": "Microsoft"
+        },
+        {
+          "name": "Microsoft Security Research",
+          "org": "Microsoft"
+        }
+      ],
+      "explainer": {
+        "tagline": "CyberStrikeAI is an agentic offensive framework that Microsoft links by infrastructure to an intrusion at an internet service provider.",
+        "whatHappened": "Microsoft published the analysis on December 21, 2026. Andres Ramos reports that compromised Linux hosts in an ISP intrusion communicated with infrastructure hosting a threat-actor-controlled CyberStrikeAI console. Microsoft states that the evidence does not show which actions the operator ran through the framework, so the tie is by infrastructure rather than confirmed execution.",
+        "howItWorks": "An agentic offensive framework wraps a model in tooling that chains reconnaissance, exploitation and post-exploitation without an operator at each step. In the recovered timeline, credential access, configuration review and subscriber-record queries came about seven minutes after the first recovered command, and PHP web shells reached three peer servers within 13 minutes of it. After direct outbound connections failed on two servers, traffic moved through a compromised internal relay within minutes.",
+        "whoIsAffected": "Internet-facing application servers are the entry point Microsoft describes, and the intrusion reached subscriber records at an internet service provider. CyberStrikeAI is no longer an open project: ThreatBook acquired it in September 2026 and discontinued the open-source edition on November 26, 2026, and Microsoft says unofficial copies of the earlier code still circulate.",
+        "whatToDo": "Move secrets out of code and configuration into a managed store, limit credential scope, and rotate credentials after a compromise even without evidence of use, as Microsoft advises. Watch web-server processes for unexpected child processes and restrict their outbound traffic. Treat a blocked action as a reason to look for other accounts, systems and relays, not as the end of the intrusion."
+      },
+      "quickFacts": [
+        {
+          "label": "Frameworks",
+          "value": "CyberStrikeAI, then Hounded, a modified and rebranded version of ARTEX"
+        },
+        {
+          "label": "Time to credential access",
+          "value": "About 7 minutes after the first recovered command"
+        },
+        {
+          "label": "Web shells",
+          "value": "Three peer servers within 13 minutes of the same command"
+        },
+        {
+          "label": "Ownership",
+          "value": "ThreatBook acquired CyberStrikeAI in September 2026 and discontinued the open-source edition on 26 November 2026"
+        },
+        {
+          "label": "Sold now as",
+          "value": "CyberStrikeAI Pro, closed source, to verified enterprises through ThreatBook's RedAgents platform"
+        },
+        {
+          "label": "Confidence",
+          "value": "Linked by infrastructure; Microsoft says the evidence does not show which actions ran through the framework"
+        },
+        {
+          "label": "Found by",
+          "value": "Andres Ramos, Microsoft Security Research"
+        }
+      ],
+      "links": [
+        {
+          "label": "Microsoft Analysis",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"
+        },
+        {
+          "label": "Microsoft Defenses",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+        }
+      ],
+      "publishDate": "2026-12-27T06:54:31.060Z"
+    },
     {
       "id": "air-naughty-list",
       "categories": [
