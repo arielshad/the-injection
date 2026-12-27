@@ -1,7 +1,165 @@
 {
-  "generatedAt": "2026-12-27T19:01:14.419Z",
+  "generatedAt": "2026-12-27T22:54:36.107Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "agent-orchestrator-mux-terminal-hijack",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Agent Orchestrator: a web page could take over a coding agent's terminal",
+      "org": "GitHub Advisory Database",
+      "date": "2026-12-27",
+      "url": "https://github.com/advisories/GHSA-5c8v-cjm9-p77m",
+      "summary": "CVE-2026-160196 is a High missing-authorization flaw in Agent Orchestrator: the /mux terminal WebSocket accepted any origin and any terminal id, so page content could read and type into a running agent's shell. Fixed in 0.14.6.",
+      "severity": "medium",
+      "tags": [
+        "coding-agents",
+        "approval-bypass",
+        "credential-theft",
+        "agent-orchestrator"
+      ],
+      "affected": [
+        "Agent Orchestrator"
+      ],
+      "cve": "CVE-2026-160196",
+      "cvss": 8.6,
+      "credits": [
+        {
+          "name": "0xGenesi",
+          "url": "https://github.com/0xGenesi"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-160196 gives a CVE id to an Agent Orchestrator flaw that let browser content attach to a running coding agent's terminal.",
+        "whatHappened": "The GitHub Advisory Database published CVE-2026-160196 for Agent Orchestrator on 27 December 2026 and rated it High at CVSS 8.6. The researcher 0xGenesi reported the flaw as issue 6688 on 14 October 2026, with a proof of concept that attached to a live daemon and injected keystrokes. Orchestrator shipped the fix in version 0.14.6.",
+        "howItWorks": "The /mux WebSocket upgrade set InsecureSkipVerify to true, which switched off the library's same-origin check, while the CORS middleware allowed preview origins under .localhost. The mux open frame then attached to a terminal using a client-supplied id and never checked that the connection owned it, and ids followed predictable patterns such as projectID-counter. Once attached, data frames wrote keystrokes into the shared PTY and its output came back over the same socket.",
+        "whoIsAffected": "Agent Orchestrator up to and including 0.14.5 is affected, across its macOS, Windows and Linux desktop builds. An attacker needs JavaScript running on a workspace preview origin, so installs that never served previews were not reachable this way.",
+        "whatToDo": "Update Agent Orchestrator to 0.14.6 or later, which requires an exact match against configured renderer origins before the mux upgrade and rejects requests from preview hosts. Rotate tokens and credentials that appeared in agent terminal output while an older build was running."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Agent Orchestrator up to 0.14.5"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.14.6"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160196, CVSS 8.6 High"
+        },
+        {
+          "label": "Attack type",
+          "value": "Missing authorization on the /mux terminal WebSocket"
+        },
+        {
+          "label": "Condition",
+          "value": "Attacker JavaScript on a workspace preview origin"
+        },
+        {
+          "label": "Found by",
+          "value": "0xGenesi, reported 14 October 2026"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed before the CVE, which was assigned 27 December 2026"
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-5c8v-cjm9-p77m"
+        },
+        {
+          "label": "Reporter's Issue",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/issues/6688"
+        },
+        {
+          "label": "Fix Pull Request",
+          "url": "https://github.com/OrchestratorInc/agent-orchestrator/pull/7105"
+        }
+      ],
+      "publishDate": "2026-12-27T22:54:36.107Z"
+    },
+    {
+      "id": "yawlabs-fetch-mcp-redirect-ssrf",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "fetch-mcp: a redirect to a bare IP address skipped the URL checks",
+      "org": "GitHub Advisory Database",
+      "date": "2026-12-25",
+      "url": "https://github.com/advisories/GHSA-g73w-v5cm-jjpf",
+      "summary": "CVE-2026-159632 is a High server-side request forgery flaw in the @yawlabs/fetch-mcp server: redirect hops to a literal IP address skipped URL validation, so a fetch could reach cloud metadata and hand the response back to the model.",
+      "severity": "medium",
+      "tags": [
+        "mcp",
+        "prompt-injection",
+        "credential-theft",
+        "fetch-mcp"
+      ],
+      "affected": [
+        "@yawlabs/fetch-mcp (npm)"
+      ],
+      "cve": "CVE-2026-159632",
+      "cvss": 8.3,
+      "credits": [
+        {
+          "name": "Arnav Garg",
+          "url": "https://github.com/gargarnav"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-159632 marks an SSRF in the fetch-mcp server that a redirect could use to read cloud metadata through an AI agent.",
+        "whatHappened": "The GitHub Advisory Database published CVE-2026-159632 for @yawlabs/fetch-mcp on 25 December 2026 and rated it High at CVSS 8.3. Arnav Garg reported the flaw privately on 20 September 2026. YawLabs released the fix in version 0.7.1 and added a test suite for the case, which it says fails 30 of 35 tests on the old code.",
+        "howItWorks": "Only the first URL went through the validator. Redirect hops that pointed at a literal IP address skipped it completely, and redirects to schemes other than http and https were never rechecked. A hop could therefore land on 169.254.169.254, loopback, RFC 1918 ranges or obfuscated IP forms, and the server returned the response body. The same release closed a second path: because the model controls tool arguments, a prompt injection could set the allow_private_hosts flag and turn the guard off by itself.",
+        "whoIsAffected": "Versions 0.3.0 through 0.7.0 of @yawlabs/fetch-mcp are affected, while 0.1.0 and 0.2.0 are not. Servers running on a cloud instance carry the most risk, because the body the tool returns can contain the instance credentials that the metadata endpoint serves.",
+        "whatToDo": "Upgrade @yawlabs/fetch-mcp to 0.7.1 or later, which runs the validator on every redirect hop and keeps DNS resolution and IP pinning for hostname hops. On a cloud instance, rotate the credentials the metadata endpoint could have handed out. For local development, set the FETCH_MCP_ALLOW_PRIVATE_HOSTS environment variable instead of passing the flag per call."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "@yawlabs/fetch-mcp 0.3.0 through 0.7.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.7.1"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-159632, CVSS 8.3 High"
+        },
+        {
+          "label": "Attack type",
+          "value": "SSRF through unvalidated redirect hops"
+        },
+        {
+          "label": "Found by",
+          "value": "Arnav Garg, reported privately 20 September 2026"
+        },
+        {
+          "label": "Also fixed",
+          "value": "allow_private_hosts now needs an operator environment variable"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed before the CVE, which was assigned 25 December 2026"
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-g73w-v5cm-jjpf"
+        },
+        {
+          "label": "Release Notes 0.7.1",
+          "url": "https://github.com/yawlabs/fetch-mcp/releases/tag/v0.7.1"
+        }
+      ],
+      "publishDate": "2026-12-27T22:54:36.107Z"
+    },
     {
       "id": "opencoop-host-mode-missing-auth-cve",
       "categories": [
