@@ -1,7 +1,88 @@
 {
-  "generatedAt": "2026-12-27T14:18:53.821Z",
+  "generatedAt": "2026-12-27T19:01:14.419Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "opencoop-host-mode-missing-auth-cve",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "OpenCOOP: a Critical CVE for the MCP plugin that skipped authentication",
+      "org": "GitHub Advisory Database",
+      "date": "2026-12-27",
+      "url": "https://github.com/advisories/GHSA-f6g8-jx5m-rw27",
+      "summary": "CVE-2026-160567 is a Critical missing-authentication flaw in OpenCOOP's OpenCode plugin: in host mode it served MCP file-read and file-write tools to anyone who could reach the listener. OpenCOOP fixed it in 1.15.0 on 4 October.",
+      "severity": "medium",
+      "tags": [
+        "mcp",
+        "plugins",
+        "coding-agents",
+        "opencode"
+      ],
+      "affected": [
+        "OpenCOOP",
+        "@opencoop/opencode-plugin (npm)"
+      ],
+      "cve": "CVE-2026-160567",
+      "cvss": 9.3,
+      "credits": [
+        {
+          "name": "Christian Terorde"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-160567 gives a CVE id to an OpenCOOP flaw that let unauthenticated callers read and write a shared OpenCode workspace.",
+        "whatHappened": "The GitHub Advisory Database published CVE-2026-160567 for OpenCOOP's opencode-plugin on 27 December 2026 and rated it Critical at CVSS 9.3. Christian Terorde reported the flaw privately under the handle 0xwaidwerk. OpenCOOP had already fixed it in version 1.15.0, released on 4 October 2026.",
+        "howItWorks": "In host mode the OpenCOOP server bound to 0.0.0.0 and accepted MCP tool calls on /mcp, /sse and /messages without checking who was calling. Anyone who could reach that listener, including through the plugin's public tunnel, could call read_file and write_file against the configured shared workspace without joining the team. The web API under /ui/api was also unauthenticated, which exposed server configuration and invite generation.",
+        "whoIsAffected": "Versions of @opencoop/opencode-plugin below 1.15.0 are affected, and only where the server ran in host mode on a reachable address or behind the plugin's public tunnel. Setups that never enabled host mode or the tunnel were not reachable from outside.",
+        "whatToDo": "Upgrade @opencoop/opencode-plugin to 1.15.0 or later, clear the OpenCode plugin cache, restart OpenCode and regenerate invite links. Where upgrading is not possible, OpenCOOP advises binding to loopback only and disabling the public tunnel."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "@opencoop/opencode-plugin below 1.15.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.15.0, released 4 October 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160567, CVSS 9.3 Critical"
+        },
+        {
+          "label": "Attack type",
+          "value": "Missing authentication on MCP and web API endpoints"
+        },
+        {
+          "label": "Condition",
+          "value": "Host mode on a reachable address, or the public tunnel"
+        },
+        {
+          "label": "Found by",
+          "value": "Christian Terorde (0xwaidwerk)"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed since October, CVE assigned 27 December 2026"
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-f6g8-jx5m-rw27"
+        },
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/Pajand/opencoop/security/advisories/GHSA-8627-5r8q-pp5p"
+        },
+        {
+          "label": "Release Notes 1.15.0",
+          "url": "https://github.com/Pajand/opencoop/releases/tag/v1.15.0"
+        }
+      ],
+      "publishDate": "2026-12-27T19:01:14.419Z"
+    },
     {
       "id": "ecc-mcp-health-check-command-injection",
       "categories": [
