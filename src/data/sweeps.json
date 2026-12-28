@@ -28278,6 +28278,71 @@
         "jfrog.com/blog"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261228t102718z",
+      "timestamp": "2026-12-28T10:27:18.363Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories, VulnCheck, AIR Security, Anthropic, OpenAI, DeepMind, Wiz, Socket, StepSecurity, JFrog, HiddenLayer, Check Point, Trail of Bits, Elastic Security Labs, Zenity, Embrace The Red, Simon Willison, UK AISI, CAISI, OWASP GenAI, Hugging Face, arXiv via paper-scan (16 in-window papers, none with two scanned signals), repo-scan (15 candidates), github.com/trending, Hacker News front page, newest and Show HN, and talk-scan (22 channels, no qualifying talk). One item made the bar: four advisories for the Semantic Notes Vault MCP server for Obsidian, published December 24 with a CVE on December 28. SOCRadar's December 23 report on ARTEX agents against US government networks was dropped because socradar.io returns 403 to fetchers and the primary source could not be read in this run; google security blog returned 403 and r/netsec was unreachable.",
+      "counts": {
+        "added": 1,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "obsidian-mcp-base-file-code-execution",
+          "title": "Semantic Notes Vault MCP: a crafted .base file runs code on the host",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A crafted note file reaches code execution on the host through an MCP server that many AI coding clients connect to, disclosed and fixed inside the window, with a CVE assigned December 28."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "vulncheck.com/advisories",
+        "vulncheck.com/blog",
+        "air.security/blog",
+        "anthropic.com/news",
+        "openai.com/news",
+        "deepmind.google/discover/blog",
+        "wiz.io/blog",
+        "socket.dev/blog",
+        "stepsecurity.io/blog",
+        "jfrog.com/blog",
+        "hiddenlayer.com/innovation-hub",
+        "research.checkpoint.com",
+        "blog.trailofbits.com",
+        "elastic.co/security-labs",
+        "zenity.io/blog",
+        "embracethered.com/blog",
+        "simonwillison.net",
+        "aisi.gov.uk/blog",
+        "nist.gov/caisi",
+        "genai.owasp.org/news",
+        "huggingface.co/blog",
+        "arXiv cs.CR via paper-scan",
+        "Hugging Face Daily Papers via paper-scan",
+        "repo-scan.json",
+        "github.com/trending",
+        "Hacker News front page, newest and Show HN",
+        "talk-scan (22 YouTube channels)"
+      ],
+      "windowDays": 7
     }
   ]
 }

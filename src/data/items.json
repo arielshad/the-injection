@@ -1,7 +1,122 @@
 {
-  "generatedAt": "2026-12-28T02:45:18.697Z",
+  "generatedAt": "2026-12-28T10:27:18.363Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "obsidian-mcp-base-file-code-execution",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Semantic Notes Vault MCP: a crafted .base file runs code on the host",
+      "org": "Semantic Notes Vault MCP",
+      "date": "2026-12-24",
+      "url": "https://github.com/aaronsb/obsidian-mcp-plugin/security/advisories/GHSA-rwr2-vgcx-4cg9",
+      "summary": "Semantic Notes Vault MCP, an Obsidian MCP server that gives AI clients vault access, ran JavaScript from a crafted .base file when a client queried it through the bases tool. Fixed in 0.13.4, with three other advisories.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "rce",
+        "agent-security",
+        "obsidian",
+        "claude-desktop"
+      ],
+      "affected": [
+        "Semantic Notes Vault MCP",
+        "obsidian-mcp-plugin",
+        "Obsidian"
+      ],
+      "cve": "CVE-2026-160654",
+      "cvss": 9.6,
+      "credits": [
+        {
+          "name": "cxnturi0n"
+        },
+        {
+          "name": "Sauron-sol"
+        },
+        {
+          "name": "squeeze440"
+        },
+        {
+          "name": "Aaron Bockelie",
+          "org": "obsidian-mcp-plugin"
+        }
+      ],
+      "explainer": {
+        "tagline": "Semantic Notes Vault MCP before 0.13.4 ran code from a crafted .base file when a connected AI client queried the bases tool.",
+        "whatHappened": "Aaron Bockelie, who maintains the Semantic Notes Vault MCP server for Obsidian, published four security advisories for the plugin on December 24, 2026 and shipped the fixes in release 0.13.4 the same day. The most serious of the four is rated critical and was reported by a researcher using the handle cxnturi0n. A CVE for that flaw reached the GitHub Advisory Database and NVD four days later, on December 28, 2026.",
+        "howItWorks": "Filters and formulas inside Obsidian .base files were meant to run through a restricted evaluator that never executes JavaScript. The GitHub Advisory Database entry describes the bypass as non-literal computed property keys slipping past assertNoForbiddenAccess() in ExpressionEvaluator.evaluate(), which let an expression reach JavaScript with Node.js access. The code runs when a connected AI client queries that file through the plugin's bases tool, so the note file itself carries the payload and no attacker account on the machine is needed.",
+        "whoIsAffected": "Obsidian users who installed the plugin and left the bases tool visible are exposed on the versions listed below. The maintainer's advisory names a synced or shared vault and a downloaded template as the routes a malicious .base file takes, which puts vaults shared across a team or a sync service most at risk. The README lists Claude Desktop, Claude Code, VS Code with GitHub Copilot, Codex, Grok Build, OpenCode and Google Antigravity among the clients that connect to it.",
+        "whatToDo": "Update the plugin to 0.13.4. Claude Desktop users also need to re-import the .mcpb bundle, because the release notes state that BRAT updates only the Obsidian plugin. Where updating has to wait, the critical advisory's workaround is to disable the bases tool in the plugin's tool visibility settings."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "0.13.3 and earlier for the bases code execution; 0.13.2 and earlier for the path traversal and the .mcpignore bypass; 0.12.2 and earlier for the web fetch flaw"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.13.4, released December 24, 2026, except the web fetch flaw, fixed in 0.12.4"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160654, published December 28, 2026"
+        },
+        {
+          "label": "CVSS",
+          "value": "9.6 Critical on CVSS v3.1 in the maintainer's advisory; NVD scored the CVE 8.5 High on CVSS v4.0"
+        },
+        {
+          "label": "Found by",
+          "value": "cxnturi0n (code execution), Sauron-sol (.mcpignore bypass), squeeze440 (web fetch)"
+        },
+        {
+          "label": "Attack type",
+          "value": "Code injection through a crafted .base file in the vault"
+        },
+        {
+          "label": "Status",
+          "value": "Patched, update required"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Semantic Notes Vault MCP patched against the .base file code execution?",
+          "a": "Semantic Notes Vault MCP 0.13.4, released December 24, 2026, patches the .base file code execution. The release notes state that Bases expressions calling functions outside an allowed list now evaluate to false. Claude Desktop users must also re-import the .mcpb bundle, because the same notes say BRAT updates only the Obsidian plugin and not that bundle."
+        },
+        {
+          "q": "Which versions of the Obsidian MCP plugin are affected?",
+          "a": "Versions 0.13.3 and earlier carry the critical code execution flaw, according to the maintainer's advisory. Two further advisories published the same day list 0.13.2 and earlier, for a path traversal through file: paths and for notes excluded in .mcpignore staying visible. A fourth advisory, on web fetch reaching internal addresses, lists 0.12.2 and earlier and was patched in 0.12.4."
+        },
+        {
+          "q": "How do I reduce the risk if I cannot update the plugin yet?",
+          "a": "Disabling the bases tool in the plugin's tool visibility settings is the workaround the critical advisory gives. Obsidian users who share or sync a vault should also treat .base files written by other people, and templates downloaded from elsewhere, as untrusted, because the maintainer's advisory names exactly those two routes for delivering a malicious file."
+        },
+        {
+          "q": "Does the attack need the user to do anything?",
+          "a": "Exploitation needs one ordinary action: a connected AI client has to query the crafted .base file through the plugin's bases tool. The maintainer's CVSS v3.1 vector records user interaction as required, and the CVSS v4.0 vector published for CVE-2026-160654 records passive user interaction. No attacker account on the machine is required."
+        }
+      ],
+      "links": [
+        {
+          "label": "Maintainer Advisory",
+          "url": "https://github.com/aaronsb/obsidian-mcp-plugin/security/advisories/GHSA-rwr2-vgcx-4cg9"
+        },
+        {
+          "label": "Release Notes 0.13.4",
+          "url": "https://github.com/aaronsb/obsidian-mcp-plugin/releases/tag/0.13.4"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-wpp2-x2p4-9r9q"
+        },
+        {
+          "label": "Path Traversal Advisory",
+          "url": "https://github.com/aaronsb/obsidian-mcp-plugin/security/advisories/GHSA-frc2-hq9v-2rmq"
+        }
+      ],
+      "publishDate": "2026-12-28T10:27:18.363Z"
+    },
     {
       "id": "aegra-cli-dev-noop-bind",
       "categories": [
