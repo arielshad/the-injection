@@ -1,7 +1,465 @@
 {
-  "generatedAt": "2026-12-27T22:54:36.107Z",
+  "generatedAt": "2026-12-28T02:45:18.697Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "aegra-cli-dev-noop-bind",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Aegra: the dev command ships a config that opens its API to the LAN",
+      "org": "Aegra",
+      "date": "2026-12-27",
+      "url": "https://github.com/aegra/aegra/security/advisories/GHSA-9cj3-3rqf-79m3",
+      "summary": "CVE-2026-160625 is an insecure default in aegra-cli: aegra dev copies an .env.example that sets HOST=0.0.0.0 and AUTH_TYPE=noop, so the agent API, /docs and /mcp answer the local network with no authentication. Fixed in 0.14.1.",
+      "severity": "medium",
+      "tags": [
+        "agent-security",
+        "mcp",
+        "aegra",
+        "langgraph"
+      ],
+      "affected": [
+        "Aegra",
+        "aegra-cli (PyPI)"
+      ],
+      "cve": "CVE-2026-160625",
+      "cvss": 8.8,
+      "credits": [
+        {
+          "name": "Lheureux AZAGBA (D4V3)",
+          "url": "https://github.com/Dave147789"
+        }
+      ],
+      "explainer": {
+        "tagline": "Aegra's documented development host is loopback, but the config its own CLI copies binds every interface and turns authentication off.",
+        "whatHappened": "Aegra published advisory GHSA-9cj3-3rqf-79m3 on 27 December 2026 for aegra-cli, the command-line tool of its self-hosted agent backend. Lheureux AZAGBA, who reports under the GitHub handle Dave147789, found that a plain aegra dev run exposes the whole agent API to the local network. The NVD published CVE-2026-160625 the following day.",
+        "howItWorks": "The shipped .env.example sets HOST=0.0.0.0 and AUTH_TYPE=noop, and aegra dev copies that file to .env when none exists. The HOST value then overrides the documented loopback default of 127.0.0.1. Aegra says unauthenticated requests from the network reached GET /, /docs, /openapi.json and /assistants on version 0.14.0, that /mcp answered with a 405 and was therefore reachable, and that a preflight from an arbitrary origin came back with a wildcard Access-Control-Allow-Origin.",
+        "whoIsAffected": "Developers who created a project with aegra-cli 0.14.0 or earlier and run aegra dev are exposed to anyone on the same network segment, which the advisory describes as shared office, coworking or conference Wi-Fi. Reading and changing assistants, threads and runs, and starting new agent runs, all become possible without a credential.",
+        "whatToDo": "Create new projects with aegra-cli 0.14.1 or later. For an existing project, Aegra says to remove the HOST=0.0.0.0 line from .env rather than set it to 127.0.0.1, which would make the API container unreachable. Configure auth.path in aegra.json before deliberately exposing a development server to other machines."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "aegra-cli 0.14.0 and earlier"
+        },
+        {
+          "label": "Fixed in",
+          "value": "aegra-cli 0.14.1, released 27 December 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160625"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.8 high, CVSS v3.1, from the project advisory. The NVD scores it 8.7 on CVSS v4.0"
+        },
+        {
+          "label": "Attack type",
+          "value": "Unauthenticated agent API access from the adjacent network"
+        },
+        {
+          "label": "Exposed endpoints",
+          "value": "The API root, /docs, /openapi.json, /assistants and /mcp"
+        },
+        {
+          "label": "Found by",
+          "value": "Lheureux AZAGBA (D4V3)"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-27"
+        }
+      ],
+      "links": [
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/aegra/aegra/security/advisories/GHSA-9cj3-3rqf-79m3"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-57mg-jmh6-292f"
+        },
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/aegra-cli-before-0.14.1-unauthenticated-api-exposure-via-aegra-dev-defaults"
+        },
+        {
+          "label": "Release Notes 0.14.1",
+          "url": "https://github.com/aegra/aegra/releases/tag/v0.14.1"
+        }
+      ],
+      "publishDate": "2026-12-28T02:45:18.697Z"
+    },
+    {
+      "id": "deepmind-gemini-cryptanalysis-safeguards",
+      "categories": [
+        "lab-safety"
+      ],
+      "title": "Gemini: Google adds cryptanalysis safeguards to Carbon and Neon",
+      "org": "Google DeepMind",
+      "date": "2026-12-27",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "summary": "Google DeepMind says it has started rolling out cryptanalysis safeguards on its latest Gemini models, Carbon and Neon, and will update its Generative AI Prohibited Use Policy to bar reducing the security of widely used cryptography.",
+      "severity": "info",
+      "tags": [
+        "guardrails",
+        "cyber-capability",
+        "google",
+        "gemini"
+      ],
+      "affected": [
+        "Gemini Carbon",
+        "Gemini Neon"
+      ],
+      "credits": [
+        {
+          "name": "Google DeepMind"
+        }
+      ],
+      "explainer": {
+        "tagline": "Google DeepMind says new Gemini guardrails are intended to prevent using Gemini to break widely used cryptographic schemes.",
+        "whatHappened": "Google DeepMind published the change on 27 December 2026, saying it has \"started rolling out safeguards on our latest Gemini models (presently Carbon and Neon)\". The post follows a 2 December advisory from the NSA, CISA and the Office of the National Cyber Director urging a faster move to post-quantum encryption, which Google backed in a joint statement with Amazon, Anthropic, Apple, Cloudflare, Microsoft, OpenAI and Oracle. Google says the change followed discussions with defenders and engagement with the US government.",
+        "howItWorks": "The safeguards target requests aimed at breaking widely used cryptographic schemes, weakening the hardness assumptions cryptography rests on, or narrowing the gap between computational complexity classes in ways that affect cryptography. Google says it will also update its Generative AI Prohibited Use Policy \"to make it even more explicit\" that reducing the security of widely used cryptography is prohibited, alongside existing bans on cyberattacks and CBRN misuse.",
+        "whoIsAffected": "Users of the Carbon and Neon Gemini models meet the guardrails first, and Google expects them \"to affect a limited number of very specific requests\". Google's published Prohibited Use Policy still carries a last-modified date of 17 December 2024 and no cryptography clause, with an update listed for 5 January 2027, so the policy text has not changed yet.",
+        "whatToDo": "Cryptography and security teams should expect occasional refusals on dual-use work, which Google acknowledges as a limitation it is refining. Google says defensive work continues to be allowed, including porting code to post-quantum cryptography, securing software with cryptographic libraries, security reviews, hardening and defensive operations, along with studying cryptanalysis algorithms and generating or checking mathematical proofs."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "27 December 2026, by Google DeepMind"
+        },
+        {
+          "label": "Safeguards live on",
+          "value": "Gemini Carbon and Gemini Neon, described as Google's latest models"
+        },
+        {
+          "label": "Policy status",
+          "value": "Google says it will update the Generative AI Prohibited Use Policy. The published text is unchanged, with an update listed for 5 January 2027"
+        },
+        {
+          "label": "Expected reach",
+          "value": "A limited number of very specific requests, per Google"
+        },
+        {
+          "label": "Still permitted",
+          "value": "Post-quantum migration, securing software with cryptographic libraries, security reviews, hardening, cryptography study, proof generation and checking"
+        },
+        {
+          "label": "Known limitation",
+          "value": "Google acknowledges AI-based guardrails for dual-use cryptanalysis can cause unnecessary refusals"
+        },
+        {
+          "label": "Trigger",
+          "value": "A 2 December 2026 NSA, CISA and ONCD advisory on moving to post-quantum encryption"
+        }
+      ],
+      "links": [
+        {
+          "label": "DeepMind Blog Post",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+        },
+        {
+          "label": "Prohibited Use Policy",
+          "url": "https://policies.google.com/terms/generative-ai/use-policy"
+        },
+        {
+          "label": "PQC Joint Statement",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/"
+        }
+      ],
+      "image": {
+        "url": "https://lh3.googleusercontent.com/_nRi1Tr2FTHrOZxsCUoUH1NBvNd4-6ph8apqgWi0tMMhOOdam5LFB5M3mCwf_mcaZg_iLcKGE79BsKkPjDstGhu0rYjLgY9AWw3sTykZ1sRMLczYPFA=w1200-h630-n-nu-rw",
+        "alt": "Dedicated cryptanalysis safeguards for Gemini",
+        "credit": "Google DeepMind"
+      },
+      "publishDate": "2026-12-28T02:45:18.697Z"
+    },
+    {
+      "id": "aeon-dots-ocr-batch-demo-rce",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "dots.ocr: the batch demo runs a visitor's Python with no login",
+      "org": "Aeon",
+      "date": "2026-12-25",
+      "url": "https://www.aeon.fun/security/advisories/dots-ocr-batch-demo-unauthenticated-code-execution",
+      "summary": "CVE-2026-160205 is an unauthenticated code execution flaw in dots.ocr's batch Gradio demo: the script panel passes visitor text to exec() and the demo listens on 0.0.0.0 with no login. Aeon says the flaw is unpatched.",
+      "severity": "high",
+      "tags": [
+        "rce",
+        "dots-ocr",
+        "gradio",
+        "vision-language-models"
+      ],
+      "affected": [
+        "dots.ocr"
+      ],
+      "cve": "CVE-2026-160205",
+      "cvss": 9.3,
+      "credits": [
+        {
+          "name": "Aaron Elijah Mars",
+          "org": "Aeon"
+        }
+      ],
+      "explainer": {
+        "tagline": "Anyone who can reach the port of dots.ocr's batch demo can run Python on the machine that hosts it, Aeon reports.",
+        "whatHappened": "Aaron Elijah Mars of Aeon published an advisory for dots.ocr, the multilingual document layout model from Dots Studio, after reporting the flaw privately by email on 25 August 2026 and again on 10 December without a reply. Mars opened public issue 295 on 25 December 2026, and VulnCheck published CVE-2026-160205 the next day.",
+        "howItWorks": "The advanced script panel in demo/demo_gradio_batch.py hands visitor text to Python's exec(). The panel tells users that scripts run in a restricted environment, but Aeon says the _safe_builtins() helper only hides some builtins: the exposed Path class and ordinary object introspection reach the full builtins again. Both server_name values in the script are set to 0.0.0.0 and the demo is started without Gradio's auth option, so no login stands in the way.",
+        "whoIsAffected": "Anyone running the batch Gradio demo from the dots.ocr repository on a shared or public network is exposed. Aeon says the model itself and the repository's other demos are not affected. The file has been in the repository since 26 August 2025 and is unchanged at commit 36d7248, and the project has no tagged releases.",
+        "whatToDo": "Stop serving the batch demo on shared or public networks, or set both server_name values to 127.0.0.1. Aeon says an alternative is to put the demo behind a firewall and a login, or to remove the script panel. Treat files and keys the demo's user could reach as compromised if an exposed copy has been running."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "dots.ocr demo/demo_gradio_batch.py, through commit 36d7248"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fix. Issue 295 is open and labelled Backlog"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160205"
+        },
+        {
+          "label": "CVSS",
+          "value": "9.3 critical, CVSS v4.0, from VulnCheck and the NVD"
+        },
+        {
+          "label": "Attack type",
+          "value": "Unauthenticated code execution through a Gradio script panel"
+        },
+        {
+          "label": "Found by",
+          "value": "Aaron Elijah Mars, Aeon, by code review and not against a live server"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Privately 2026-08-25, publicly 2026-12-25"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is dots.ocr patched against CVE-2026-160205?",
+          "a": "No fix has shipped for dots.ocr. Aeon describes the flaw as unpatched, and issue 295 on the studio-dots-ai/dots.ocr repository is still open with a Backlog label and no linked pull request. Aeon says it emailed a maintainer on 25 August and 10 December 2026 and received no reply, so operators have to apply the mitigations themselves."
+        },
+        {
+          "q": "Does CVE-2026-160205 affect the dots.ocr model itself?",
+          "a": "The dots.ocr model weights are not affected. Aeon says the flaw sits only in demo/demo_gradio_batch.py, the batch demonstration script, and reports that the model and the repository's other demos are unaffected. Teams that call dots.ocr through their own serving stack rather than the shipped batch demo do not expose the vulnerable script panel."
+        },
+        {
+          "q": "How do I check whether my dots.ocr demo is exposed?",
+          "a": "Look at the two server_name values in demo/demo_gradio_batch.py. Aeon reports that both are set to 0.0.0.0, which makes the demo answer on every network interface, and that the script is launched without Gradio's auth option. A demo on 0.0.0.0 with no login and a reachable port is the exposed case."
+        },
+        {
+          "q": "What should I do if an exposed dots.ocr demo has been running?",
+          "a": "Aeon advises treating any files and keys the demo's user could read or write as compromised, because the script panel runs Python with that user's privileges. Rotate credentials that the host held, review what the account could reach, then either bind the demo to 127.0.0.1 or remove the script panel before restarting."
+        }
+      ],
+      "links": [
+        {
+          "label": "Aeon Advisory",
+          "url": "https://www.aeon.fun/security/advisories/dots-ocr-batch-demo-unauthenticated-code-execution"
+        },
+        {
+          "label": "GitHub Issue 295",
+          "url": "https://github.com/studio-dots-ai/dots.ocr/issues/295"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-jgfw-wrhx-6v5m"
+        },
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/dots-ocr-through-commit-36d7248-code-injection-via-batch-demo-script-panel"
+        }
+      ],
+      "image": {
+        "url": "https://www.aeon.fun/security/advisories/dots-ocr-batch-demo-unauthenticated-code-execution/card.png",
+        "alt": "Aeon advisory card reading studio-dots-ai/dots.ocr: batch demo code execution",
+        "credit": "Aeon"
+      },
+      "publishDate": "2026-12-28T02:45:18.697Z"
+    },
+    {
+      "id": "ai-jail-protect-git-metadata-bypass",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "ai-jail: sandboxed code can still steer the git config the host reads",
+      "org": "ai-jail",
+      "date": "2026-12-25",
+      "url": "https://github.com/akitaonrails/ai-jail/security/advisories/GHSA-xhv7-ff72-4jx9",
+      "summary": "CVE-2026-160020 defeats ai-jail's --protect-git-metadata option: a sandboxed process can write .git/commondir, rewrite a worktree .git pointer or rename .git, so git on the host may read a config the sandbox chose. Fixed in 3.10.2.",
+      "severity": "medium",
+      "tags": [
+        "sandbox-escape",
+        "coding-agents",
+        "agent-security",
+        "ai-jail"
+      ],
+      "affected": [
+        "ai-jail"
+      ],
+      "cve": "CVE-2026-160020",
+      "cvss": 8.6,
+      "credits": [
+        {
+          "name": "lucascouts",
+          "url": "https://github.com/lucascouts"
+        },
+        {
+          "name": "wzacolemak",
+          "url": "https://github.com/wzacolemak"
+        }
+      ],
+      "explainer": {
+        "tagline": "ai-jail's option for locking down git metadata left three paths a sandboxed process could use to plant a config git later runs.",
+        "whatHappened": "The ai-jail project, a Rust sandbox for AI coding agents maintained by akitaonrails, published advisory GHSA-xhv7-ff72-4jx9 on 25 December 2026. Two reporters, lucascouts and wzacolemak, found bypasses of the --protect-git-metadata option, and the project notes they independently reported the linked-worktree route. The NVD published CVE-2026-160020 the same day.",
+        "howItWorks": "The option makes .git/hooks and .git/config read-only, but leaves other entries writable. A sandboxed process can write a .git/commondir file that redirects git to another directory, rewrite a linked worktree's .git pointer file, or rename .git and put its own directory in place. Each route gets git to read attacker-chosen settings such as core.fsmonitor or an alias, which run outside the sandbox when the user next runs git on the host.",
+        "whoIsAffected": "Users of ai-jail 3.8.0 through 3.10.1 who rely on --protect-git-metadata are affected. The reporters demonstrated all three bypasses on Linux against an unmodified 3.10.0, and the project says macOS exposure is inferred from the Seatbelt profile text rather than tested. Version 3.10.2 still does not cover other linked worktrees' metadata under .git/worktrees or repositories the sandboxed process creates itself.",
+        "whatToDo": "Upgrade ai-jail to 3.10.2, which bind-mounts .git onto itself on Linux and denies writes to these paths under Seatbelt on macOS. The project says to use --ro-map .git or --lockdown when untrusted code must not touch .git at all, and to inspect .git/config and .git/hooks with ordinary file tools before running git on the host."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "ai-jail 3.8.0 through 3.10.1, with --protect-git-metadata enabled"
+        },
+        {
+          "label": "Fixed in",
+          "value": "ai-jail 3.10.2, in commit 00b27f9"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160020"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.6 high, CVSS v4.0, from the NVD. The project rates the advisory Moderate"
+        },
+        {
+          "label": "Attack type",
+          "value": "Protection mechanism failure, then host command execution through git config"
+        },
+        {
+          "label": "Found by",
+          "value": "lucascouts and wzacolemak"
+        },
+        {
+          "label": "Still uncovered",
+          "value": "Metadata under .git/worktrees and repositories the sandbox creates itself"
+        },
+        {
+          "label": "Disclosed",
+          "value": "2026-12-25"
+        }
+      ],
+      "links": [
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/akitaonrails/ai-jail/security/advisories/GHSA-xhv7-ff72-4jx9"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-wxq3-qxfj-2452"
+        },
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/ai-jail-3.8.0-before-3.10.2-sandbox-escape-via-protect-git-metadata-bypass"
+        },
+        {
+          "label": "Release Notes 3.10.2",
+          "url": "https://github.com/akitaonrails/ai-jail/releases/tag/v3.10.2"
+        }
+      ],
+      "publishDate": "2026-12-28T02:45:18.697Z"
+    },
+    {
+      "id": "huntio-aerospace-defense-agent-campaign",
+      "categories": [
+        "incident",
+        "research"
+      ],
+      "title": "Hunt.io: AI agents worked a list of 130 aerospace and defense suppliers",
+      "org": "Hunt.io",
+      "date": "2026-12-21",
+      "url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers",
+      "summary": "Hunt.io says AI agents ranked targets, launched exploit workers and queued the next run against a list of 130 US and European aerospace and defense suppliers, using the Hermes and ARTEX frameworks on DeepSeek and Grok backends.",
+      "severity": "info",
+      "tags": [
+        "ai-enabled-offense",
+        "threat-intel",
+        "rogue-agents",
+        "artex",
+        "deepseek"
+      ],
+      "affected": [
+        "ARTEX",
+        "Hermes",
+        "LiteLLM",
+        "JFrog Artifactory",
+        "Open WebUI",
+        "PAN-OS",
+        "F5 BIG-IP",
+        "FortiManager"
+      ],
+      "credits": [
+        {
+          "name": "Hunt.io"
+        }
+      ],
+      "explainer": {
+        "tagline": "Hunt.io found four exposed attacker workspaces in which AI agents, not people, drove the loop against aerospace and defense suppliers.",
+        "whatHappened": "Hunt.io published its report on 21 December 2026 after finding four exposed workspaces belonging to one operator. Hunt.io says it shared an advance copy with CISA and the relevant national CERTs so they could notify affected organizations, and withheld the names of organizations whose files show compromise, exposed data or claimed access. Hunt.io does not attribute the activity to a named threat actor.",
+        "howItWorks": "Hunt.io describes a loop in which agents ranked targets, launched exploit workers, judged the results and queued the next run, while humans seeded target lists, set scope and overrode model refusals. One framework, Hermes, used the Claude Code client as its harness with DeepSeek and Grok models reached through a third-party relay, and Hunt.io says it found no evidence that Anthropic's Claude models ran any of them. A Hermes skill called cve-ops ran with a full_auto gate, a min_cvss_strike of 7.5 and approval disabled.",
+        "whoIsAffected": "Organizations exposing the software the operator exploited are in scope, with the figures listed below. Hunt.io stresses that most of what it found is targeting rather than confirmed compromise: per-host compromise in the cve-ops ledger is not individually confirmed for about 94% of 6,225 hosts, and two claimed ARTEX code execution results rest on a benign canary with incomplete evidence.",
+        "whatToDo": "Patch the named CVEs and keep management interfaces on trusted networks. Hunt.io also advises upgrading LiteLLM, disabling SSO debug endpoints, auditing how far AI platform ports reach from the internet, restricting Spring Boot Actuator and Jolokia to internal networks, rotating secrets found in repositories and client code, and rate-limiting AI gateways and admin interfaces by session rather than by source IP alone."
+      },
+      "quickFacts": [
+        {
+          "label": "Target list",
+          "value": "130 defense and aerospace organizations. The operator's own ARTEX report counts 42 tested and 26 with findings"
+        },
+        {
+          "label": "Artifactory sweep",
+          "value": "About 320 hosts reached and admin access on 138, per the operator's report, on 30 and 31 July 2026"
+        },
+        {
+          "label": "One Hermes run",
+          "value": "457 live assets, 120 nuclei findings and 1,000 harvested email addresses in about 85 minutes"
+        },
+        {
+          "label": "cve-ops ledger",
+          "value": "6,225 struck hosts logged, of which 386 are tied to a confirmed run"
+        },
+        {
+          "label": "Exploited CVEs",
+          "value": "PAN-OS CVE-2024-3400, F5 BIG-IP CVE-2022-1388, FortiManager CVE-2024-47575, LiteLLM CVE-2026-12795 and CVE-2026-59822"
+        },
+        {
+          "label": "Model backends",
+          "value": "DeepSeek and Grok through a relay for Hermes, deepseek-flash for ARTEX"
+        },
+        {
+          "label": "Notified",
+          "value": "CISA and the relevant national CERTs, before publication"
+        }
+      ],
+      "links": [
+        {
+          "label": "Hunt.io Report",
+          "url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers"
+        },
+        {
+          "label": "Hunt.io Field Guide",
+          "url": "https://hunt.io/blog/hunting-ai-offensive-frameworks"
+        }
+      ],
+      "publishDate": "2026-12-28T02:45:18.697Z"
+    },
     {
       "id": "agent-orchestrator-mux-terminal-hijack",
       "categories": [
