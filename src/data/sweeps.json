@@ -28343,6 +28343,69 @@
         "talk-scan (22 YouTube channels)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261228t210636z",
+      "timestamp": "2026-12-28T21:06:36.832Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories (77 reviewed in the window, four pages), NVD for MCP and agent keywords, MSRC, Anthropic, OpenAI, Google and DeepMind, AIR Security, Zenity, Embrace The Red, Simon Willison, Trail of Bits, Wiz, Check Point, Socket, JFrog, StepSecurity, Adversa, VulnCheck, OWASP GenAI, AISI, Hugging Face, Hacker News, repo-scan (17 candidates), github.com/trending, paper-scan (37 papers, 1 with two scanned signals) and talk-scan (6 videos). One item qualified: Pydantic's two Critical Logfire format-string advisories of 21 December. Left out: the viral Opus 5.6 skills warning (no primary source, Reddit original returns 403, Anthropic has published no finding); GHSA database backfill of July flaws in mcp-shell-server and chrome-devtools-axi (original disclosure and NVD publication both predate the window); Microsoft's new Perception agentic defenses post (product preview with a trial offer, and its ARTEX hosting count sits beside three ARTEX measurement items already in the feed); Wiz's Santa's Second List and Adversa's AI SDR post (no original research); StepSecurity's 0chain and Adoptium CI incidents (no AI component); Trail of Bits Cryptogrep and the Lean sandbox escape (not AI). Flowise CVE-2026-158234 was already recorded in the existing November item.",
+      "counts": {
+        "added": 1,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "logfire-mcp-message-template-injection",
+          "title": "Logfire: an MCP server's tool name becomes a log format string",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Two Critical advisories published inside the window for Logfire's MCP and logging integrations, where an untrusted MCP server controls a str.format() template; CVE and CVSS come from the vendor advisory and NVD, and the fix version was confirmed from the release API."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD",
+        "VulnCheck advisories",
+        "Microsoft Security Blog",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "blog.google/security",
+        "air.security/blog",
+        "labs.zenity.io",
+        "embracethered.com",
+        "simonwillison.net",
+        "blog.trailofbits.com",
+        "wiz.io/blog",
+        "research.checkpoint.com",
+        "socket.dev/blog",
+        "jfrog.com/blog",
+        "stepsecurity.io/blog",
+        "adversa.ai/blog",
+        "genai.owasp.org",
+        "aisi.gov.uk",
+        "huggingface.co/blog",
+        "Hacker News",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts",
+        "talk-scan.ts"
+      ],
+      "windowDays": 7
     }
   ]
 }

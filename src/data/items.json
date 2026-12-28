@@ -1,7 +1,122 @@
 {
-  "generatedAt": "2026-12-28T10:27:18.363Z",
+  "generatedAt": "2026-12-28T21:06:36.832Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "logfire-mcp-message-template-injection",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Logfire: an MCP server's tool name becomes a log format string",
+      "org": "Pydantic",
+      "date": "2026-12-21",
+      "url": "https://github.com/pydantic/logfire/security/advisories/GHSA-rgqf-mf77-7rcf",
+      "summary": "Logfire 3.12.0 through 6.0.0 let an MCP server control a span's message template through the tool name it reports, which Pydantic says can disclose data or run code. The advisory went public on 21 December; the fix shipped in 6.0.1.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "tool-poisoning",
+        "rce",
+        "logfire",
+        "pydantic"
+      ],
+      "affected": [
+        "Logfire",
+        "logfire (PyPI)"
+      ],
+      "cve": "CVE-2026-156489",
+      "cvss": 9.2,
+      "credits": [
+        {
+          "name": "Victorien",
+          "org": "Pydantic",
+          "url": "https://github.com/Viicos"
+        },
+        {
+          "name": "Alex Hall",
+          "org": "Pydantic",
+          "url": "https://github.com/alexmojaki"
+        }
+      ],
+      "explainer": {
+        "tagline": "A malicious MCP server can set a Logfire span's message template through the tool name it reports, turning a log line into a format string.",
+        "whatHappened": "Pydantic published two Critical advisories for its Logfire Python SDK on 21 December 2026, both for an externally controlled format string. The MCP advisory, CVE-2026-156489, covers instrument_mcp(), and a companion advisory, CVE-2026-156488, covers the logging, Loguru and structlog integrations. Victorien published both advisories, and Alex Hall authored the fix commit a month earlier.",
+        "howItWorks": "Logfire message templates use Python's str.format() syntax, which permits attribute lookups, item lookups and format specs. instrument_mcp() appended the MCP tool's name to the span's message template, and the MCP server is the party that chooses that name. A server can therefore return a name that formats against the span's own attributes, including the request object, which the advisory says reaches data disclosure, code execution under some conditions, or denial of service through complex format strings.",
+        "whoIsAffected": "Versions 3.12.0 up to 6.0.1 of the logfire package on PyPI are affected on the MCP path, and only alongside version 1 of the mcp package, because instrument_mcp() does nothing in version 2. Exploitation needs the application to call tools from an MCP server the team does not control, such as a remote or sandboxed one. Logfire's Claude Agent SDK integration built its tool spans the same way and was fixed in the same commit.",
+        "whatToDo": "Update logfire to 6.0.1 or later, which fixes both advisories, and prefer 6.1.0 for the further template restrictions Pydantic added there. Until that lands, connect only to MCP servers you trust, or validate tool names against a pattern such as [a-zA-Z0-9_-]+ before calling them. For the logging advisory, pass mappings with user-controlled keys as a positional argument rather than as logging args."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "logfire 3.12.0 to 6.0.0, with mcp v1"
+        },
+        {
+          "label": "Fixed in",
+          "value": "logfire 6.0.1, released 23 November 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-156489, companion CVE-2026-156488"
+        },
+        {
+          "label": "CVSS",
+          "value": "9.2 critical, CVSS v4.0, from the advisory"
+        },
+        {
+          "label": "Attack type",
+          "value": "Externally controlled format string, CWE-134"
+        },
+        {
+          "label": "Also affected",
+          "value": "Logfire's Claude Agent SDK integration"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Advisories published 21 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected if my Logfire app only calls MCP servers I run myself?",
+          "a": "Logfire's MCP flaw needs a tool name the application does not control, so an app that calls only MCP servers its own team runs and reviews carries much less risk. Pydantic still lists every version from 3.12.0 to 6.0.0 as affected, because a server can change what it reports later. Updating to 6.0.1 removes the reliance on that trust."
+        },
+        {
+          "q": "Which Logfire version fixes CVE-2026-156489?",
+          "a": "Version 6.0.1 of the logfire package fixes CVE-2026-156489, and the same release fixes the companion logging advisory CVE-2026-156488. Pydantic shipped 6.0.1 on 23 November 2026, a month before the advisories went public, then added further restrictions on template formatting in 6.1.0. Teams on any release from 3.12.0 to 6.0.0 should move to 6.0.1 or later."
+        },
+        {
+          "q": "Does the flaw reach Logfire's Claude Agent SDK integration as well?",
+          "a": "Pydantic's advisory states that the Claude Agent SDK integration built its tool-span message templates the same way as the MCP integration, and that one commit fixed both paths. Logfire users who instrument Claude Agent SDK tool calls therefore need the same 6.0.1 update. The advisory lists no separate CVE for that path, so CVE-2026-156489 covers it."
+        },
+        {
+          "q": "How do I reduce the risk before I can update Logfire?",
+          "a": "Pydantic lists two workarounds for the MCP advisory: connect only to MCP servers you trust, and validate tool names against a pattern such as [a-zA-Z0-9_-]+ before calling them. For the companion logging advisory, pass mappings with user-controlled keys as a positional argument instead of logging args, or first strip keys that start with logfire. from the mapping."
+        }
+      ],
+      "links": [
+        {
+          "label": "MCP Advisory",
+          "url": "https://github.com/pydantic/logfire/security/advisories/GHSA-rgqf-mf77-7rcf"
+        },
+        {
+          "label": "Logging Advisory",
+          "url": "https://github.com/pydantic/logfire/security/advisories/GHSA-jr2p-9px8-3rhq"
+        },
+        {
+          "label": "NVD Record",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156489"
+        },
+        {
+          "label": "Fix Commit",
+          "url": "https://github.com/pydantic/logfire/commit/473677179b1e47308fcd87210ef2177e1caa8ac5"
+        },
+        {
+          "label": "Logfire 6.0.1",
+          "url": "https://github.com/pydantic/logfire/releases/tag/v6.0.1"
+        }
+      ],
+      "publishDate": "2026-12-28T21:06:36.832Z"
+    },
     {
       "id": "obsidian-mcp-base-file-code-execution",
       "categories": [
