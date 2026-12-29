@@ -1,7 +1,427 @@
 {
-  "generatedAt": "2026-12-28T21:06:36.832Z",
+  "generatedAt": "2026-12-29T03:30:34.023Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "jupyter-mcp-server-connect-tool-cve",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Jupyter MCP Server: a High CVE for the tool that skipped the auth checks",
+      "org": "GitHub Security Advisory Database",
+      "date": "2026-12-28",
+      "url": "https://github.com/advisories/GHSA-m6qm-2v92-7wx4",
+      "summary": "CVE-2026-160650, published 28 December 2026, covers jupyter-mcp-server before 2.2.6: the connect_to_jupyter MCP tool has no authorization check, so any caller can point notebook execution at a server of their choosing.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "agent-security",
+        "jupyter",
+        "datalayer"
+      ],
+      "affected": [
+        "Jupyter MCP Server",
+        "jupyter-mcp-server (PyPI)"
+      ],
+      "cve": "CVE-2026-160650",
+      "cvss": 7.1,
+      "credits": [
+        {
+          "name": "nagarajulu",
+          "url": "https://github.com/nagarajulu"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-160650 gives a number to a jupyter-mcp-server flaw that lets any MCP caller redirect notebook code execution to another server.",
+        "whatHappened": "The GitHub Advisory Database published CVE-2026-160650 for jupyter-mcp-server on 28 December 2026, rating it High with a CVSS 4.0 base score of 7.1. Datalayer had already published the upstream advisory on 17 November 2026, rating it Critical at CVSS 9.6, and fixed it in version 2.2.6. The reporter is credited as nagarajulu.",
+        "howItWorks": "The server guards its /api/connect management route with loopback, Host, Origin and bearer-token checks. The same operation is also exposed as the connect_to_jupyter MCP tool, which runs none of those checks: it sends an unvalidated request to a URL the caller supplies, which is server-side request forgery, and it switches the live code-execution backend at runtime. The upstream advisory adds that /mcp was excluded from the management-route protections and that CORS defaulted to allowing every origin when none was configured.",
+        "whoIsAffected": "Versions from 0.22.1 up to but not including 2.2.6 of the PyPI package jupyter-mcp-server, from Datalayer. Deployments that set no token verifier are the exposed case, because the permissive CORS default then lets a cross-origin web page call the MCP tools at all.",
+        "whatToDo": "Upgrade jupyter-mcp-server to 2.2.6 or later. Configure an explicit token verifier and a restricted CORS origin list rather than relying on defaults, and check notebook execution logs for connections to Jupyter URLs you do not run."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "jupyter-mcp-server 0.22.1 up to 2.2.6"
+        },
+        {
+          "label": "Fixed in",
+          "value": "2.2.6"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160650, published 28 December 2026"
+        },
+        {
+          "label": "CVSS",
+          "value": "7.1 (CVSS 4.0, GitHub) and 9.6 (CVSS 3.1, Datalayer)"
+        },
+        {
+          "label": "Weaknesses",
+          "value": "CWE-862 missing authorization, CWE-918 SSRF, CWE-942 permissive CORS"
+        },
+        {
+          "label": "Found by",
+          "value": "nagarajulu"
+        },
+        {
+          "label": "Disclosed",
+          "value": "17 November 2026 by Datalayer"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is jupyter-mcp-server patched against CVE-2026-160650?",
+          "a": "Yes. Datalayer fixed the missing authorization check in jupyter-mcp-server 2.2.6, and the fix commit adds /mcp to the protected management routes and limits the default CORS origins to localhost. Every release from 0.22.1 up to 2.2.6 is affected, so operators running anything older need to upgrade rather than wait for a configuration change."
+        },
+        {
+          "q": "Why does the same flaw carry two different CVSS scores?",
+          "a": "Datalayer scored CVE-2026-160650 as Critical, 9.6 under CVSS 3.1, when it published the upstream advisory in November. GitHub's advisory entry scores it High, 7.1 under CVSS 4.0. The two use different formulas and different judgements about scope and user interaction. Both are official sources, so treat the flaw as serious and patch regardless of which number your tooling shows."
+        },
+        {
+          "q": "What can an attacker do by calling connect_to_jupyter?",
+          "a": "A caller who can reach the MCP endpoint supplies a Jupyter URL and token of their own, and the server accepts them without an authorization check. That redirects the active code-execution backend, so notebook work runs against infrastructure the attacker controls, and the unvalidated outbound request also makes the server a server-side request forgery tool against hosts it can reach."
+        },
+        {
+          "q": "Am I exposed if I never set a token verifier?",
+          "a": "That is the worst case. The upstream advisory notes the /mcp path was left out of the management-route protections and that CORS defaults to allowing all origins when none are configured, so a deployment with no token verifier lets a web page in a user's browser invoke the MCP tools cross-origin, including connect_to_jupyter. Set a token verifier and an explicit origin list."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-m6qm-2v92-7wx4"
+        },
+        {
+          "label": "Datalayer Advisory",
+          "url": "https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-rvjm-7hvp-f868"
+        }
+      ],
+      "publishDate": "2026-12-29T03:30:34.023Z"
+    },
+    {
+      "id": "vibe-kanban-local-api-rebinding-cve",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Vibe Kanban: a High CVE for the loopback API a web page could reach",
+      "org": "GitHub Security Advisory Database",
+      "date": "2026-12-28",
+      "url": "https://github.com/advisories/GHSA-jqv5-c2xv-pf67",
+      "summary": "CVE-2026-160695, published 28 December 2026, covers BloopAI Vibe Kanban before 0.1.47: DNS rebinding let a visited web page reach the unauthenticated local API, add MCP servers to coding-agent config and open a terminal.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "coding-agents",
+        "rce",
+        "agent-security",
+        "vibe-kanban",
+        "bloopai"
+      ],
+      "affected": [
+        "Vibe Kanban",
+        "vibe-kanban (npm)"
+      ],
+      "cve": "CVE-2026-160695",
+      "cvss": 8.8,
+      "credits": [
+        {
+          "name": "Michael O. Adedeji",
+          "url": "https://github.com/iampelumiade"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-160695 names a Vibe Kanban flaw in which a web page, through DNS rebinding, could drive the coding agent's own local API.",
+        "whatHappened": "The GitHub Advisory Database published CVE-2026-160695 for the npm package vibe-kanban on 28 December 2026 at CVSS 8.8. BloopAI had published the upstream advisory, GHSA-6x2m-grfc-8m6f, on 29 November 2026 and shipped the fix in 0.1.47 the day before. Michael O. Adedeji is credited as the reporter.",
+        "howItWorks": "Vibe Kanban's local server listens on 127.0.0.1 with no authentication. Its only defence against web pages was an Origin check that accepted any request whose Origin matched the Host header, and DNS rebinding produces exactly that match: the attacker's domain resolves to 127.0.0.1, so the browser sends both headers as the attacker's own name. From there the page could read system information, list directories, change the app configuration, add MCP server entries that run when a coding agent starts, and open the terminal WebSocket.",
+        "whoIsAffected": "Vibe Kanban 0.1.46 and earlier, installed as the npm package vibe-kanban. Exploitation needs the app to be running, the user to stay on the attacker's page, and the attacker to find the server's port.",
+        "whatToDo": "Upgrade with npx vibe-kanban@latest to 0.1.47 or later, which checks the Host header on every request, including WebSocket upgrades and the preview proxy. If you reach Vibe Kanban through a LAN name, tunnel or reverse proxy, add that hostname to VK_ALLOWED_HOSTS or the upgrade will return 403."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "vibe-kanban 0.1.46 and earlier"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.1.47"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160695, published 28 December 2026"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.8 (CVSS 3.1, AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H)"
+        },
+        {
+          "label": "Weaknesses",
+          "value": "CWE-306 missing authentication, CWE-346 origin validation error, CWE-350 reliance on reverse DNS"
+        },
+        {
+          "label": "Found by",
+          "value": "Michael O. Adedeji"
+        },
+        {
+          "label": "Disclosed",
+          "value": "29 November 2026 by BloopAI"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Vibe Kanban patched against CVE-2026-160695?",
+          "a": "Yes. BloopAI shipped the fix in Vibe Kanban 0.1.47, which requires every request to carry an allowed Host, including WebSocket upgrades and the preview proxy, and which removed the Origin-equals-Host shortcut that DNS rebinding abused. Anything on 0.1.46 or earlier is affected. Upgrade with npx vibe-kanban@latest."
+        },
+        {
+          "q": "What could an attacker actually do through the rebinding?",
+          "a": "BloopAI's advisory lists reading system information, listing directories, changing the app configuration, adding MCP server entries that execute when a coding agent starts, and opening the terminal WebSocket to run commands. The MCP entry is the quiet one: it turns a browser-side flaw into code that runs the next time the developer's coding agent launches."
+        },
+        {
+          "q": "Will upgrading Vibe Kanban break my tunnel or reverse proxy?",
+          "a": "It can. Version 0.1.47 rejects any request whose Host is not localhost, a *.localhost name, an IP literal or a name you list. Developers who reach Vibe Kanban over Tailscale, Cloudflare Tunnel, a LAN hostname or a reverse proxy must add that hostname to the VK_ALLOWED_HOSTS setting, otherwise the server answers 403."
+        },
+        {
+          "q": "What can I do before upgrading Vibe Kanban?",
+          "a": "BloopAI's advisory recommends stopping the app when it is not in use and avoiding untrusted web browsing while it runs, since the attack needs Vibe Kanban live and the victim's page open. Those are stopgaps: the local API stays unauthenticated on 0.1.46 and earlier, so the upgrade to 0.1.47 remains the fix."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-jqv5-c2xv-pf67"
+        },
+        {
+          "label": "BloopAI Advisory",
+          "url": "https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-6x2m-grfc-8m6f"
+        },
+        {
+          "label": "Host Check Fix",
+          "url": "https://github.com/BloopAI/vibe-kanban/pull/3513"
+        }
+      ],
+      "publishDate": "2026-12-29T03:30:34.023Z"
+    },
+    {
+      "id": "liteloadercc-claude-desktop-umber-finch",
+      "categories": [
+        "research",
+        "lab-safety"
+      ],
+      "title": "Umber Finch: Claude Desktop shipped an encrypted device-check module",
+      "org": "LiteLoaderCC",
+      "date": "2026-12-26",
+      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md",
+      "summary": "Claude Desktop for Windows shipped resources/umber-finch.bin, an encrypted module that Anthropic's servers unlock after sign-in to inspect the machine. Anthropic says it was an anti-abuse test and has turned it off.",
+      "severity": "info",
+      "tags": [
+        "detection",
+        "coding-agents",
+        "claude-desktop",
+        "claude-code",
+        "anthropic"
+      ],
+      "affected": [
+        "Claude Desktop",
+        "Claude Code CLI",
+        "Claude for Android"
+      ],
+      "credits": [
+        {
+          "name": "LiteLoaderCC",
+          "url": "https://github.com/LiteLoaderCC"
+        }
+      ],
+      "explainer": {
+        "tagline": "Claude Desktop carried an encrypted binary that Anthropic's servers decrypted after login to run device checks on the user's machine.",
+        "whatHappened": "LiteLoaderCC published a reverse-engineering report on 26 December 2026 showing that Claude Desktop for Windows ships a file called resources/umber-finch.bin. The project captured a live sign-in on 25 December and recovered the key the server returns, then decrypted the module and ran it in an offline harness. Addy Osmani, an engineer on Anthropic's Claude Code team, posted on 27 December that the module was a test aimed at account farms and resellers, that it did not read chats, and that it had been turned off.",
+        "howItWorks": "About 30 seconds after a first-party sign-in, the client posts to a device-check endpoint and the server replies with a list of requested checks and a 670-byte grant. The first 32 bytes of that grant are an AES-256-GCM key, which decrypts a descriptor and a WebAssembly program held inside the .bin file. The WebAssembly program queries the host and returns a fixed-size encrypted report, so the work is server-directed and the client ships no plaintext logic to inspect.",
+        "whoIsAffected": "The report places the file in Claude Desktop for Windows builds from 19.28495.1 through 20.3155.1. LiteLoaderCC says the current stable release, 20.3155.2, no longer contains it on Windows or macOS, which the project confirmed by checking the official DMG and Squirrel installer byte by byte.",
+        "whatToDo": "Update Claude Desktop and check the installed version against the list below. Teams that treat endpoint inventory data as sensitive should note that Claude Code CLI sends device, account and session identifiers with model requests even when ANTHROPIC_BASE_URL points at a gateway, and that DISABLE_TELEMETRY does not remove them."
+      },
+      "quickFacts": [
+        {
+          "label": "Module",
+          "value": "resources/umber-finch.bin, 191,337 bytes in 19.39161.4 and 255,597 bytes in 20.3155.1"
+        },
+        {
+          "label": "Affected builds",
+          "value": "Claude Desktop for Windows 19.28495.1, 19.39161.1, 19.39161.7, 19.56994.1 and 20.3155.1"
+        },
+        {
+          "label": "Removed in",
+          "value": "20.3155.2 and 19.39161.8, both posted 28 December 2026"
+        },
+        {
+          "label": "Observed live",
+          "value": "26 checks requested, 20 readable fields returned plus an encrypted payload"
+        },
+        {
+          "label": "Offline harness",
+          "value": "153 native queries, a 136-field report, output always 8,291 bytes"
+        },
+        {
+          "label": "Found by",
+          "value": "LiteLoaderCC, captures made 25 to 26 December 2026"
+        },
+        {
+          "label": "Anthropic's position",
+          "value": "Osmani: an anti-abuse test, \"It did not read your chats, and we've turned it off\""
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Claude Desktop versions contain umber-finch.bin?",
+          "a": "LiteLoaderCC found resources/umber-finch.bin in Claude Desktop for Windows builds 19.28495.1, 19.39161.1, 19.39161.7, 19.56994.1 and 20.3155.1. The project reports that build 19.9903.1 from 10 December does not contain it, and that releases 20.3155.2 and 19.39161.8, both posted on 28 December 2026, ship without the file."
+        },
+        {
+          "q": "Did umber-finch read Claude conversations or keystrokes?",
+          "a": "Addy Osmani of Anthropic says the test did not read user chats. LiteLoaderCC found a five-second check that counts keyboard and mouse events inside the app window and saw no evidence that key content or mouse input was recorded. The project stresses it had no server code, so it can describe what the module could ask for, not what Anthropic stored."
+        },
+        {
+          "q": "What did the module actually check on the machine?",
+          "a": "In LiteLoaderCC's offline harness the WebAssembly program queried hardware and Windows identifiers, GPU and BIOS details, TPM keys, loaded modules, proxy settings and listening ports, hosts-file changes, user and session names, and Secure Boot and Defender state. The project notes this run used placeholder inputs, so the 136-field output is the module's capability rather than a record of what real users sent."
+        },
+        {
+          "q": "Is the Claude Code CLI affected the same way?",
+          "a": "Claude Code CLI has no umber-finch module, but LiteLoaderCC reports a separate reporting path in versions 2.1.308 to 2.1.358: each model request carries device, account and session identifiers plus working-directory and Git context, telemetry reaches api.anthropic.com even when ANTHROPIC_BASE_URL points at a gateway, and setting DISABLE_TELEMETRY does not strip those identifiers."
+        },
+        {
+          "q": "How does this compare to a normal anti-fraud fingerprint?",
+          "a": "Device fingerprinting for abuse prevention is common, and Anthropic frames Umber Finch as exactly that. What LiteLoaderCC documents as unusual is the delivery: an encrypted payload whose key arrives from the server at runtime, which means the checks a given user runs are chosen server-side and cannot be audited from the installed client alone."
+        }
+      ],
+      "links": [
+        {
+          "label": "Disclosure Report",
+          "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md"
+        },
+        {
+          "label": "Project Repo",
+          "url": "https://github.com/LiteLoaderCC/claude-risk-control-report"
+        },
+        {
+          "label": "Commit History",
+          "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/commits/main"
+        },
+        {
+          "label": "Anthropic's Response",
+          "url": "https://businessupturn.com/technology/anthropic-confirms-a-hidden-device-check-in-claude-desktop-and-switches-it-off/"
+        },
+        {
+          "label": "Version Timeline",
+          "url": "https://www.thetechbag.com/blog/claude-desktop-hidden-device-check-switched-off"
+        },
+        {
+          "label": "HN Discussion",
+          "url": "https://news.ycombinator.com/item?id=51080837"
+        }
+      ],
+      "publishDate": "2026-12-29T03:30:34.023Z"
+    },
+    {
+      "id": "darknavy-mobile-ai-agent-security",
+      "categories": [
+        "research",
+        "attack"
+      ],
+      "title": "DARKNAVY: phone AI agents leak through IPC, logs and tap races",
+      "org": "DARKNAVY Security Research",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.40648",
+      "summary": "DARKNAVY reverse-engineered system-level AI agents on mainstream smartphones and found unauthenticated IPC, plaintext shadow logs holding SMS codes, and a 2 to 3 second gap between screen capture and tap injection.",
+      "severity": "medium",
+      "tags": [
+        "prompt-injection",
+        "agent-security",
+        "data-exfiltration",
+        "siri",
+        "android"
+      ],
+      "affected": [
+        "Apple Siri AI",
+        "Mobile AI agents",
+        "Android"
+      ],
+      "credits": [
+        {
+          "name": "Li Shi",
+          "org": "DARKNAVY Security Research"
+        },
+        {
+          "name": "Shipei Qu",
+          "org": "DARKNAVY Security Research"
+        },
+        {
+          "name": "Xuangan Xiao",
+          "org": "DARKNAVY Security Research"
+        },
+        {
+          "name": "Chen Lu",
+          "org": "DARKNAVY Security Research"
+        }
+      ],
+      "explainer": {
+        "tagline": "DARKNAVY reports that the worst flaws in smartphone AI agents are ordinary platform bugs, not prompt injection.",
+        "whatHappened": "DARKNAVY Security Research posted this report to arXiv on 24 December 2026. Li Shi, Shipei Qu, Xuangan Xiao and Chen Lu reverse-engineered and tested system-level agents that read the screen, notifications and clipboard and inject touch and text input on mainstream phones. Most of the authors' own device findings are reported against anonymized commercial agents, with one exception named below.",
+        "howItWorks": "The report sets out four trust boundaries and names the central failure Remote AI Execution: the agent is a privileged confused deputy, so attacker text that enters its context becomes instructions it carries out with system privileges. The authors chain that with platform bugs they found, including an Android service linking two agent components with no caller permission check, a WebView JSBridge authentication bypass in a module sharing a process with GUI automation, and an IPC endpoint that trusted a caller-supplied PID. They also measure a 2 to 3 second window between screen capture and tap injection in which an app switch redirects the tap.",
+        "whoIsAffected": "System-level agents on mainstream smartphones, including the products the paper names when it discusses defences: Huawei Celia, Doubao Phone Assistant, Step Amoo, Xiaomi miclaw, BlueLM and Gemini Screen Automation. The one named product with a finding of the authors' own is Apple Siri AI on iOS 27.2, where they report a security-validation log kept a bank account, PIN, address and phone number unredacted while the planner log redacted them, both files outside the Data Vault, and the on-device AFM3 Core model weights stored in plaintext.",
+        "whatToDo": "Treat an agent's screen-reading and input-injection privileges as a sensitive capability on managed phones and restrict which agents hold it. The authors propose encrypting local task data and model weights, authenticating components and isolating them in hardware, and monitoring agent trajectories rather than filtering prompts alone."
+      },
+      "quickFacts": [
+        {
+          "label": "Published",
+          "value": "arXiv v1, 24 December 2026"
+        },
+        {
+          "label": "Attack class",
+          "value": "Remote AI Execution (RAIE)"
+        },
+        {
+          "label": "Structure",
+          "value": "4 trust boundaries, 5 security objectives, 7 attack scenarios, 7 defences"
+        },
+        {
+          "label": "Tap race window",
+          "value": "2 to 3 seconds between screen capture and tap injection"
+        },
+        {
+          "label": "Named finding",
+          "value": "Apple Siri AI on iOS 27.2: unredacted PIN and bank account in a validation log, plaintext AFM3 Core weights"
+        },
+        {
+          "label": "Fix status",
+          "value": "No vendor confirmation, disclosure timeline or CVE for the authors' device findings"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which phone AI agents did DARKNAVY find flaws in?",
+          "a": "DARKNAVY anonymizes most of its own device findings as \"one commercial agent\", so they cannot be matched to a vendor. Apple Siri AI on iOS 27.2 is the exception the authors name directly. Huawei Celia, Doubao Phone Assistant, Step Amoo, Xiaomi miclaw, BlueLM and Gemini Screen Automation appear in the report mainly as examples of defensive designs."
+        },
+        {
+          "q": "How do SMS verification codes leak from a phone agent?",
+          "a": "In one build DARKNAVY examined, the agent encrypted its task-log database but a second code path also wrote plaintext JSON copies to disk, and those copies held SMS verification-code messages. A file-read bridge exposed them, so a malicious web page could retrieve them. The authors also describe a phishing SMS leading to a page that had an agent read a banking one-time code and send it onward."
+        },
+        {
+          "q": "What is Remote AI Execution?",
+          "a": "Remote AI Execution, or RAIE, is DARKNAVY's name for getting comparable impact to native code execution without any memory-corruption bug. Untrusted content such as a web page or message enters the agent's context and is treated as instructions, and the agent then uses its own system privileges to read SMS, upload photos or drive other apps. The report calls the agent a privileged confused deputy."
+        },
+        {
+          "q": "Have the vendors fixed what DARKNAVY reported?",
+          "a": "The report gives no vendor confirmation, no disclosure timeline and no CVE identifiers for the authors' own device findings. It cites CVE-2026-25253 for OpenClaw only as background. Apple's move to a Token Granting Service in iOS 27 is described as a design change rather than a fix, and GUI policy changes after China's MIIT notice are regulatory responses."
+        }
+      ],
+      "links": [
+        {
+          "label": "arXiv Abstract",
+          "url": "https://arxiv.org/abs/2612.40648"
+        },
+        {
+          "label": "Full Paper (HTML)",
+          "url": "https://arxiv.org/html/2612.40648v1"
+        }
+      ],
+      "publishDate": "2026-12-29T03:30:34.023Z"
+    },
     {
       "id": "logfire-mcp-message-template-injection",
       "categories": [

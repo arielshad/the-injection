@@ -28406,6 +28406,84 @@
         "talk-scan.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261229t033034z",
+      "timestamp": "2026-12-29T03:30:34.023Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories (Dec 22 to 28 pages), MSRC, Anthropic, OpenAI, DeepMind, AIR Security, Embrace The Red, Simon Willison, OWASP GenAI, UK AISI, Hugging Face blog and model hub, Hacker News front page, repo-scan (14 candidates), paper-scan (42 papers in window) and talk-scan (5 videos). Added four: the LiteLoaderCC reverse-engineering of Claude Desktop's umber-finch device-check module with Anthropic's response, two High CVEs published on 28 December for MCP and coding-agent local servers, and DARKNAVY's mobile AI agent security report. Left out VerticalExploit (arXiv v1 4 December) and Cornell's agent meltdown study (arXiv v1 May 2026) as outside the window, the Ansible Galaxy breach as not an AI-security story (Lava only raises AI tooling as a possibility), and chrome-devtools-axi and mcp-shell-server because their original advisories date from July 2026.",
+      "counts": {
+        "added": 4,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "liteloadercc-claude-desktop-umber-finch",
+          "title": "Umber Finch: Claude Desktop shipped an encrypted device-check module",
+          "category": "research",
+          "severity": "info",
+          "note": "First-hand reverse engineering of a shipped Claude Desktop binary, with captured live traffic, a byte-level removal check and an on-record response from Anthropic; top of the Hacker News front page on 28 December."
+        },
+        {
+          "id": "jupyter-mcp-server-connect-tool-cve",
+          "title": "Jupyter MCP Server: a High CVE for the tool that skipped the auth checks",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A CVE published inside the window for an MCP tool that bypasses its own server's auth checks; the item is the CVE assignment, since Datalayer's advisory and fix predate the window."
+        },
+        {
+          "id": "vibe-kanban-local-api-rebinding-cve",
+          "title": "Vibe Kanban: a High CVE for the loopback API a web page could reach",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A CVE published inside the window for a loopback API that a web page could use to plant MCP server entries in coding-agent config; the item is the CVE assignment, since BloopAI's advisory and fix predate the window."
+        },
+        {
+          "id": "darknavy-mobile-ai-agent-security",
+          "title": "DARKNAVY: phone AI agents leak through IPC, logs and tap races",
+          "category": "research",
+          "severity": "medium",
+          "note": "Clears the paper bar on two signals: a named product attacked (Apple Siri AI on iOS 27.2) and a security company as the author team."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD",
+        "MSRC Security Update Guide",
+        "anthropic.com/news",
+        "openai.com/news",
+        "deepmind.google",
+        "air.security/blog",
+        "embracethered.com",
+        "simonwillison.net",
+        "OWASP GenAI Security Project",
+        "aisi.gov.uk",
+        "huggingface.co/blog",
+        "Hacker News front page",
+        "github.com/trending",
+        "repo-scan.json",
+        "arXiv cs.CR (paper-scan)",
+        "Hugging Face Daily Papers",
+        "talk-scan (YouTube channels)",
+        "Socket research blog",
+        "Lava Security research"
+      ],
+      "windowDays": 7
     }
   ]
 }
