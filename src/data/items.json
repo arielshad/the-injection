@@ -1,7 +1,210 @@
 {
-  "generatedAt": "2026-12-29T03:30:34.023Z",
+  "generatedAt": "2026-12-29T11:26:51.567Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "mcp-typescript-sdk-http-body-limit-cve",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "MCP TypeScript SDK: a CVE lands on the body limit fixed in September",
+      "org": "GitHub Advisory Database",
+      "date": "2026-12-28",
+      "url": "https://github.com/advisories/GHSA-5vgf-p89w-7348",
+      "summary": "CVE-2026-160880 rates the MCP TypeScript SDK's unauthenticated memory-exhaustion flaw High at 8.7, three months after the fix shipped. MCP servers below @modelcontextprotocol/sdk 1.30.1 that accept Streamable HTTP stay exposed.",
+      "severity": "medium",
+      "cve": "CVE-2026-160880",
+      "cvss": 8.7,
+      "tags": [
+        "mcp",
+        "agent-security",
+        "modelcontextprotocol",
+        "typescript"
+      ],
+      "affected": [
+        "@modelcontextprotocol/sdk",
+        "@modelcontextprotocol/server",
+        "@modelcontextprotocol/node",
+        "@modelcontextprotocol/hono",
+        "MCP servers"
+      ],
+      "credits": [
+        {
+          "name": "cybercraftsolutionsllc"
+        },
+        {
+          "name": "hewei-gikaku"
+        },
+        {
+          "name": "Jvr2022"
+        },
+        {
+          "name": "Gal3m"
+        },
+        {
+          "name": "mohammad228"
+        },
+        {
+          "name": "shmulc8"
+        },
+        {
+          "name": "JustasMonkev"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-160880 rates an unauthenticated denial of service in the MCP TypeScript SDK's HTTP transport as High, long after the patch shipped.",
+        "whatHappened": "The GitHub Advisory Database and NVD published CVE-2026-160880 on 28 December 2026 for a flaw the Model Context Protocol project had already disclosed on 15 October and fixed on 23 September in release 1.30.1. Seven reporters are credited in the project's own advisory. The CVE record carries a higher rating than that advisory did, 8.7 under CVSS 4.0 against 7.5 under CVSS 3.1.",
+        "howItWorks": "The Streamable HTTP server transport read request bodies and JSON-RPC batches without a ceiling, in handlePostRequest(). An unauthenticated client could post an oversized body, or a batch holding a very large number of messages, and exhaust the server's memory. One long batch also blocked other clients while it was processed. The project notes that a body parser such as express.json() limits body size but not batch length.",
+        "whoIsAffected": "Only MCP servers that accept Streamable HTTP from untrusted clients are exposed. Servers that speak stdio alone are not affected, and neither are MCP clients. Projects that pin several @modelcontextprotocol packages need to update each one, per the versions listed below.",
+        "whatToDo": "Upgrade @modelcontextprotocol/sdk to 1.30.1 or later and every 2.x package to its patched release. Where an upgrade has to wait, cap request body size at a reverse proxy, which is the workaround the project gives. The patched SDK answers bodies over 4 MiB with HTTP 413 and batches over 100 messages with HTTP 400."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "@modelcontextprotocol/sdk 1.10.0 to 1.30.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "sdk 1.30.1, server and node 2.1.0, hono 2.0.1"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-160880, published 28 December 2026"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.7 (CVSS 4.0), availability only"
+        },
+        {
+          "label": "Found by",
+          "value": "Seven reporters credited by the project"
+        },
+        {
+          "label": "Not affected",
+          "value": "stdio-only servers and MCP clients"
+        }
+      ],
+      "links": [
+        {
+          "label": "CVE Record",
+          "url": "https://github.com/advisories/GHSA-5vgf-p89w-7348"
+        },
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-f897-62hf-6gxq"
+        },
+        {
+          "label": "1.30.1 Release",
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/1.30.1"
+        }
+      ],
+      "publishDate": "2026-12-29T11:26:51.567Z"
+    },
+    {
+      "id": "magic-chatbot-crawled-content-rce",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Magic: a crawled page's text runs as code on the chatbot's server",
+      "org": "Magic Cloud",
+      "date": "2026-12-25",
+      "url": "https://github.com/polterguy/magic/security/advisories/GHSA-8vh7-wgwx-9pgf",
+      "summary": "Magic Cloud runs attacker text from a crawled web page as server code: a chatbot question pulls the poisoned passage into Hyperlambda's string evaluator. Daniel Criado Redondo reported the unauthenticated RCE, fixed in v24.5.17.",
+      "severity": "high",
+      "cvss": 8.1,
+      "tags": [
+        "rce",
+        "rag",
+        "data-poisoning",
+        "magic",
+        "ainiro",
+        "hyperlambda"
+      ],
+      "affected": [
+        "Magic Cloud",
+        "Magic"
+      ],
+      "credits": [
+        {
+          "name": "Daniel Criado Redondo",
+          "url": "https://github.com/DanielCriadoRedondo"
+        }
+      ],
+      "explainer": {
+        "tagline": "Magic Cloud executed text from the pages its chatbot crawled, turning a poisoned page or training file into unauthenticated code execution.",
+        "whatHappened": "Daniel Criado Redondo reported that Magic Cloud's public chatbot executes text it retrieved from crawled pages. The Magic project published the advisory on 25 December 2026, rated it High at CVSS 8.1, and shipped the fix the same day in v24.5.17. The advisory is one of a wave the project published that week, and no CVE was assigned to this one.",
+        "howItWorks": "Magic Cloud's ingestion pipeline converts crawled HTML to Markdown and escapes curly braces by doubling them. Three braces survive that step as text that still holds a double brace, and a double brace routes the snippet to Hyperlambda's strings.mixin evaluator, which runs it without the whitelist that normally confines sandboxed code. Imported CSV, TXT and PDF files skip escaping altogether, so two braces are enough in a training file.",
+        "whoIsAffected": "Any Magic Cloud installation that serves a public chatbot built from crawled pages or imported documents is exposed on the builds listed below. Code runs as the Magic service user, which reaches the database, every account, and the configuration secrets, among them the JWT secret and the OpenAI API key.",
+        "whatToDo": "Upgrade to v24.5.19, which also closes the other flaws the project fixed that week. Rotate the JWT secret, the OpenAI API key and any other credentials held in the backend configuration. Review the pages and files any public chatbot was trained on."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Magic Cloud v24.5.16 and earlier"
+        },
+        {
+          "label": "Fixed in",
+          "value": "v24.5.17 for this flaw, v24.5.19 for the week's wave"
+        },
+        {
+          "label": "CVE",
+          "value": "None assigned"
+        },
+        {
+          "label": "Severity",
+          "value": "High, CVSS 8.1, rated by the Magic project"
+        },
+        {
+          "label": "Found by",
+          "value": "Daniel Criado Redondo"
+        },
+        {
+          "label": "Disclosed",
+          "value": "25 December 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "Code injection through retrieved content"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Magic Cloud version fixes the crawled-page code execution?",
+          "a": "Magic Cloud v24.5.17 fixes this specific flaw, and v24.5.19 fixes the rest of the advisories the project published between 21 and 27 December 2026. Builds up to and including v24.5.16 execute attacker text drawn from crawled pages. Operators on an older build should move straight to v24.5.19 rather than stopping at v24.5.17."
+        },
+        {
+          "q": "Does an attacker need a Magic Cloud account to exploit the chatbot flaw?",
+          "a": "No account is needed. Daniel Criado Redondo's report describes an unauthenticated path: the attacker leaves text on a page the chatbot crawls, such as a comment, and the code runs when a visitor asks the public chatbot a question that retrieves that passage. The Magic project rated the flaw High at CVSS 8.1."
+        },
+        {
+          "q": "What can an attacker reach once code runs on a Magic Cloud server?",
+          "a": "Commands run as the Magic service user, which the advisory says exposes the database, every account, and configuration secrets including the JWT secret and the OpenAI API key. A JWT secret lets an attacker mint tokens for any role, so operators who ran an affected build should rotate those credentials after upgrading."
+        },
+        {
+          "q": "Are imported training files affected as well as crawled web pages?",
+          "a": "Imported CSV, TXT and PDF files are affected, and more easily than crawled pages. The advisory explains that the HTML-to-Markdown step escapes braces by doubling them, so a crawled page needs three braces to survive, while the import paths skip escaping entirely and two braces suffice. Reviewing what a public chatbot was trained on is therefore worthwhile."
+        }
+      ],
+      "links": [
+        {
+          "label": "Security Advisory",
+          "url": "https://github.com/polterguy/magic/security/advisories/GHSA-8vh7-wgwx-9pgf"
+        },
+        {
+          "label": "v24.5.17 Release",
+          "url": "https://github.com/polterguy/magic/releases/tag/v24.5.17"
+        },
+        {
+          "label": "Import API Advisory",
+          "url": "https://github.com/polterguy/magic/security/advisories/GHSA-g7vp-j983-h69c"
+        },
+        {
+          "label": "v24.5.19 Fix PR",
+          "url": "https://github.com/polterguy/magic/pull/520"
+        }
+      ],
+      "publishDate": "2026-12-29T11:26:51.567Z"
+    },
     {
       "id": "jupyter-mcp-server-connect-tool-cve",
       "categories": [
