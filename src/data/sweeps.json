@@ -28550,6 +28550,93 @@
         "lava.security/blog"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261229t190715z",
+      "timestamp": "2026-12-29T19:07:15.695Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, NVD, VulnCheck, MSRC, Anthropic, OpenAI, Google and DeepMind blogs, Embrace The Red, Simon Willison, AIR Security, Zenity Labs, Socket, JFrog, Hugging Face, OWASP GenAI, Hacker News, GitHub trending, repo-scan (13 queries, 14 candidates), paper-scan (50 papers) and talk-scan (22 channels). Added five items: Google's disclosure that an attacker copied Gemini 4 model code from a test environment, a critical unauthenticated RCE in Pulumi's MCP server, an unpatched path traversal in Gmail MCP Server, five guest-to-host CVEs in the Cua agent sandbox, and Rehberger's write-up of Claude finding an Azure Arc privilege escalation chain.",
+      "counts": {
+        "added": 5,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "google-gemini-4-testing-environment-exfiltration",
+          "title": "Gemini 4: an attacker copied model code from a Google test environment",
+          "category": "incident",
+          "severity": "medium",
+          "note": "Google's own disclosure of a confirmed intrusion that exfiltrated code from two named Gemini 4 models, published inside the window and carrying the lab's specific claims about what was and was not reached."
+        },
+        {
+          "id": "pulumi-mcp-server-unauthenticated-rce",
+          "title": "Pulumi MCP Server: an unauthenticated caller can run code as the server",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Critical unauthenticated RCE with cloud credential access in a vendor-published MCP server, disclosed 29 December with a named finder and a shipped fix."
+        },
+        {
+          "id": "gmail-mcp-server-attachment-path-traversal",
+          "title": "Gmail MCP Server: an attachment's name writes outside the save folder",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "High-scoring path traversal reachable by sending an email, in an MCP server whose upstream repository is archived, so there is no vendor fix for defenders to install."
+        },
+        {
+          "id": "trycua-cua-guest-to-host-cve-wave",
+          "title": "Cua: five CVEs on the line between a sandboxed agent and the host",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "Five CVEs in one day on the guest-to-host boundary of a widely used computer-use agent sandbox, all patched inside the window and all credited to one researcher."
+        },
+        {
+          "id": "embracethered-azure-arc-sql-claude",
+          "title": "Azure Arc: Claude chained a token check, a CORS rule and a SQL bug",
+          "category": "research",
+          "severity": "medium",
+          "note": "Dated to the 28 December write-up, not to the September CVE: the new event is Rehberger publishing how Claude reverse-engineered a Microsoft service and chained three flaws, with Microsoft's advisory and fix status stated plainly."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "NVD",
+        "VulnCheck advisories",
+        "MSRC CSAF advisories",
+        "anthropic.com/news",
+        "openai.com/news",
+        "blog.google safety and security",
+        "embracethered.com",
+        "simonwillison.net",
+        "air.security/blog",
+        "labs.zenity.io",
+        "socket.dev/blog",
+        "jfrog.com/blog",
+        "huggingface.co/blog",
+        "genai.owasp.org/resources",
+        "Hacker News front page",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts",
+        "talk-scan.ts",
+        "arxiv.org",
+        "npm registry"
+      ],
+      "windowDays": 7
     }
   ]
 }

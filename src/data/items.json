@@ -1,7 +1,526 @@
 {
-  "generatedAt": "2026-12-29T11:26:51.567Z",
+  "generatedAt": "2026-12-29T19:07:15.695Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "google-gemini-4-testing-environment-exfiltration",
+      "categories": [
+        "incident",
+        "lab-safety"
+      ],
+      "title": "Gemini 4: an attacker copied model code from a Google test environment",
+      "org": "Google",
+      "date": "2026-12-29",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "summary": "Google says an attacker used a compromised employee credential to copy code from Gemini 4 Hydrogen and Gemini 4 Carbon out of a standalone cloud testing environment on 24 and 25 December 2026.",
+      "severity": "medium",
+      "tags": [
+        "data-exfiltration",
+        "credential-theft",
+        "google",
+        "gemini"
+      ],
+      "affected": [
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon"
+      ],
+      "credits": [
+        {
+          "name": "Heather Adkins",
+          "org": "Google"
+        },
+        {
+          "name": "Chris Betz",
+          "org": "Google Cloud"
+        }
+      ],
+      "explainer": {
+        "tagline": "Google reports that a compromised employee credential let an attacker copy Gemini 4 model code out of a standalone cloud testing environment.",
+        "whatHappened": "Google disclosed the intrusion on 29 December 2026 in a post by Heather Adkins, VP of Security Engineering, and Chris Betz, CISO of Google Cloud. The unauthorized external access happened on 24 and 25 December 2026 in a standalone cloud testing environment that hosts Gemini models. Google's security teams identified the access and blocked it, and the company is working with law enforcement to identify the attacker.",
+        "howItWorks": "A compromised employee credential gave the attacker entry to the testing environment, where copies of code from two models were taken. Google describes Gemini 4 Hydrogen and Gemini 4 Carbon as versions of widely available AI models. The post does not state how much code was copied or whether model weights were part of it.",
+        "whoIsAffected": "Only the standalone testing environment is in scope, according to Google. The company states there are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data, and no indication that the perpetrator reached its other models, including models it has not released.",
+        "whatToDo": "Gemini users have nothing to act on: Google says its products and operations continue to operate normally. For teams running their own model environments, Google points to automated detection, anti-distillation sampling, rapid account enforcement and the layered controls of its Secure AI Framework as the defenses it relies on for model code."
+      },
+      "quickFacts": [
+        {
+          "label": "Intrusion dates",
+          "value": "24 and 25 December 2026"
+        },
+        {
+          "label": "Environment",
+          "value": "A standalone cloud testing environment hosting Gemini models"
+        },
+        {
+          "label": "Code taken",
+          "value": "Gemini 4 Hydrogen and Gemini 4 Carbon"
+        },
+        {
+          "label": "Access path",
+          "value": "A compromised employee credential"
+        },
+        {
+          "label": "Google's findings",
+          "value": "No model tampering, insider involvement, or access to customer, user or training data"
+        },
+        {
+          "label": "Not disclosed",
+          "value": "How much code was copied, and whether model weights were included"
+        },
+        {
+          "label": "Disclosed",
+          "value": "29 December 2026, by Heather Adkins and Chris Betz"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Were Gemini users' chats or data taken in the Google testing environment breach?",
+          "a": "Google states there are no signs of unauthorized access to customer, user, or training data in the December 2026 testing environment intrusion. The post from Heather Adkins and Chris Betz says the attacker copied code from two Gemini 4 models inside a standalone cloud testing environment, and that Google products and operations continue to operate normally."
+        },
+        {
+          "q": "Did the attacker get Gemini 4 model weights?",
+          "a": "Google does not say. The 29 December 2026 post confirms that copies of code from Gemini 4 Hydrogen and Gemini 4 Carbon were taken, but it does not state how much code was involved or whether model weights were part of it. Google adds that it saw no indication the perpetrator accessed its other models, including the ones it has not yet released."
+        },
+        {
+          "q": "How did the attacker reach Google's Gemini testing environment?",
+          "a": "A compromised employee credential gave the attacker access, according to Google's disclosure. The environment was a standalone cloud testing environment that hosts Gemini models, in Google's description. Google says its security teams identified the unauthorized access, blocked it, and are working with law enforcement to investigate and identify the person responsible."
+        }
+      ],
+      "links": [
+        {
+          "label": "Google Disclosure",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        },
+        {
+          "label": "Google SAIF",
+          "url": "https://safety.google/safety/saif/"
+        }
+      ],
+      "publishDate": "2026-12-29T19:07:15.695Z"
+    },
+    {
+      "id": "pulumi-mcp-server-unauthenticated-rce",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Pulumi MCP Server: an unauthenticated caller can run code as the server",
+      "org": "VulnCheck",
+      "date": "2026-12-29",
+      "url": "https://www.vulncheck.com/advisories/pulumi-mcp-server-0.3.0-unauthenticated-remote-code-execution-via-http-transport",
+      "summary": "Pulumi MCP Server 0.1.6 up to 0.3.0 binds its HTTP transport to all interfaces with no credential, and a registry tool fetches and runs a provider the caller names. Fixed in 0.3.0.",
+      "severity": "high",
+      "cve": "CVE-2026-82515",
+      "cvss": 9.3,
+      "tags": [
+        "mcp",
+        "rce",
+        "credential-theft",
+        "pulumi"
+      ],
+      "affected": [
+        "Pulumi MCP Server",
+        "@pulumi/mcp-server (npm)"
+      ],
+      "credits": [
+        {
+          "name": "nedlir"
+        }
+      ],
+      "explainer": {
+        "tagline": "Pulumi MCP Server lets an unauthenticated network caller run code as the server process and reach the operator's cloud credentials.",
+        "whatHappened": "VulnCheck published two advisories for @pulumi/mcp-server on 29 December 2026, and GitHub's advisory database and NVD carried them the same day. The critical one, CVE-2026-82515, is credited to nedlir. Pulumi shipped the fixed release, 0.3.0, a week earlier on 22 December 2026, after more than a year without a release.",
+        "howItWorks": "Two defects combine. The HTTP transport binds to all interfaces by default and mints MCP sessions without requiring any credential, so any caller that reaches the port holds a session. The registry tools then pass a caller-supplied provider value to pulumi package get-schema, which fetches and runs the named provider, so the attacker chooses the code the server loads.",
+        "whoIsAffected": "Self-hosted deployments of the @pulumi/mcp-server npm package from 0.1.6 up to 0.3.0 that enable the HTTP transport. VulnCheck's advisories name the package and its versions, not Pulumi's hosted endpoint, which Pulumi's documentation describes as requiring an access token. A server started with stdio is not reachable over the network.",
+        "whatToDo": "Upgrade @pulumi/mcp-server to 0.3.0 or later. Until that lands, keep the HTTP transport off any interface a third party can reach, and rotate the Pulumi access token and the cloud credentials available to the server process if the port was reachable."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "@pulumi/mcp-server 0.1.6 up to 0.3.0, HTTP transport enabled"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.3.0, published to npm on 22 December 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-82515, CVSS v4 9.3 critical, CVSS v3.1 9.8"
+        },
+        {
+          "label": "Second CVE",
+          "value": "CVE-2026-82516, argument injection in the same registry tools, CVSS v4 6.9"
+        },
+        {
+          "label": "Impact",
+          "value": "Code execution as the server process, plus the operator's Pulumi access token and cloud credentials"
+        },
+        {
+          "label": "Found by",
+          "value": "nedlir, advisories published by VulnCheck"
+        },
+        {
+          "label": "Disclosed",
+          "value": "29 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Pulumi MCP Server versions are affected by CVE-2026-82515?",
+          "a": "Versions of @pulumi/mcp-server from 0.1.6 up to but not including 0.3.0 are affected, according to the VulnCheck and GitHub advisories. Release 0.1.6 shipped in June 2025 and the fixed release 0.3.0 shipped on 22 December 2026, so every published version in between carries the flaw when the HTTP transport is enabled."
+        },
+        {
+          "q": "Is Pulumi's hosted MCP server at mcp.ai.pulumi.com affected?",
+          "a": "VulnCheck's advisories name the npm package @pulumi/mcp-server and its version range, not the hosted endpoint. Pulumi's documentation describes the hosted server at mcp.ai.pulumi.com as requiring a Pulumi access token, authorized through a browser flow or an Authorization Bearer header. Operators who run the package themselves with the HTTP transport are the group these two CVEs describe."
+        },
+        {
+          "q": "What can an attacker do after reaching an exposed Pulumi MCP Server?",
+          "a": "Code execution as the server process is the documented outcome, with access to the operator's Pulumi access token and cloud credentials. The registry tools fetch and run a provider named by the caller, so the attacker supplies the code. VulnCheck rates the flaw critical at CVSS v4 9.3, and GitHub's advisory also records a CVSS v3.1 score of 9.8."
+        },
+        {
+          "q": "How do I check whether my Pulumi MCP Server was exposed?",
+          "a": "Pulumi MCP Server operators should check which transport the server runs and which address it listens on. The flaw needs the HTTP transport, which binds to all interfaces by default in affected versions, so a server started with stdio is not reachable over the network. Where the port was reachable, rotate the Pulumi access token and the cloud credentials that process could read."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/pulumi-mcp-server-0.3.0-unauthenticated-remote-code-execution-via-http-transport"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-3g65-p4gg-326m"
+        },
+        {
+          "label": "Argument Injection CVE",
+          "url": "https://github.com/advisories/GHSA-fxcf-mmj9-m9rg"
+        },
+        {
+          "label": "Pulumi MCP Docs",
+          "url": "https://www.pulumi.com/docs/ai/guides/set-up-mcp-server/"
+        }
+      ],
+      "publishDate": "2026-12-29T19:07:15.695Z"
+    },
+    {
+      "id": "gmail-mcp-server-attachment-path-traversal",
+      "categories": [
+        "vulnerability",
+        "supply-chain"
+      ],
+      "title": "Gmail MCP Server: an attachment's name writes outside the save folder",
+      "org": "VulnCheck",
+      "date": "2026-12-29",
+      "url": "https://www.vulncheck.com/advisories/gmail-mcp-server-1.1.10-through-1.1.11-path-traversal-via-download-attachment",
+      "summary": "Gmail MCP Server 1.1.10 and 1.1.11 write a downloaded attachment under the filename the sender chose, so a name with ../ can overwrite a shell startup script. The upstream repository is archived and unpatched.",
+      "severity": "high",
+      "cve": "CVE-2026-161558",
+      "cvss": 8.7,
+      "tags": [
+        "mcp",
+        "rce",
+        "agent-security",
+        "gmail",
+        "claude-desktop"
+      ],
+      "affected": [
+        "Gmail MCP Server",
+        "@gongrzhe/server-gmail-autoauth-mcp (npm)"
+      ],
+      "credits": [
+        {
+          "name": "Golan Myers"
+        },
+        {
+          "name": "Jhean-François Fournier-Noël"
+        },
+        {
+          "name": "Itay Frishman"
+        }
+      ],
+      "explainer": {
+        "tagline": "Gmail MCP Server writes an email attachment wherever the sender's filename points, which can overwrite a shell startup script and run code.",
+        "whatHappened": "VulnCheck published CVE-2026-161558 for Gmail-MCP-Server on 29 December 2026, credited to Golan Myers, Jhean-François Fournier-Noël and Itay Frishman. GitHub's advisory database rates it High with a CVSS v4 base score of 8.7. No fixed version is listed, because the upstream repository was archived by its owner on 3 March 2026.",
+        "howItWorks": "The download_attachment tool handler takes the attachment filename from the message and joins it to savePath without sanitizing it, so ../ sequences resolve outside the intended folder. The advisory's example has an attacker email the victim an attachment whose name walks up to a shell startup script. The agent overwrites that script, and the injected lines run the next time a shell starts.",
+        "whoIsAffected": "Gmail-MCP-Server 1.1.10 through 1.1.11, published on npm as @gongrzhe/server-gmail-autoauth-mcp. Version 1.1.11 has been the latest release since August 2025 and the repository is read-only, so no upstream patch is coming. The project's README names Claude Desktop as its primary client, and any MCP client able to call download_attachment is in scope.",
+        "whatToDo": "Remove the server, or move to a maintained fork: the fix the advisory references is a pull request and commit in the ArtyMcLabin fork, not upstream. Where the tool has to stay, review the save folder and the directories above it for attachment files written outside the intended path."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Gmail-MCP-Server 1.1.10 through 1.1.11 (@gongrzhe/server-gmail-autoauth-mcp)"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No upstream fix: repository archived 3 March 2026, latest npm release 1.1.11 from August 2025"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-161558, CVSS v4 8.7 high"
+        },
+        {
+          "label": "Attack type",
+          "value": "Path traversal in the download_attachment tool handler"
+        },
+        {
+          "label": "Delivery",
+          "value": "An email attachment whose filename contains ../ sequences"
+        },
+        {
+          "label": "Found by",
+          "value": "Golan Myers, Jhean-François Fournier-Noël and Itay Frishman"
+        },
+        {
+          "label": "Disclosed",
+          "value": "29 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Gmail MCP Server patched against CVE-2026-161558?",
+          "a": "No upstream patch exists for Gmail-MCP-Server. The GitHub repository was archived by its owner on 3 March 2026 and is read-only, and the npm package @gongrzhe/server-gmail-autoauth-mcp has not shipped a release since 1.1.11 in August 2025. The fix referenced in the advisory is a pull request and commit in the separate ArtyMcLabin fork."
+        },
+        {
+          "q": "How does an attacker deliver the Gmail MCP Server path traversal?",
+          "a": "Gmail MCP Server receives the attack by email: a sender attaches a file whose name contains ../ sequences. When download_attachment runs, the handler joins that unsanitized name to savePath, so the file lands outside the intended folder. The advisory's example overwrites a shell startup script, which turns a file write into code execution the next time a shell opens."
+        },
+        {
+          "q": "Which MCP clients are exposed to the Gmail MCP Server flaw?",
+          "a": "Any MCP client that can call the download_attachment tool on an affected Gmail-MCP-Server install is exposed. The project's README names Claude Desktop as its primary client and shows Claude Desktop and Smithery setup steps, and it also mentions use from other applications and cloud setups such as n8n. The flaw sits in the server, not in the client."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/gmail-mcp-server-1.1.10-through-1.1.11-path-traversal-via-download-attachment"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-4rv6-4grj-vwwg"
+        },
+        {
+          "label": "Vulnerable Code",
+          "url": "https://github.com/GongRzhe/Gmail-MCP-Server/blob/a890d19189bbc1325b8728fab830fc278cfd8804/src/index.ts#L1129-L1165"
+        },
+        {
+          "label": "Fork Fix",
+          "url": "https://github.com/ArtyMcLabin/Gmail-MCP-Server/pull/10"
+        }
+      ],
+      "publishDate": "2026-12-29T19:07:15.695Z"
+    },
+    {
+      "id": "trycua-cua-guest-to-host-cve-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Cua: five CVEs on the line between a sandboxed agent and the host",
+      "org": "VulnCheck",
+      "date": "2026-12-29",
+      "url": "https://www.vulncheck.com/advisories/cua-before-0.36.3-command-injection-via-oci-tar-entry-paths-in-debugfs-script",
+      "summary": "Five CVEs published on 29 December 2026 cover Cua, the open-source computer-use agent sandbox: guest jobs could read and overwrite host files, and a crafted OCI image could run host commands. Fixed in 0.36.8.",
+      "severity": "high",
+      "cve": "CVE-2026-161349",
+      "cvss": 8.7,
+      "tags": [
+        "sandbox-escape",
+        "agent-security",
+        "rce",
+        "cua"
+      ],
+      "affected": [
+        "Cua",
+        "cua-vmm",
+        "cua-volume",
+        "cua-cluster",
+        "cua-daemon"
+      ],
+      "credits": [
+        {
+          "name": "zian wen"
+        }
+      ],
+      "explainer": {
+        "tagline": "Cua's sandbox layer carried five flaws that let code inside a guest reach files and commands on the host that runs it.",
+        "whatHappened": "VulnCheck published five advisories for Cua on 29 December 2026, all credited to zian wen, and GitHub's advisory database carried them the same day. Cua is Cua AI's open-source stack for computer-use agents, which runs agents in local sandboxes, containers and microVMs. The fixes landed in 0.36.3, released 27 December 2026, in 0.36.5, and in 0.36.8, released 28 December 2026.",
+        "howItWorks": "Four of the five cross the guest-to-host boundary in the Rust crates under the sandbox. In cua-volume, Vfs::rename accepted .. segments in the source name, so a guest could move host files into spool storage and read them. In cua-cluster, read_result and JobDirs::release followed symbolic links a guest job planted, returning or overwriting host files the daemon can reach. In cua-vmm, newline characters in OCI tar entry paths escaped debugfs_quote and injected commands into the fixups script.",
+        "whoIsAffected": "Cua installs below 0.36.8, with the boundary differing by component: cua-vmm before 0.36.3, cua-volume before 0.36.5, and cua-cluster and cua-daemon before 0.36.8. The exposure matters wherever the guest is not trusted, which is the usual case for a computer-use agent sandbox. The per-CVE version boundaries are listed below.",
+        "whatToDo": "Update Cua to 0.36.8 or later, which carries all five fixes. Operators who build sandboxes from OCI images pulled outside their own registry should treat anything below 0.36.3 as able to run commands on the host during the root filesystem build."
+      },
+      "quickFacts": [
+        {
+          "label": "Fixed in",
+          "value": "0.36.8 carries all five fixes"
+        },
+        {
+          "label": "CVE-2026-161349",
+          "value": "Command injection in cua-vmm rootfs::build_ext4 via OCI tar entry paths, CVSS v4 8.7, fixed in 0.36.3"
+        },
+        {
+          "label": "CVE-2026-161350",
+          "value": "Path traversal in cua-volume Vfs::rename, CVSS v4 8.3, fixed in 0.36.5"
+        },
+        {
+          "label": "CVE-2026-161954 and CVE-2026-161955",
+          "value": "Symlink following in cua-cluster read_result (CVSS v4 8.2) and JobDirs::release (4.8), fixed in 0.36.8"
+        },
+        {
+          "label": "CVE-2026-161351",
+          "value": "Authorization bypass in cua-daemon child_env_passthrough via percent-encoded paths, CVSS v4 4.8, fixed in 0.36.8"
+        },
+        {
+          "label": "Found by",
+          "value": "zian wen, advisories published by VulnCheck"
+        },
+        {
+          "label": "Disclosed",
+          "value": "29 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Cua version fixes all five December 2026 CVEs?",
+          "a": "Cua 0.36.8 carries every fix. The command injection in cua-vmm was fixed in 0.36.3 on 27 December 2026, the cua-volume path traversal in 0.36.5, and the two cua-cluster symlink flaws plus the cua-daemon authorization bypass in 0.36.8 on 28 December 2026. Installs below 0.36.8 are missing at least one fix."
+        },
+        {
+          "q": "Can code inside a Cua sandbox read files on the host?",
+          "a": "Cua installs below 0.36.8 allowed it. VulnCheck's advisory for CVE-2026-161350 says guest principals could move host files into spool storage with a rename request containing .. segments, then read them. CVE-2026-161954 describes a guest job planting a symbolic link at the result path, so the host daemon returned host file contents inside the job result."
+        },
+        {
+          "q": "Does the Cua OCI image flaw need a malicious container image?",
+          "a": "Yes: CVE-2026-161349 is triggered when Cua builds an ext4 root filesystem from an OCI image whose tar entry names contain newline characters. Those names escape debugfs_quote and inject extra debugfs commands into the fixups script, which runs host commands or reads and writes host files. Pulling images only from registries you control removes the delivery path."
+        }
+      ],
+      "links": [
+        {
+          "label": "Command Injection",
+          "url": "https://www.vulncheck.com/advisories/cua-before-0.36.3-command-injection-via-oci-tar-entry-paths-in-debugfs-script"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-prr6-p9v9-9w4h"
+        },
+        {
+          "label": "Path Traversal",
+          "url": "https://github.com/advisories/GHSA-53q8-r89r-m977"
+        },
+        {
+          "label": "Symlink Following",
+          "url": "https://github.com/advisories/GHSA-8wcv-q6g3-3853"
+        },
+        {
+          "label": "Authorization Bypass",
+          "url": "https://github.com/advisories/GHSA-gh86-63p2-4qv8"
+        },
+        {
+          "label": "Release 0.36.8",
+          "url": "https://github.com/trycua/cua/releases/tag/cua-sdk-v0.36.8"
+        }
+      ],
+      "publishDate": "2026-12-29T19:07:15.695Z"
+    },
+    {
+      "id": "embracethered-azure-arc-sql-claude",
+      "categories": [
+        "research",
+        "vulnerability"
+      ],
+      "title": "Azure Arc: Claude chained a token check, a CORS rule and a SQL bug",
+      "org": "Embrace The Red",
+      "date": "2026-12-28",
+      "url": "https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/",
+      "summary": "Johann Rehberger published how Claude reverse-engineered the Azure Arc SQL Server Extension and found three flaws that chain into SYSTEM-level T-SQL. Microsoft patched the chain as CVE-2026-62895 in September 2026.",
+      "severity": "medium",
+      "cve": "CVE-2026-62895",
+      "cvss": 8.8,
+      "tags": [
+        "cyber-capability",
+        "privilege-escalation",
+        "claude",
+        "microsoft",
+        "azure-arc"
+      ],
+      "affected": [
+        "Azure Arc SQL Server Extension",
+        "Microsoft SQL Server"
+      ],
+      "credits": [
+        {
+          "name": "Johann Rehberger",
+          "org": "Embrace The Red",
+          "url": "https://embracethered.com/blog/"
+        }
+      ],
+      "explainer": {
+        "tagline": "Johann Rehberger used Claude to reverse-engineer a Microsoft service and chain three flaws into SQL execution as SYSTEM.",
+        "whatHappened": "Rehberger published the write-up on 28 December 2026, describing how Claude did the reverse engineering. Claude read the service and found that the access token's signature was never verified, then, asked whether web-based attacks were possible, found the permissive CORS rule and wrote WebCrypto code to forge a token in the browser. Codex independently reviewed the SQL execution paths and cross-checked the findings.",
+        "howItWorks": "Three defects chain. SqlServerExtension.Service.exe runs as LocalSystem and exposes a local OData API on 127.0.0.1 that never verified the access token's signature. The API also used AllowAnyOrigin, so a web page in a visitor's browser could reach it. A crafted replica name stored during CreateAG was later inserted into SQL without escaping by WindowsAvailabilityGroupDetailsProvider, giving stored SQL injection.",
+        "whoIsAffected": "Azure Arc SQL Server Extension versions before 1.1.3518.465, per Microsoft's advisory. The browser path needs the attacker to know the tenant ID and server name, and needs the victim's browser to have accepted the service's self-signed certificate. The SQL injection step needs SQL Server HADR enabled with an availability group present.",
+        "whatToDo": "Update the Azure Arc SQL Server Extension to 1.1.3518.465 or later. Microsoft's advisory records that fix as released on 8 September 2026 and rates exploitation as less likely, with the vulnerability not publicly disclosed and not exploited at the time it was written."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Azure Arc SQL Server Extension before 1.1.3518.465"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.1.3518.465, initial release 8 September 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-62895, CVSS v3.1 8.8, Microsoft aggregate severity Important"
+        },
+        {
+          "label": "Attack type",
+          "value": "Unverified token signature, AllowAnyOrigin CORS, stored SQL injection"
+        },
+        {
+          "label": "Found by",
+          "value": "Johann Rehberger (wunderwuzzi23), credited by Microsoft with embracethered.com"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Reported to MSRC May 2026, patched 8 September 2026, write-up 28 December 2026"
+        },
+        {
+          "label": "Tested on",
+          "value": "Extension 1.1.3394.392 with SQL Server 2025 17.0.1115.1 on Windows Server 2025"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is the Azure Arc SQL Server Extension patched against CVE-2026-62895?",
+          "a": "Yes. Microsoft's advisory lists Azure Arc SQL Server Extension 1.1.3518.465 as the fixed version and gives an initial release date of 8 September 2026. Rehberger reported the chain to MSRC in May 2026 and published his write-up on 28 December 2026, so the patch had been available for more than three months before the technical details appeared."
+        },
+        {
+          "q": "What did Claude actually do in the Azure Arc research?",
+          "a": "Claude reverse-engineered SqlServerExtension.Service.exe and found that the access token's signature was never verified. Asked whether web-based attacks were possible, Claude found the AllowAnyOrigin CORS setting, wrote WebCrypto code to forge a token in the browser, and built a web UI demo. Claude also found the stored SQL injection and worked around the 256-character limit on the replica name field."
+        },
+        {
+          "q": "How much access does the Azure Arc chain give an attacker?",
+          "a": "The Azure Arc chain yields arbitrary T-SQL as the service's SQL login, which runs as NT AUTHORITY\\SYSTEM. Rehberger notes that this login holds the SQLArcExtensionServerRole and is not a sysadmin by default, so it is not full database administrator access. He also notes that xp_dirtree could expose authentication material from that position for relay attacks."
+        }
+      ],
+      "links": [
+        {
+          "label": "Research Write-up",
+          "url": "https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/"
+        },
+        {
+          "label": "MSRC Advisory",
+          "url": "https://msrc.microsoft.com/csaf/advisories/2026/msrc_cve-2026-62895.json"
+        },
+        {
+          "label": "Arc Release Notes",
+          "url": "https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/release-notes?view=sql-server-ver17"
+        }
+      ],
+      "image": {
+        "url": "https://embracethered.com/blog/images/2026/azure-arc/azure-arc-thumbnail.png",
+        "alt": "Title card for the Azure Arc SQL Server Extension research post",
+        "credit": "Embrace The Red"
+      },
+      "publishDate": "2026-12-29T19:07:15.695Z"
+    },
     {
       "id": "mcp-typescript-sdk-http-body-limit-cve",
       "categories": [
