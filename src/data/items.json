@@ -1,7 +1,102 @@
 {
-  "generatedAt": "2026-12-30T14:33:52.246Z",
+  "generatedAt": "2026-12-30T21:08:02.130Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "stop-artex-against-defender-kit",
+      "categories": [
+        "tool"
+      ],
+      "title": "Stop Artex Against: a defender kit for agentic offensive frameworks",
+      "org": "Joas A Santos",
+      "date": "2026-12-25",
+      "url": "https://github.com/JoasASantos/Stop-Artex-Against",
+      "summary": "Stop Artex Against is an MIT-licensed defender kit against intrusions driven by AI agents, published on 25 December 2026 by Joas A Santos. It ships log-hunting scripts, Sigma, Suricata and YARA rules, decoy configs and 412 indicators.",
+      "severity": "info",
+      "tags": [
+        "detection",
+        "ai-enabled-offense",
+        "threat-intel",
+        "artex"
+      ],
+      "affected": [
+        "Web applications",
+        "APIs",
+        "ARTEX"
+      ],
+      "credits": [
+        {
+          "name": "Joas A Santos",
+          "url": "https://github.com/JoasASantos"
+        }
+      ],
+      "explainer": {
+        "tagline": "Stop Artex Against collects hunting scripts, detection rules, decoys and indicators for intrusions that ARTEX-class agent frameworks run.",
+        "whatHappened": "Joas A Santos published Stop Artex Against on GitHub on 25 December 2026, an open collection of defences against offensive frameworks that hand an intrusion to AI agents. The README names ARTEX and its forks, Cairn, PentAGI, CyberStrikeAI, HexStrike and Strix, and says the approach should cover the next such framework too. The repository is MIT licensed, and third-party content, including bundled ThreatDefence rules, keeps its own licence.",
+        "howItWorks": "The log hunter, tools/artex_hunt.py, groups web server requests by client address and scores each client against agent-specific signals: user agent strings that name attack tools, hits on decoy paths, canary values, JWT tokens using alg none, requests that walk a wordlist in its themed order, short bursts separated by regular pauses, one TLS fingerprint behind several user agents, and a write read back within seconds. Each client gets a level from none to critical, and the script can write critical routable addresses to a blocklist file for review. Reading logs is all it does: there are no network calls and no dependencies beyond Python 3.9. The emulation folder replays an ARTEX-like agent without exploiting anything, then scores which attack phases the defences caught and which they missed.",
+        "whoIsAffected": "Teams running internet-facing web applications and APIs are the audience, in particular those watching for intrusions driven by AI agents rather than only blocking them. Decoy routing configurations in edge/ cover seven web servers, nginx, Apache, HAProxy, Caddy, lighttpd, Traefik and IIS, plus ModSecurity and Coraza. One script, soc_triage.py, also needs the Anthropic SDK; the others need only the Python standard library.",
+        "whatToDo": "Measure the false-positive rate of artex_hunt.py against your own logs before acting on its blocklist output, as the README asks, and start every component in monitor mode. Work through the 412 indicators in iocs/, each of which carries a suggested action, and convert the Sigma rules for your own SIEM, since the author states they have not been run in one."
+      },
+      "quickFacts": [
+        {
+          "label": "What it is",
+          "value": "An MIT-licensed collection of hunting scripts, Sigma, Suricata and YARA rules, decoy routing configs, a decoy app, an agent emulator and response guides"
+        },
+        {
+          "label": "Published",
+          "value": "Repository created 25 December 2026 and last pushed 26 December 2026, with no release tagged"
+        },
+        {
+          "label": "Covers",
+          "value": "ARTEX and its forks, Cairn, PentAGI, CyberStrikeAI, HexStrike and Strix"
+        },
+        {
+          "label": "Indicators",
+          "value": "412 sourced indicators in iocs/, each with an action"
+        },
+        {
+          "label": "Requirements",
+          "value": "Python 3.9 or newer; soc_triage.py also needs the Anthropic SDK"
+        },
+        {
+          "label": "Stated gaps",
+          "value": "Not tested against traffic from a real ARTEX intrusion, the Sigma rules were converted with pySigma but not run in a SIEM, and IIS was not run"
+        },
+        {
+          "label": "Built on",
+          "value": "Published work by ThreatDefence, Eye Security, Aikido, Microsoft, Google, CrowdStrike, Unit 42 and others, credited in CREDITS.md"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Has Stop Artex Against been tested against a real ARTEX intrusion?",
+          "a": "No. The repository's own \"What was tested\" table lists traffic from a real ARTEX intrusion as not covered, and says the emulator has not been compared with a real ARTEX run. Santos reports unit tests for the Python tools, YARA compiled against real binaries, Suricata rules loaded by the program in CI, and an emulated agent run across eight random seeds."
+        },
+        {
+          "q": "Which parts of Stop Artex Against can I run without touching production?",
+          "a": "Two scripts read existing evidence only: artex_hunt.py parses nginx, Apache or JSON Lines logs and makes no network calls, and artex_host_triage.py triages a host. The README asks defenders to start everything in monitor mode and to measure the false-positive rate on their own logs before using the blocklist output. Decoy routing and WAF rules change request handling, so stage those first."
+        },
+        {
+          "q": "Is Stop Artex Against original work or a bundle of other people's rules?",
+          "a": "Both. The Python tools, the agent emulator, the decoy configurations and the documents are the author's own work, while third_party/ carries ThreatDefence rules for ARTEX and more than 80 other framework folders. The README credits published work by ThreatDefence, Eye Security, Aikido, Microsoft, Google, CrowdStrike, Unit 42 and others in CREDITS.md, and says third-party content keeps its own licence."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/JoasASantos/Stop-Artex-Against"
+        },
+        {
+          "label": "Log Hunter Tool",
+          "url": "https://github.com/JoasASantos/Stop-Artex-Against/blob/main/tools/artex_hunt.py"
+        },
+        {
+          "label": "Detection Rules",
+          "url": "https://github.com/JoasASantos/Stop-Artex-Against/tree/main/detections"
+        }
+      ],
+      "publishDate": "2026-12-30T21:08:02.130Z"
+    },
     {
       "id": "mcp-registry-package-metadata-memory-exhaustion",
       "categories": [
