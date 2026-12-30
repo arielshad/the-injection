@@ -1,7 +1,120 @@
 {
-  "generatedAt": "2026-12-29T19:07:15.695Z",
+  "generatedAt": "2026-12-30T00:11:01.771Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "pluto-ui-tars-mcp-exploited",
+      "categories": [
+        "vulnerability",
+        "incident"
+      ],
+      "title": "UI-TARS: ByteDance's MCP servers are exploited, and npm has no fix",
+      "org": "Pluto Security",
+      "date": "2026-12-28",
+      "url": "https://pluto.security/blog/cvss-10-in-bytedance/",
+      "summary": "CVE-2026-81735 lets anyone who can reach the @agent-infra MCP servers in ByteDance's UI-TARS-desktop run commands. VulnCheck's KEV catalog lists it as exploited, and Pluto Security says npm still ships the vulnerable code.",
+      "severity": "critical",
+      "cve": "CVE-2026-81735",
+      "cvss": 10,
+      "tags": [
+        "rce",
+        "mcp",
+        "agent-security",
+        "ui-tars",
+        "bytedance",
+        "npm"
+      ],
+      "affected": [
+        "UI-TARS-desktop",
+        "mcp-http-server (npm)",
+        "@agent-infra/mcp-server-commands (npm)",
+        "@agent-infra/mcp-server-filesystem (npm)"
+      ],
+      "credits": [
+        {
+          "name": "Avishai Gonen",
+          "org": "Pluto Security"
+        },
+        {
+          "name": "Yotam Perkal",
+          "org": "Pluto Security"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-81735 is an unauthenticated command-execution flaw in the @agent-infra MCP servers shipped with ByteDance's UI-TARS-desktop.",
+        "whatHappened": "Pluto Security published a write-up on 28 December 2026 reporting that CVE-2026-81735 is under attack. Yotam Perkal and Avishai Gonen report that VulnCheck added the flaw to its Known Exploited Vulnerabilities catalog with a listing date of 26 December 2026, which the post attributes to observations from VulnCheck's canary network. VulnCheck published the advisory on 27 August 2026, scored it 10.0 and credits Gonen for the report.",
+        "howItWorks": "Missing authentication is the mechanism. The VulnCheck advisory states that startServer.ts in the mcp-http-server package defaulted its listen address to '::', so the MCP transports bound to every interface, and that its authentication middleware was optional. The command and filesystem server entry points passed no middleware, so neither required credentials, and the commands server's run_command tool passed caller-supplied strings to exec. A single unauthenticated request to a reachable port therefore ran commands as the user who started the server.",
+        "whoIsAffected": "Anyone running the @agent-infra MCP servers from UI-TARS-desktop over HTTP without an explicit loopback bind is exposed, and the affected package ranges are listed below. Pluto Security reports that the browser server uses the same library. ByteDance archived the repository that holds the code on 9 November 2026.",
+        "whatToDo": "Move the servers to stdio by removing the --port and --host flags, or remove the packages. Where HTTP is required, pass --host 127.0.0.1, which Pluto Security notes does not stop DNS rebinding or a malicious browser extension. If a server was ever reachable from the network, look for unexpected child processes and rotate the SSH keys, cloud credentials and tokens its user account could read."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "mcp-http-server 1.2.0 to 1.2.4; @agent-infra/mcp-server-commands and @agent-infra/mcp-server-filesystem 1.2.0 to 1.2.29"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No npm release. Pull request 1918 set the default host to 127.0.0.1 in source on 1 July 2026 and the package version stayed at 1.2.4"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-81735, CVSS 10.0 scored by VulnCheck, CWE-306, published 27 August 2026"
+        },
+        {
+          "label": "Status",
+          "value": "Listed in VulnCheck's KEV catalog with a listing date of 26 December 2026; not in CISA's KEV as of its 23 December release"
+        },
+        {
+          "label": "Attack type",
+          "value": "Unauthenticated command execution over the MCP HTTP transport"
+        },
+        {
+          "label": "Found by",
+          "value": "Avishai Gonen and Yotam Perkal, Pluto Security"
+        },
+        {
+          "label": "Also unpatched",
+          "value": "GHSA-h392-jwjc-v348, a DNS rebinding flaw Pluto Security scores 9.6, with no CVE"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected if I installed the @agent-infra MCP servers from npm?",
+          "a": "Installs from npm are affected whenever these servers run in HTTP mode without an explicit loopback bind. Pluto Security reports that the fix merged on GitHub on 1 July 2026 was never published to npm, and that the package version did not change, so a version number cannot tell a fixed copy from a vulnerable one. Check the installed files on disk."
+        },
+        {
+          "q": "Is CVE-2026-81735 in CISA's KEV catalog?",
+          "a": "CISA's Known Exploited Vulnerabilities catalog did not list CVE-2026-81735 as of its 23 December 2026 release, according to Pluto Security. VulnCheck's own KEV catalog does list the flaw, with a listing date of 26 December 2026 that Pluto attributes to VulnCheck's canary network. Federal agencies therefore have no CISA remediation deadline for this CVE."
+        },
+        {
+          "q": "What should I do if a UI-TARS MCP server was reachable from the network?",
+          "a": "Pluto Security advises checking a network-reachable server before trusting it: look for unexpected child processes, then rotate the SSH keys, cloud credentials and tokens the server's user account could read. Removing the --port and --host flags moves the server to stdio, and passing --host 127.0.0.1 keeps the HTTP transport on loopback only."
+        },
+        {
+          "q": "Will ByteDance ship a fixed npm release for CVE-2026-81735?",
+          "a": "ByteDance archived the bytedance/UI-TARS-desktop repository on 9 November 2026, and the VulnCheck advisory lists no fixed version, marking the boundary with patch commit c2ad42e instead of a release number. Pluto Security reports that no npm release carries the change. Anyone depending on these servers has to build from the patched source or replace them."
+        }
+      ],
+      "links": [
+        {
+          "label": "Pluto Write-Up",
+          "url": "https://pluto.security/blog/cvss-10-in-bytedance/"
+        },
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution"
+        },
+        {
+          "label": "Patch Pull Request",
+          "url": "https://github.com/bytedance/UI-TARS-desktop/pull/1918"
+        },
+        {
+          "label": "Repository",
+          "url": "https://github.com/bytedance/UI-TARS-desktop"
+        }
+      ],
+      "publishDate": "2026-12-30T00:11:01.771Z"
+    },
     {
       "id": "google-gemini-4-testing-environment-exfiltration",
       "categories": [
@@ -932,7 +1045,7 @@
       "org": "LiteLoaderCC",
       "date": "2026-12-26",
       "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md",
-      "summary": "Claude Desktop for Windows shipped resources/umber-finch.bin, an encrypted module that Anthropic's servers unlock after sign-in to inspect the machine. Anthropic says it was an anti-abuse test and has turned it off.",
+      "summary": "Claude Desktop for Windows shipped resources/umber-finch.bin, an encrypted module that Anthropic's servers unlock after sign-in to inspect the machine. Anthropic says it was a fraud prevention test and has removed the code.",
       "severity": "info",
       "tags": [
         "detection",
@@ -944,7 +1057,8 @@
       "affected": [
         "Claude Desktop",
         "Claude Code CLI",
-        "Claude for Android"
+        "Claude for Android",
+        "Claude for iOS"
       ],
       "credits": [
         {
@@ -954,10 +1068,10 @@
       ],
       "explainer": {
         "tagline": "Claude Desktop carried an encrypted binary that Anthropic's servers decrypted after login to run device checks on the user's machine.",
-        "whatHappened": "LiteLoaderCC published a reverse-engineering report on 26 December 2026 showing that Claude Desktop for Windows ships a file called resources/umber-finch.bin. The project captured a live sign-in on 25 December and recovered the key the server returns, then decrypted the module and ran it in an offline harness. Addy Osmani, an engineer on Anthropic's Claude Code team, posted on 27 December that the module was a test aimed at account farms and resellers, that it did not read chats, and that it had been turned off.",
+        "whatHappened": "LiteLoaderCC published a reverse-engineering report on 26 December 2026 showing that Claude Desktop for Windows ships a file called resources/umber-finch.bin. The project captured a live sign-in on 25 December and recovered the key the server returns, then decrypted the module and ran it in an offline harness. Anthropic has since published its own account, describing a fraud prevention test that ran from 15 to 27 December 2026 against accounts behind abuse such as bulk-created resold accounts.",
         "howItWorks": "About 30 seconds after a first-party sign-in, the client posts to a device-check endpoint and the server replies with a list of requested checks and a 670-byte grant. The first 32 bytes of that grant are an AES-256-GCM key, which decrypts a descriptor and a WebAssembly program held inside the .bin file. The WebAssembly program queries the host and returns a fixed-size encrypted report, so the work is server-directed and the client ships no plaintext logic to inspect.",
-        "whoIsAffected": "The report places the file in Claude Desktop for Windows builds from 19.28495.1 through 20.3155.1. LiteLoaderCC says the current stable release, 20.3155.2, no longer contains it on Windows or macOS, which the project confirmed by checking the official DMG and Squirrel installer byte by byte.",
-        "whatToDo": "Update Claude Desktop and check the installed version against the list below. Teams that treat endpoint inventory data as sensitive should note that Claude Code CLI sends device, account and session identifiers with model requests even when ANTHROPIC_BASE_URL points at a gateway, and that DISABLE_TELEMETRY does not remove them."
+        "whoIsAffected": "Anthropic says fewer than 10% of Free, Pro, Max and Ultra accounts using Claude Desktop were included, and that Team, Enterprise and API accounts, Claude Code in the terminal, third-party installs and Claude for Government were not. Personal accounts used on work devices could have been included. The iOS and Android apps carried similar test code, which Anthropic says is turned off and will be removed in coming releases.",
+        "whatToDo": "Update Claude Desktop to remove the inactive code: Anthropic names 20.3155.2 or later on the stable channel, 20.9373.0 or later on the latest channel, and 19.39161.8 or later on the staggered channel. Linux users who installed through apt should run their package manager update, and managed fleets should check with whoever controls updates. Teams that treat endpoint inventory data as sensitive should note that Claude Code CLI sends device, account and session identifiers with model requests even when ANTHROPIC_BASE_URL points at a gateway, and that DISABLE_TELEMETRY does not remove them."
       },
       "quickFacts": [
         {
@@ -965,20 +1079,20 @@
           "value": "resources/umber-finch.bin, 191,337 bytes in 19.39161.4 and 255,597 bytes in 20.3155.1"
         },
         {
-          "label": "Affected builds",
-          "value": "Claude Desktop for Windows 19.28495.1, 19.39161.1, 19.39161.7, 19.56994.1 and 20.3155.1"
+          "label": "Anthropic's account",
+          "value": "A fraud prevention test that ran 15 to 27 December 2026, aimed at bulk-created and resold accounts"
+        },
+        {
+          "label": "Scope",
+          "value": "Anthropic: fewer than 10% of Free, Pro, Max and Ultra accounts on Claude Desktop; not Team, Enterprise, API or Claude Code in the terminal"
         },
         {
           "label": "Removed in",
-          "value": "20.3155.2 and 19.39161.8, both posted 28 December 2026"
+          "value": "Anthropic: 20.3155.2 (stable), 20.9373.0 (latest) or 19.39161.8 (staggered) and later"
         },
         {
-          "label": "Observed live",
-          "value": "26 checks requested, 20 readable fields returned plus an encrypted payload"
-        },
-        {
-          "label": "Offline harness",
-          "value": "153 native queries, a 136-field report, output always 8,291 bytes"
+          "label": "Data handling",
+          "value": "Anthropic says the code is removed from the app and the collected data is being deleted, except where it must be kept"
         },
         {
           "label": "Found by",
@@ -986,29 +1100,29 @@
         },
         {
           "label": "Anthropic's position",
-          "value": "Osmani: an anti-abuse test, \"It did not read your chats, and we've turned it off\""
+          "value": "The test \"did not read your chats, documents, or anything you typed\", but the code \"was broader than the test required\""
         }
       ],
       "faq": [
         {
           "q": "Which Claude Desktop versions contain umber-finch.bin?",
-          "a": "LiteLoaderCC found resources/umber-finch.bin in Claude Desktop for Windows builds 19.28495.1, 19.39161.1, 19.39161.7, 19.56994.1 and 20.3155.1. The project reports that build 19.9903.1 from 10 December does not contain it, and that releases 20.3155.2 and 19.39161.8, both posted on 28 December 2026, ship without the file."
+          "a": "LiteLoaderCC found resources/umber-finch.bin in Claude Desktop for Windows builds 19.28495.1, 19.39161.1, 19.39161.7, 19.56994.1 and 20.3155.1. The project reports that build 19.9903.1 from 10 December does not contain it. Anthropic names 20.3155.2 on stable, 20.9373.0 on the latest channel and 19.39161.8 on the staggered channel as the releases that remove the inactive code."
+        },
+        {
+          "q": "What data did Anthropic say Umber Finch collected?",
+          "a": "Anthropic lists hashed device identifiers including machine IDs, hardware serial numbers and TPM public keys, plus processor, memory, graphics card and disk model, operating system version, disk encryption and antivirus status, network connection type including VPN or proxy use, time zone, language and country, whether the computer was remotely accessed or managed by an employer or school, and whether device-disguising tools were present."
         },
         {
           "q": "Did umber-finch read Claude conversations or keystrokes?",
-          "a": "Addy Osmani of Anthropic says the test did not read user chats. LiteLoaderCC found a five-second check that counts keyboard and mouse events inside the app window and saw no evidence that key content or mouse input was recorded. The project stresses it had no server code, so it can describe what the module could ask for, not what Anthropic stored."
+          "a": "Anthropic states the test \"did not read your chats, documents, or anything you typed\". LiteLoaderCC found a five-second check that counts keyboard and mouse events inside the app window and saw no evidence that key content or mouse input was recorded. The project stresses it had no server code, so it can describe what the module could ask for, not what Anthropic stored."
         },
         {
           "q": "What did the module actually check on the machine?",
           "a": "In LiteLoaderCC's offline harness the WebAssembly program queried hardware and Windows identifiers, GPU and BIOS details, TPM keys, loaded modules, proxy settings and listening ports, hosts-file changes, user and session names, and Secure Boot and Defender state. The project notes this run used placeholder inputs, so the 136-field output is the module's capability rather than a record of what real users sent."
         },
         {
-          "q": "Is the Claude Code CLI affected the same way?",
-          "a": "Claude Code CLI has no umber-finch module, but LiteLoaderCC reports a separate reporting path in versions 2.1.308 to 2.1.358: each model request carries device, account and session identifiers plus working-directory and Git context, telemetry reaches api.anthropic.com even when ANTHROPIC_BASE_URL points at a gateway, and setting DISABLE_TELEMETRY does not strip those identifiers."
-        },
-        {
-          "q": "How does this compare to a normal anti-fraud fingerprint?",
-          "a": "Device fingerprinting for abuse prevention is common, and Anthropic frames Umber Finch as exactly that. What LiteLoaderCC documents as unusual is the delivery: an encrypted payload whose key arrives from the server at runtime, which means the checks a given user runs are chosen server-side and cannot be audited from the installed client alone."
+          "q": "Does a file named Umber Finch on my machine mean data was collected?",
+          "a": "Anthropic says a file named \"Umber Finch\" does not mean data was collected, because Claude Desktop created that file when it requested permission to run the check. Anthropic also says no action is needed for data deletion, which the company is carrying out itself except where records must legally be kept. Updating the app removes the inactive code."
         }
       ],
       "links": [
@@ -1021,20 +1135,8 @@
           "url": "https://github.com/LiteLoaderCC/claude-risk-control-report"
         },
         {
-          "label": "Commit History",
-          "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/commits/main"
-        },
-        {
-          "label": "Anthropic's Response",
-          "url": "https://businessupturn.com/technology/anthropic-confirms-a-hidden-device-check-in-claude-desktop-and-switches-it-off/"
-        },
-        {
-          "label": "Version Timeline",
-          "url": "https://www.thetechbag.com/blog/claude-desktop-hidden-device-check-switched-off"
-        },
-        {
-          "label": "HN Discussion",
-          "url": "https://news.ycombinator.com/item?id=51080837"
+          "label": "Anthropic's Statement",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
         }
       ],
       "publishDate": "2026-12-29T03:30:34.023Z"

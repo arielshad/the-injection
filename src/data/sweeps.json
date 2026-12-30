@@ -28637,6 +28637,66 @@
         "npm registry"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261230t001101z",
+      "timestamp": "2026-12-30T00:11:01.771Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked vendor and lab posts (Anthropic, OpenAI safety and alignment, Google, Hugging Face), GitHub Security Advisories, AIR Security, Embrace The Red, Zenity Labs, VulnCheck, Hacker News, GitHub trending, repo-scan (14 candidates), paper-scan (49 arXiv candidates) and talk-scan (22 channels). One item qualified: Pluto Security's 28 December report that CVE-2026-81735 in ByteDance's UI-TARS @agent-infra MCP servers is listed as exploited while npm still ships the vulnerable code. Anthropic's own Umber Finch statement was added to the existing item as an update.",
+      "counts": {
+        "added": 1,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "pluto-ui-tars-mcp-exploited",
+          "title": "UI-TARS: ByteDance's MCP servers are exploited, and npm has no fix",
+          "category": "vulnerability",
+          "severity": "critical",
+          "note": "A CVSS 10.0 unauthenticated command-execution flaw in MCP servers from a 39,000-star ByteDance project, newly listed as exploited inside the window, with no fixed npm release and the repository archived."
+        }
+      ],
+      "updated": [
+        {
+          "id": "liteloadercc-claude-desktop-umber-finch",
+          "title": "Umber Finch: Claude Desktop shipped an encrypted device-check module",
+          "note": "Anthropic published its own account on support.claude.com: the test ran 15 to 27 December, covered under 10% of Free, Pro, Max and Ultra desktop accounts, and the company says the code was broader than the test required. Replaces the aggregator link used for Anthropic's response and adds the per-channel update versions. The commit-history and Hacker News links were dropped because both returned 429 to verify-draft in this run."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "pluto.security/blog",
+        "VulnCheck advisories",
+        "GitHub Security Advisories",
+        "github.com/bytedance/UI-TARS-desktop",
+        "github.com/trending",
+        "Hacker News front page",
+        "air.security/blog",
+        "embracethered.com",
+        "labs.zenity.io",
+        "anthropic.com/news",
+        "support.claude.com",
+        "openai.com safety and alignment",
+        "huggingface.co/blog",
+        "huggingface.co model pages",
+        "arXiv via paper-scan",
+        "repo-scan.json",
+        "talk-scan"
+      ],
+      "windowDays": 7
     }
   ]
 }
