@@ -1,7 +1,169 @@
 {
-  "generatedAt": "2026-12-30T06:30:22.133Z",
+  "generatedAt": "2026-12-30T14:33:52.246Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "mcp-registry-package-metadata-memory-exhaustion",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "MCP Registry: an oversized README could exhaust the service's memory",
+      "org": "Model Context Protocol",
+      "date": "2026-12-29",
+      "url": "https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-mhxw-4xfx-4f28",
+      "summary": "The official MCP Registry read npm, PyPI and NuGet metadata and README content with no size limit while checking who owns a package, so one authenticated publisher could drive its memory up and slow other users. Fixed in v1.8.57.",
+      "severity": "low",
+      "cve": "CVE-2026-162304",
+      "cvss": 4.3,
+      "tags": [
+        "mcp",
+        "mcp-registry"
+      ],
+      "affected": [
+        "MCP Registry",
+        "github.com/modelcontextprotocol/registry"
+      ],
+      "credits": [
+        {
+          "name": "mikuleci"
+        },
+        {
+          "name": "Kaixyzz"
+        }
+      ],
+      "explainer": {
+        "tagline": "MCP Registry fetched package metadata and READMEs without capping the response, so a publisher could spend the service's memory instead of its own.",
+        "whatHappened": "The Model Context Protocol project published advisory GHSA-mhxw-4xfx-4f28 on 29 December 2026, for a resource-exhaustion flaw in the MCP Registry, the official index of MCP servers. Two reporters, mikuleci and Kaixyzz, found it, and maintainer Radoslav Dimitrov published the advisory alongside the v1.8.57 release. VulnCheck assigned CVE-2026-162304 the next day.",
+        "howItWorks": "When a publisher submits a server entry, the Registry confirms that the publisher owns the npm, PyPI or NuGet package it points at. The validators read the registry's metadata, index and README responses into memory without capping how many bytes they accept. A publisher who points at a package with very large metadata or a very large README therefore makes the service allocate that memory, which can slow it down or interrupt requests from other users. The advisory names three validator files in v1.8.56 as the affected code.",
+        "whoIsAffected": "Every MCP Registry build from 0.0.1 up to but not including 1.8.57 is affected, in the Go module github.com/modelcontextprotocol/registry. An attacker needs a working publisher account, so the exposure sits with whoever runs a registry instance rather than with the agents that read from it. No data is exposed: the advisory rates confidentiality and integrity impact as none.",
+        "whatToDo": "Registry operators should upgrade to v1.8.57 or later, which caps each metadata, index and README response at 5 MiB after decompression. Validation now fails rather than working from a truncated response, so publishers whose package metadata or README exceeds the cap must shrink it before the entry will be accepted."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "github.com/modelcontextprotocol/registry >= 0.0.1, < 1.8.57"
+        },
+        {
+          "label": "Fixed in",
+          "value": "v1.8.57, released 29 December 2026, which caps each response at 5 MiB after decompression"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-162304, assigned by VulnCheck on 30 December 2026"
+        },
+        {
+          "label": "Severity",
+          "value": "Moderate, CVSS 4.3 in the project's own advisory; VulnCheck scores it 5.3 under CVSS v4.0"
+        },
+        {
+          "label": "Attack type",
+          "value": "Memory exhaustion (CWE-770) during package ownership validation, availability only"
+        },
+        {
+          "label": "Found by",
+          "value": "mikuleci and Kaixyzz, named as reporters in the project's advisory"
+        },
+        {
+          "label": "Affected code",
+          "value": "internal/validators/registries/npm.go, pypi.go and nuget.go in v1.8.56"
+        }
+      ],
+      "links": [
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-mhxw-4xfx-4f28"
+        },
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://vulncheck.com/advisories/mcp-registry-0.0.1-before-1.8.57-memory-exhaustion-via-package-registry-responses"
+        },
+        {
+          "label": "Fixed Release",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.57"
+        }
+      ],
+      "publishDate": "2026-12-30T14:33:52.246Z"
+    },
+    {
+      "id": "trapman-ai-attack-agent-honeypot",
+      "categories": [
+        "tool"
+      ],
+      "title": "Trapman: a honeypot maze that keeps AI attack agents busy",
+      "org": "Colombo-777",
+      "date": "2026-12-29",
+      "url": "https://github.com/colombo-77/Trapman",
+      "summary": "Trapman is an open-source honeypot that answers an AI attack agent with an invented company network instead of a real host. The maintainer reports one agent reached 1,266 fake servers and went 28 levels deep in a single test.",
+      "severity": "info",
+      "tags": [
+        "detection",
+        "threat-intel",
+        "honeypot",
+        "artex"
+      ],
+      "affected": [
+        "AI attack agents"
+      ],
+      "credits": [
+        {
+          "name": "Colombo-777",
+          "url": "https://github.com/colombo-77"
+        }
+      ],
+      "explainer": {
+        "tagline": "Trapman is a dependency-free Node honeypot that hands an attacking agent an endless invented corporate network and logs what it tries.",
+        "whatHappened": "Trapman was created on GitHub on 28 December 2026 and reached the Hacker News front page as a Show HN the next day, the same day its maintainer tagged v1.0.0. The project ships a low-interaction honeynet that imitates the internal network of an invented freight company, with no shell and no real system behind it. In a test on their own server, the maintainer reports that one attack agent reached 1,266 fake servers in an evening and a night and followed clues 28 levels deep.",
+        "howItWorks": "Hosts, people, records and tokens are computed on demand from a single secret in data/secret rather than stored, so the same request always returns the same answer and the maze never runs out. Thirteen service types, among them a partner API, a build server, a vault and a database console, each leak one clue that opens another service, and the network inventory lists 48,384 hosts across 24 sites that all respond. Wildcard hostnames resolve only when a check digit matches, so guessed names return 404. Bait is deliberately incomplete: card numbers show four digits and downloaded files are random bytes.",
+        "whoIsAffected": "Teams that run internet-facing infrastructure and want to watch AI attack agents rather than only block them are the audience. The service needs Node 20 or newer and about 1 GB of memory on a public server, and the README asks for a dedicated machine with outbound traffic blocked, because the maze must have no way out. Two optional modes are off by default: TRAP_ADAPT lets fixed rules bring guessed hostnames to life, and TRAP_FIREWALL returns 403 and briefly blocks obvious attacks such as SQL injection.",
+        "whatToDo": "Keep the read-only dashboard on loopback and reach it through an SSH tunnel, because the README says it speaks plain HTTP. Treat the capture files as personal data: they hold visitor IP addresses, nothing deletes them automatically, and the README warns that full-capture redaction can miss a secret in an unusual place."
+      },
+      "quickFacts": [
+        {
+          "label": "What it is",
+          "value": "A low-interaction honeynet and tarpit for AI attack agents, written in Node with no dependencies"
+        },
+        {
+          "label": "Published",
+          "value": "Repo created 28 December 2026; v1.0.0 tagged 29 December 2026; Show HN the same day"
+        },
+        {
+          "label": "Maintainer's test",
+          "value": "One attack agent reached 1,266 fake servers and went 28 levels deep, on the maintainer's own server"
+        },
+        {
+          "label": "Logging",
+          "value": "One line per request in data/events.jsonl; full records with headers and the first 8 KB of body only when TRAP_CAPTURE=1"
+        },
+        {
+          "label": "Requirements",
+          "value": "Node 20 or newer, about 1 GB of memory, a spare domain for the server deploy script"
+        },
+        {
+          "label": "Stated limits",
+          "value": "Passive observation only, origin lookup needs a manually downloaded 11 MB file, and visitor diagnoses are rules of thumb"
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/colombo-77/Trapman"
+        },
+        {
+          "label": "Show HN Thread",
+          "url": "https://news.ycombinator.com/item?id=51102137"
+        },
+        {
+          "label": "Release v1.0.0",
+          "url": "https://github.com/colombo-77/Trapman/releases/tag/v1.0.0"
+        }
+      ],
+      "image": {
+        "url": "https://repository-images.githubusercontent.com/1515697284/34155312-20af-481f-8d07-46d66aea11bd",
+        "alt": "Trapman: endless honeypot maze for AI attack agents",
+        "credit": "Trapman"
+      },
+      "publishDate": "2026-12-30T14:33:52.246Z"
+    },
     {
       "id": "langroid-tasktool-subagent-cve",
       "categories": [
@@ -1453,6 +1615,10 @@
         {
           "label": "Anthropic's Statement",
           "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "label": "Device Check Script",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check"
         }
       ],
       "publishDate": "2026-12-29T03:30:34.023Z"
