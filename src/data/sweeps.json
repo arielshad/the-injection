@@ -28697,6 +28697,83 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261230t063022z",
+      "timestamp": "2026-12-30T06:30:22.133Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked vendor and lab posts (Anthropic, OpenAI, Google, MSRC), GitHub Security Advisories and VulnCheck, research and vendor blogs (Embrace The Red, AIR, Zenity, Wiz, Unit 42, Trail of Bits, HiddenLayer, Check Point, ReversingLabs, Socket, JFrog), Hugging Face, OWASP GenAI, Hacker News, paper-scan (54 arXiv candidates), repo-scan (10 candidates, 13 queries) and talk-scan (22 channels). Added three verified items: Rein Security's Amazon Health AI write-up, a High CVE for Langroid's TaskTool, and a Cloudpods MCP agent gateway key disclosure.",
+      "counts": {
+        "added": 3,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "rein-amazon-health-ai-agent",
+          "title": "Amazon Health AI: planted memories made the agent treat testers as admins",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A named production health assistant was driven out of its permission model with plain chat input, the write-up is the researchers' own, and Amazon's dispute is on the record."
+        },
+        {
+          "id": "langroid-tasktool-subagent-cve",
+          "title": "Langroid: a High CVE for the sub-agent that ignored the tool policy",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A CVE landed inside the window on an agent-framework authorization bypass that lets a chat user call tools the application reserved, and the fix needs a version bump."
+        },
+        {
+          "id": "cloudpods-mcp-agent-gateway-key",
+          "title": "Cloudpods: an MCP agent could send another user's AI gateway key away",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "Cross-user AI gateway key theft through an MCP agent, with no fixed release named, so operators have to act before the patch ships."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "vulncheck.com/advisories",
+        "anthropic.com/news",
+        "openai.com/news",
+        "blog.google safety and security",
+        "microsoft.com/msrc/blog",
+        "embracethered.com",
+        "air.security/blog",
+        "labs.zenity.io",
+        "wiz.io/blog",
+        "unit42.paloaltonetworks.com",
+        "blog.trailofbits.com",
+        "hiddenlayer.com",
+        "research.checkpoint.com",
+        "reversinglabs.com/blog",
+        "socket.dev/blog",
+        "jfrog.com/blog",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "genai.owasp.org",
+        "Hacker News (front page, new, Show HN)",
+        "github.com/trending",
+        "arXiv cs.CR via paper-scan.ts",
+        "repo-scan.json",
+        "talk-scan.ts",
+        "reinsec.io/blog"
+      ],
+      "windowDays": 7
     }
   ]
 }

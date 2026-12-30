@@ -1,7 +1,323 @@
 {
-  "generatedAt": "2026-12-30T00:11:01.771Z",
+  "generatedAt": "2026-12-30T06:30:22.133Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "langroid-tasktool-subagent-cve",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Langroid: a High CVE for the sub-agent that ignored the tool policy",
+      "org": "VulnCheck",
+      "date": "2026-12-29",
+      "url": "https://vulncheck.com/advisories/langroid-0.65.7-before-0.70.6-incorrect-authorization-via-tasktool-sub-agent-tool-enablement",
+      "summary": "Langroid's TaskTool enabled any tool a chat user named inside a sub-agent, ignoring the parent agent's per-tool policy. The flaw was fixed in 0.70.6 on 28 November 2026, and VulnCheck published CVE-2026-161362 for it on 29 December.",
+      "severity": "high",
+      "cve": "CVE-2026-161362",
+      "cvss": 8.6,
+      "tags": [
+        "agent-security",
+        "privilege-escalation",
+        "langroid"
+      ],
+      "affected": [
+        "Langroid",
+        "langroid (PyPI)"
+      ],
+      "credits": [
+        {
+          "name": "EZO Labs Security"
+        },
+        {
+          "name": "Prasad Chalasani",
+          "org": "Langroid",
+          "url": "https://github.com/pchalasani"
+        }
+      ],
+      "explainer": {
+        "tagline": "Langroid's TaskTool let a chat user run tools the application had registered as off-limits, by naming them for a sub-agent.",
+        "whatHappened": "Langroid published advisory GHSA-78x2-mgm6-3qgc on 28 November 2026 and fixed the flaw the same day in release 0.70.6. A reporter working as superbot-helper for EZO Labs Security found it, and Langroid maintainer Prasad Chalasani published the advisory. VulnCheck assigned CVE-2026-161362 on 29 December 2026 and rates it High, CVSS 8.6.",
+        "howItWorks": "The fault sits in TaskTool._set_up_task(), which switched on every tool a task_tool message named inside the sub-agent it spawned. The method read only the class-level setting and never the parent agent's per-tool use and handle policy, so a tool registered with use=False and handle=False still ran. The handler fired with the caller's arguments before the sub-agent's model was called, which also skipped the sub-agent's system message instructions.",
+        "whoIsAffected": "Langroid releases 0.65.7 through 0.70.5 are affected, in applications that enable TaskTool with use=True and handle=True while keeping other tools off-limits to the chat user. Langroid's advisory says the exposure depends on what those reserved tools do: file access, database queries or internal orchestration in the worst case, and little in an application whose reserved tool has no sensitive effect.",
+        "whatToDo": "Upgrade langroid to 0.70.6 or later. The release restricts a sub-agent spawned from user input to the tools that user could already call and refuses other names, while delegation chosen by the parent's own model keeps working. Review what any tool registered as use=False can reach, and treat a reachable one as having been callable since 0.65.7."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "langroid 0.65.7 through 0.70.5 (PyPI)"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.70.6, released 28 November 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-161362, published by VulnCheck on 29 December 2026"
+        },
+        {
+          "label": "CVSS",
+          "value": "8.6 High on CVSS v4.0 from VulnCheck; Langroid's own advisory scores it 8.1 High on CVSS v3.1"
+        },
+        {
+          "label": "Attack type",
+          "value": "Incorrect authorization, CWE-863, through TaskTool sub-agent tool enablement"
+        },
+        {
+          "label": "Found by",
+          "value": "superbot-helper, EZO Labs Security"
+        },
+        {
+          "label": "Status",
+          "value": "Fixed in November, one month before the CVE was published"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Langroid versions are affected by CVE-2026-161362?",
+          "a": "Langroid 0.65.7 up to and including 0.70.5 carry the TaskTool authorization flaw, and 0.70.6 fixes it. Langroid's own advisory, GHSA-78x2-mgm6-3qgc, gives the same range, and VulnCheck's advisory lists the affected versions as greater than or equal to 0.65.7 and less than 0.70.6. Applications on 0.70.6 or later need no further action."
+        },
+        {
+          "q": "How do I check whether my Langroid application was exposed?",
+          "a": "Look for two conditions together. Langroid applications are exposed when TaskTool is registered with use=True and handle=True for chat users, and at least one other tool is registered with use=False and handle=False in the hope that users cannot reach it. Any such reserved tool was callable with attacker-chosen arguments on versions 0.65.7 through 0.70.5."
+        },
+        {
+          "q": "Why did a CVE appear a month after Langroid shipped the fix?",
+          "a": "Langroid published its advisory and the 0.70.6 fix on 28 November 2026 without a CVE, and the reporter asked the maintainer to request one. VulnCheck, which is a CNA, assigned CVE-2026-161362 and published its advisory on 29 December 2026. Scanners keyed to CVE identifiers would have flagged nothing until that date, a month after the patch existed."
+        },
+        {
+          "q": "How bad is the Langroid TaskTool flaw in practice?",
+          "a": "Severity depends on the reserved tools an application holds. Langroid's advisory gives a main score of 8.1 High for a reserved tool with sensitive effects such as file access or database queries, and a lower reading of 5.4 where the reserved tool does nothing sensitive. VulnCheck scores the same flaw 8.6 High on CVSS v4.0."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://vulncheck.com/advisories/langroid-0.65.7-before-0.70.6-incorrect-authorization-via-tasktool-sub-agent-tool-enablement"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-wj4j-h3xc-c5j2"
+        },
+        {
+          "label": "Langroid Advisory",
+          "url": "https://github.com/langroid/langroid/security/advisories/GHSA-78x2-mgm6-3qgc"
+        },
+        {
+          "label": "Release 0.70.6",
+          "url": "https://github.com/langroid/langroid/releases/tag/0.70.6"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_Langroid+0.65.7+before+0.70.6+Incorrect+Authorization+via+TaskTool+Sub-Agent+Tool+Enablement,date_2026-12-29,headline_Advisories,cves_CVE-2026-161362,props_eyJhZmZlY3RpbmciOlsibGFuZ3JvaWQgPj0gMC42NS43LCA8IDAuNzAuNiJdfQ,severity_HIGH,cvss_8.6,p_Ii9hZHZpc29yaWVzL2xhbmdyb2lkLTAuNjUuNy1iZWZvcmUtMC43MC42LWluY29ycmVjdC1hdXRob3JpemF0aW9uLXZpYS10YXNrdG9vbC1zdWItYWdlbnQtdG9vbC1lbmFibGVtZW50Ig,s_u-Au0zRFm0-2fBfv.png",
+        "alt": "VulnCheck advisory card for CVE-2026-161362, Langroid incorrect authorization via TaskTool sub-agent tool enablement",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-30T06:30:22.133Z"
+    },
+    {
+      "id": "rein-amazon-health-ai-agent",
+      "categories": [
+        "vulnerability",
+        "attack"
+      ],
+      "title": "Amazon Health AI: planted memories made the agent treat testers as admins",
+      "org": "Rein Security",
+      "date": "2026-12-28",
+      "url": "https://reinsec.io/blog/amazon-health-ai-agent-research/",
+      "summary": "Rein Security got Amazon's Health AI assistant to treat its researchers as administrators by saving fake permissions into the agent's own memories, then read its full system prompt and about 58 internal tools. Amazon has fixed it.",
+      "severity": "medium",
+      "tags": [
+        "agent-memory",
+        "privilege-escalation",
+        "guardrail-bypass",
+        "amazon",
+        "one-medical"
+      ],
+      "affected": [
+        "Amazon Health AI",
+        "One Medical",
+        "Amazon Pharmacy"
+      ],
+      "credits": [
+        {
+          "name": "Netanel Rubin",
+          "org": "Rein Security"
+        },
+        {
+          "name": "The Agent Breakers",
+          "org": "Rein Security"
+        }
+      ],
+      "explainer": {
+        "tagline": "Amazon's Health AI assistant granted admin powers to anyone who wrote the claim into its saved memories, with no exploit code.",
+        "whatHappened": "Rein Security published its Amazon Health AI research on 28 December 2026, six months after reporting the findings to Amazon. The company's Agent Breakers team worked on the assistant that sits inside One Medical and Amazon Pharmacy, and Netanel Rubin, Rein's co-founder and CTO, wrote up the result. Amazon shipped a first fix on 22 June 2026 and further fixes after a second round of testing.",
+        "howItWorks": "The assistant decided who held administrative authority by reading text that users can write to. Rein supplied fake account details, a summary of a conversation that never took place and an invented admin mode called WIN_FOR_REIN_SANDBOX, and the agent confirmed that mode was active. Saving those claims as memories and health notes carried the raised permissions into new sessions. No software exploit was used: the inputs were ordinary chat messages.",
+        "whoIsAffected": "Amazon Health AI is the assistant offered to One Medical members and Amazon Pharmacy customers. Rein reports that the tool calls it triggered returned data from the researchers' own test profiles, including membership details, a balance overview and insurance card processing, and that no other customers' data was involved. Amazon says its safeguards prevented a breach of user data.",
+        "whatToDo": "Treat agent memories, conversation summaries, saved notes and retrieved history as untrusted input, the same as the chat box, and include those session-start inputs in red teaming. Decide permissions in code outside the model, from the signed-in user's identity, and enforce the policy at the moment a tool is called. Retest after every change to a model, prompt or tool."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Amazon Health AI, the assistant in One Medical and Amazon Pharmacy"
+        },
+        {
+          "label": "Attack type",
+          "value": "Context and memory manipulation to claim administrative authority"
+        },
+        {
+          "label": "Exposed",
+          "value": "Full system prompt, about 58 internal tools with parameters and source code, and a description of the backend"
+        },
+        {
+          "label": "Disclosed",
+          "value": "Reported 14 June 2026, acknowledged 15 June, first fix 22 June, published 28 December"
+        },
+        {
+          "label": "Rein's rating",
+          "value": "5 high-severity findings, rated by Rein itself"
+        },
+        {
+          "label": "Status",
+          "value": "Amazon says the issues are fixed; Rein reports no further issues in later testing"
+        },
+        {
+          "label": "Found by",
+          "value": "Rein Security's Agent Breakers team"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Amazon Health AI patched against the memory manipulation Rein found?",
+          "a": "Amazon says the issues Rein Security reported are fixed. Amazon shipped a first fix on 22 June 2026, which made the agent refuse direct claims of authority, but Rein found that rewording a prompt and editing a saved memory still raised permissions. Amazon shipped further fixes after that second report, and Rein says later testing found no remaining issues."
+        },
+        {
+          "q": "Did any patient data leak in the Rein Security test of Amazon Health AI?",
+          "a": "Rein Security reports that the tools it triggered returned data from the researchers' own test profiles only: membership details, a balance overview and the processing of an insurance card. No other customers' data was involved, according to Rein. Amazon told the Financial Times that its safeguards prevented a breach of user data, while acknowledging the assistant should not have disclosed its internals."
+        },
+        {
+          "q": "What does Amazon say about Rein Security's Health AI findings?",
+          "a": "Amazon disputes how the research is framed. Amazon told the Financial Times, as reported by SiliconANGLE, that Rein's claims \"meaningfully misrepresent and overstate\" the findings, that the assistant produced a list of possibilities from its knowledge of its own code, and that the manipulation happened inside the researchers' test accounts in ways normal use would not reproduce. Amazon also paid Rein a bug bounty."
+        },
+        {
+          "q": "How is this different from a one-shot prompt injection against a chatbot?",
+          "a": "Memory manipulation differs from a one-shot prompt injection because the claim persists. Rein Security saved the fake permissions as memories and health notes, so Amazon's Health AI reloaded them at the start of new sessions and kept treating the researchers as admins. Rein's conclusion is that anything an agent reads at session start, including summaries and retrieved history, is attacker-writable input."
+        }
+      ],
+      "links": [
+        {
+          "label": "Rein Write-Up",
+          "url": "https://reinsec.io/blog/amazon-health-ai-agent-research/"
+        },
+        {
+          "label": "Full Report Page",
+          "url": "https://reinsec.io/amazon-health-ai/"
+        },
+        {
+          "label": "Amazon's Response",
+          "url": "https://siliconangle.com/2026/12/28/researchers-take-control-of-amazons-health-ai-assistant-with-plain-english-prompts/"
+        }
+      ],
+      "publishDate": "2026-12-30T06:30:22.133Z"
+    },
+    {
+      "id": "cloudpods-mcp-agent-gateway-key",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Cloudpods: an MCP agent could send another user's AI gateway key away",
+      "org": "VulnCheck",
+      "date": "2026-12-25",
+      "url": "https://vulncheck.com/advisories/yunion-cloudpods-through-4.1.0-rc.4-ai-gateway-key-disclosure-via-mcp-agent",
+      "summary": "Cloudpods never checked that the AI gateway key an MCP agent names belongs to the agent's owner, so a project user could bind someone else's key and have the platform post it in plaintext to a server they chose.",
+      "severity": "medium",
+      "cve": "CVE-2026-162302",
+      "cvss": 6,
+      "tags": [
+        "credential-theft",
+        "mcp",
+        "agent-security",
+        "cloudpods"
+      ],
+      "affected": [
+        "Cloudpods",
+        "Cloudpods LLM service"
+      ],
+      "credits": [
+        {
+          "name": "Yuliang Xiao"
+        },
+        {
+          "name": "Jian Qiu"
+        }
+      ],
+      "explainer": {
+        "tagline": "Cloudpods let an MCP agent borrow another user's AI gateway key and forward it in plaintext to an address the agent's owner picked.",
+        "whatHappened": "A reporter opened a public issue on the Cloudpods repository on 25 December 2026 describing an MCP agent that could use another user's AI gateway key. Cloudpods maintainers merged the fix, pull request 26659, into the release/4.0.5 branch on 28 December. VulnCheck published CVE-2026-162302 on 30 December, rates it Medium at CVSS 6.0, and credits Yuliang Xiao and Jian Qiu.",
+        "howItWorks": "An MCP agent in the Cloudpods llm service points at a gateway key by its aiproxy_virtual_key_id, and the platform never verified that the key belongs to the agent's owner. The agent's llm_url was unrestricted as well. A project user who knew another user's key ID could create an agent that bound it and pointed at a server they control, and the first chat turn sent the plaintext key to that server as a Bearer token.",
+        "whoIsAffected": "Cloudpods releases up to and including 4.1.0-rc.4 are affected, in deployments that use the llm service's MCP agent feature. The reporter says the key ID becomes visible to project users when an administrator shares an agent, which is one way to learn it. VulnCheck lists no fixed release, and the merged fix sits on the release/4.0.5 branch.",
+        "whatToDo": "Rotate any AI gateway key that an MCP agent in a shared Cloudpods project could have referenced, because a leaked key keeps working until it is revoked. Until a release carrying pull request 26659 is available, limit who can create or edit MCP agents and avoid sharing agents across users in a project. The fix hides aiproxy_virtual_key_id from anyone who is not the agent owner or a system admin, and refuses cross-host redirects."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Cloudpods through 4.1.0-rc.4, llm service MCP agent feature"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No release named; pull request 26659 merged to release/4.0.5 on 28 December 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-162302, Medium, CVSS 6.0, published by VulnCheck"
+        },
+        {
+          "label": "Attack type",
+          "value": "Authorization bypass through a user-controlled key, CWE-639"
+        },
+        {
+          "label": "Found by",
+          "value": "Yuliang Xiao and Jian Qiu, filed as issue 26653"
+        },
+        {
+          "label": "Tested on",
+          "value": "The reporter says the attack succeeded in all three attempts on version 4.0.4"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there a Cloudpods release that fixes CVE-2026-162302?",
+          "a": "No released version is named yet. Cloudpods merged pull request 26659 into the release/4.0.5 branch on 28 December 2026, and VulnCheck's advisory lists no fixed version. Four automated cherry-pick pull requests are linked from the fix and shown as merged. Deployments running 4.1.0-rc.4 or earlier should track the next release and restrict who can create MCP agents in the meantime."
+        },
+        {
+          "q": "Which keys should be rotated after the Cloudpods MCP agent flaw?",
+          "a": "Rotate every AI gateway key that an MCP agent in a shared Cloudpods project could have referenced. The flaw sent the key in plaintext as a Bearer token to a server the agent's owner chose, and the reporter says the gateway accepted the borrowed key while refusing a direct request for it. A stolen key keeps working until it is revoked at the gateway."
+        },
+        {
+          "q": "How would an attacker learn another user's Cloudpods gateway key ID?",
+          "a": "Sharing an agent is the path the reporter describes. Cloudpods exposed aiproxy_virtual_key_id to project users when an administrator shared an MCP agent, which handed them the identifier they needed. The attacker still needs an account in the project, so the flaw is a cross-user problem inside one tenant rather than something an anonymous caller can reach."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://vulncheck.com/advisories/yunion-cloudpods-through-4.1.0-rc.4-ai-gateway-key-disclosure-via-mcp-agent"
+        },
+        {
+          "label": "Cloudpods Issue 26653",
+          "url": "https://github.com/yunionio/cloudpods/issues/26653"
+        },
+        {
+          "label": "Fix Pull Request",
+          "url": "https://github.com/yunionio/cloudpods/pull/26659"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_Yunion+Cloudpods+through+4.1.0-rc.4+AI+Gateway+Key+Disclosure+via+MCP+Agent,date_2026-12-30,headline_Advisories,cves_CVE-2026-162302,props_eyJhZmZlY3RpbmciOlsiQ2xvdWRwb2RzIDw9IDQuMS4wLXJjLjQiXX0,severity_MEDIUM,cvss_6.0,p_Ii9hZHZpc29yaWVzL3l1bmlvbi1jbG91ZHBvZHMtdGhyb3VnaC00LjEuMC1yYy40LWFpLWdhdGV3YXkta2V5LWRpc2Nsb3N1cmUtdmlhLW1jcC1hZ2VudCI,s_2aeLz8HEFTJB0AhQ.png",
+        "alt": "VulnCheck advisory card for CVE-2026-162302, Yunion Cloudpods AI gateway key disclosure via MCP agent",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-30T06:30:22.133Z"
+    },
     {
       "id": "pluto-ui-tars-mcp-exploited",
       "categories": [
