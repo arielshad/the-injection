@@ -1,7 +1,128 @@
 {
-  "generatedAt": "2026-12-31T16:55:40.092Z",
+  "generatedAt": "2026-12-31T22:32:31.341Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "jiuwenbox-sandbox-api-cve-wave",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "JiuwenBox: four CVEs, and the sandbox API still skips its token check",
+      "org": "VulnCheck",
+      "date": "2026-12-29",
+      "url": "https://www.vulncheck.com/advisories/jiuwenswarm-through-0.2.11-missing-authentication-via-jiuwenbox-sandbox-management-api",
+      "summary": "JiuwenBox, the sandbox component of the JiuwenSwarm agent system, binds to every interface and checks bearer tokens only when JIUWENBOX_API_TOKEN is set, so an unauthenticated caller can run commands. Three of four CVEs have no fix.",
+      "severity": "high",
+      "cve": "CVE-2026-162065",
+      "cvss": 9.3,
+      "tags": [
+        "agent-security",
+        "rce",
+        "mcp",
+        "jiuwenswarm"
+      ],
+      "affected": [
+        "JiuwenSwarm",
+        "JiuwenBox"
+      ],
+      "credits": [
+        {
+          "name": "George Chen",
+          "url": "https://www.vulncheck.com/advisories/jiuwenswarm-through-0.2.11-missing-authentication-via-jiuwenbox-sandbox-management-api"
+        }
+      ],
+      "explainer": {
+        "tagline": "JiuwenBox, the sandbox behind the JiuwenSwarm agent system, accepts unauthenticated commands on every interface when no API token is set.",
+        "whatHappened": "VulnCheck published four CVEs for JiuwenSwarm between 29 and 31 December 2026, and NVD and GitHub's advisory database carried them on the same days. VulnCheck credits George Chen on all four advisories. Each one cites a public issue filed on the project in late September and October 2026, and the project shipped version 0.2.11 on 21 December 2026.",
+        "howItWorks": "Missing authentication is the core defect. The JiuwenBox HTTP server binds to 0.0.0.0 on port 8321, and its bearer-token middleware checks a request only when the JIUWENBOX_API_TOKEN variable is set, so an unset variable means no check at all. The /api/v1/sandboxes routes then create sandboxes, transfer files and run commands through an exec endpoint, so whoever reaches the port chooses what runs.",
+        "whoIsAffected": "JiuwenSwarm releases up to and including 0.2.11 carry the unauthenticated control plane, and VulnCheck records no fixed version for it. The project Dockerfile keeps the 0.0.0.0 listen address and exposes port 8321, so a container started with docker run -p 8321:8321 publishes the API on the host. The session flaw needs an account and starts at 0.2.8; the full list is below.",
+        "whatToDo": "Set JIUWENBOX_API_TOKEN before starting JiuwenBox, and bind the server to loopback or keep port 8321 off any network a third party can reach. Upgrade to 0.2.11 for the socket permission fix. Where the port was reachable, treat anything the JiuwenBox process could run or read as compromised."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "JiuwenSwarm through 0.2.11, JiuwenBox component"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.2.11, for the socket permissions CVE only; VulnCheck names no fix for the other three"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-162065, missing authentication, CVSS v4 9.3 critical"
+        },
+        {
+          "label": "Also filed",
+          "value": "CVE-2026-163655 (v4 8.5), CVE-2026-163652 (v4 7.7), CVE-2026-162004 (v4 5.3)"
+        },
+        {
+          "label": "Default",
+          "value": "Binds 0.0.0.0:8321, token checked only when JIUWENBOX_API_TOKEN is set"
+        },
+        {
+          "label": "Found by",
+          "value": "George Chen, credited by VulnCheck on all four advisories"
+        },
+        {
+          "label": "Disclosed",
+          "value": "29 to 31 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which JiuwenSwarm versions are affected by CVE-2026-162065?",
+          "a": "VulnCheck lists JiuwenSwarm 0.2.11 and every earlier release as affected by CVE-2026-162065, and records no fixed version. The advisory points at JiuwenBox server code at tag v0.2.11, so the newest release still skips its token check when JIUWENBOX_API_TOKEN is unset. Operators cannot upgrade out of this one, and must configure a token instead."
+        },
+        {
+          "q": "Is JiuwenBox reachable without authentication by default?",
+          "a": "JiuwenBox listens on 0.0.0.0 port 8321 by default, and its bearer-token middleware runs only when JIUWENBOX_API_TOKEN is set, according to the report VulnCheck cites. The project Dockerfile keeps that address and exposes the port, so a container run with docker run -p 8321:8321 publishes an unauthenticated command-execution interface on the host."
+        },
+        {
+          "q": "Did JiuwenSwarm 0.2.11 fix these flaws?",
+          "a": "Release 0.2.11, published on 21 December 2026, addresses only the world-writable socket issue, CVE-2026-163655, which VulnCheck scopes to versions before 0.2.11. The other three advisories name 0.2.11 itself as affected and list no patched release. Upgrading therefore closes one of the four flaws and leaves the unauthenticated sandbox API open."
+        },
+        {
+          "q": "What can an attacker do on a reachable JiuwenBox instance?",
+          "a": "The /api/v1/sandboxes routes let an unauthenticated caller manage sandboxes, transfer files and run arbitrary commands through the exec endpoint, per VulnCheck's advisory. VulnCheck scores the flaw CVSS v4 9.3, with high confidentiality, integrity and availability impact on the vulnerable system. Anything the JiuwenBox process can read or execute sits in reach of that caller."
+        },
+        {
+          "q": "How does the JiuwenSwarm session flaw differ from the sandbox API flaw?",
+          "a": "CVE-2026-162004 needs an account: an authenticated JiuwenSwarm user supplies another user's session_id to read session metadata and chat messages, or to change a session's pinned state and color. CVE-2026-162065 needs no credential at all and reaches command execution. The session flaw starts at 0.2.8 and matters most on shared, multi-user deployments."
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/jiuwenswarm-through-0.2.11-missing-authentication-via-jiuwenbox-sandbox-management-api"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-5f69-c6r8-82f2"
+        },
+        {
+          "label": "Permissions CVE",
+          "url": "https://github.com/advisories/GHSA-33fr-fpp9-fmww"
+        },
+        {
+          "label": "Dockerfile CVE",
+          "url": "https://github.com/advisories/GHSA-j9hm-64fw-9g54"
+        },
+        {
+          "label": "Session Bypass CVE",
+          "url": "https://github.com/advisories/GHSA-2g3w-7fhj-r257"
+        },
+        {
+          "label": "Original Report",
+          "url": "https://github.com/openJiuwen-ai/jiuwenswarm/issues/7736"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_jiuwenswarm+through+0.2.11+Missing+Authentication+via+JiuwenBox+Sandbox+Management+API,date_2026-12-29,headline_Advisories,cves_CVE-2026-162065,props_eyJhZmZlY3RpbmciOlsiaml1d2Vuc3dhcm0gPD0gMC4yLjExIl19,severity_CRITICAL,cvss_9.3,p_Ii9hZHZpc29yaWVzL2ppdXdlbnN3YXJtLXRocm91Z2gtMC4yLjExLW1pc3NpbmctYXV0aGVudGljYXRpb24tdmlhLWppdXdlbmJveC1zYW5kYm94LW1hbmFnZW1lbnQtYXBpIg,s_KjHmnfXERsacOSP0.png",
+        "alt": "VulnCheck advisory card for jiuwenswarm through 0.2.11 Missing Authentication via JiuwenBox Sandbox Management API, CVE-2026-162065, severity critical, CVSS 9.3",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2026-12-31T22:32:31.341Z"
+    },
     {
       "id": "bellamy-claude-desktop-sift-beacon",
       "categories": [
