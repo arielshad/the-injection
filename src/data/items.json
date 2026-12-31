@@ -1,7 +1,212 @@
 {
-  "generatedAt": "2026-12-31T01:40:13.718Z",
+  "generatedAt": "2026-12-31T08:43:34.723Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "artex-0-7-3-advisory-batch",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "ARTEX 0.7.3: 69 advisories, and the shared browser reaches the panel",
+      "org": "BaaRai",
+      "date": "2026-12-30",
+      "url": "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3",
+      "summary": "ARTEX 0.7.3, released on 2026-12-30, resolves 69 published security advisories in the agentic pentest platform. Two of them let a scanned page reach unfiltered browser tools and run code in the ARTEX panel process.",
+      "severity": "high",
+      "tags": [
+        "sandbox-escape",
+        "indirect-prompt-injection",
+        "agent-security",
+        "artex"
+      ],
+      "affected": [
+        "ARTEX"
+      ],
+      "credits": [
+        {
+          "name": "draarivpatel-ui",
+          "url": "https://github.com/draarivpatel-ui"
+        },
+        {
+          "name": "anagnorisis2peripeteia",
+          "url": "https://github.com/anagnorisis2peripeteia"
+        }
+      ],
+      "explainer": {
+        "tagline": "ARTEX 0.7.3 closes 69 reported flaws in the agentic pentest platform, including two that reach code execution in its panel.",
+        "whatHappened": "BaaRai published ARTEX 0.7.3 on 2026-12-30, and its release notes state that the release resolves 69 published security advisories. The notes thank 34 people for the reports, and each advisory page names its own reporter. VulnCheck assigned CVE ids to part of the batch on 2026-12-31.",
+        "howItWorks": "Both of the batch's most serious findings run through the shared browser, an opt-in ARTEX feature whose Playwright MCP server runs as a child of the panel process instead of inside the per-task worker sandbox. Advisory GHSA-gm49-hfpg-94jq reports that ARTEX handed agents every upstream browser tool without filtering, including browser_run_code_unsafe, which runs JavaScript in the panel process. Advisory GHSA-pvm4-cqq9-43gf reports that the argument guard inspected only URL-shaped arguments and ignored filename, so a scanned page could steer the agent into writing a PKCS#11 module that the panel's Chromium loads on the next browser start.",
+        "whoIsAffected": "ARTEX 0.7.2 and earlier are affected, in the Go module github.com/Autumn-27/artex. The two shared-browser findings need the shared browser switched on, which is opt-in, and ARTEX_SANDBOX set to required. BaaRai states that the panel container runs as uid 10001, not root.",
+        "whatToDo": "Upgrade to ARTEX 0.7.3, and upgrade the Docker images together as the release notes instruct, moving the Helm chart to 0.1.1 on Kubernetes. Re-enter stored ScopeSentry and LLM API keys, which 0.7.3 drops whenever an endpoint or route changes. Unauthenticated clients now get 407 from the loopback recording proxy on port 8788, so update any tooling that calls it."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "ARTEX 0.7.2 and earlier"
+        },
+        {
+          "label": "Fixed in",
+          "value": "ARTEX 0.7.3, released 2026-12-30"
+        },
+        {
+          "label": "Advisories",
+          "value": "69 resolved by this release"
+        },
+        {
+          "label": "CVEs",
+          "value": "CVE-2026-162819 and CVE-2026-162826, assigned by VulnCheck"
+        },
+        {
+          "label": "Scoring",
+          "value": "BaaRai rates both High (8.2, 8.0); VulnCheck rates both Critical (9.3)"
+        },
+        {
+          "label": "Found by",
+          "value": "34 reporters thanked in the release notes"
+        },
+        {
+          "label": "Status",
+          "value": "Patched"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Am I affected if I do not use the ARTEX shared browser?",
+          "a": "ARTEX operators who leave the shared browser switched off are outside the two most serious findings in this batch, because both advisories list an enabled shared browser as a precondition. The release resolves 69 advisories in total, covering sandbox egress, deny rules, credential handling and proxy authentication, so upgrading is still the advice for every operator."
+        },
+        {
+          "q": "Which ARTEX versions does the 0.7.3 release fix?",
+          "a": "ARTEX 0.7.3 is the fixed release. BaaRai's advisory for the filename guard lists versions up to and including 0.7.2 as affected, and the shared-browser tool advisory records 0.7.2 and earlier, noting that 0.7.1 is not affected by that particular exposure. Operators on any earlier 0.7.x build should move to 0.7.3."
+        },
+        {
+          "q": "Why do VulnCheck and BaaRai score the ARTEX browser flaws differently?",
+          "a": "BaaRai scores the two shared-browser flaws High, at CVSS 8.2 and 8.0 on version 3.1, while VulnCheck, the CNA that assigned the CVE ids, scores both Critical at 9.3 on CVSS version 4.0. Neither organization reports exploitation in the wild. Defenders tracking ARTEX should read the preconditions in BaaRai's own advisories rather than the headline number."
+        },
+        {
+          "q": "How does the ARTEX 0.7.3 batch compare with the 0.7.2 batch?",
+          "a": "ARTEX 0.7.2, released on 2026-12-14, resolved 27 advisories and included a sandbox escape that an earlier patch had missed. The 0.7.3 batch is larger, at 69 advisories, and thanks 34 reporters instead of 17. Both batches sit on the same boundary, between the per-task worker sandbox and the ARTEX panel process, which keeps producing escape paths."
+        }
+      ],
+      "links": [
+        {
+          "label": "ARTEX 0.7.3 Release",
+          "url": "https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3"
+        },
+        {
+          "label": "Shared Browser Advisory",
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-gm49-hfpg-94jq"
+        },
+        {
+          "label": "Filename Guard Advisory",
+          "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-pvm4-cqq9-43gf"
+        },
+        {
+          "label": "CVE-2026-162819",
+          "url": "https://github.com/advisories/GHSA-fmj4-gv9j-8vr7"
+        }
+      ],
+      "publishDate": "2026-12-31T08:43:34.723Z"
+    },
+    {
+      "id": "pullfrog-codex-config-sandbox-escape",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Pullfrog: a sandboxed shell could rewrite Codex's config and escape",
+      "org": "Pullfrog",
+      "date": "2026-12-26",
+      "url": "https://github.com/pullfrog/pullfrog/security/advisories/GHSA-23x7-9v33-xfrv",
+      "summary": "Pullfrog 0.1.206 seals a Codex config file that sandboxed commands could rewrite. Before the fix, prompt-injected commands could add an MCP server entry that the next resume turn started outside the sandbox, with host secrets.",
+      "severity": "medium",
+      "tags": [
+        "sandbox-escape",
+        "indirect-prompt-injection",
+        "mcp",
+        "coding-agents",
+        "credential-theft",
+        "pullfrog",
+        "codex"
+      ],
+      "affected": [
+        "Pullfrog",
+        "pullfrog (npm)",
+        "OpenAI Codex"
+      ],
+      "cve": "CVE-2026-162880",
+      "cvss": 8.2,
+      "credits": [
+        {
+          "name": "Willie Chu",
+          "url": "https://github.com/boy00720"
+        }
+      ],
+      "explainer": {
+        "tagline": "Pullfrog 0.1.206 seals the Codex config file that sandboxed commands could rewrite to start an MCP server outside the sandbox.",
+        "whatHappened": "Pullfrog published advisory GHSA-23x7-9v33-xfrv on 2026-12-26, describing a sandbox escape in the Codex harness of its GitHub Actions review bot. Willie Chu, an independent security researcher, reported the flaw and verified it against version 0.1.204 in an isolated Linux namespace. VulnCheck assigned CVE-2026-162880 on 2026-12-31.",
+        "howItWorks": "Codex reads its settings from .codex/config.toml in a shared temporary directory that Pullfrog left out of the sandbox's protected asset list, so same-user processes inside the sandbox could write to it. Shell commands running there, including ones triggered by prompt injection in repository content, could add an [mcp_servers.*] entry. Pullfrog pinned some settings on the command line but did not rewrite the config before a codex exec resume turn, so the next resume started the attacker's MCP server outside the sandbox. The advisory also notes that the temporary directory path is predictable and visible from inside the sandbox.",
+        "whoIsAffected": "Pullfrog 0.1.205 and earlier carry the flaw, in the pullfrog npm package. Four preconditions apply together: the Codex harness authenticating with an API key rather than subscription auth, the shell set to restricted rather than disabled, untrusted or prompt-injected commands running inside the sandbox, and a resume turn being triggered. Pullfrog rates attack complexity as high for that reason.",
+        "whatToDo": "Upgrade to Pullfrog 0.1.206, which adds .codex/config.toml to the protected sandbox asset list and rewrites a clean config before every resume. Workflows that pin a version or a commit SHA need the pin updated as well. Rotate the Codex and provider API keys and the repository's GITHUB_TOKEN if untrusted pull requests ran through an affected version."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "pullfrog 0.1.205 and earlier (npm)"
+        },
+        {
+          "label": "Fixed in",
+          "value": "pullfrog 0.1.206, released 2026-12-26"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-162880, assigned by VulnCheck"
+        },
+        {
+          "label": "Scoring",
+          "value": "8.2 in Pullfrog's advisory (v3.1); VulnCheck scores it 8.8 (v4.0)"
+        },
+        {
+          "label": "Found by",
+          "value": "Willie Chu, independent security researcher"
+        },
+        {
+          "label": "Attack type",
+          "value": "Sandbox escape through a writable agent config file"
+        },
+        {
+          "label": "Status",
+          "value": "Patched"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Pullfrog patched against the writable Codex config flaw?",
+          "a": "Pullfrog 0.1.206 is the patched release, published on 2026-12-26. The fix adds .codex/config.toml to the sandbox's protected asset list, making it read-only and blocking renames, and rewrites a clean config before every codex exec resume call. Pullfrog's advisory states that both changes blocked the attack its reporter reproduced. Workflows pinning an older version or commit SHA must update the pin."
+        },
+        {
+          "q": "Does the Pullfrog flaw affect Claude Code or OpenCode runs?",
+          "a": "Pullfrog's advisory places the escape in the Codex harness only, because that harness reads a config file from a shared temporary directory. Claude Code and OpenCode are the other agents Pullfrog wraps, and the 0.1.206 release notes list separate hardening for them: agents keep the configuration they started with, and Claude Code no longer runs hooks from a repository's .claude/settings.json on self-hosted runners without passwordless sudo."
+        },
+        {
+          "q": "Which secrets could the Pullfrog sandbox escape expose?",
+          "a": "Pullfrog's advisory names the Codex API key, the OpenAI API key, GITHUB_TOKEN and other host environment secrets as reachable once an attacker's MCP server runs outside the sandbox. The advisory adds that an attacker could also write to $GITHUB_ENV and $GITHUB_PATH, which steers later workflow steps. Teams that ran untrusted pull requests through an affected version should rotate those credentials."
+        }
+      ],
+      "links": [
+        {
+          "label": "Pullfrog Advisory",
+          "url": "https://github.com/pullfrog/pullfrog/security/advisories/GHSA-23x7-9v33-xfrv"
+        },
+        {
+          "label": "Pullfrog 0.1.206",
+          "url": "https://github.com/pullfrog/pullfrog/releases/tag/v0.1.206"
+        },
+        {
+          "label": "CVE-2026-162880",
+          "url": "https://github.com/advisories/GHSA-27q8-g749-pcg9"
+        }
+      ],
+      "publishDate": "2026-12-31T08:43:34.723Z"
+    },
     {
       "id": "air-devins-advocate",
       "categories": [

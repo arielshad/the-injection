@@ -29005,6 +29005,76 @@
         "code.claude.com docs"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261231t084334z",
+      "timestamp": "2026-12-31T08:43:34.723Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories (newest, plus mcp and agent queries), BaaRai and Pullfrog repository advisories, Embrace The Red, AIR Security, Zenity Labs, Socket, JFrog, Wiz, Check Point Research, Trail of Bits, ReversingLabs, Anthropic, OpenAI, MSRC, UK AISI, OWASP GenAI, Hugging Face blog, Hacker News front page and Show HN, github.com/trending, repo-scan (7 candidates), paper-scan (49 candidates) and talk-scan (4 videos). Added the ARTEX 0.7.3 advisory batch and the Pullfrog Codex config sandbox escape. Left out: the two SGLang advisories added to the GitHub database on 2026-12-30, whose original disclosure is Apoorv Dayal's 2026-07-30 write-up and CERT/CC VU#281278; the VerticalExploit agent-exploitation study, whose arXiv v1 is 2026-12-04; and all repo, paper and talk candidates, which failed the two-signal bars. r/netsec could not be fetched in this run.",
+      "counts": {
+        "added": 2,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "artex-0-7-3-advisory-batch",
+          "title": "ARTEX 0.7.3: 69 advisories, and the shared browser reaches the panel",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A second, larger advisory batch for the agentic pentest platform defenders keep finding in the wild, distinct from the 0.7.2 batch already in the feed: 69 advisories, a new shared-browser path into the panel process, and a fix operators must install."
+        },
+        {
+          "id": "pullfrog-codex-config-sandbox-escape",
+          "title": "Pullfrog: a sandboxed shell could rewrite Codex's config and escape",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A concrete AI dev security flaw: prompt injection in repository content could start an MCP server outside a coding agent's sandbox and reach GITHUB_TOKEN and provider keys, patched in a version CI workflows must pin."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "BaaRai/ARTEX security advisories",
+        "pullfrog security advisories",
+        "embracethered.com",
+        "air.security/blog",
+        "labs.zenity.io",
+        "socket.dev/blog",
+        "jfrog.com/blog",
+        "wiz.io/blog",
+        "research.checkpoint.com",
+        "blog.trailofbits.com",
+        "reversinglabs.com/blog",
+        "anthropic.com/news",
+        "openai.com/news/security",
+        "microsoft.com/msrc/blog",
+        "aisi.gov.uk",
+        "genai.owasp.org",
+        "huggingface.co/blog",
+        "Hacker News front page and Show HN",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts",
+        "talk-scan.ts",
+        "arxiv.org",
+        "simonwillison.net",
+        "thoughts.apoorvdayal.com"
+      ],
+      "windowDays": 7
     }
   ]
 }
