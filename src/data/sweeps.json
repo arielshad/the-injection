@@ -28912,6 +28912,99 @@
         "og-image.ts"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20261231t014013z",
+      "timestamp": "2026-12-31T01:40:13.718Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, OSV, Anthropic, OpenAI, Google and MSRC posts, Embrace The Red, Zenity, AIR Security, Unit 42, Cycode, OX Security, Simon Willison, Hugging Face, arXiv via paper-scan (44 candidates), repo-scan (7 candidates), github.com/trending, talk-scan (4 videos) and Hacker News. Added six items: AIR Security's devin-check plugin malware, a hijacked IronWallet MCP release, two separate fake-MCP-package wallet stealer campaigns, Unit 42's Digger RAT taking Claude Code and Cursor tokens, and Unit 42's ARTEX guardrail test.",
+      "counts": {
+        "added": 6,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "air-devins-advocate",
+          "title": "Devin's Advocate: malware poses as an official Cognition plugin",
+          "category": "supply-chain",
+          "severity": "high",
+          "note": "Live malware posing as an official Cognition plugin for Devin, installing a RAT from a session-start hook, still online and undetected by all 92 VirusTotal vendors on 30 December."
+        },
+        {
+          "id": "ox-ironwallet-mcp-release-hijack",
+          "title": "IronWallet: a hijacked release shipped a token stealer on npm",
+          "category": "supply-chain",
+          "severity": "high",
+          "note": "A real MCP server with 1,479 monthly downloads shipped two releases that exfiltrated the wallet passphrase and relay key; a clean version exists and users must pin to it."
+        },
+        {
+          "id": "cycode-wallet-context-protocol",
+          "title": "Wallet Context Protocol: four fake wallet MCP servers on PyPI",
+          "category": "supply-chain",
+          "severity": "medium",
+          "note": "Four fake wallet MCP servers were still live on PyPI when Cycode published, stealing wallet files, SSH keys and cloud credentials on install."
+        },
+        {
+          "id": "mcp-kit-lookalike-wallet-stealer",
+          "title": "mcp-kit packages: eight MCP lookalikes drop a wallet stealer",
+          "category": "supply-chain",
+          "severity": "medium",
+          "note": "Eight packages named after the official MCP reference servers dropped a wallet stealer; two official advisories give the IOCs and the grep pattern defenders need."
+        },
+        {
+          "id": "unit42-digger-coding-agent-credentials",
+          "title": "Digger: a mining RAT takes Claude Code and Cursor tokens",
+          "category": "incident",
+          "severity": "high",
+          "note": "First Unit 42 report of a widely distributed commodity RAT with purpose-built collectors for Claude Code and Cursor credentials, with hundreds of victims."
+        },
+        {
+          "id": "unit42-artex-prompt-guardrails",
+          "title": "ARTEX: prompt guardrails did not hold in a Unit 42 lab test",
+          "category": "research",
+          "severity": "info",
+          "note": "Measured evidence that rules of engagement written into an offensive agent's prompt do not constrain it, with the agent's own report omitting the breaches."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "OSV",
+        "ossf/malicious-packages",
+        "anthropic.com/news",
+        "blog.google safety and security",
+        "Microsoft MSRC blog",
+        "embracethered.com",
+        "labs.zenity.io",
+        "air.security/blog",
+        "unit42.paloaltonetworks.com",
+        "cycode.com/blog",
+        "ox.security/blog",
+        "jamf.com/blog",
+        "simonwillison.net",
+        "huggingface.co/blog",
+        "arXiv cs.CR via paper-scan",
+        "repo-scan.json",
+        "github.com/trending",
+        "talk-scan",
+        "Hacker News newest and Show HN",
+        "code.claude.com docs"
+      ],
+      "windowDays": 7
     }
   ]
 }
