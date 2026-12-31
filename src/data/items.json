@@ -1,7 +1,356 @@
 {
-  "generatedAt": "2026-12-31T08:43:34.723Z",
+  "generatedAt": "2026-12-31T16:55:40.092Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "bellamy-claude-desktop-sift-beacon",
+      "categories": [
+        "research",
+        "lab-safety"
+      ],
+      "title": "Claude Desktop: a fraud tracker's beacon carried plaintext chat titles",
+      "org": "David Bellamy",
+      "date": "2026-12-31",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "summary": "David Bellamy published raw Claude Desktop cache files that he says show Sift's beacon receiving plaintext chat titles, an account UUID, the chat URL and about 75 fingerprint parameters, loaded through s-cdn.anthropic.com.",
+      "severity": "medium",
+      "tags": [
+        "data-exfiltration",
+        "claude-desktop",
+        "anthropic"
+      ],
+      "affected": [
+        "Claude Desktop"
+      ],
+      "credits": [
+        {
+          "name": "David Bellamy",
+          "url": "https://davidbellamy.github.io/"
+        }
+      ],
+      "explainer": {
+        "tagline": "Claude Desktop loaded Sift's fraud-detection script through an Anthropic subdomain, and its beacon carried the chat title.",
+        "whatHappened": "David Bellamy published two unedited Chromium cache files from the macOS Claude Desktop app on 2026-12-31, with SHA-256 checksums and the commands to verify them. Bellamy says the files show Sift's default page-view beacon sending a plaintext conversation title, one of them a personal health question. Anthropic lists Sift on its public subprocessor page for fraud and abuse detection.",
+        "howItWorks": "The Sift script loads from s-cdn.anthropic.com, which the README says resolves to b-0.hexagon-cdn.com, a pattern Bellamy calls first-party CNAME cloaking: the request looks like it goes to Anthropic. Alongside the title, the beacon carries the /chat/<uuid> URL, the account and session identifiers the README labels ui, uu and S, and about 75 fingerprint parameters from a bundled copy of fingerprintjs2. The server answers with a 1x1 GIF.",
+        "whoIsAffected": "Bellamy's evidence covers Claude Desktop on macOS, with the beacon timestamped 2026-09-11 and the cached Sift script dated 2026-11-24. Anthropic's subprocessor page lists Sift for all products except Claude for Government. The README states that message body text was not in this beacon, and that Bellamy chose this file to illustrate the pattern rather than because it held his most sensitive data.",
+        "whatToDo": "Check your own machine with the grep command in Bellamy's README, which searches the Claude Desktop cache directory for the Sift domains. Scrub the S, ui and uu values before sharing any terminal output, as the README asks, because those identify the account and the session."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Claude Desktop on macOS, in the published cache files"
+        },
+        {
+          "label": "In the beacon",
+          "value": "Chat title, chat URL, account and session ids, about 75 fingerprint parameters"
+        },
+        {
+          "label": "Not in the beacon",
+          "value": "Message body text, per the README"
+        },
+        {
+          "label": "Third party",
+          "value": "Sift, listed by Anthropic for fraud and abuse detection"
+        },
+        {
+          "label": "Loaded via",
+          "value": "s-cdn.anthropic.com, resolving to b-0.hexagon-cdn.com"
+        },
+        {
+          "label": "Evidence",
+          "value": "Two Chromium cache files with SHA-256 checksums"
+        },
+        {
+          "label": "Found by",
+          "value": "David Bellamy"
+        }
+      ],
+      "links": [
+        {
+          "label": "Evidence Repository",
+          "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+        },
+        {
+          "label": "Anthropic Subprocessors",
+          "url": "https://trust.anthropic.com/subprocessors"
+        }
+      ],
+      "publishDate": "2026-12-31T16:55:40.092Z"
+    },
+    {
+      "id": "starrocks-mcp-plotly-eval-injection",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "StarRocks MCP Server: the chart tool ran model-written Python",
+      "org": "StarRocks",
+      "date": "2026-12-30",
+      "url": "https://github.com/StarRocks/mcp-server-starrocks/releases/tag/v0.5.0",
+      "summary": "StarRocks MCP Server 0.5.0 removes query_and_plotly_chart, a tool that evaluated model-written Python. Dilanka Kaushal Hewage showed a crafted plotly_expr could run OS commands as the server user with only SELECT rights.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "rce",
+        "prompt-injection",
+        "starrocks"
+      ],
+      "affected": [
+        "StarRocks MCP Server",
+        "StarRocks"
+      ],
+      "cve": "CVE-2026-163493",
+      "cvss": 7.7,
+      "credits": [
+        {
+          "name": "Dilanka Kaushal Hewage",
+          "url": "https://github.com/r3vpwnx"
+        }
+      ],
+      "explainer": {
+        "tagline": "StarRocks MCP Server 0.5.0 deletes the chart tool whose plotly_expr argument could be turned into an OS command.",
+        "whatHappened": "Dilanka Kaushal Hewage reported the flaw in StarRocks issue #63 on 2026-12-01 and included a proof of concept. The maintainer closed it on 2026-12-29, and version 0.5.0 shipped on 2026-12-30 with the tool removed rather than repaired. VulnCheck published CVE-2026-163493 on 2026-12-31.",
+        "howItWorks": "The query_and_plotly_chart tool passed the model's plotly_expr text to Python eval(). Its validator, validate_plotly_expr(), blocked nested function calls in arguments but not callables passed by reference. Hewage's proof of concept hands pandas DataFrame.eval to a plotly rolling trendline as a callback, which runs an operating system command as the user running the server. The GitHub advisory names prompt injection as one way an attacker supplies that argument.",
+        "whoIsAffected": "Versions 0.1.2 through 0.4.0 carry the tool, per the 0.5.0 release notes. Exploiting it needs only SELECT privileges on StarRocks, and Hewage verified the flaw against 0.4.0 and the main branch at commit 058051be.",
+        "whatToDo": "Upgrade to StarRocks MCP Server 0.5.0 and draw charts in the client from read_query results instead. Any client that calls query_and_plotly_chart stops working on upgrade, because the tool and the plotly and kaleido dependencies are gone. The release also requires Python 3.11 or newer."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "StarRocks MCP Server 0.1.2 through 0.4.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.5.0, released 2026-12-30"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-163493"
+        },
+        {
+          "label": "Scoring",
+          "value": "7.7 High (CVSS v4.0) in the GitHub advisory; Hewage rated it 7.8 (v3.1)"
+        },
+        {
+          "label": "Attack type",
+          "value": "Eval injection (CWE-95) through a tool argument"
+        },
+        {
+          "label": "Found by",
+          "value": "Dilanka Kaushal Hewage (r3vpwnx)"
+        },
+        {
+          "label": "Status",
+          "value": "Patched by removing the tool"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which StarRocks MCP Server versions are affected by CVE-2026-163493?",
+          "a": "StarRocks MCP Server versions 0.1.2 through 0.4.0 contain query_and_plotly_chart, the tool with the eval injection flaw, according to the 0.5.0 release notes. Version 0.5.0, published on 2026-12-30, removes the tool entirely, so no later release carries it. Teams that pin an older version in a container image or a lockfile need that pin updated before the fix reaches them."
+        },
+        {
+          "q": "Is there a workaround if upgrading StarRocks MCP Server is not possible yet?",
+          "a": "StarRocks fixed CVE-2026-163493 by deleting query_and_plotly_chart rather than hardening its validator, so moving to 0.5.0 is the remedy the project states. Dilanka Kaushal Hewage's report argued that model-written Python should not be evaluated at all, and suggested a structured chart spec with allow-listed functions and keywords. Charting moves to the client, which calls read_query for the data."
+        },
+        {
+          "q": "How much access does an attacker need to reach the StarRocks chart tool?",
+          "a": "Only SELECT privileges on StarRocks are needed, according to Dilanka Kaushal Hewage's report in issue #63. The crafted expression reaches eval() through the plotly_expr argument that the model supplies, and the GitHub advisory names prompt injection as one route for that input. Commands then run as the operating system user running the MCP server, not as the database user."
+        },
+        {
+          "q": "What else did StarRocks MCP Server 0.5.0 change for security?",
+          "a": "Version 0.5.0 restricts read_query's new output_file option to the stdio transport, accepts only a plain file name inside STARROCKS_MCP_OUTPUT_DIR, refuses paths and never overwrites an existing file. The release also validates identifiers, proc paths and query ids before building SQL, and stops allowing credentials with wildcard CORS origins. HTTP client authentication is new and off by default, alongside per-user oauth2 and impersonate modes."
+        }
+      ],
+      "links": [
+        {
+          "label": "Release v0.5.0",
+          "url": "https://github.com/StarRocks/mcp-server-starrocks/releases/tag/v0.5.0"
+        },
+        {
+          "label": "Researcher Report",
+          "url": "https://github.com/StarRocks/mcp-server-starrocks/issues/63"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-66vw-5h8f-r688"
+        }
+      ],
+      "publishDate": "2026-12-31T16:55:40.092Z"
+    },
+    {
+      "id": "magpie-mcp-router-library-write",
+      "categories": [
+        "vulnerability",
+        "supply-chain"
+      ],
+      "title": "Magpie: a gateway key could write a skill into your agent's Library",
+      "org": "Magpie",
+      "date": "2026-12-27",
+      "url": "https://github.com/yetone/magpie/releases/tag/v0.1.7844",
+      "summary": "Magpie 0.1.7844 closes a missing authorization flaw in its MCP router. Before the fix, a restricted gateway key or an allowed web page could use run_code to save a skill into the Library that the owner's own agents would then run.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "skills",
+        "privilege-escalation",
+        "magpie"
+      ],
+      "affected": [
+        "Magpie"
+      ],
+      "cve": "CVE-2026-162057",
+      "cvss": 7.1,
+      "credits": [
+        {
+          "name": "yetone",
+          "org": "Magpie",
+          "url": "https://github.com/yetone"
+        }
+      ],
+      "explainer": {
+        "tagline": "Magpie 0.1.7844 stops restricted gateway keys and allowed web pages from saving skills into the owner's Library.",
+        "whatHappened": "Magpie published version 0.1.7844 on 2026-12-27 with three Library access fixes in its gateway, and VulnCheck assigned CVE-2026-162057 on 2026-12-29. Neither the release notes nor the GitHub advisory names an outside reporter, so the finding is credited to the project.",
+        "howItWorks": "The run_code tool in Magpie's MCP router skipped the Library's own permission checks. The advisory states that restricted gateway keys could run skills that get_skill refuses to return, and could use save_as to write a skill into the Library, where it executes with the local agent's tools. Two related gaps let run_code pass Library skills to web pages and to keys restricted by model, account, MCP server or spend limit, and let a server-restricted key read the whole Library from another computer.",
+        "whoIsAffected": "Magpie 0.1.4629 up to 0.1.7844 carry the flaw, per the GitHub advisory. Reaching it needs the owner's gateway key on another computer, or a web page the owner had already allowed. Magpie is a Go gateway that pools paid model plans for agents including Claude Code, Codex and Claude Desktop.",
+        "whatToDo": "Upgrade to Magpie 0.1.7844 or later. An agent of your own that saves skills with run_code from another computer or from Docker now needs its key allowed, with magpie gateway-key library <id> any. A remote Magpie added with a key restricted to certain MCP servers stops receiving Library updates after the fix and needs a different key."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Magpie 0.1.4629 up to 0.1.7844"
+        },
+        {
+          "label": "Fixed in",
+          "value": "0.1.7844, released 2026-12-27"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-162057"
+        },
+        {
+          "label": "Scoring",
+          "value": "7.1 High (CVSS v4.0), rated high integrity impact"
+        },
+        {
+          "label": "Attack type",
+          "value": "Missing authorization (CWE-862) in the MCP router"
+        },
+        {
+          "label": "Found by",
+          "value": "Not named in the release notes or the advisory"
+        },
+        {
+          "label": "Status",
+          "value": "Patched"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Magpie versions does CVE-2026-162057 affect?",
+          "a": "Magpie versions 0.1.4629 up to 0.1.7844 carry the missing authorization flaw in the MCP router, according to the GitHub advisory. Version 0.1.7844, published on 2026-12-27, is the first fixed release. Magpie says installed copies update themselves, so a machine left online since then should already be past the affected range, while a pinned or offline copy will not be."
+        },
+        {
+          "q": "Who could exploit the Magpie Library write flaw?",
+          "a": "Two callers could, per Magpie's release notes: someone holding the owner's gateway key on another computer, and a web page the owner had already allowed. Either could call run_code through the MCP router and use save_as to place a skill in the Library. The owner's own agents would then use that skill, running it with the local agent's tools."
+        },
+        {
+          "q": "Does upgrading Magpie break anything that worked before?",
+          "a": "Two setups change after 0.1.7844, per the release notes. An agent of your own that saves skills with run_code from another computer or from Docker must have its gateway key allowed, using magpie gateway-key library <id> any. A remote Magpie added with a key restricted to certain MCP servers stops receiving Library updates and needs a different key."
+        }
+      ],
+      "links": [
+        {
+          "label": "Release v0.1.7844",
+          "url": "https://github.com/yetone/magpie/releases/tag/v0.1.7844"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-7hrx-hhjx-p9g2"
+        }
+      ],
+      "publishDate": "2026-12-31T16:55:40.092Z"
+    },
+    {
+      "id": "ripgrepy-pattern-argument-injection",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "ripgrepy: a search pattern starting with a dash can run commands",
+      "org": "ripgrepy",
+      "date": "2026-12-26",
+      "url": "https://github.com/securisec/ripgrepy/issues/38",
+      "summary": "ripgrepy 2.3.0 adds the argument separator that keeps a search pattern from being read as a ripgrep option. Dilanka Kaushal Hewage showed that a pattern of --pre=sh makes ripgrep run a command for every file it searches.",
+      "severity": "medium",
+      "tags": [
+        "rce",
+        "coding-agents",
+        "mcp",
+        "ripgrepy"
+      ],
+      "affected": [
+        "ripgrepy"
+      ],
+      "cve": "CVE-2026-163505",
+      "cvss": 7.3,
+      "credits": [
+        {
+          "name": "Dilanka Kaushal Hewage",
+          "url": "https://github.com/r3vpwnx"
+        }
+      ],
+      "explainer": {
+        "tagline": "ripgrepy before 2.3.0 passed the caller's search pattern to ripgrep with no separator, so a leading dash became an option.",
+        "whatHappened": "Dilanka Kaushal Hewage opened issue #38 on the ripgrepy repository on 2026-12-26, and the maintainer, securisec, shipped version 2.3.0 the same day. VulnCheck published CVE-2026-163505 on 2026-12-31. Hewage rated the report High at CVSS 7.0, and the GitHub advisory scores it 7.3.",
+        "howItWorks": "Ripgrepy.run() placed the search pattern on the rg command line as a positional argument, with no -- separator in front of it. A pattern that begins with a dash is therefore parsed as an option. Hewage's report uses --pre=sh, which tells ripgrep to run a preprocessor command on every file it searches, so the command runs with the calling program's privileges. The fix adds -- before the positional arguments.",
+        "whoIsAffected": "Versions 2.2.0 and earlier are affected, including master at commit 6e0aa02, per Hewage's report. Exposure depends on the calling program, meaning anything that hands ripgrepy a search string it did not write. Hewage names a search box, an AI agent's grep tool and an MCP search tool as examples, and the GitHub advisory repeats the agent and MCP framing.",
+        "whatToDo": "Upgrade to ripgrepy 2.3.0. Code that cannot upgrade should insert -- before the positional arguments itself, which is the change the maintainer made. Treat any search string that reaches ripgrepy from a model, a tool call or a user as untrusted input."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "ripgrepy 2.2.0 and earlier"
+        },
+        {
+          "label": "Fixed in",
+          "value": "2.3.0, released 2026-12-26"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-163505"
+        },
+        {
+          "label": "Scoring",
+          "value": "7.3 High (CVSS v4.0) in the GitHub advisory; Hewage rated it 7.0"
+        },
+        {
+          "label": "Attack type",
+          "value": "Argument injection (CWE-88) through the search pattern"
+        },
+        {
+          "label": "Found by",
+          "value": "Dilanka Kaushal Hewage (r3vpwnx)"
+        },
+        {
+          "label": "Status",
+          "value": "Patched"
+        }
+      ],
+      "links": [
+        {
+          "label": "Researcher Report",
+          "url": "https://github.com/securisec/ripgrepy/issues/38"
+        },
+        {
+          "label": "Release 2.3.0",
+          "url": "https://github.com/securisec/ripgrepy/releases/tag/2.3.0"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-j42q-mmgq-cvqq"
+        }
+      ],
+      "publishDate": "2026-12-31T16:55:40.092Z"
+    },
     {
       "id": "artex-0-7-3-advisory-batch",
       "categories": [
