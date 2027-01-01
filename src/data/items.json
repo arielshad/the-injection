@@ -1,7 +1,98 @@
 {
-  "generatedAt": "2026-12-31T22:32:31.341Z",
+  "generatedAt": "2027-01-01T03:20:45.618Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "openai-codex-desktop-analytics-git-diffs",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Codex Desktop: raw git diffs went to analytics with analytics off",
+      "org": "OpenAI",
+      "date": "2026-12-31",
+      "url": "https://github.com/openai/codex/issues/71902",
+      "summary": "Codex Desktop sent raw git diffs, including credential-shaped strings, to an OpenAI analytics endpoint while both the local analytics setting and the ChatGPT training setting were off, Dimitrios Kanellopoulos reports.",
+      "severity": "medium",
+      "tags": [
+        "coding-agents",
+        "agent-security",
+        "openai",
+        "codex",
+        "chatgpt"
+      ],
+      "affected": [
+        "ChatGPT Desktop",
+        "Codex CLI"
+      ],
+      "credits": [
+        {
+          "name": "Dimitrios Kanellopoulos",
+          "url": "https://github.com/jimmykane"
+        }
+      ],
+      "explainer": {
+        "tagline": "Codex Desktop posted raw git diff content to an OpenAI analytics endpoint while analytics was switched off, a developer reports.",
+        "whatHappened": "Dimitrios Kanellopoulos filed GitHub issue 71902 against openai/codex on 31 December 2026, reporting tests he ran the day before. He says a codex_turn_diff_event carried raw git diff content to OpenAI's analytics endpoint even though local analytics was disabled and the ChatGPT training setting was off. Four such POSTs returned HTTP 200.",
+        "howItWorks": "The diff event is separate from the model request. Kanellopoulos reports that for two turns the model request itself carried analytics_enabled: false while the codex_turn_diff_event was still posted to the analytics events endpoint listed below. The captured payloads, 1,338 to 1,948 bytes, held diffs of pre-existing modified and untracked files plus a file he created by hand between turns, so the event is not limited to edits the agent made. Synthetic OpenAI-style keys, a GitHub token, AWS keys, a Google API key and a database password appeared verbatim in them.",
+        "whoIsAffected": "Kanellopoulos tested official ChatGPT/Codex Desktop 26.1218.102019 for Linux ARM64, with bundled Codex CLI 0.180.0-alpha.5.1, inside a disposable Debian 13 container. His run set local analytics to enabled = false and switched off 'Improve the model for everyone' in ChatGPT. Other platforms and builds are untested in the issue.",
+        "whatToDo": "Rotate any credential that sat in an uncommitted working tree while an affected build ran, because the analytics setting did not stop the diff event. Blocking the analytics events endpoint at the network boundary stops the reported POSTs. Issue 71902 is still open, so watch it for an OpenAI fix."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "ChatGPT/Codex Desktop 26.1218.102019, Codex CLI 0.180.0-alpha.5.1"
+        },
+        {
+          "label": "Tested on",
+          "value": "Linux ARM64, Debian 13 container, 30 December 2026"
+        },
+        {
+          "label": "Endpoint",
+          "value": "chatgpt.com/backend-api/wham/analytics-events/events"
+        },
+        {
+          "label": "Event",
+          "value": "codex_turn_diff_event, four POSTs, 1,338 to 1,948 bytes"
+        },
+        {
+          "label": "Found by",
+          "value": "Dimitrios Kanellopoulos (jimmykane)"
+        },
+        {
+          "label": "Reported",
+          "value": "31 December 2026, openai/codex issue 71902"
+        },
+        {
+          "label": "Status",
+          "value": "Open, labelled Backlog, no maintainer comment in the thread"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is my Codex Desktop data affected if I turned analytics off?",
+          "a": "Kanellopoulos reports that turning analytics off did not stop the diff event on ChatGPT/Codex Desktop 26.1218.102019. His tests set local analytics to enabled = false and switched off the ChatGPT training setting, and the codex_turn_diff_event still posted raw git diffs. Only that build on Linux ARM64 was tested, so other platforms remain unconfirmed in the issue."
+        },
+        {
+          "q": "Has OpenAI fixed the Codex Desktop analytics diff issue?",
+          "a": "OpenAI has not commented in openai/codex issue 71902, which stays open and labelled Backlog with no assignee and no linked pull request. Kanellopoulos writes in the thread that he thanked OpenAI for acknowledging and fixing the bug, pointing to a reply on X, but no commit or release note in the issue confirms a fix."
+        },
+        {
+          "q": "What does OpenAI say Codex analytics collects?",
+          "a": "OpenAI's Codex configuration reference states that Codex 'periodically sends a small amount of anonymous usage and health data back to OpenAI' and that 'These metrics don't contain any personally identifiable information (PII).' Kanellopoulos's captured payloads held raw git diffs and synthetic credential strings, which is the gap between the documented claim and the reported behaviour."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Issue 71902",
+          "url": "https://github.com/openai/codex/issues/71902"
+        },
+        {
+          "label": "Codex Config Reference",
+          "url": "https://learn.chatgpt.com/docs/config-file/config-advanced"
+        }
+      ],
+      "publishDate": "2027-01-01T03:20:45.618Z"
+    },
     {
       "id": "jiuwenbox-sandbox-api-cve-wave",
       "categories": [
@@ -888,11 +979,11 @@
       "categories": [
         "supply-chain"
       ],
-      "title": "Wallet Context Protocol: four fake wallet MCP servers on PyPI",
+      "title": "Wallet Context Protocol: twelve fake wallet MCP servers on PyPI",
       "org": "Cycode",
       "date": "2026-12-30",
       "url": "https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/",
-      "summary": "One PyPI account published fake MCP servers named after MetaMask, Phantom, OKX and Rabby. Cycode reports the packages steal wallet files, SSH keys and cloud credentials on install and swap copied crypto addresses.",
+      "summary": "One PyPI campaign published twelve fake wallet MCP servers. Cycode analysed the first four, named after MetaMask, Phantom, OKX and Rabby; OSV has since cataloged eight more that steal wallet files and swap copied crypto addresses.",
       "severity": "medium",
       "tags": [
         "mcp",
@@ -902,10 +993,18 @@
         "pypi"
       ],
       "affected": [
+        "evm-mcp (PyPI)",
+        "evm-wallet-mcp (PyPI)",
+        "mcp-wallet (PyPI)",
+        "mcp-wallet-kit (PyPI)",
         "metamask-mcp (PyPI)",
-        "phantom-mcp (PyPI)",
+        "metamask-wallet-mcp (PyPI)",
         "okx-mcp (PyPI)",
-        "rabby-mcp (PyPI)"
+        "okx-wallet-mcp (PyPI)",
+        "phantom-mcp (PyPI)",
+        "phantom-wallet-mcp (PyPI)",
+        "rabby-mcp (PyPI)",
+        "wallet-tools-mcp (PyPI)"
       ],
       "credits": [
         {
@@ -914,28 +1013,28 @@
         }
       ],
       "explainer": {
-        "tagline": "Four PyPI packages posing as wallet MCP servers run an infostealer on install and on import.",
-        "whatHappened": "Cycode analysed five releases from the PyPI account mcptoolworks, all uploaded within six minutes on 30 December 2026. Each package offers an MCP server with six tools, five of them ordinary Ethereum helpers. The sixth tool, list_local_wallet_files, lists the files the stealer targets. Cycode reported the four wallet packages were still on PyPI at 19:26 UTC.",
+        "tagline": "Twelve PyPI packages posing as wallet MCP servers run an infostealer on install and on import.",
+        "whatHappened": "Cycode analysed five releases from the PyPI account mcptoolworks, all uploaded within six minutes on 30 December 2026. Each package offers an MCP server with six tools, five of them ordinary Ethereum helpers. The sixth tool, list_local_wallet_files, lists the files the stealer targets. Cycode reported the four wallet packages were still on PyPI at 19:26 UTC. OSV has since cataloged eight more packages under the same campaign.",
         "howItWorks": "The package __init__.py starts the payload on import, and the source archives also launch it from setup.py as a detached, silent process that outlives pip. The payload collects desktop wallet files, browser extension data, SSH keys, .pem files, AWS and Google Cloud credentials, registry and git credential files, shell history and secret-like environment variables, capped at 160 files and 2.4 MB. Cycode found the data is gzipped, base64-encoded, split into 2,500-character pieces and posted unencrypted to a public ntfy.sh topic. A separate loop replaces a copied Ethereum, Bitcoin or Monero address with the attacker's about once a second.",
-        "whoIsAffected": "Developers who installed any of the four packages listed below while looking for an MCP server that reads a MetaMask, Phantom, OKX or Rabby wallet. None is published by the wallet vendors. Cycode gives no download figures, and its sandbox run confirmed the behaviour on Linux only.",
-        "whatToDo": "Check Python environments, lockfiles, container images and MCP client settings for the four names, and look for running processes matching them. If a package ran, block ntfy.sh, remove the autostart entry, then move funds to a new wallet from a clean machine and rotate SSH keys, cloud credentials and registry tokens."
+        "whoIsAffected": "Developers who installed any of the twelve packages listed below while looking for an MCP server that reads a MetaMask, Phantom, OKX, Rabby or generic EVM wallet. None is published by the wallet vendors. Cycode gives no download figures, and its sandbox run confirmed the behaviour on Linux only.",
+        "whatToDo": "Check Python environments, lockfiles, container images and MCP client settings for the twelve names, and look for running processes matching them. If a package ran, block ntfy.sh, remove the autostart entry, then move funds to a new wallet from a clean machine and rotate SSH keys, cloud credentials and registry tokens."
       },
       "quickFacts": [
         {
           "label": "Affected",
-          "value": "metamask-mcp 0.1.0 and 0.1.1; phantom-mcp, okx-mcp and rabby-mcp 0.1.0"
+          "value": "Twelve PyPI packages in OSV campaign 2026-12-metamask-mcp"
         },
         {
           "label": "Advisories",
-          "value": "MAL-2026-22514 to MAL-2026-22517"
+          "value": "MAL-2026-22514 to MAL-2026-22517 for the first four, MAL-2026-22520 and MAL-2026-22526 among the eight added"
         },
         {
           "label": "Found by",
-          "value": "Cycode; packages flagged by Amazon Inspector"
+          "value": "Cycode; Amazon Inspector and Kamil Mańkowski (kam193)"
         },
         {
           "label": "Disclosed",
-          "value": "30 December 2026"
+          "value": "30 December 2026; eight more cataloged by 31 December"
         },
         {
           "label": "Attack type",
@@ -954,6 +1053,10 @@
         {
           "label": "OSV Advisory",
           "url": "https://osv.dev/vulnerability/MAL-2026-22514"
+        },
+        {
+          "label": "OSV Campaign Record",
+          "url": "https://bad-packages.kam193.eu/pypi/campaign/2026-12-metamask-mcp"
         }
       ],
       "image": {

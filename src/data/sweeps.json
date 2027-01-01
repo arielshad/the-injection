@@ -29221,6 +29221,70 @@
         "talk-scan"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20270101t032045z",
+      "timestamp": "2027-01-01T03:20:45.618Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub advisories, OSV, NVD, Embrace The Red, AIR Security, Zenity Labs, Unit 42, Socket, Koi, Hugging Face blog, Anthropic news, MSRC, OWASP GenAI, Hacker News, GitHub trending, repo-scan (6 candidates), paper-scan (50 candidates) and talk-scan (4 uploads). One new item: a developer's report that Codex Desktop posted raw git diffs with credential-shaped content to OpenAI analytics while analytics was off. Eight more packages joined the Wallet Context Protocol campaign, added as an update. Left out: the SGLang advisory pair (GHSA reviewed 30 December, but NVD published CVE-2026-15977 and CVE-2026-15978 on 30 July 2026, outside the window), Glistening Summit in Claude Desktop (only aggregators relaying a Reddit post, no verifiable primary source), dsh-codex-style-computer-use malware (no payload description and no credits on the advisory), and four repo candidates that each showed one repo-bar signal, not two.",
+      "counts": {
+        "added": 1,
+        "updated": 1,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "openai-codex-desktop-analytics-git-diffs",
+          "title": "Codex Desktop: raw git diffs went to analytics with analytics off",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "A reproducible report, with captured payload sizes and an endpoint, that a documented privacy control did not stop raw git diffs and credential-shaped strings leaving the machine; the primary source is the reporter's own issue on OpenAI's repo, not an aggregator."
+        }
+      ],
+      "updated": [
+        {
+          "id": "cycode-wallet-context-protocol",
+          "title": "Wallet Context Protocol: twelve fake wallet MCP servers on PyPI",
+          "note": "Eight more packages from the same OSV campaign, 2026-12-metamask-mcp, were cataloged on 30 and 31 December, taking it to twelve. Verified MAL-2026-22520 and MAL-2026-22526 directly and the full twelve-name list on the campaign record."
+        }
+      ],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "OSV",
+        "NVD",
+        "embracethered.com",
+        "air.security/blog",
+        "labs.zenity.io",
+        "unit42.paloaltonetworks.com",
+        "socket.dev/blog",
+        "koi.security",
+        "huggingface.co/blog",
+        "anthropic.com/news",
+        "msrc.microsoft.com/blog",
+        "genai.owasp.org/news",
+        "Hacker News front page and Algolia",
+        "github.com/trending",
+        "repo-scan.json",
+        "paper-scan.ts (arXiv + HF Daily Papers)",
+        "talk-scan.ts",
+        "github.com/openai/codex issues",
+        "learn.chatgpt.com docs",
+        "bad-packages.kam193.eu"
+      ],
+      "windowDays": 7
     }
   ]
 }
