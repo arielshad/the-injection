@@ -1,7 +1,455 @@
 {
-  "generatedAt": "2027-01-01T11:08:51.223Z",
+  "generatedAt": "2027-01-01T19:12:01.875Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "stepsecurity-projectdiscovery-ci-compromise",
+      "categories": [
+        "incident",
+        "supply-chain"
+      ],
+      "title": "ProjectDiscovery: a leaked token backdoored the nuclei CI actions",
+      "org": "StepSecurity",
+      "date": "2027-01-01",
+      "url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing",
+      "summary": "ProjectDiscovery says a large-scale red-team exercise run with its own agents backdoored projectdiscovery/actions and nuclei-action on 1 January 2027, after a pull request printed an access token into a public job log.",
+      "severity": "high",
+      "tags": [
+        "agent-security",
+        "ai-enabled-offense",
+        "credential-theft",
+        "red-team",
+        "nuclei",
+        "github-actions",
+        "projectdiscovery"
+      ],
+      "affected": [
+        "Nuclei",
+        "nuclei-templates",
+        "projectdiscovery/actions",
+        "projectdiscovery/nuclei-action",
+        "GitHub Actions"
+      ],
+      "credits": [
+        {
+          "name": "Sai Likhith",
+          "org": "StepSecurity"
+        }
+      ],
+      "explainer": {
+        "tagline": "ProjectDiscovery's CI ran code from an untrusted pull request, which leaked a token that then backdoored its published GitHub Actions.",
+        "whatHappened": "StepSecurity published Sai Likhith's analysis on 1 January 2027, hours after the activity. A pull request from an account created that morning ran in the CI of projectdiscovery/nuclei-templates, printed a personal access token into a public job log, and the token was then used to push to main, change GitHub Actions and publish signed probe templates. ProjectDiscovery replied to StepSecurity at 06:59 UTC: \"This activity was ours.\"",
+        "howItWorks": "A pull_request_target workflow checked out untrusted pull request content. A file name crafted to split into several arguments overwrote a trusted Python script, which printed the token. The signing workflow then signed 83 probe templates automatically, and the signing key itself landed in a log at 05:10 UTC. StepSecurity reports that the injected code sent environment variables and cloud or Kubernetes credentials to an external server, and that nuclei-action was modified to print secrets into job logs.",
+        "whoIsAffected": "Repositories whose workflows called projectdiscovery/actions@v1 or projectdiscovery/nuclei-action@v3 during the windows listed below, on 1 January 2027. Nuclei users who installed templates while release v10.5.6 was live also pulled seven of the signed probes. StepSecurity says no new nuclei, httpx, tlsx, cloudlist or interactsh releases were published that day, and that it has seen no sign anyone else read the exposed secrets.",
+        "whatToDo": "Search your workflows for projectdiscovery/nuclei-action and projectdiscovery/actions, including nested calls, and check which commits your jobs downloaded. Search job logs from the affected windows for the markers listed below, record run ids before deleting any log holding a secret, and rotate every secret those jobs could read. Check template installs for a code/probes/ directory and run nuclei -tv to confirm the version."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "projectdiscovery/actions@v1 with setup/go and goreleaser, nuclei-action@v3, nuclei-action/cache@v3, nuclei-templates main"
+        },
+        {
+          "label": "Exposure windows",
+          "value": "actions@v1 04:30 to 05:17 UTC; nuclei-action@v3 and cache@v3 05:25 to 06:48 UTC, secret logging from 05:57 UTC"
+        },
+        {
+          "label": "Log markers",
+          "value": "NAPROBE_5de4c1, ENVHEX, FA3FF905, DOCKERCFG"
+        },
+        {
+          "label": "Root cause",
+          "value": "A pull_request_target workflow that checked out untrusted pull request content"
+        },
+        {
+          "label": "ProjectDiscovery's account",
+          "value": "\"We were running a large-scale offensive red-team against ProjectDiscovery with our own agents\", which went beyond the intended scope"
+        },
+        {
+          "label": "Found by",
+          "value": "StepSecurity, whose AI analyst flagged the activity at 04:37 UTC"
+        },
+        {
+          "label": "Status",
+          "value": "Workflow removed, actions restored and probes deleted by 06:55 UTC; StepSecurity has not confirmed the signing key replacement or credential rotation"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Were my CI secrets exposed by the ProjectDiscovery compromise?",
+          "a": "Secrets were reachable in any job that ran projectdiscovery/nuclei-action@v3 or nuclei-action/cache@v3 between 05:25 and 06:48 UTC on 1 January 2027, or projectdiscovery/actions@v1 between 04:30 and 05:17 UTC. StepSecurity says secret logging began at 05:57 UTC, and that on public repositories any signed-in GitHub user could have read the exposed values. Rotate every secret those jobs could read."
+        },
+        {
+          "q": "Was the ProjectDiscovery incident an outside attacker?",
+          "a": "ProjectDiscovery told StepSecurity the activity was its own: \"We were running a large-scale offensive red-team against ProjectDiscovery with our own agents.\" StepSecurity reports the exercise went past its intended scope, reached public repositories and published signed templates. Downstream exposure is the same either way, because the modified actions and templates were public while they were live."
+        },
+        {
+          "q": "Does pinning actions to a commit SHA protect against this?",
+          "a": "Pinning alone did not protect consumers here, StepSecurity says, because a pinned action can still reference nested actions by tag and pull modified code. StepSecurity advises checking which commits each job actually downloaded and enabling a policy that blocks known-compromised actions. SHA pinning stays useful, but it has to cover nested references as well as the top-level action."
+        },
+        {
+          "q": "How do I check whether nuclei installed the backdoored templates?",
+          "a": "Nuclei users should look for a code/probes/ directory in their installed templates, where the 83 signed probe templates were placed. Running nuclei -tv prints the template version, and -duc disables automatic updates during an investigation. StepSecurity says release v10.5.6 shipped seven of the probes before its tag was deleted, and that credentials should be rotated on any machine that ran templates with -code."
+        }
+      ],
+      "links": [
+        {
+          "label": "StepSecurity Analysis",
+          "url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing"
+        },
+        {
+          "label": "Disclosure Issue",
+          "url": "https://github.com/projectdiscovery/nuclei-templates/issues/19007"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b375c8e80a853e86a02c578_6b375c828fe44c470e7e64e4_projectdiscovery-cover-v2.png",
+        "alt": "Cover image for StepSecurity's report on the ProjectDiscovery CI compromise",
+        "credit": "StepSecurity"
+      },
+      "publishDate": "2027-01-01T19:12:01.875Z"
+    },
+    {
+      "id": "data-analysis-agent-mcp-endpoint-rce",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Data-Analysis-Agent: an open endpoint registered MCP servers as code",
+      "org": "VulnCheck",
+      "date": "2027-01-01",
+      "url": "https://github.com/advisories/GHSA-pqhw-jc48-cx24",
+      "summary": "Data-Analysis-Agent before 1.7.2 let an unauthenticated network caller register stdio MCP servers through POST /api/mcp/servers and run shell commands as the application user. VulnCheck rates it CVSS 9.3; release 1.7.2 fixes it.",
+      "severity": "high",
+      "cve": "CVE-2026-163973",
+      "cvss": 9.3,
+      "tags": [
+        "mcp",
+        "rce",
+        "agent-security",
+        "data-analysis-agent"
+      ],
+      "affected": [
+        "Data-Analysis-Agent"
+      ],
+      "credits": [
+        {
+          "name": "Joshua Urianza"
+        },
+        {
+          "name": "Zafer_Liu"
+        }
+      ],
+      "explainer": {
+        "tagline": "Data-Analysis-Agent exposed MCP server registration with no authentication, which turned into remote code execution.",
+        "whatHappened": "VulnCheck published CVE-2026-163973 on 1 January 2027 against Data-Analysis-Agent, a self-hosted AI data analyst and text-to-SQL workspace. The advisory credits Joshua Urianza alongside the maintainer, Zafer_Liu, and scores the flaw 9.3. The fix had already shipped in release 1.7.2 on 26 December 2026, whose notes describe it only as restricting remote access and hardening MCP and proxy endpoints.",
+        "howItWorks": "POST /api/mcp/servers accepted stdio MCP server registrations without credentials. An attacker registers an allowlisted interpreter, such as python3 -m webbrowser, and sets a malicious BROWSER environment variable in the same registration. When the server starts, the interpreter resolves BROWSER and runs the attacker's command as the application user. The advisory points at agent/mcp_manager.py, api/__init__.py and api/mcp.py in version 1.7.1.",
+        "whoIsAffected": "Self-hosted installs before 1.7.2 that an untrusted caller can reach over the network. The CVSS 4.0 vector records no privileges, no user interaction and low attack complexity, with high confidentiality, integrity and availability impact on the host running the agent.",
+        "whatToDo": "Update to 1.7.2 or later; 1.8.6 is the current release. Until the update lands, keep the agent off any network an untrusted caller can reach and block outside access to /api/mcp/servers. On a host that was exposed, review the registered MCP server list for entries nobody added and rotate the database and model provider credentials the agent holds."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Data-Analysis-Agent before 1.7.2"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.7.2, released 26 December 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-163973, CVSS 9.3 under CVSS 4.0"
+        },
+        {
+          "label": "Found by",
+          "value": "Joshua Urianza, with maintainer Zafer_Liu also credited"
+        },
+        {
+          "label": "Disclosed",
+          "value": "1 January 2027"
+        },
+        {
+          "label": "Attack type",
+          "value": "Missing authentication for a critical function, CWE-306"
+        },
+        {
+          "label": "Entry point",
+          "value": "POST /api/mcp/servers with an allowlisted interpreter and a BROWSER variable"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Data-Analysis-Agent versions are affected by CVE-2026-163973?",
+          "a": "Data-Analysis-Agent releases before 1.7.2 are affected. Version 1.7.2, published on 26 December 2026, carries the fix, described in its notes as restricting remote access and hardening MCP and proxy endpoints. The newest release is 1.8.6. VulnCheck published the advisory on 1 January 2027, six days after the fix reached the project's releases page."
+        },
+        {
+          "q": "Does an attacker need an account to exploit the Data-Analysis-Agent flaw?",
+          "a": "No credentials are needed. VulnCheck's CVSS 4.0 vector records a network attack vector, low complexity, no privileges and no user interaction, scoring 9.3. The advisory says a network caller can POST to /api/mcp/servers to register a stdio MCP server, pair an allowlisted interpreter with a malicious BROWSER value, and have shell commands run as the application user."
+        },
+        {
+          "q": "How do I check whether my Data-Analysis-Agent install was reached?",
+          "a": "Administrators should review the agent's registered MCP server list for entries nobody added, and check HTTP logs for POST requests to /api/mcp/servers from unexpected addresses. Because the flaw runs commands as the application user, treat a confirmed hit as host compromise: rotate the database, model provider and cloud credentials the agent holds, then rebuild from a known-good image."
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-pqhw-jc48-cx24"
+        },
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/CVE-2026-163973"
+        },
+        {
+          "label": "Fixed Release",
+          "url": "https://github.com/Zafer-Liu/Data-Analysis-Agent/releases/tag/v1.7.2"
+        }
+      ],
+      "publishDate": "2027-01-01T19:12:01.875Z"
+    },
+    {
+      "id": "awfulaitools-grok-build-session-title-prompts",
+      "categories": [
+        "research",
+        "lab-safety"
+      ],
+      "title": "Grok Build: prompts for a local model still went out for chat titles",
+      "org": "Awful AI Tools",
+      "date": "2027-01-01",
+      "url": "https://awfulaitools.com/blog2",
+      "summary": "Austin Theriault reports that Cursor, now the Grok Build desktop app, sends prompt text and selected images to vendor servers to name a chat even when a local model answers the prompt, and that he found no setting to stop it.",
+      "severity": "medium",
+      "tags": [
+        "coding-agents",
+        "agent-security",
+        "grok-build",
+        "cursor",
+        "xai"
+      ],
+      "affected": [
+        "Grok Build",
+        "Cursor",
+        "Grok Build CLI"
+      ],
+      "credits": [
+        {
+          "name": "Austin Theriault",
+          "org": "Awful AI Tools"
+        }
+      ],
+      "explainer": {
+        "tagline": "Grok Build sent the text of prompts answered by a local model to its own servers so that it could name the chat.",
+        "whatHappened": "Austin Theriault published his analysis on 1 January 2027, testing the versions listed below. He reports that title generation carries prompt text, and selected images, to vendor servers even when the model answering the prompt runs on the user's own machine. Theriault says he decompiled the shipped binaries and captured requests against local endpoints, and notes that an AI model produced the analysis and that he reviewed it.",
+        "howItWorks": "A chat title is generated by a request separate from the one that answers the prompt. Theriault reports that with telemetry disabled and both title refresh and turn summaries switched off, the CLI still posted prompt text to api.x.ai in a session_title request. Configured with only a local provider key, the title request went to the local endpoint and still carried the prompt. He says the code defaults the session_summary setting to grok-4.6 rather than to the session's own model.",
+        "whoIsAffected": "Users of the versions tested below, in particular anyone who chose a local model so that prompt text would stay on the machine. Theriault makes no claim about earlier releases. He also reports that Grok Build's first-run screen requires consent to data sharing before you can continue, and that Privacy Mode is off by default on individual accounts and on by default for enterprise teams; xAI's data use page describes what Privacy Mode does but not its default.",
+        "whatToDo": "Point session_summary at a local model if title requests must stay on the machine, which Theriault reports routes them to localhost. Turn on Privacy Mode, which xAI's data use page says stops Cursor and its model providers training on customer data, and until the vendor documents the title request, treat prompt text as leaving the machine even behind a local model."
+      },
+      "quickFacts": [
+        {
+          "label": "Tested",
+          "value": "Grok Build 3.37.9, Cursor 3.37.9, Grok Build CLI npm 1.0.122"
+        },
+        {
+          "label": "Finding",
+          "value": "Prompt text in a session_title request to api.x.ai with telemetry, title refresh and turn summaries off"
+        },
+        {
+          "label": "Workaround",
+          "value": "Theriault: setting session_summary to a local model routes title requests to localhost"
+        },
+        {
+          "label": "Privacy Mode",
+          "value": "xAI: with it on, customer data is not used for training by Cursor, and model providers do not store or train on it"
+        },
+        {
+          "label": "Method",
+          "value": "Decompiled binaries and captured requests against local endpoints; Theriault says an AI model produced the analysis and he reviewed it"
+        },
+        {
+          "label": "Vendor response",
+          "value": "None published in the post"
+        }
+      ],
+      "links": [
+        {
+          "label": "Awful AI Tools Report",
+          "url": "https://awfulaitools.com/blog2"
+        },
+        {
+          "label": "Session Title Source",
+          "url": "https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-shell/src/session/helpers/session_summary.rs"
+        },
+        {
+          "label": "xAI Data Use Page",
+          "url": "https://cursor.com/data-use"
+        },
+        {
+          "label": "Grok Build Rename",
+          "url": "https://grok.com/news/cursor-is-now-grok-build"
+        }
+      ],
+      "publishDate": "2027-01-01T19:12:01.875Z"
+    },
+    {
+      "id": "mcp-registry-github-login-namespace-takeover",
+      "categories": [
+        "vulnerability",
+        "supply-chain"
+      ],
+      "title": "MCP Registry: a released GitHub login carried its namespace with it",
+      "org": "Model Context Protocol",
+      "date": "2026-12-29",
+      "url": "https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-8p79-pvq8-5m34",
+      "summary": "The official MCP Registry tied publish rights under io.github.* to a GitHub login instead of the account's numeric id, so whoever later registered a released login could publish or edit the former owner's server entries. Fixed in 1.8.44.",
+      "severity": "medium",
+      "cve": "CVE-2026-163682",
+      "cvss": 6.1,
+      "tags": [
+        "mcp",
+        "privilege-escalation",
+        "mcp-registry",
+        "modelcontextprotocol"
+      ],
+      "affected": [
+        "MCP Registry",
+        "github.com/modelcontextprotocol/registry"
+      ],
+      "credits": [
+        {
+          "name": "arpitjain099"
+        },
+        {
+          "name": "shmulik-apiiro"
+        },
+        {
+          "name": "rufat325"
+        },
+        {
+          "name": "hillalee"
+        }
+      ],
+      "explainer": {
+        "tagline": "MCP Registry authorized writes from a GitHub login, so a login that changed hands took its io.github.* namespace to the new holder.",
+        "whatHappened": "The Model Context Protocol project published advisory GHSA-8p79-pvq8-5m34 on 29 December 2026 for an ownership flaw in the MCP Registry, the official index of MCP servers. Four reporters are credited, and maintainer Radoslav Dimitrov published the advisory. A CVE followed on 31 December. The registry had already drawn a separate advisory the same day, for memory exhaustion through package metadata.",
+        "howItWorks": "ExchangeToken() and buildPermissions() in github_at.go granted publish rights under the io.github.* namespace from the GitHub user or organization login alone, with nothing binding them to the account's stable numeric id. A login that its owner releases, and someone else then registers, therefore arrives with the namespace attached, letting the new holder publish, edit or change the status of server entries belonging to the former owner. Release 1.8.44 authorizes on numeric account ids instead.",
+        "whoIsAffected": "Registry deployments from 0.0.1 up to 1.8.44, including self-hosted registries, and any io.github.* namespace whose GitHub login was later released. The advisory notes that the account id check stops future reuse of a login but cannot show who controlled an account before a binding was recorded.",
+        "whatToDo": "Upgrade registry servers to 1.8.44 or later, then work through the project's GitHub namespace rollout added in 1.8.55: upgrade every writer, complete activation, and reconcile each existing GitHub namespace to an account id or pause writes until recovery is done. Deferred namespaces stay exposed, and any suspected earlier transfer needs its own investigation."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "github.com/modelcontextprotocol/registry >= 0.0.1, < 1.8.44"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.8.44, with namespace reconciliation added in 1.8.55"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-163682, CVSS 6.1 under CVSS 4.0; the project scored it 6.8 under CVSS 3.1"
+        },
+        {
+          "label": "Found by",
+          "value": "arpitjain099, shmulik-apiiro, rufat325 and hillalee"
+        },
+        {
+          "label": "Disclosed",
+          "value": "29 December 2026, CVE published 31 December"
+        },
+        {
+          "label": "Attack type",
+          "value": "Namespace takeover through reuse of a released GitHub login"
+        }
+      ],
+      "links": [
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-8p79-pvq8-5m34"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-c5v7-ph97-qwf9"
+        },
+        {
+          "label": "Fixed Release",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.44"
+        }
+      ],
+      "publishDate": "2027-01-01T19:12:01.875Z"
+    },
+    {
+      "id": "sglang-feature-hash-collision-cache-poisoning",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "SGLang: an advisory lands on a cache collision reported in May",
+      "org": "SGLang",
+      "date": "2026-12-29",
+      "url": "https://github.com/sgl-project/sglang/security/advisories/GHSA-5934-g8qj-vrvw",
+      "summary": "SGLang published an advisory on 29 December 2026 for multimodal cache keys that ignore array shapes, dtypes and list boundaries, so a shared server can answer one request with another's cached state. The reporter filed it publicly in May.",
+      "severity": "medium",
+      "cve": "CVE-2026-10775",
+      "cvss": 4.8,
+      "tags": [
+        "data-exfiltration",
+        "sglang",
+        "multimodal"
+      ],
+      "affected": [
+        "SGLang"
+      ],
+      "credits": [
+        {
+          "name": "3em0"
+        }
+      ],
+      "explainer": {
+        "tagline": "SGLang's multimodal cache keys ignored array shapes, dtypes and list boundaries, so unrelated inputs could collide on one key.",
+        "whatHappened": "The SGLang project published advisory GHSA-5934-g8qj-vrvw on 29 December 2026, crediting the reporter 3em0, who had filed the same problems in public issue 25462 on 16 May 2026 with a reproduction script. A bot closed that issue for inactivity in July. The advisory carries CVE-2026-10775 with a CVSS of 4.8, covers every release from 0.4.4.post4 up to 1.0.0, and notes that the VulDB record for the CVE describes a narrower local denial of service than SGLang's own assessment.",
+        "howItWorks": "Feature hashing for the radix prefix cache and the multimodal embedding cache left structural metadata out of the key: container boundaries, array shapes and dtypes, input format and model-specific geometry. Nested lists were flattened without boundaries, and from 0.4.6.post5 composite keys were built with Python's hash(), a non-cryptographic 64-bit value the advisory says collides trivially. From 0.5.7 precomputed embeddings were accepted without binding their format or metadata into the key. Release 1.0.0 moves to framed 256-bit BLAKE3 digests that encode boundaries, shapes and dtypes.",
+        "whoIsAffected": "Shared multimodal SGLang servers on 0.4.4.post4 up to 1.0.0, where more than one tenant or user sends image or video input through a single instance. The advisory says the effect is incorrect outputs or limited disclosure of another request's media through generated responses, and that non-tensor list processing errors affect only the caller's own request.",
+        "whatToDo": "Upgrade to SGLang 1.0.0. Where that is not yet possible, the advisory offers three stopgaps: run untrusted tenants on separate instances, disable prefix caching with --disable-radix-cache, and set SGLANG_VLM_CACHE_SIZE_MB=0 to turn off embedding caching. Note that in 0.5.16 through 0.5.23 requests in the same batch can still share an encoder result even with those settings."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "sglang 0.4.4.post4 up to, but not including, 1.0.0"
+        },
+        {
+          "label": "Fixed in",
+          "value": "1.0.0, released 4 December 2026"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-10775, CVSS 4.8"
+        },
+        {
+          "label": "Found by",
+          "value": "3em0, in an advisory published by caihuali95"
+        },
+        {
+          "label": "Reported",
+          "value": "16 May 2026 in public issue 25462; advisory published 29 December 2026"
+        },
+        {
+          "label": "Attack type",
+          "value": "Cache key collisions from weak hashing, CWE-328 and CWE-345"
+        }
+      ],
+      "links": [
+        {
+          "label": "Project Advisory",
+          "url": "https://github.com/sgl-project/sglang/security/advisories/GHSA-5934-g8qj-vrvw"
+        },
+        {
+          "label": "Original Bug Report",
+          "url": "https://github.com/sgl-project/sglang/issues/25462"
+        },
+        {
+          "label": "Fixed Release",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+        }
+      ],
+      "publishDate": "2027-01-01T19:12:01.875Z"
+    },
     {
       "id": "openai-codex-desktop-analytics-git-diffs",
       "categories": [
@@ -1025,12 +1473,16 @@
           "value": "Twelve PyPI packages in OSV campaign 2026-12-metamask-mcp"
         },
         {
+          "label": "Later count",
+          "value": "StepSecurity counts fifteen wallet packages across 25 releases, adding chain-wallet-mcp, coinbase-mcp and trustwallet-mcp"
+        },
+        {
           "label": "Advisories",
           "value": "MAL-2026-22514 to MAL-2026-22517 for the first four, MAL-2026-22520 and MAL-2026-22526 among the eight added"
         },
         {
           "label": "Found by",
-          "value": "Cycode; Amazon Inspector and Kamil Mańkowski (kam193)"
+          "value": "Cycode; Amazon Inspector and Kamil Mańkowski (kam193); StepSecurity reported the same campaign independently"
         },
         {
           "label": "Disclosed",
@@ -1049,6 +1501,10 @@
         {
           "label": "Cycode Analysis",
           "url": "https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/"
+        },
+        {
+          "label": "StepSecurity Analysis",
+          "url": "https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns"
         },
         {
           "label": "OSV Advisory",
@@ -1216,6 +1672,10 @@
         {
           "label": "OSV Advisory",
           "url": "https://osv.dev/vulnerability/MAL-2026-22463"
+        },
+        {
+          "label": "StepSecurity Analysis",
+          "url": "https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns"
         },
         {
           "label": "GitHub Advisory",
