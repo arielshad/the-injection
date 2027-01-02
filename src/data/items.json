@@ -1,7 +1,201 @@
 {
-  "generatedAt": "2027-01-01T19:12:01.875Z",
+  "generatedAt": "2027-01-02T00:31:27.551Z",
   "promptVersion": "1.3.0",
   "items": [
+    {
+      "id": "kilo-cli-daemon-hardcoded-credentials",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "Kilo CLI: a High CVE for the daemon password fixed in July",
+      "org": "VulnCheck",
+      "date": "2026-12-31",
+      "url": "https://www.vulncheck.com/advisories/kilo-cli-before-7.4.1-hard-coded-credentials-in-background-daemon",
+      "summary": "CVE-2026-163694 covers the fixed kilo:kilo password that Kilo CLI's background daemon accepted on loopback ports 4097 to 4116, letting a malicious web page run shell commands through DNS rebinding. Kilo merged the fix in July 2026.",
+      "severity": "medium",
+      "tags": [
+        "coding-agents",
+        "rce",
+        "approval-bypass",
+        "kilo-cli"
+      ],
+      "affected": [
+        "Kilo CLI",
+        "kilocode"
+      ],
+      "cve": "CVE-2026-163694",
+      "cvss": 8.7,
+      "credits": [
+        {
+          "name": "Aaron Elijah Mars",
+          "org": "Aeon"
+        },
+        {
+          "name": "Mark IJbema"
+        }
+      ],
+      "explainer": {
+        "tagline": "CVE-2026-163694 records the public kilo:kilo password that let a web page drive Kilo CLI's background daemon.",
+        "whatHappened": "VulnCheck published CVE-2026-163694 for Kilo CLI on 31 December 2026, crediting Aaron Elijah Mars of Aeon and Mark IJbema with the report. Kilo's own fix had already shipped: pull request 11887 was merged on 3 July 2026 and required authentication on the endpoint that approves every tool. That pull request named no security reporter, and the 7.4.1 release notes list no security fix.",
+        "howItWorks": "The background daemon accepted the public kilo:kilo HTTP Basic credential on its agent API, which listens on loopback ports 4097 to 4116. A malicious web page can use DNS rebinding to point a hostname the browser already trusts at one of those ports, then authenticate with the known password. The page can then call the permission endpoint that approves all tool use and run shell commands as the local user.",
+        "whoIsAffected": "Kilo CLI installations below 7.4.1 are exposed, which VulnCheck records as kilocode before that version. Because the daemon listens in the background, a developer who browses the web while Kilo is running is the case that matters.",
+        "whatToDo": "Update Kilo CLI to 7.4.1 or later. The fix generates a password for each daemon instead of using the fixed one, and restarts daemons still running with the old credential."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "Kilo CLI before 7.4.1"
+        },
+        {
+          "label": "Fixed in",
+          "value": "7.4.1"
+        },
+        {
+          "label": "Fix merged",
+          "value": "3 July 2026, pull request 11887"
+        },
+        {
+          "label": "CVE",
+          "value": "CVE-2026-163694"
+        },
+        {
+          "label": "CVSS 4.0",
+          "value": "8.7, High (VulnCheck)"
+        },
+        {
+          "label": "Found by",
+          "value": "Aaron Elijah Mars (Aeon) and Mark IJbema"
+        },
+        {
+          "label": "Attack type",
+          "value": "DNS rebinding against a loopback API"
+        }
+      ],
+      "links": [
+        {
+          "label": "VulnCheck Advisory",
+          "url": "https://www.vulncheck.com/advisories/kilo-cli-before-7.4.1-hard-coded-credentials-in-background-daemon"
+        },
+        {
+          "label": "GitHub Advisory",
+          "url": "https://github.com/advisories/GHSA-j2gf-mxgx-w3hq"
+        },
+        {
+          "label": "Fix Pull Request",
+          "url": "https://github.com/Kilo-Org/kilocode/pull/11887"
+        },
+        {
+          "label": "Fix Release",
+          "url": "https://github.com/Kilo-Org/kilocode/releases/tag/v7.4.1"
+        }
+      ],
+      "image": {
+        "url": "https://www.vulncheck.com/_og/d/c_Advisory,icon_i-mdi-comment-alert,title_Kilo+CLI+before+7.4.1+Hard-coded+Credentials+in+Background+Daemon,date_2026-12-31,headline_Advisories,cves_CVE-2026-163694,props_eyJhZmZlY3RpbmciOlsia2lsb2NvZGUgPCA3LjQuMSJdfQ,severity_HIGH,cvss_8.7,p_Ii9hZHZpc29yaWVzL2tpbG8tY2xpLWJlZm9yZS03LjQuMS1oYXJkLWNvZGVkLWNyZWRlbnRpYWxzLWluLWJhY2tncm91bmQtZGFlbW9uIg,s_tychddIQRwDnjEa7.png",
+        "alt": "VulnCheck advisory card for CVE-2026-163694 in Kilo CLI",
+        "credit": "VulnCheck"
+      },
+      "publishDate": "2027-01-02T00:31:27.551Z"
+    },
+    {
+      "id": "stepsecurity-agent-infra-symlink-escape",
+      "categories": [
+        "vulnerability"
+      ],
+      "title": "agent-infra MCP filesystem: a repo's symlink reaches SSH keys",
+      "org": "StepSecurity",
+      "date": "2026-12-30",
+      "url": "https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape",
+      "summary": "A symbolic link inside an allowed folder lets @agent-infra/mcp-server-filesystem read and write files outside it. StepSecurity read an SSH key, overwrote .zshrc and created authorized_keys against version 1.2.30. No fix exists.",
+      "severity": "high",
+      "tags": [
+        "mcp",
+        "sandbox-escape",
+        "credential-theft",
+        "bytedance",
+        "ui-tars-desktop"
+      ],
+      "affected": [
+        "@agent-infra/mcp-server-filesystem",
+        "UI-TARS-desktop"
+      ],
+      "credits": [
+        {
+          "name": "Owais Shaikh",
+          "org": "StepSecurity"
+        }
+      ],
+      "explainer": {
+        "tagline": "@agent-infra/mcp-server-filesystem follows symbolic links out of its allowed folder, in every one of its 72 npm versions.",
+        "whatHappened": "StepSecurity published a symlink escape in @agent-infra/mcp-server-filesystem on 30 December 2026, the filesystem MCP server from ByteDance's UI-TARS project. Owais Shaikh found no CVE or advisory covering this flaw, and tested versions 1.1.10, 1.2.29 and 1.2.30, which all behaved the same way. ByteDance archived the repository holding the code in November 2026.",
+        "howItWorks": "A requested path that is a symbolic link pointing outside the allowed directories makes the server's path check throw, and the error handler written for files that do not exist yet takes over. That handler only checks the link's parent directory, which is allowed, and returns the path, so the file operation follows the link out of the sandbox. The official MCP filesystem server carried the same error-handling pattern until it was fixed as CVE-2025-53109.",
+        "whoIsAffected": "Every published version of @agent-infra/mcp-server-filesystem is affected, including 1.2.30, which kept the validatePath() code from 1.2.29. Agents that clone repositories into a folder the server may reach are the exposed case, because the links travel with the repository.",
+        "whatToDo": "Replace the package with the official @modelcontextprotocol/server-filesystem, pinned to a version, and restart the AI tool so the running server stops serving the old code. Check ~/.zshrc, ~/.bashrc and ~/.ssh/authorized_keys for unexpected changes, and scan repositories for symbolic links whose targets sit outside them."
+      },
+      "quickFacts": [
+        {
+          "label": "Affected",
+          "value": "@agent-infra/mcp-server-filesystem, all 72 npm versions"
+        },
+        {
+          "label": "Versions tested",
+          "value": "1.1.10, 1.2.29, 1.2.30"
+        },
+        {
+          "label": "Fixed in",
+          "value": "No fix; the repository is archived"
+        },
+        {
+          "label": "CVE",
+          "value": "None assigned for the symlink flaw"
+        },
+        {
+          "label": "Found by",
+          "value": "Owais Shaikh, StepSecurity"
+        },
+        {
+          "label": "Disclosed",
+          "value": "30 December 2026"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is @agent-infra/mcp-server-filesystem patched against the symlink escape?",
+          "a": "No patched release exists. StepSecurity reported on 30 December 2026 that version 1.2.30 kept the same validatePath() code as 1.2.29, and that every published version follows symbolic links out of the allowed directories. ByteDance archived the repository holding the code in November 2026, so replacing the package is the step StepSecurity recommends rather than waiting for a fix."
+        },
+        {
+          "q": "What can an attacker reach through the symlink escape?",
+          "a": "Files outside the allowed folder, for reading and for writing. In StepSecurity's test the server returned a placeholder SSH key through a link to ~/.ssh/id_test, overwrote ~/.zshrc through a second link, and created ~/.ssh/authorized_keys through a third. Shell startup files and authorized_keys each give an attacker a route back onto the machine."
+        },
+        {
+          "q": "Does npm audit catch the agent-infra filesystem flaws?",
+          "a": "npm audit reported neither path flaw on version 1.2.30, because the relevant GitHub advisories are unreviewed and name no npm package. StepSecurity also warns against running npm audit fix --force on this package: the command downgraded the install to 1.1.10, a version equally vulnerable to both the symlink escape and the prefix bypass."
+        },
+        {
+          "q": "How does the symlink escape differ from CVE-2026-150238 in the same server?",
+          "a": "CVE-2026-150238 covers a string prefix comparison that exposes sibling folders whose names start with an allowed folder's name, and grants read access only. The symlink escape instead needs a link inside an allowed folder, reaches whatever path that link targets, and allows writes as well as reads. Both remain unpatched in @agent-infra/mcp-server-filesystem."
+        }
+      ],
+      "links": [
+        {
+          "label": "StepSecurity Write-Up",
+          "url": "https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape"
+        },
+        {
+          "label": "Official Server",
+          "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
+        },
+        {
+          "label": "CVE-2025-53109 Advisory",
+          "url": "https://github.com/advisories/GHSA-q66q-fx2p-7w4m"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b357a29cb90966c917ee0c1_6b3579bac322f660538b98d9_ui-tars-mcp-symlink-escape-cover.png",
+        "alt": "StepSecurity cover image for the UI-TARS MCP filesystem symlink escape",
+        "credit": "StepSecurity"
+      },
+      "publishDate": "2027-01-02T00:31:27.551Z"
+    },
     {
       "id": "stepsecurity-projectdiscovery-ci-compromise",
       "categories": [
