@@ -29513,6 +29513,75 @@
         "talk-scan (22 YouTube channels)"
       ],
       "windowDays": 7
+    },
+    {
+      "id": "sweep-20270102t071517z",
+      "timestamp": "2027-01-02T07:15:17.982Z",
+      "source": "github-actions-sweep",
+      "promptVersion": "1.3.0",
+      "summary": "Checked GitHub Security Advisories and its REST API for the window, VulnCheck, Aeon, Embrace The Red, AIR Security, StepSecurity, Cycode, anthropic.com/news, openai.com/news, Hugging Face blog and Daily Papers, arXiv via paper-scan (49 candidates, none with two scanned signals), repo-scan (7 candidates, 1 skipped), github.com/trending daily and weekly, Hacker News front pages for 31 December to 2 January, and talk-scan (22 channels, 1 video). Added three items: the AgentBox relay fix and CVE, the Guaardvark swarm endpoint CVE, and an ICLR 2027 paper on guardrail evasion. Notes: r/netsec would not load and mooth.ai returned 403, so neither was used; the ChatGPT Desktop post behind it is the same story as the existing Codex Desktop analytics item, which Hacker News also marked a duplicate.",
+      "counts": {
+        "added": 3,
+        "updated": 0,
+        "removed": 0
+      },
+      "added": [
+        {
+          "id": "agentbox-relay-git-remote-host-execution",
+          "title": "AgentBox: a box's git remote ran commands on the host, fixed in 0.39.0",
+          "category": "vulnerability",
+          "severity": "high",
+          "note": "A Critical-rated CVE and the fix both landed on 31 December for a sandbox escape in a 620-star tool whose whole job is isolating coding agents, after the maintainer ignored the report for four months."
+        },
+        {
+          "id": "guaardvark-swarm-launch-missing-auth-cve",
+          "title": "Guaardvark: a Critical CVE for the swarm endpoint fixed in November",
+          "category": "vulnerability",
+          "severity": "medium",
+          "note": "The CVE published on 31 December says the flaw is fixed in 3.6.0, but the maintainer's own advisory shows plugin control stayed unauthenticated until 3.7.0, so the CVE alone sends defenders to the wrong version."
+        },
+        {
+          "id": "headnote-guardrail-evasion",
+          "title": "HeadNote: agents retry around a guardrail until the harm lands",
+          "category": "research",
+          "severity": "info",
+          "note": "Clears the paper bar on two signals checked in this run: accepted at ICLR 2027, and shown working against named products (OpenCode, Codex, LlamaFirewall, GPT-5.5, DeepSeek-V4.1-Flash, GLM-5.3), not only a lab setup."
+        }
+      ],
+      "updated": [],
+      "removed": [],
+      "coverage": [
+        "vulnerability",
+        "attack",
+        "supply-chain",
+        "research",
+        "incident",
+        "tool",
+        "benchmark",
+        "lab-safety",
+        "talk"
+      ],
+      "sourcesChecked": [
+        "GitHub Security Advisories",
+        "GitHub advisories REST API",
+        "VulnCheck",
+        "Aeon",
+        "embracethered.com",
+        "AIR Security blog",
+        "StepSecurity blog",
+        "Cycode blog",
+        "anthropic.com/news",
+        "openai.com/news",
+        "huggingface.co/blog",
+        "huggingface.co/papers",
+        "arXiv cs.CR (paper-scan)",
+        "repo-scan.json",
+        "github.com/trending",
+        "Hacker News front page",
+        "talk-scan (YouTube channels)",
+        "gh-repo-meta (madarco/agentbox, guaardvark/guaardvark, kkmookhey/outpace, BitterSecurity/Decepticon, KeygraphHQ/shannon)"
+      ],
+      "windowDays": 7
     }
   ]
 }
